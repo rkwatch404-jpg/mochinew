@@ -19,7 +19,14 @@ jobs:
       - name: Download Vineflower
         run: |
           mkdir -p tools src_decompiled
-          curl -L -o tools/vineflower.jar https://github.com/Vineflower/vineflower/releases/latest/download/vineflower.jar
+          ASSET_URL=$(curl -sL https://api.github.com/repos/Vineflower/vineflower/releases/latest \
+            | grep -o '"browser_download_url": *"[^"]*vineflower-[^"]*\.jar"' \
+            | head -n 1 \
+            | cut -d'"' -f4)
+          echo "Downloading: $ASSET_URL"
+          curl -fSL -o tools/vineflower.jar "$ASSET_URL"
+          ls -lh tools/vineflower.jar
+          java -jar tools/vineflower.jar --help | head -n 5
 
       - name: Find and decompile JAR
         run: |
