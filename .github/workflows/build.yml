@@ -22,9 +22,15 @@ jobs:
           echo "---"
           gradle --version
 
-      - name: Inspect Minecraft 26.2 mappings in Loom cache
+      - name: Find 26.2 GUI & ClickType classes
         run: |
-          find ~/.gradle/caches -name '*.jar' 2>/dev/null | grep -iE 'minecraft|loom|mojmap' | head -n 20 || true
+          find ~/.gradle/caches -maxdepth 6 -type f -name '*.jar' | grep -E 'minecraft|loom|mojmap|remapped' || true
+          for j in $(find ~/.gradle/caches -type f -name '*.jar' | grep -E 'minecraft.*(client|merged|mapped|26\.2)' | head -n 5); do
+            echo "=== $j ==="
+            jar tf "$j" | grep -iE 'Graphics|Extractor|ContainerInput|ClickType' | grep -v '\$' | head -n 40 || true
+            javap -cp "$j" net.minecraft.client.gui.screens.Screen 2>/dev/null | grep -E 'render\(' || true
+            javap -cp "$j" net.minecraft.client.multiplayer.MultiPlayerGameMode 2>/dev/null | grep -iE 'click|input|slot' | head -n 20 || true
+          done
 
       - name: Build mod
         run: gradle build --console=plain
