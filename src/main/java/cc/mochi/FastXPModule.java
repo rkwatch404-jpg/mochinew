@@ -1,0 +1,172 @@
+package cc.mochi;
+
+import cc.mochi.event.impl.player.TickEvent;
+import cc.mochi.mixin.MinecraftClientAccessor;
+import cc.mochi.utils.keybinding.simulation.ClickSimulator;
+import java.util.concurrent.ThreadLocalRandom;
+import meteordevelopment.orbit.EventHandler;
+import net.minecraft.class_1779;
+import net.minecraft.class_1799;
+
+public class FastXPModule extends Module {
+   private final DoubleSetting skipChanceSetting;
+   private int intState;
+   private final DoubleRangeSetting cPSSetting = new DoubleRangeSetting("CPS", 0.0, 20.0, 10.0, 15.0, 1.0);
+   private final DoubleSetting varianceSetting = new DoubleSetting("Variance", 0.0, 80.0, 15.0, 1.0);
+   private final ThreadLocalRandom threadLocalRandom;
+   private final BooleanSetting clickSimSetting;
+   private long longState;
+   private final BooleanSetting offHandSetting;
+
+   public static void setLongState(FastXPModule fastXPModule, long longState2) {
+      fastXPModule.longState = longState2;
+   }
+
+   @Override
+   public void onDisable() {
+      this.longState = 0L;
+      this.intState = 0;
+      ((MinecraftClientAccessor)mc).setItemUseCooldown(4);
+   }
+
+   public static ThreadLocalRandom getThreadLocalRandom(FastXPModule fastXPModule) {
+      return fastXPModule.threadLocalRandom;
+   }
+
+   @Override
+   public void onEnable() {
+      this.longState = 0L;
+      this.intState = 0;
+   }
+
+   public static BooleanSetting getClickSimSetting(FastXPModule fastXPModule) {
+      return fastXPModule.clickSimSetting;
+   }
+
+   private void updateState(double doubleValue, double doubleValue2) {
+      double doubleValue3 = 1000.0 / Math.max(1.0, doubleValue2);
+      double doubleValue4 = 1000.0 / Math.max(1.0, doubleValue);
+      double doubleValue32 = doubleValue3;
+      double doubleValue6 = this.varianceSetting.getValue() / 100.0;
+      int intValue = 0;
+
+      do {
+         double doubleValue7 = doubleValue3 + (doubleValue4 - doubleValue3) * getThreadLocalRandom(this).nextDouble();
+         double doubleValue8 = doubleValue7 * doubleValue6;
+         double doubleValue9 = this.threadLocalRandom.nextDouble() * 2.0;
+         double doubleValue10 = doubleValue8 * (doubleValue9 - 1.0);
+         doubleValue32 = Math.max(doubleValue32, Math.max(doubleValue3, Math.min(doubleValue4, doubleValue7 + doubleValue10)));
+      } while (++intValue < 3);
+
+      this.updateState2(doubleValue32);
+      this.updateState3();
+      if (getClickSimSetting(this).isOn()) {
+         ThreadLocalRandom.current().nextInt(10);
+         ClickSimulator.tapRight();
+      } else {
+         ((MinecraftClientAccessor)mc).invokeDoItemUse();
+      }
+   }
+
+   private void updateState2(double doubleValue) {
+      double doubleValue2 = doubleValue * 0.12;
+      double doubleValue3 = getThreadLocalRandom(this).nextDouble() * 2.0;
+      long longValue2 = (long)(doubleValue2 * (doubleValue3 - 1.0));
+      long longValue = System.currentTimeMillis();
+      this.longState = longValue + (long)Math.max(24.0, doubleValue + longValue2);
+   }
+
+   private void updateState3() {
+      double lowerValue2 = this.cPSSetting.getLowerValue2();
+      double upperValue3 = getCPSSetting(this).getUpperValue3();
+      int intValue = 4;
+      if (upperValue3 > 0.0) {
+         double doubleValue = lowerValue2 + (upperValue3 - lowerValue2) * getThreadLocalRandom(this).nextDouble();
+         int intValue2 = (int)Math.floor(1000.0 / Math.max(1.0, doubleValue) / 50.0);
+         intValue = Math.max(0, Math.min(4, intValue2 - 1));
+      }
+
+      ((MinecraftClientAccessor)mc).setItemUseCooldown(intValue);
+   }
+
+   public static long getLongState(FastXPModule fastXPModule) {
+      return fastXPModule.longState;
+   }
+
+   public FastXPModule() {
+      super("Fast XP", "Throws XP bottles at randomized CPS while holding use", ModuleCategory.PLAYER);
+      this.skipChanceSetting = new DoubleSetting("Skip Chance", 0.0, 30.0, 3.0, 1.0);
+      this.clickSimSetting = new BooleanSetting("Click Sim", false);
+      this.offHandSetting = new BooleanSetting("Off Hand", true);
+      this.threadLocalRandom = ThreadLocalRandom.current();
+      this.addSetting(this.cPSSetting);
+      this.addSetting(this.varianceSetting);
+      this.addSetting(this.skipChanceSetting);
+      this.addSetting(this.clickSimSetting);
+      this.addSetting(this.offHandSetting);
+   }
+
+   public static DoubleRangeSetting getCPSSetting(FastXPModule fastXPModule) {
+      return fastXPModule.cPSSetting;
+   }
+
+   @EventHandler
+   private void onTickEvent(TickEvent tickEvent) {
+      if (MinecraftClientAccess33.getPlayer(mc) != null
+         && MinecraftClientAccess33.getOptions(mc) != null
+         && mc.field_1690.field_1904.method_1434()
+         && MinecraftClientAccess33.getCurrentScreen(mc) == null
+         && !this.checkCondition()) {
+         class_1799 mainHandStack = MinecraftClientAccess33.getPlayer(mc).method_6047();
+         class_1799 offHandStack = mc.field_1724.method_6079();
+         boolean booleanValue = mainHandStack.method_7909() instanceof class_1779;
+         boolean booleanValue2 = offHandStack.method_7909() instanceof class_1779;
+         if (booleanValue || this.offHandSetting.isOn() && booleanValue2) {
+            long longValue = System.currentTimeMillis();
+            if (longValue >= getLongState(this)) {
+               if (this.intState > 0) {
+                  this.intState--;
+                  this.updateState2(0.0);
+               } else {
+                  double lowerValue2 = this.cPSSetting.getLowerValue2();
+                  double upperValue3 = this.cPSSetting.getUpperValue3();
+                  if (upperValue3 <= 0.0) {
+                     setLongState(this, Long.MAX_VALUE);
+                  } else {
+                     this.updateState(lowerValue2, upperValue3);
+                     int intValue = (int)Math.round(this.skipChanceSetting.getValue());
+                     if (intValue > 0) {
+                        ThreadLocalRandom threadLocalRandom2 = getThreadLocalRandom(this);
+                        if (threadLocalRandom2.nextInt(100) < intValue) {
+                           this.intState = 1 + this.threadLocalRandom.nextInt(2);
+                        }
+                     }
+                  }
+               }
+            }
+         } else {
+            this.longState = 0L;
+            setIntState(this, 0);
+         }
+      } else {
+         setLongState(this, 0L);
+      }
+   }
+
+   private boolean checkCondition() {
+      if (!MinecraftClientAccess33.getOptions(mc).field_1886.method_1434()
+         && !MinecraftClientAccess33.getPlayer(mc).method_6039()
+         && !mc.field_1724.method_6115()) {
+         ThreadLocalRandom.current().nextInt(3);
+         if (!MinecraftClientAccess33.getPlayer(mc).method_5624() && !MinecraftClientAccess33.getPlayer(mc).method_5715()) {
+            return false;
+         }
+      }
+
+      return true;
+   }
+
+   public static void setIntState(FastXPModule fastXPModule, int intState2) {
+      fastXPModule.intState = intState2;
+   }
+}
