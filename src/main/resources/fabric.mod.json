@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "mochi",
+  "version": "${version}",
+  "name": "Mochi Client",
+  "description": "Mochi Client ported to Fabric 26.2.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "cc.mochi.MochiClient"
+    ]
+  },
+  "mixins": [
+    "mochi.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "jars": [
+    { "file": "META-INF/jars/norbit-1.2.0.jar" },
+    { "file": "META-INF/jars/orbit-0.2.4.jar" }
+  ]
+}
