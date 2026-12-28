@@ -22,6 +22,15 @@ jobs:
           echo "---"
           gradle --version
 
+      - name: Inspect Minecraft 26.2 mappings in Loom cache
+        run: |
+          MC_JAR=$(find ~/.gradle/caches/fabric-loom -name '*minecraft*merged*.jar' -o -name '*minecraft*.jar' | head -n 1)
+          echo "MC_JAR=$MC_JAR"
+          if [ -n "$MC_JAR" ]; then
+            jar tf "$MC_JAR" | grep -iE '(GuiGraphics|Graphics|ClickType|ContainerInput)' | head -n 80 || true
+            javap -cp "$MC_JAR" net.minecraft.client.gui.screens.Screen 2>/dev/null | grep -E 'render\(' || true
+          fi
+
       - name: Build mod
         run: gradle build --console=plain
 
