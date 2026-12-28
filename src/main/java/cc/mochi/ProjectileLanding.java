@@ -1,19 +1,19 @@
 package cc.mochi;
 
 import java.util.List;
-import net.minecraft.class_243;
-import net.minecraft.class_3965;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 
-public record ProjectileLanding(class_3965 landing, List<class_243> path, int initialAge) {
+public record ProjectileLanding(BlockHitResult landing, List<Vec3> path, int initialAge) {
    public List getPath2() {
       return getPath(this);
    }
 
-   public static List<class_243> getPath(ProjectileLanding projectileLanding) {
+   public static List<Vec3> getPath(ProjectileLanding projectileLanding) {
       return projectileLanding.path;
    }
 
-   public class_3965 getLanding() {
+   public BlockHitResult getLanding() {
       return this.landing;
    }
 
