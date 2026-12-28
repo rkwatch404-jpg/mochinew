@@ -1,14 +1,14 @@
 package cc.mochi;
 
-import net.minecraft.class_2338;
-import net.minecraft.class_243;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.Vec3;
 
-public record RailPlacementCandidate(class_2338 rail, class_2338 support, class_243 aimPoint, float yaw, float pitch, int[] intercepts) {
+public record RailPlacementCandidate(BlockPos rail, BlockPos support, Vec3 aimPoint, float yaw, float pitch, int[] intercepts) {
    public static int[] getIntercepts(RailPlacementCandidate railPlacementCandidate) {
       return railPlacementCandidate.intercepts;
    }
 
-   public class_2338 getSupport2() {
+   public BlockPos getSupport2() {
       return getSupport(this);
    }
 
@@ -16,15 +16,15 @@ public record RailPlacementCandidate(class_2338 rail, class_2338 support, class_
       return getYaw(this);
    }
 
-   public class_243 computeVec3d() {
+   public Vec3 computeVec3d() {
       return ProjectileAimPlanner.computeVec3dForBlockPos(this.rail);
    }
 
-   public class_2338 getRail2() {
+   public BlockPos getRail2() {
       return getRail(this);
    }
 
-   public static class_2338 getRail(RailPlacementCandidate railPlacementCandidate) {
+   public static BlockPos getRail(RailPlacementCandidate railPlacementCandidate) {
       return railPlacementCandidate.rail;
    }
 
@@ -40,7 +40,7 @@ public record RailPlacementCandidate(class_2338 rail, class_2338 support, class_
       return maxValue == Integer.MAX_VALUE ? -1 : maxValue;
    }
 
-   public static class_243 getAimPoint(RailPlacementCandidate railPlacementCandidate) {
+   public static Vec3 getAimPoint(RailPlacementCandidate railPlacementCandidate) {
       return railPlacementCandidate.aimPoint;
    }
 
@@ -60,7 +60,7 @@ public record RailPlacementCandidate(class_2338 rail, class_2338 support, class_
       return intValue3;
    }
 
-   public static class_2338 getSupport(RailPlacementCandidate railPlacementCandidate) {
+   public static BlockPos getSupport(RailPlacementCandidate railPlacementCandidate) {
       return railPlacementCandidate.support;
    }
 
@@ -68,7 +68,7 @@ public record RailPlacementCandidate(class_2338 rail, class_2338 support, class_
       return getIntercepts(this);
    }
 
-   public class_243 getAimPoint2() {
+   public Vec3 getAimPoint2() {
       return getAimPoint(this);
    }
 
