@@ -52,6 +52,85 @@ java {
     targetCompatibility = JavaVersion.VERSION_25
 }
 
+sourceSets {
+    main {
+        java {
+            // Temporary minimal 26.2 build: exclude non-priority *Module classes
+            exclude(
+                'cc/mochi/AimAssistModule.java',
+                'cc/mochi/AnchorModule.java',
+                'cc/mochi/AntiDebuffModule.java',
+                'cc/mochi/AntiMissModule.java',
+                'cc/mochi/ArmorModule.java',
+                'cc/mochi/ArrayListModule.java',
+                'cc/mochi/AutoAnchorModule.java',
+                'cc/mochi/AutoCrystalModule.java',
+                'cc/mochi/AutoDrainModule.java',
+                'cc/mochi/AutoHitCrystalModule.java',
+                'cc/mochi/AutoMLGModule.java',
+                'cc/mochi/AutoPotModule.java',
+                'cc/mochi/AutoReconnectModule.java',
+                'cc/mochi/AutoRespawnModule.java',
+                'cc/mochi/AutoStunModule.java',
+                'cc/mochi/AutoToolModule.java',
+                'cc/mochi/AutoWebModule.java',
+                'cc/mochi/AutoWindChargeModule.java',
+                'cc/mochi/BreachSwapModule.java',
+                'cc/mochi/ClickSimulationModule.java',
+                'cc/mochi/ConfigManagerModule.java',
+                'cc/mochi/CoordinatesModule.java',
+                'cc/mochi/CrystalOptimizerModule.java',
+                'cc/mochi/DynamicIslandModule.java',
+                'cc/mochi/ESPModule.java',
+                'cc/mochi/FreeCamModule.java',
+                'cc/mochi/FriendsModule.java',
+                'cc/mochi/FullBrightModule.java',
+                'cc/mochi/HitCobModule.java',
+                'cc/mochi/HitFXModule.java',
+                'cc/mochi/HitSelectModule.java',
+                'cc/mochi/HudEditorModule.java',
+                'cc/mochi/JumpCirclesModule.java',
+                'cc/mochi/JumpResetModule.java',
+                'cc/mochi/KeyAnchorModule.java',
+                'cc/mochi/KeyBindsModule.java',
+                'cc/mochi/KeyLavaModule.java',
+                'cc/mochi/KeyPearlModule.java',
+                'cc/mochi/KeystrokesModule.java',
+                'cc/mochi/KnockbackDisplaceModule.java',
+                'cc/mochi/LungeSwapModule.java',
+                'cc/mochi/NameTagsModule.java',
+                'cc/mochi/NickModule.java',
+                'cc/mochi/NoBreakDelayModule.java',
+                'cc/mochi/NoHurtCamModule.java',
+                'cc/mochi/NoJumpDelayModule.java',
+                'cc/mochi/NotificationsModule.java',
+                'cc/mochi/OutlineESPModule.java',
+                'cc/mochi/OutlinesModule.java',
+                'cc/mochi/PearlCatchModule.java',
+                'cc/mochi/PearlSwitchModule.java',
+                'cc/mochi/PotRefillModule.java',
+                'cc/mochi/PotionsModule.java',
+                'cc/mochi/ReBuffNotifierModule.java',
+                'cc/mochi/RightClickShieldModule.java',
+                'cc/mochi/ScaffoldModule.java',
+                'cc/mochi/SelfDestructModule.java',
+                'cc/mochi/SilentSafeAnchorModule.java',
+                'cc/mochi/SnapTapModule.java',
+                'cc/mochi/SpeedModule.java',
+                'cc/mochi/SprintModule.java',
+                'cc/mochi/StatsModule.java',
+                'cc/mochi/SwingSpeedModule.java',
+                'cc/mochi/TargetESPModule.java',
+                'cc/mochi/TargetHUDModule.java',
+                'cc/mochi/ThemeManagerModule.java',
+                'cc/mochi/TotemHitModule.java',
+                'cc/mochi/TrajectoriesModule.java',
+                'cc/mochi/WatermarkModule.java'
+            )
+        }
+    }
+}
+
 jar {
     from('LICENSE') {
         rename { "${it}_${project.base.archivesName.get()}" }
