@@ -9,17 +9,17 @@ import java.util.Deque;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.class_638;
-import net.minecraft.class_746;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.LocalPlayer;
 
 public final class HotbarSwapSession implements MinecraftAccess {
    private final Deque<Integer> integerDeque = new ArrayDeque<>();
    private final Object object;
-   private final class_746 clientPlayerEntity;
+   private final LocalPlayer clientPlayerEntity;
    private int intState;
    private final int intState2;
    private static HotbarSwapSession hotbarSwapSession;
-   private final class_638 clientWorld;
+   private final ClientLevel clientWorld;
 
    public static HotbarSwapSession getHotbarSwapSession() {
       return hotbarSwapSession;
@@ -34,7 +34,7 @@ public final class HotbarSwapSession implements MinecraftAccess {
       this.updateState();
    }
 
-   private HotbarSwapSession(Object object2, class_746 clientPlayerEntity2, class_638 clientWorld2, int intState22, List list) {
+   private HotbarSwapSession(Object object2, LocalPlayer clientPlayerEntity2, ClientLevel clientWorld2, int intState22, List list) {
       this.object = object2;
       this.clientPlayerEntity = clientPlayerEntity2;
       this.clientWorld = clientWorld2;
@@ -45,7 +45,7 @@ public final class HotbarSwapSession implements MinecraftAccess {
       }
    }
 
-   public static class_746 getClientPlayerEntity(HotbarSwapSession hotbarSwapSession2) {
+   public static LocalPlayer getClientPlayerEntity(HotbarSwapSession hotbarSwapSession2) {
       return hotbarSwapSession2.clientPlayerEntity;
    }
 
@@ -102,7 +102,7 @@ public final class HotbarSwapSession implements MinecraftAccess {
       }
    }
 
-   public static void updateStateForClientPlayerEntity(Object objectValue, class_746 clientPlayerEntity2, class_638 clientWorld2, int intValue, List list) {
+   public static void updateStateForClientPlayerEntity(Object objectValue, LocalPlayer clientPlayerEntity2, ClientLevel clientWorld2, int intValue, List list) {
       if (hotbarSwapSession != null) {
          getHotbarSwapSession().updateState();
       }
@@ -114,7 +114,7 @@ public final class HotbarSwapSession implements MinecraftAccess {
    @EventHandler(priority = -100)
    private void onTick(TickEvent tickEvent) {
       HotbarSelectionManager.updateState2();
-      if (mc.field_1724 == getClientPlayerEntity(this) && mc.field_1687 == this.clientWorld) {
+      if (mc.player == getClientPlayerEntity(this) && mc.level == this.clientWorld) {
          int intState3 = getIntState(this);
          int intValue = intState3 + 1;
          setIntState(this, intState3 + 1);
@@ -128,7 +128,7 @@ public final class HotbarSwapSession implements MinecraftAccess {
                return;
             }
 
-            if (!this.clientPlayerEntity.method_6115()
+            if (!this.clientPlayerEntity.isUsingItem()
                && MinecraftClientAccess35.getCurrentScreen(mc) == null
                && RotationManager.computeVec3d(this.object) == null) {
                HotbarSelectionManager.updateState(this);
