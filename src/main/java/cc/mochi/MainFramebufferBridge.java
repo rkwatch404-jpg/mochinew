@@ -1,8 +1,8 @@
 package cc.mochi;
 
-import net.minecraft.class_10868;
-import net.minecraft.class_276;
-import net.minecraft.class_310;
+import com.mojang.blaze3d.opengl.GlTexture;
+import com.mojang.blaze3d.pipeline.RenderTarget;
+import net.minecraft.client.Minecraft;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL30;
 
@@ -27,10 +27,10 @@ final class MainFramebufferBridge {
    }
 
    static int getOrCreate() {
-      class_310 minecraftClient = class_310.method_1551();
-      class_276 framebuffer = minecraftClient == null ? null : minecraftClient.method_1522();
-      if (framebuffer != null && framebuffer.method_30277() instanceof class_10868 var2) {
-         int colorTextureId2 = var2.method_68427();
+      Minecraft minecraftClient = Minecraft.getInstance();
+      RenderTarget framebuffer = minecraftClient == null ? null : minecraftClient.getMainRenderTarget();
+      if (framebuffer != null && framebuffer.getColorTexture() instanceof GlTexture var2) {
+         int colorTextureId2 = var2.glId();
          int width2 = var2.getWidth(0);
          int height2 = var2.getHeight(0);
          if (colorTextureId2 == 0 || width2 <= 0 || height2 <= 0 || !GL11.glIsTexture(colorTextureId2)) {
