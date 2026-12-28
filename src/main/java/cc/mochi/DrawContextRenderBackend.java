@@ -1,17 +1,17 @@
 package cc.mochi;
 
 import java.awt.Color;
-import net.minecraft.class_10799;
-import net.minecraft.class_2561;
-import net.minecraft.class_2960;
-import net.minecraft.class_310;
-import net.minecraft.class_332;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
 import org.joml.Matrix3x2fStack;
 
 final class DrawContextRenderBackend implements UiRenderBackend {
    private boolean scissorEnabled;
    private boolean closed;
-   private final class_332 drawContext;
+   private final GuiGraphics drawContext;
 
    @Override
    public void drawTextureFromResource(String string, float x, float y, float width, float height, Color color) {
@@ -24,9 +24,9 @@ final class DrawContextRenderBackend implements UiRenderBackend {
       int intValue = Math.max(1, Math.round(width));
       int intValue2 = Math.max(1, Math.round(height));
       this.drawContext
-         .method_25293(
-            class_10799.field_56883,
-            class_2960.method_60655("mochi", string2),
+         .blit(
+            RenderPipelines.GUI_TEXTURED,
+            Identifier.fromNamespaceAndPath("mochi", string2),
             Math.round(x),
             Math.round(y),
             0.0F,
@@ -43,7 +43,7 @@ final class DrawContextRenderBackend implements UiRenderBackend {
 
    @Override
    public float measureText(String text, float size, FontFace font) {
-      return text == null ? 0.0F : class_310.method_1551().field_1772.method_1727(text) * size / 9.0F;
+      return text == null ? 0.0F : Minecraft.getInstance().font.width(text) * size / 9.0F;
    }
 
    @Override
@@ -53,12 +53,12 @@ final class DrawContextRenderBackend implements UiRenderBackend {
 
    @Override
    public void pushTransform() {
-      this.drawContext.method_51448().pushMatrix();
+      this.drawContext.pose().pushMatrix();
    }
 
    @Override
    public void rotate(float angle) {
-      this.drawContext.method_51448().rotate(angle);
+      this.drawContext.pose().rotate(angle);
    }
 
    @Override
@@ -83,11 +83,11 @@ final class DrawContextRenderBackend implements UiRenderBackend {
    public void drawText(String text, float x, float y, float size, Color color, FontFace font) {
       if (text != null && !text.isEmpty() && !(size <= 0.0F)) {
          float floatValue = size / 9.0F;
-         Matrix3x2fStack matrices = this.drawContext.method_51448();
+         Matrix3x2fStack matrices = this.drawContext.pose();
          matrices.pushMatrix();
          matrices.translate(x, y);
          matrices.scale(floatValue, floatValue);
-         this.drawContext.method_51439(class_310.method_1551().field_1772, class_2561.method_43470(text), 0, 0, color.getRGB(), false);
+         this.drawContext.drawString(Minecraft.getInstance().font, Component.literal(text), 0, 0, color.getRGB(), false);
          matrices.popMatrix();
       }
    }
@@ -95,7 +95,7 @@ final class DrawContextRenderBackend implements UiRenderBackend {
    @Override
    public void applyClip() {
       if (this.scissorEnabled) {
-         this.drawContext.method_44380();
+         this.drawContext.disableScissor();
          this.scissorEnabled = false;
       }
    }
@@ -105,7 +105,7 @@ final class DrawContextRenderBackend implements UiRenderBackend {
       if (!this.closed) {
          this.closed = true;
          this.applyClip();
-         this.drawContext.method_51448().popMatrix();
+         this.drawContext.pose().popMatrix();
       }
    }
 
@@ -121,17 +121,17 @@ final class DrawContextRenderBackend implements UiRenderBackend {
    @Override
    public void setClip(float x, float y, float width, float height) {
       if (this.scissorEnabled) {
-         this.drawContext.method_44380();
+         this.drawContext.disableScissor();
       }
 
-      this.drawContext.method_44379(floor(x), floor(y), ceil(x + width), ceil(y + height));
+      this.drawContext.enableScissor(floor(x), floor(y), ceil(x + width), ceil(y + height));
       this.scissorEnabled = true;
    }
 
    @Override
    public void fillRect(float x, float y, float width, float height, Color color) {
       if (!(width <= 0.0F) && !(height <= 0.0F) && color.getAlpha() > 0) {
-         this.drawContext.method_25294(floor(x), floor(y), ceil(x + width), ceil(y + height), color.getRGB());
+         this.drawContext.fill(floor(x), floor(y), ceil(x + width), ceil(y + height), color.getRGB());
       }
    }
 
@@ -153,7 +153,7 @@ final class DrawContextRenderBackend implements UiRenderBackend {
 
    @Override
    public void drawTextureRegion(
-      class_2960 identifier,
+      Identifier identifier,
       float floatValue,
       float floatValue2,
       float floatValue3,
@@ -168,8 +168,8 @@ final class DrawContextRenderBackend implements UiRenderBackend {
       Color color
    ) {
       this.drawContext
-         .method_25293(
-            class_10799.field_56883,
+         .blit(
+            RenderPipelines.GUI_TEXTURED,
             identifier,
             Math.round(floatValue),
             Math.round(floatValue2),
@@ -207,7 +207,7 @@ final class DrawContextRenderBackend implements UiRenderBackend {
 
    @Override
    public void popTransform() {
-      this.drawContext.method_51448().popMatrix();
+      this.drawContext.pose().popMatrix();
    }
 
    private static int ceil(float floatValue) {
@@ -221,7 +221,7 @@ final class DrawContextRenderBackend implements UiRenderBackend {
       for (int intValue2 = -intValue; intValue2 <= intValue; intValue2++) {
          int intValue3 = (int)Math.sqrt(Math.max(0, intValue * intValue - intValue2 * intValue2));
          this.drawContext
-            .method_25294(
+            .fill(
                Math.round(centerX) - intValue3,
                Math.round(centerY) + intValue2,
                Math.round(centerX) + intValue3 + 1,
@@ -238,7 +238,7 @@ final class DrawContextRenderBackend implements UiRenderBackend {
 
    @Override
    public void translate(float offsetX, float offsetY) {
-      this.drawContext.method_51448().translate(offsetX, offsetY);
+      this.drawContext.pose().translate(offsetX, offsetY);
    }
 
    @Override
@@ -247,10 +247,10 @@ final class DrawContextRenderBackend implements UiRenderBackend {
       this.fillRoundedRect(x, y, width, height, radius, color);
    }
 
-   public DrawContextRenderBackend(class_332 drawContext2, float floatValue, float floatValue2) {
+   public DrawContextRenderBackend(GuiGraphics drawContext2, float floatValue, float floatValue2) {
       this.drawContext = drawContext2;
-      drawContext2.method_51448().pushMatrix();
-      drawContext2.method_51448().scale(floatValue, floatValue2);
+      drawContext2.pose().pushMatrix();
+      drawContext2.pose().scale(floatValue, floatValue2);
    }
 
    private static int floor(float floatValue) {
@@ -259,6 +259,6 @@ final class DrawContextRenderBackend implements UiRenderBackend {
 
    @Override
    public void scale(float scaleX, float scaleY) {
-      this.drawContext.method_51448().scale(scaleX, scaleY);
+      this.drawContext.pose().scale(scaleX, scaleY);
    }
 }

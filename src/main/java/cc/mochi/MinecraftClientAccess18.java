@@ -1,10 +1,10 @@
 package cc.mochi;
 
-import net.minecraft.class_310;
-import net.minecraft.class_437;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
 
 public class MinecraftClientAccess18 {
-   public static class_437 getCurrentScreen(class_310 minecraftClient) {
-      return minecraftClient.field_1755;
+   public static Screen getCurrentScreen(Minecraft minecraftClient) {
+      return minecraftClient.screen;
    }
 }

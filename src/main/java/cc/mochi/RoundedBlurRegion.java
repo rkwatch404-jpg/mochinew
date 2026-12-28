@@ -1,6 +1,6 @@
 package cc.mochi;
 
-import net.minecraft.class_310;
+import net.minecraft.client.Minecraft;
 
 public record RoundedBlurRegion(float x, float y, float width, float height, float radius, int framebufferWidth, int framebufferHeight) {
    private static boolean checkCondition(float... floatArray) {
@@ -24,8 +24,8 @@ public record RoundedBlurRegion(float x, float y, float width, float height, flo
    public static RoundedBlurRegion computeRoundedBlurRegion(
       float floatValue, float floatValue2, float floatValue3, float floatValue4, float floatValue5, float floatValue6, float floatValue7, float floatValue8
    ) {
-      class_310 minecraftClient = class_310.method_1551();
-      return minecraftClient != null && minecraftClient.method_22683() != null && minecraftClient.method_1522() != null
+      Minecraft minecraftClient = Minecraft.getInstance();
+      return minecraftClient != null && minecraftClient.getWindow() != null && minecraftClient.getMainRenderTarget() != null
          ? computeRoundedBlurRegion2(
             floatValue,
             floatValue2,
@@ -37,8 +37,8 @@ public record RoundedBlurRegion(float x, float y, float width, float height, flo
             floatValue8,
             UiViewport.getWidth(),
             UiViewport.getHeight(),
-            minecraftClient.method_1522().field_1482,
-            minecraftClient.method_1522().field_1481
+            minecraftClient.getMainRenderTarget().width,
+            minecraftClient.getMainRenderTarget().height
          )
          : createRoundedBlurRegion(0, 0);
    }
