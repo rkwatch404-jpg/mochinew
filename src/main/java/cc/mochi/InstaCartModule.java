@@ -19,41 +19,41 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Predicate;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.class_1268;
-import net.minecraft.class_1269;
-import net.minecraft.class_1297;
-import net.minecraft.class_1299;
-import net.minecraft.class_1665;
-import net.minecraft.class_1688;
-import net.minecraft.class_1701;
-import net.minecraft.class_1747;
-import net.minecraft.class_1750;
-import net.minecraft.class_1753;
-import net.minecraft.class_1792;
-import net.minecraft.class_1799;
-import net.minecraft.class_1893;
-import net.minecraft.class_2241;
-import net.minecraft.class_2338;
-import net.minecraft.class_2350;
-import net.minecraft.class_238;
-import net.minecraft.class_243;
-import net.minecraft.class_2604;
-import net.minecraft.class_2680;
-import net.minecraft.class_2768;
-import net.minecraft.class_310;
-import net.minecraft.class_3726;
-import net.minecraft.class_3965;
-import net.minecraft.class_634;
-import net.minecraft.class_638;
-import net.minecraft.class_640;
-import net.minecraft.class_746;
-import net.minecraft.class_239.class_240;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.world.entity.vehicle.MinecartTNT;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.block.BaseRailBlock;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.RailShape;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.client.multiplayer.ClientPacketListener;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.multiplayer.PlayerInfo;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.phys.HitResult.Type;
 
 public final class InstaCartModule extends Module {
    private int intState;
-   private class_2338 blockPos;
+   private BlockPos blockPos;
    private final BooleanSetting safeModeSetting;
-   private class_243 vec3d;
+   private Vec3 vec3d;
    private int intState2;
    private final Queue<ProjectileState> projectileStateQueue;
    private float yaw;
@@ -68,12 +68,12 @@ public final class InstaCartModule extends Module {
    private final DoubleSetting releaseChargeSetting;
    private RotationProfile rotationProfile;
    private long longState;
-   private class_1792 item;
-   private class_746 clientPlayerEntity;
+   private Item item;
+   private LocalPlayer clientPlayerEntity;
    private final Set<Integer> integerSet;
    private final ChoiceSetting aimModeSetting;
    private int intState4;
-   private class_243 vec3d2;
+   private Vec3 vec3d2;
    private final InstaCartCycle instaCartCycle;
    private final DoubleSetting doubleSetting;
    private CoverPlacementPlan coverPlacementPlan;
@@ -82,9 +82,9 @@ public final class InstaCartModule extends Module {
    private final DoubleSetting releaseMarginSetting;
    private boolean booleanState3;
    private final BooleanSetting safeFallbackSetting;
-   private class_638 clientWorld;
+   private ClientLevel clientWorld;
    private ProjectileLaunch projectileLaunch;
-   private class_2338 blockPos2;
+   private BlockPos blockPos2;
 
    public InstaCartModule() {
       super("InstaCart", "Places a rail and TNT minecart in the path of your Flame arrow, with optional cover", ModuleCategory.COMBAT);
@@ -141,14 +141,14 @@ public final class InstaCartModule extends Module {
       setIntState4(this, coverSteps);
       BlockAim blockAim = ProjectileAimPlanner.computeBlockAimForWorld3(
          MinecraftClientAccess44.getWorld(mc),
-         mc.field_1724,
+         mc.player,
          ProjectileAimPlanner.createVec3d(MinecraftClientAccess44.getPlayer(mc), computeBoxForList(list, intValue, intValue)),
          getBlockPos(this),
-         class_2350.field_11036,
+         Direction.UP,
          this.blockPos2,
          getYaw(this)
       );
-      class_243 vec3d22;
+      Vec3 vec3d22;
       if (blockAim != null) {
          vec3d22 = blockAim.getPoint2();
       } else {
@@ -159,7 +159,7 @@ public final class InstaCartModule extends Module {
       setVec3d2(this, vec3d22);
    }
 
-   static class_310 getMc2() {
+   static Minecraft getMc2() {
       return mc;
    }
 
@@ -167,7 +167,7 @@ public final class InstaCartModule extends Module {
       instaCartModule.coverPlacementPlan = coverPlacementPlan2;
    }
 
-   private static boolean returnFalse(class_1297 entity) {
+   private static boolean returnFalse(Entity entity) {
       return false;
    }
 
@@ -206,11 +206,11 @@ public final class InstaCartModule extends Module {
       return instaCartModule.cartInterceptPlan;
    }
 
-   private static class_238 computeBoxForList(List list, int intValue, int intValue2) {
+   private static AABB computeBoxForList(List list, int intValue, int intValue2) {
       int intValue3 = list.size();
       intValue3--;
       int intValue4 = intValue2 - intValue;
-      return (class_238)list.get(Math.max(0, Math.min(intValue3, intValue4 + 1)));
+      return (AABB)list.get(Math.max(0, Math.min(intValue3, intValue4 + 1)));
    }
 
    public static float getYaw(InstaCartModule instaCartModule) {
@@ -221,19 +221,19 @@ public final class InstaCartModule extends Module {
       return instaCartModule.projectileLaunch;
    }
 
-   public static class_2338 getBlockPos2(InstaCartModule instaCartModule) {
+   public static BlockPos getBlockPos2(InstaCartModule instaCartModule) {
       return instaCartModule.blockPos2;
    }
 
    private String computeStringForList(List list, List list2, int intValue) {
-      class_2680 blockState = MinecraftClientAccess44.getWorld(mc).method_8320(getBlockPos2(this));
-      if (blockState.method_26204() instanceof class_2241 var5 && !((class_2768)blockState.method_11654(var5.method_9474())).method_11897()) {
-         int intValue2 = ProjectilePhysics.computeIntForWorld(mc.field_1687, getClientPlayerEntity(this), (ProjectileLanding)list.get(0), getBlockPos2(this));
+      BlockState blockState = MinecraftClientAccess44.getWorld(mc).getBlockState(getBlockPos2(this));
+      if (blockState.getBlock() instanceof BaseRailBlock var5 && !((RailShape)blockState.getValue(var5.getShapeProperty())).getData()) {
+         int intValue2 = ProjectilePhysics.computeIntForWorld(mc.level, getClientPlayerEntity(this), (ProjectileLanding)list.get(0), getBlockPos2(this));
          int intValue3 = getInstaCartCycle(this).max2();
          BlockAim blockAim = ProjectileAimPlanner.computeBlockAimForWorld2(
             MinecraftClientAccess44.getWorld(mc),
-            mc.field_1724,
-            ProjectileAimPlanner.createVec3d(mc.field_1724, computeBoxForList(list2, intValue, intValue)),
+            mc.player,
+            ProjectileAimPlanner.createVec3d(mc.player, computeBoxForList(list2, intValue, intValue)),
             getBlockPos2(this),
             0.0625,
             getYaw(this)
@@ -284,25 +284,25 @@ public final class InstaCartModule extends Module {
 
    private void updateState2() {
       if (getAutoReleaseSetting(this).isOn() && this.checkCondition()) {
-         if (mc.field_1724.method_6115()) {
-            if (MinecraftClientAccess44.getUseKey(mc.field_1690).method_1434()
+         if (mc.player.isUsingItem()) {
+            if (MinecraftClientAccess44.getUseKey(mc.options).isPressed()
                && RotationManager.computeVec3d(this) == null
                && this.longState != Long.MIN_VALUE) {
-               class_1799 activeItem = MinecraftClientAccess44.getPlayer(mc).method_6030();
-               float pullProgress = class_1753.method_7722(mc.field_1724.method_6048());
+               ItemStack activeItem = MinecraftClientAccess44.getPlayer(mc).getUseItem();
+               float pullProgress = BowItem.getPowerForTime(mc.player.getTicksUsingItem());
                if (!(pullProgress < Math.max(0.1F, getReleaseChargeSetting(this).floatValue() / 100.0F)) && this.testItemStack(activeItem, pullProgress)) {
                   ProjectileLaunch projectileLaunch2 = ProjectileAimPlanner.computeProjectileLaunchForEntity(
                      MinecraftClientAccess44.getPlayer(mc), getYaw(this), this.pitch, pullProgress
                   );
-                  class_638 world23 = MinecraftClientAccess44.getWorld(mc);
-                  class_746 player3 = MinecraftClientAccess44.getPlayer(mc);
-                  Predicate predicate = objectValue -> returnFalse((class_1297)objectValue);
+                  ClientLevel world23 = MinecraftClientAccess44.getWorld(mc);
+                  LocalPlayer player3 = MinecraftClientAccess44.getPlayer(mc);
+                  Predicate predicate = objectValue -> returnFalse((Entity)objectValue);
                   List list = ProjectileAimPlanner.computeListForWorld2(world23, player3, projectileLaunch2, predicate, 0);
                   if (!this.testList(list)) {
                      return;
                   }
 
-                  MinecraftClientAccess44.getOptions(mc).field_1904.method_23481(false);
+                  MinecraftClientAccess44.getOptions(mc).keyUse.isDown(false);
                   return;
                }
 
@@ -314,7 +314,7 @@ public final class InstaCartModule extends Module {
       }
    }
 
-   public static void setItem(InstaCartModule instaCartModule, class_1792 item2) {
+   public static void setItem(InstaCartModule instaCartModule, Item item2) {
       instaCartModule.item = item2;
    }
 
@@ -322,8 +322,8 @@ public final class InstaCartModule extends Module {
       instaCartModule.intState4 = intState42;
    }
 
-   private static boolean testItem(class_1792 item2, class_1799 itemStack) {
-      if (!itemStack.method_7960() && itemStack.method_31574(item2)) {
+   private static boolean testItem(Item item2, ItemStack itemStack) {
+      if (!itemStack.isEmpty() && itemStack.is(item2)) {
          ThreadLocalRandom.current().nextInt(10);
          ThreadLocalRandom.current().nextInt(8);
          return true;
@@ -332,7 +332,7 @@ public final class InstaCartModule extends Module {
       }
    }
 
-   public static void setVec3d2(InstaCartModule instaCartModule, class_243 vec3d22) {
+   public static void setVec3d2(InstaCartModule instaCartModule, Vec3 vec3d22) {
       instaCartModule.vec3d2 = vec3d22;
    }
 
@@ -344,7 +344,7 @@ public final class InstaCartModule extends Module {
       this.instaCartCycle.updateState(longValue);
    }
 
-   private static boolean returnFalse2(class_1297 entity) {
+   private static boolean returnFalse2(Entity entity) {
       return false;
    }
 
@@ -352,21 +352,21 @@ public final class InstaCartModule extends Module {
       return instaCartModule.integerSet;
    }
 
-   private class_3965 computeBlockHitResult() {
+   private BlockHitResult computeBlockHitResult() {
       if (this.blockPos2 == null) {
          return null;
       }
 
-      class_3965 blockHitResult = BlockInteractUtils.computeBlockHitResultForBlockPos3(this.blockPos2);
+      BlockHitResult blockHitResult = BlockInteractUtils.computeBlockHitResultForBlockPos3(this.blockPos2);
       if (blockHitResult != null
-         && BlockInteractUtils.computeHitResult2() instanceof class_3965 hitResult2
-         && hitResult2.method_17783() == class_240.field_1332) {
-         if (hitResult2.method_17777().equals(this.blockPos2)) {
-            class_2680 blockState = MinecraftClientAccess44.getWorld(mc).method_8320(getBlockPos2(this));
-            if (blockState.method_26204() instanceof class_2241 block2 && !((class_2768)blockState.method_11654(block2.method_9474())).method_11897()) {
-               class_638 world17 = MinecraftClientAccess44.getWorld(mc);
-               class_238 box = new class_238(getBlockPos2(this));
-               if (world17.method_8333(null, box.method_1014(0.05), entity -> testEntity(entity)).isEmpty()) {
+         && BlockInteractUtils.computeHitResult2() instanceof BlockHitResult hitResult2
+         && hitResult2.getType() == Type.BLOCK) {
+         if (hitResult2.getBlockPos().equals(this.blockPos2)) {
+            BlockState blockState = MinecraftClientAccess44.getWorld(mc).getBlockState(getBlockPos2(this));
+            if (blockState.getBlock() instanceof BaseRailBlock block2 && !((RailShape)blockState.getValue(block2.getShapeProperty())).getData()) {
+               ClientLevel world17 = MinecraftClientAccess44.getWorld(mc);
+               AABB box = new AABB(getBlockPos2(this));
+               if (world17.getEntities(null, box.inflate(0.05), entity -> testEntity(entity)).isEmpty()) {
                   return blockHitResult;
                }
             }
@@ -384,25 +384,25 @@ public final class InstaCartModule extends Module {
       return instaCartModule.coverPlacementPlan;
    }
 
-   private static boolean testEntity(class_1297 entity) {
-      return entity instanceof class_1688;
+   private static boolean testEntity(Entity entity) {
+      return entity instanceof AbstractMinecart;
    }
 
    public static void setCartInterceptPlan(InstaCartModule instaCartModule, CartInterceptPlan cartInterceptPlan2) {
       instaCartModule.cartInterceptPlan = cartInterceptPlan2;
    }
 
-   private boolean testItemStack(class_1799 itemStack, float floatValue) {
-      if (itemStack.method_7909() instanceof class_1753) {
+   private boolean testItemStack(ItemStack itemStack, float floatValue) {
+      if (itemStack.getItem() instanceof BowItem) {
          ThreadLocalRandom.current().nextInt(10);
-         if (EnchantmentUtils.testItemStack4(itemStack, MinecraftClientAccess44.getWorld(mc), class_1893.field_9126)) {
+         if (EnchantmentUtils.testItemStack4(itemStack, MinecraftClientAccess44.getWorld(mc), Enchantments.FLAME)) {
             if (floatValue >= 0.1F
-               && !mc.field_1724.method_18808(itemStack).method_7960()
-               && ProjectileAimPlanner.computeIntForWorld(mc.field_1687, null) >= 0
+               && !mc.player.getDeltaMovement(itemStack).isEmpty()
+               && ProjectileAimPlanner.computeIntForWorld(mc.level, null) >= 0
                && this.computeIntForItem(MinecraftClientAccess44.getTNT_MINECART()) >= 0) {
                if (getSafeModeSetting(this).isOn()
                   && !this.safeFallbackSetting.isOn()
-                  && InventoryUtils.computeIntForPredicate2(objectValue -> CartCoverPlanner.testItemStack((class_1799)objectValue)) < 0) {
+                  && InventoryUtils.computeIntForPredicate2(objectValue -> CartCoverPlanner.testItemStack((ItemStack)objectValue)) < 0) {
                   return false;
                }
 
@@ -427,7 +427,7 @@ public final class InstaCartModule extends Module {
    ) {
       RailPlacementCandidate candidate2 = instaCartPlan.getCandidate2();
       int intValue3 = candidate2.computeInt3();
-      class_238 box = computeBoxForList(list, intValue, intValue3 - 1);
+      AABB box = computeBoxForList(list, intValue, intValue3 - 1);
       double doubleValue = CartCoverPlanner.computeDoubleForWorld(
          MinecraftClientAccess44.getWorld(mc), MinecraftClientAccess44.getPlayer(mc), candidate2.computeVec3d(), box
       );
@@ -486,11 +486,11 @@ public final class InstaCartModule extends Module {
          && MinecraftClientAccess44.getInteractionManager(mc) != null
          && MinecraftClientAccess44.getCurrentScreen(mc) == null) {
          ThreadLocalRandom.current().nextInt(11);
-         if (!mc.method_1493()) {
+         if (!mc.isAlive()) {
             ThreadLocalRandom.current().nextInt(15);
-            if (MinecraftClientAccess44.getPlayer(mc).method_5805()
-               && !MinecraftClientAccess44.getPlayer(mc).method_5765()
-               && mc.field_1761.method_2920() != MinecraftClientAccess44.getSPECTATOR()) {
+            if (MinecraftClientAccess44.getPlayer(mc).isAlive()
+               && !MinecraftClientAccess44.getPlayer(mc).isPassenger()
+               && mc.gameMode.useItem() != MinecraftClientAccess44.getSPECTATOR()) {
                return true;
             }
          }
@@ -514,16 +514,16 @@ public final class InstaCartModule extends Module {
    }
 
    private void updateStateForList(List list) {
-      class_238 box = (class_238)list.get(0);
+      AABB box = (AABB)list.get(0);
       int intValue = list.size();
-      class_238 box2 = (class_238)list.get(Math.min(1, intValue - 1));
+      AABB box2 = (AABB)list.get(Math.min(1, intValue - 1));
       setVec3d(
          this,
          this.vec3d2
-            .method_1023(
+            .multiply(
                MinecraftClientAccess44.getMinX(box2) - MinecraftClientAccess44.getMinX(box),
-               box2.field_1322 - MinecraftClientAccess44.getMinY(box),
-               MinecraftClientAccess44.getMinZ(box2) - box.field_1321
+               box2.y - MinecraftClientAccess44.getMinY(box),
+               MinecraftClientAccess44.getMinZ(box2) - box.z
             )
       );
       RotationManager.updateStateForActionPriority(this, ActionPriority.HIGH, () -> this.getVec3d(), getRotationProfile(this));
@@ -532,15 +532,15 @@ public final class InstaCartModule extends Module {
 
    private String computeStringForList2(List list, List list2, int intValue) {
       ProjectileLanding projectileLanding = (ProjectileLanding)list.get(0);
-      int intValue2 = ProjectilePhysics.computeIntForWorld(mc.field_1687, getClientPlayerEntity(this), projectileLanding, this.blockPos2);
+      int intValue2 = ProjectilePhysics.computeIntForWorld(mc.level, getClientPlayerEntity(this), projectileLanding, this.blockPos2);
       if (intValue2 < 1) {
          ThreadLocalRandom.current().nextInt(11);
          return "arrow no longer meets the cart";
       }
 
-      class_238 box = computeBoxForList(list2, intValue, intValue2 - 1);
+      AABB box = computeBoxForList(list2, intValue, intValue2 - 1);
       if (CartCoverPlanner.computeDoubleForWorld(
-            mc.field_1687, MinecraftClientAccess44.getPlayer(mc), ProjectileAimPlanner.computeVec3dForBlockPos(getBlockPos2(this)), box
+            mc.level, MinecraftClientAccess44.getPlayer(mc), ProjectileAimPlanner.computeVec3dForBlockPos(getBlockPos2(this)), box
          )
          <= 0.0) {
          return "covered";
@@ -556,7 +556,7 @@ public final class InstaCartModule extends Module {
             MinecraftClientAccess44.getWorld(mc), MinecraftClientAccess44.getPlayer(mc), getCartInterceptPlan(this), this.coverPlacementPlan
          )) {
          coverPlacementPlan2 = CartCoverPlanner.computeCoverPlacementPlanForWorld(
-            mc.field_1687, MinecraftClientAccess44.getPlayer(mc), getCoverPlacementPlan(this), this.cartInterceptPlan.getEye(), this.yaw
+            mc.level, MinecraftClientAccess44.getPlayer(mc), getCoverPlacementPlan(this), this.cartInterceptPlan.getEye(), this.yaw
          );
       }
 
@@ -582,25 +582,25 @@ public final class InstaCartModule extends Module {
       return null;
    }
 
-   private class_3965 computeBlockHitResult2() {
+   private BlockHitResult computeBlockHitResult2() {
       if (this.coverPlacementPlan != null) {
          if (getCartInterceptPlan(this) != null) {
-            class_3965 blockHitResult = BlockInteractUtils.computeBlockHitResultForBlockPos2(getCoverPlacementPlan(this).getCell());
+            BlockHitResult blockHitResult = BlockInteractUtils.computeBlockHitResultForBlockPos2(getCoverPlacementPlan(this).getCell());
             if (CartCoverPlanner.testBlockHitResult(blockHitResult, getCoverPlacementPlan(this))) {
-               if (BlockInteractUtils.computeHitResult2() instanceof class_3965 var2) {
+               if (BlockInteractUtils.computeHitResult2() instanceof BlockHitResult var2) {
                   if (CartCoverPlanner.testBlockHitResult(var2, this.coverPlacementPlan)
                      && CartCoverPlanner.testWorld2(
                         MinecraftClientAccess44.getWorld(mc), MinecraftClientAccess44.getPlayer(mc), this.coverPlacementPlan, blockHitResult
                      )) {
-                     class_238 boundingBox = mc.field_1724.method_5829();
-                     class_238 box = boundingBox.method_989(
-                        mc.field_1724.field_6014 - MinecraftClientAccess44.getPlayer(mc).method_23317(),
-                        mc.field_1724.field_6036 - MinecraftClientAccess44.getPlayer(mc).method_23318(),
-                        MinecraftClientAccess44.getPlayer(mc).field_5969 - MinecraftClientAccess44.getPlayer(mc).method_23321()
+                     AABB boundingBox = mc.player.getBoundingBox();
+                     AABB box = boundingBox.move(
+                        mc.player.xOld - MinecraftClientAccess44.getPlayer(mc).getX(),
+                        mc.player.yOld - MinecraftClientAccess44.getPlayer(mc).getY(),
+                        MinecraftClientAccess44.getPlayer(mc).xOld - MinecraftClientAccess44.getPlayer(mc).getZ()
                      );
 
-                     for (class_238 box2 : getCoverPlacementPlan(this).getCollision2()) {
-                        if (box2.method_994(boundingBox) || box2.method_994(box)) {
+                     for (AABB box2 : getCoverPlacementPlan(this).getCollision2()) {
+                        if (box2.intersects(boundingBox) || box2.intersects(box)) {
                            return null;
                         }
                      }
@@ -630,9 +630,9 @@ public final class InstaCartModule extends Module {
    }
 
    private CartInterceptPlan computeCartInterceptPlanForBlockPos(
-      class_2338 blockPos3, ProjectileLanding projectileLanding, int intValue, int intValue2, List list, int intValue3, class_238 box
+      BlockPos blockPos3, ProjectileLanding projectileLanding, int intValue, int intValue2, List list, int intValue3, AABB box
    ) {
-      class_238 box2 = computeBoxForList(list, intValue3, intValue2);
+      AABB box2 = computeBoxForList(list, intValue3, intValue2);
       return new CartInterceptPlan(
          blockPos3,
          projectileLanding.getPath2(),
@@ -680,7 +680,7 @@ public final class InstaCartModule extends Module {
                long currentTick22 = this.getCurrentTick22();
                if (longState2 == currentTick22 - 1L && CombatTickBudget.checkCondition2()) {
                   InventoryUtils.updateState3(this.intState3);
-                  ((ClientPlayerInteractionManagerMixin.ClientPlayerInteractionManagerAccessor)mc.field_1761).mochi$syncSelectedSlot();
+                  ((ClientPlayerInteractionManagerMixin.ClientPlayerInteractionManagerAccessor)mc.gameMode).mochi$syncSelectedSlot();
                   CombatTickBudget.setBooleanState222();
                   setBooleanState2(this, false);
                   return;
@@ -698,7 +698,7 @@ public final class InstaCartModule extends Module {
       if (!list.isEmpty() && !list.contains(null)) {
          int intValue = getSafeModeSetting(this).isOn() ? 1 : 0;
          int intValue2 = this.releaseMarginSetting.intValue();
-         List list2 = ProjectileAimPlanner.computeListForWorld3(mc.field_1687, mc.field_1724, 82, this.yaw);
+         List list2 = ProjectileAimPlanner.computeListForWorld3(mc.level, mc.player, 82, this.yaw);
          InstaCartPlan instaCartPlan = this.computeInstaCartPlanForList(list, list2, 0, 1, intValue2, intValue != 0, -1);
          if (instaCartPlan == null && intValue != 0 && this.safeFallbackSetting.isOn()) {
             intValue = 0;
@@ -713,7 +713,7 @@ public final class InstaCartModule extends Module {
             return true;
          }
 
-         int intValue3 = ColorInterpolation.computeInt(computeIntForClientPlayerEntity(mc.field_1724));
+         int intValue3 = ColorInterpolation.computeInt(computeIntForClientPlayerEntity(mc.player));
          int intValue4 = Math.max(0, instaCartPlan.getCoverSteps());
 
          for (ProjectileLanding projectileLanding : list) {
@@ -728,16 +728,16 @@ public final class InstaCartModule extends Module {
       }
    }
 
-   public static class_638 getClientWorld(InstaCartModule instaCartModule) {
+   public static ClientLevel getClientWorld(InstaCartModule instaCartModule) {
       return instaCartModule.clientWorld;
    }
 
-   private boolean testBlockHitResult(class_3965 blockHitResult) {
+   private boolean testBlockHitResult(BlockHitResult blockHitResult) {
       if (blockHitResult != null) {
          ThreadLocalRandom.current().nextInt(7);
-         if (blockHitResult.method_17783() == class_240.field_1332
-            && blockHitResult.method_17777().equals(this.blockPos)
-            && blockHitResult.method_17780() == MinecraftClientAccess44.getUP()
+         if (blockHitResult.getType() == Type.BLOCK
+            && blockHitResult.getBlockPos().equals(this.blockPos)
+            && blockHitResult.getDirection() == MinecraftClientAccess44.getUP()
             && this.blockPos2.equals(BlockInteractUtils.computeBlockPosForBlockHitResult(blockHitResult))) {
             return true;
          }
@@ -760,7 +760,7 @@ public final class InstaCartModule extends Module {
       return instaCartModule.booleanState;
    }
 
-   public static void setVec3d(InstaCartModule instaCartModule, class_243 vec3d3) {
+   public static void setVec3d(InstaCartModule instaCartModule, Vec3 vec3d3) {
       instaCartModule.vec3d = vec3d3;
    }
 
@@ -813,18 +813,18 @@ public final class InstaCartModule extends Module {
       return instaCartPlan.getCandidate2().computeInt3();
    }
 
-   private class_3965 computeBlockHitResult3() {
+   private BlockHitResult computeBlockHitResult3() {
       if (this.blockPos2 != null && this.blockPos != null) {
          ThreadLocalRandom.current().nextInt(10);
-         if (this.item instanceof class_1747 var1) {
-            class_3965 blockHitResult = BlockInteractUtils.computeBlockHitResultForBlockPos2(getBlockPos2(this));
-            if (this.testBlockHitResult(blockHitResult) && BlockInteractUtils.computeHitResult2() instanceof class_3965 var3 && this.testBlockHitResult(var3)) {
-               class_1750 itemPlacementContext = new class_1750(mc.field_1724, MinecraftClientAccess44.getMAIN_HAND(), this.item.method_7854(), blockHitResult);
-               if (itemPlacementContext.method_8037().equals(this.blockPos2)
-                  && itemPlacementContext.method_7716()
-                  && MinecraftClientAccess44.getWorld(mc).method_8320(this.blockPos2).method_26166(itemPlacementContext)
-                  && ProjectileAimPlanner.testWorld(mc.field_1687, this.blockPos2)
-                  && mc.field_1687.method_8628(var1.method_7711().method_9564(), this.blockPos2, class_3726.method_16195(mc.field_1724))) {
+         if (this.item instanceof BlockItem var1) {
+            BlockHitResult blockHitResult = BlockInteractUtils.computeBlockHitResultForBlockPos2(getBlockPos2(this));
+            if (this.testBlockHitResult(blockHitResult) && BlockInteractUtils.computeHitResult2() instanceof BlockHitResult var3 && this.testBlockHitResult(var3)) {
+               BlockPlaceContext itemPlacementContext = new BlockPlaceContext(mc.player, MinecraftClientAccess44.getMAIN_HAND(), this.item.is(), blockHitResult);
+               if (itemPlacementContext.getPos().equals(this.blockPos2)
+                  && itemPlacementContext.getPlacementState()
+                  && MinecraftClientAccess44.getWorld(mc).getBlockState(this.blockPos2).canSurvive(itemPlacementContext)
+                  && ProjectileAimPlanner.testWorld(mc.level, this.blockPos2)
+                  && mc.level.isUnobstructed(var1.getBlock().defaultBlockState(), this.blockPos2, CollisionContext.empty(mc.player))) {
                   return blockHitResult;
                }
 
@@ -848,9 +848,9 @@ public final class InstaCartModule extends Module {
 
    private InstaCartPlan computeInstaCartPlanForList(List list, List list2, int intValue, int intValue2, int intValue3, boolean booleanValue, int intValue4) {
       if (!list.isEmpty() && list.get(0) != null) {
-         class_746 player6 = MinecraftClientAccess44.getPlayer(mc);
+         LocalPlayer player6 = MinecraftClientAccess44.getPlayer(mc);
          int intValue5 = Math.max(Math.max(1, intValue), intValue2);
-         class_238 box = ((class_238)list2.get(0)).method_991(computeBoxForList(list2, intValue, intValue5));
+         AABB box = ((AABB)list2.get(0)).getCenter(computeBoxForList(list2, intValue, intValue5));
          List list3 = ProjectileAimPlanner.computeListForWorld(
             MinecraftClientAccess44.getWorld(mc),
             player6,
@@ -859,11 +859,11 @@ public final class InstaCartModule extends Module {
             getYaw(this),
             box
          );
-         class_243 center = ((class_238)list2.get(0)).method_1005();
+         Vec3 center = ((AABB)list2.get(0)).expandTowards();
          ArrayList arrayList = new ArrayList();
 
          for (RailPlacementCandidate railPlacementCandidate : list3) {
-            if (ProjectileAimPlanner.computeIntForWorld(mc.field_1687, railPlacementCandidate.getRail2()) >= 0) {
+            if (ProjectileAimPlanner.computeIntForWorld(mc.level, railPlacementCandidate.getRail2()) >= 0) {
                int intValue6 = this.computeInt(this.yaw, this.pitch, railPlacementCandidate.getYaw2(), railPlacementCandidate.getPitch2());
                int intValue7 = ColorInterpolation.computeInt3(intValue, intValue, intValue5, intValue6);
                int intValue8 = ColorInterpolation.computeInt4(intValue7, 0);
@@ -877,7 +877,7 @@ public final class InstaCartModule extends Module {
                         railPlacementCandidate.computeInt2(intValue8, intValue3),
                         null,
                         0,
-                        railPlacementCandidate.computeVec3d().method_1025(center)
+                        railPlacementCandidate.computeVec3d().lengthSqr(center)
                      )
                   );
                }
@@ -942,7 +942,7 @@ public final class InstaCartModule extends Module {
       return instaCartModule.booleanState2;
    }
 
-   public static class_2338 getBlockPos(InstaCartModule instaCartModule) {
+   public static BlockPos getBlockPos(InstaCartModule instaCartModule) {
       return instaCartModule.blockPos;
    }
 
@@ -950,37 +950,37 @@ public final class InstaCartModule extends Module {
       return instaCartModule.intState2;
    }
 
-   private void updateStateForInstaCartState(InstaCartState instaCartState, class_1792 item2, long longState3) {
+   private void updateStateForInstaCartState(InstaCartState instaCartState, Item item2, long longState3) {
       if (this.isEnabled()
          && this.getCurrentTick22() == longState3
          && this.checkCondition2()
          && this.checkCondition()
          && this.instaCartCycle.getInstaCartState4() == instaCartState
          && RotationManager.computeVec3d(this) != null
-         && !MinecraftClientAccess44.getPlayer(mc).method_6115()
+         && !MinecraftClientAccess44.getPlayer(mc).isUsingItem()
          && InventoryUtils.computeInt() == this.intState
          && InventoryUtils.testItem(getIntState(this), item2)
          && CombatTickBudget.checkCondition4()
          && !CombatTickBudget.getBooleanState5()) {
-         class_3965 blockHitResult = this.computeBlockHitResultForInstaCartState(instaCartState);
+         BlockHitResult blockHitResult = this.computeBlockHitResultForInstaCartState(instaCartState);
          if (blockHitResult == null) {
             this.instaCartCycle.updateState(longState3);
          } else {
-            class_1269 actionResult = mc.field_1761.method_2896(mc.field_1724, class_1268.field_5808, blockHitResult);
+            InteractionResult actionResult = mc.gameMode.useItemOn(mc.player, InteractionHand.MAIN_HAND, blockHitResult);
 
             int intValue2 = switch (getIntArray2()[instaCartState.ordinal()]) {
                case 1 -> {
-                  if (item2 instanceof class_1747 var8 && MinecraftClientAccess44.getWorld(mc).method_8320(this.blockPos2).method_27852(var8.method_7711())) {
+                  if (item2 instanceof BlockItem var8 && MinecraftClientAccess44.getWorld(mc).getBlockState(this.blockPos2).is(var8.getBlock())) {
                      yield 1;
                   }
 
                   yield 0;
                }
-               case 3 -> MinecraftClientAccess44.getWorld(mc).method_8320(this.coverPlacementPlan.getCell()) == getCoverPlacementPlan(this).getState() ? 1 : 0;
+               case 3 -> MinecraftClientAccess44.getWorld(mc).getBlockState(this.coverPlacementPlan.getCell()) == getCoverPlacementPlan(this).getState() ? 1 : 0;
                default -> 1;
             };
-            if (actionResult.method_23665() && intValue2 != 0) {
-               mc.field_1724.method_6104(MinecraftClientAccess44.getMAIN_HAND());
+            if (actionResult.consumesAction() && intValue2 != 0) {
+               mc.player.swing(MinecraftClientAccess44.getMAIN_HAND());
                this.instaCartCycle.updateState5(longState3);
             } else {
                this.instaCartCycle.updateState(longState3);
@@ -1002,7 +1002,7 @@ public final class InstaCartModule extends Module {
       }
    }
 
-   private void updateStateForInstaCartState2(InstaCartState instaCartState, class_1792 item2, long longState3) {
+   private void updateStateForInstaCartState2(InstaCartState instaCartState, Item item2, long longState3) {
       try {
          this.updateStateForInstaCartState(instaCartState, item2, longState3);
       } catch (RuntimeException failure) {
@@ -1014,8 +1014,8 @@ public final class InstaCartModule extends Module {
       return instaCartModule.rotationProfile;
    }
 
-   private static boolean testBlockPos(class_2338 blockPos3, class_1297 entity) {
-      return blockPos3 != null && entity instanceof class_1701 && entity.method_24515().equals(blockPos3);
+   private static boolean testBlockPos(BlockPos blockPos3, Entity entity) {
+      return blockPos3 != null && entity instanceof MinecartTNT && entity.blockPosition().equals(blockPos3);
    }
 
    private boolean checkCondition2() {
@@ -1025,30 +1025,30 @@ public final class InstaCartModule extends Module {
          && this.clientWorld != null;
    }
 
-   public static class_746 getClientPlayerEntity(InstaCartModule instaCartModule) {
+   public static LocalPlayer getClientPlayerEntity(InstaCartModule instaCartModule) {
       return instaCartModule.clientPlayerEntity;
    }
 
-   public static void setClientPlayerEntity(InstaCartModule instaCartModule, class_746 clientPlayerEntity2) {
+   public static void setClientPlayerEntity(InstaCartModule instaCartModule, LocalPlayer clientPlayerEntity2) {
       instaCartModule.clientPlayerEntity = clientPlayerEntity2;
    }
 
    private int computeInt(float floatValue, float floatValue2, float floatValue3, float floatValue4) {
-      float floatValue5 = RotationMath.computeFloat2((Double)mc.field_1690.method_42495().method_41753());
+      float floatValue5 = RotationMath.computeFloat2((Double)mc.options.getDirection().getSelectedItem());
       return ColorInterpolation.computeInt5(floatValue, floatValue2, floatValue3, floatValue4, this.computeDouble(), floatValue5);
    }
 
-   private static int computeIntForClientPlayerEntity(class_746 clientPlayerEntity2) {
-      class_634 networkHandler = mc.method_1562();
-      class_640 playerListEntry;
+   private static int computeIntForClientPlayerEntity(LocalPlayer clientPlayerEntity2) {
+      ClientPacketListener networkHandler = mc.getConnection();
+      PlayerInfo playerListEntry;
       if (networkHandler == null) {
          playerListEntry = null;
       } else {
-         playerListEntry = networkHandler.method_2871(clientPlayerEntity2.method_5667());
+         playerListEntry = networkHandler.getPlayerInfo(clientPlayerEntity2.getUUID());
       }
 
-      class_640 playerListEntry2 = playerListEntry;
-      return playerListEntry2 == null ? 0 : playerListEntry2.method_2959();
+      PlayerInfo playerListEntry2 = playerListEntry;
+      return playerListEntry2 == null ? 0 : playerListEntry2.getLatency();
    }
 
    public static void setProjectileLaunch(InstaCartModule instaCartModule, ProjectileLaunch projectileLaunch2) {
@@ -1059,38 +1059,38 @@ public final class InstaCartModule extends Module {
       if (getIntState2(this) < 0) {
          return null;
       } else {
-         class_1297 entityById = MinecraftClientAccess44.getWorld(mc).method_8469(this.intState2);
+         Entity entityById = MinecraftClientAccess44.getWorld(mc).getEntity(this.intState2);
          if (entityById == null) {
             return getBooleanState(this) ? "arrow gone" : null;
          } else {
             this.booleanState = true;
-            if (!(entityById instanceof class_1665)) {
+            if (!(entityById instanceof AbstractArrow)) {
                return "arrow gone";
             } else {
                ThreadLocalRandom.current().nextInt(11);
-               class_1665 entityById2 = (class_1665)entityById;
-               if (entityById2.method_31481() || ((PersistentProjectileAccessor)entityById2).mochi$isInGround()) {
+               AbstractArrow entityById2 = (AbstractArrow)entityById;
+               if (entityById2.getSelectedSlot() || ((PersistentProjectileAccessor)entityById2).mochi$isInGround()) {
                   return "arrow landed";
                } else {
-                  return entityById2.field_6012 >= 2 && !entityById2.method_5809() ? "arrow not burning" : null;
+                  return entityById2.tickCount >= 2 && !entityById2.isOnFire() ? "arrow not burning" : null;
                }
             }
          }
       }
    }
 
-   private int computeIntForItem(class_1792 item2) {
-      return InventoryUtils.computeIntForPredicate2(objectValue -> testItem(item2, (class_1799)objectValue));
+   private int computeIntForItem(Item item2) {
+      return InventoryUtils.computeIntForPredicate2(objectValue -> testItem(item2, (ItemStack)objectValue));
    }
 
    private void updateState6() {
       ProjectileState projectileState;
       while ((projectileState = this.projectileStateQueue.poll()) != null) {
          if (!getProjectileLaunch(this).checkCondition()
-            && projectileState.getOwner() == this.clientPlayerEntity.method_5628()
+            && projectileState.getOwner() == this.clientPlayerEntity.getId()
             && !getIntegerSet(this).contains(projectileState.getId())) {
-            if (!(projectileState.getVelocity2().method_1027() < 0.01)) {
-               double doubleValue = projectileState.getPosition2().method_1025(getProjectileLaunch(this).getOrigin());
+            if (!(projectileState.getVelocity2().normalize() < 0.01)) {
+               double doubleValue = projectileState.getPosition2().lengthSqr(getProjectileLaunch(this).getOrigin());
                if (!(doubleValue > 2.25)) {
                   setProjectileLaunch(this, ProjectileAimPlanner.createProjectileLaunch(projectileState.getPosition2(), projectileState.getVelocity2()));
                   setIntState2(this, projectileState.getId());
@@ -1108,24 +1108,24 @@ public final class InstaCartModule extends Module {
          && getInstaCartCycle(this).getInstaCartState4() == InstaCartState.IDLE
          && this.checkCondition()
          && RotationManager.computeVec3d(this) == null) {
-         class_1799 activeItem = mc.field_1724.method_6030();
-         float pullProgress = class_1753.method_7722(mc.field_1724.method_6048());
+         ItemStack activeItem = mc.player.getUseItem();
+         float pullProgress = BowItem.getPowerForTime(mc.player.getTicksUsingItem());
          if (this.testItemStack(activeItem, pullProgress)) {
             long longState2 = this.longState;
             if (longState2 == Long.MIN_VALUE) {
-               this.yaw = MinecraftClientAccess44.getPlayer(mc).method_36454();
-               this.pitch = mc.field_1724.method_36455();
+               this.yaw = MinecraftClientAccess44.getPlayer(mc).getYRot();
+               this.pitch = mc.player.getXRot();
             }
 
-            ProjectileLaunch projectileLaunch2 = ProjectileAimPlanner.computeProjectileLaunchForEntity(mc.field_1724, getYaw(this), this.pitch, pullProgress);
+            ProjectileLaunch projectileLaunch2 = ProjectileAimPlanner.computeProjectileLaunchForEntity(mc.player, getYaw(this), this.pitch, pullProgress);
             List list = ProjectileAimPlanner.computeListForWorld2(
                MinecraftClientAccess44.getWorld(mc),
                MinecraftClientAccess44.getPlayer(mc),
                projectileLaunch2,
-               objectValue -> returnFalse2((class_1297)objectValue),
+               objectValue -> returnFalse2((Entity)objectValue),
                0
             );
-            List list2 = ProjectileAimPlanner.computeListForWorld3(MinecraftClientAccess44.getWorld(mc), mc.field_1724, 82, this.yaw);
+            List list2 = ProjectileAimPlanner.computeListForWorld3(MinecraftClientAccess44.getWorld(mc), mc.player, 82, this.yaw);
             int intValue = getSafeModeSetting(this).isOn() ? 1 : 0;
             InstaCartPlan instaCartPlan = this.computeInstaCartPlanForList(list, list2, 0, 1, 0, intValue != 0, -1);
             if (instaCartPlan == null) {
@@ -1138,7 +1138,7 @@ public final class InstaCartModule extends Module {
             }
 
             if (instaCartPlan != null) {
-               this.clientPlayerEntity = mc.field_1724;
+               this.clientPlayerEntity = mc.player;
                setClientWorld(this, MinecraftClientAccess44.getWorld(mc));
                this.projectileLaunch = projectileLaunch2;
                this.intState2 = -1;
@@ -1146,9 +1146,9 @@ public final class InstaCartModule extends Module {
                this.projectileStateQueue.clear();
                this.integerSet.clear();
 
-               for (class_1297 entity : MinecraftClientAccess44.getWorld(mc).method_18112()) {
-                  if (entity instanceof class_1665) {
-                     this.integerSet.add(entity.method_5628());
+               for (Entity entity : MinecraftClientAccess44.getWorld(mc).entitiesForRendering()) {
+                  if (entity instanceof AbstractArrow) {
+                     this.integerSet.add(entity.getId());
                   }
                }
 
@@ -1195,12 +1195,12 @@ public final class InstaCartModule extends Module {
 
             if (instaCartState4 == InstaCartState.RAIL) {
                int intValue = ProjectileAimPlanner.computeIntForWorld(MinecraftClientAccess44.getWorld(mc), getBlockPos2(this));
-               class_1792 item2;
+               Item item2;
                if (intValue < 0) {
                   ThreadLocalRandom.current().nextInt(16);
                   item2 = null;
                } else {
-                  item2 = mc.field_1724.method_31548().method_5438(intValue).method_7909();
+                  item2 = mc.player.getInventory().getItem(intValue).getItem();
                }
 
                setItem(this, item2);
@@ -1210,19 +1210,19 @@ public final class InstaCartModule extends Module {
                }
             }
 
-            class_3965 blockHitResult = this.computeBlockHitResultForInstaCartState(instaCartState4);
+            BlockHitResult blockHitResult = this.computeBlockHitResultForInstaCartState(instaCartState4);
             if (blockHitResult == null) {
                return;
             }
 
-            class_1792 item22;
+            Item item22;
             if (instaCartState4 == InstaCartState.COVER) {
                item22 = getCoverPlacementPlan(this).getItem2();
             } else {
                item22 = instaCartState4 == InstaCartState.CART ? MinecraftClientAccess44.getTNT_MINECART() : this.item;
             }
 
-            class_1792 item222 = item22;
+            Item item222 = item22;
             int intState5 = this.computeIntForItem(item222);
             if (intState5 < 0) {
                String string = String.valueOf(item222);
@@ -1230,7 +1230,7 @@ public final class InstaCartModule extends Module {
                return;
             }
 
-            if (mc.field_1724.method_6115()) {
+            if (mc.player.isUsingItem()) {
                return;
             }
 
@@ -1240,7 +1240,7 @@ public final class InstaCartModule extends Module {
                }
 
                InventoryUtils.updateState3(intState5);
-               ((ClientPlayerInteractionManagerMixin.ClientPlayerInteractionManagerAccessor)mc.field_1761).mochi$syncSelectedSlot();
+               ((ClientPlayerInteractionManagerMixin.ClientPlayerInteractionManagerAccessor)mc.gameMode).mochi$syncSelectedSlot();
                CombatTickBudget.setBooleanState222();
                this.booleanState2 = true;
             }
@@ -1257,11 +1257,11 @@ public final class InstaCartModule extends Module {
       }
    }
 
-   private class_243 getVec3d() {
+   private Vec3 getVec3d() {
       return this.vec3d;
    }
 
-   public static class_1792 getItem(InstaCartModule instaCartModule) {
+   public static Item getItem(InstaCartModule instaCartModule) {
       return instaCartModule.item;
    }
 
@@ -1273,8 +1273,8 @@ public final class InstaCartModule extends Module {
 
       do {
          ThreadLocalRandom.current().nextInt(6);
-         class_1799 stack = mc.field_1724.method_31548().method_5438(intValue);
-         if (CartCoverPlanner.testItemStack(stack) && hashSet.add(stack.method_7909())) {
+         ItemStack stack = mc.player.getInventory().getItem(intValue);
+         if (CartCoverPlanner.testItemStack(stack) && hashSet.add(stack.getItem())) {
             arrayList.add(stack);
          }
       } while (++intValue < 9);
@@ -1283,8 +1283,8 @@ public final class InstaCartModule extends Module {
    }
 
    private Predicate computePredicate() {
-      class_2338 blockPos22 = this.blockPos2;
-      return objectValue -> testBlockPos(blockPos22, (class_1297)objectValue);
+      BlockPos blockPos22 = this.blockPos2;
+      return objectValue -> testBlockPos(blockPos22, (Entity)objectValue);
    }
 
    public static void setIntState2(InstaCartModule instaCartModule, int intState22) {
@@ -1293,17 +1293,17 @@ public final class InstaCartModule extends Module {
 
    @EventHandler
    private void onPacket(PacketEvent packetEvent) {
-      if (packetEvent.getOrder() == TransferOrder.RECEIVE && packetEvent.getPacket() instanceof class_2604 packet2) {
-         class_1299 entityType = packet2.method_11169();
-         if (entityType == class_1299.field_6122 || entityType == class_1299.field_6135) {
+      if (packetEvent.getOrder() == TransferOrder.RECEIVE && packetEvent.getPacket() instanceof ClientboundAddEntityPacket packet2) {
+         EntityType entityType = packet2.getId();
+         if (entityType == EntityType.ARROW || entityType == EntityType.TNT_MINECART) {
             if (this.projectileStateQueue.size() < 32) {
                getProjectileStateQueue(this)
                   .add(
                      new ProjectileState(
-                        packet2.method_11167(),
-                        packet2.method_11166(),
-                        new class_243(packet2.method_11175(), packet2.method_11174(), packet2.method_11176()),
-                        packet2.method_73084()
+                        packet2.getYa(),
+                        packet2.getXa(),
+                        new Vec3(packet2.getX(), packet2.getZ(), packet2.getY()),
+                        packet2.getOwner()
                      )
                   );
             }
@@ -1318,7 +1318,7 @@ public final class InstaCartModule extends Module {
          this.updateState2();
       } else {
          if (this.checkCondition2()) {
-            if (mc.field_1724.method_5805()) {
+            if (mc.player.isAlive()) {
                if (getInstaCartCycle(this).getInstaCartState4() == InstaCartState.TAKEBACK) {
                   this.updateState4();
                   if (RotationManager.computeVec3d(this) == null && !getBooleanState2(this)) {
@@ -1338,7 +1338,7 @@ public final class InstaCartModule extends Module {
                   return;
                }
 
-               if (this.checkCondition() && InventoryUtils.computeInt() == this.intState && !mc.field_1724.method_6115()) {
+               if (this.checkCondition() && InventoryUtils.computeInt() == this.intState && !mc.player.isUsingItem()) {
                   this.updateState6();
                   String string22 = this.computeString();
                   if (string22 != null) {
@@ -1348,11 +1348,11 @@ public final class InstaCartModule extends Module {
 
                   int intValue = this.instaCartCycle.max(currentTick22);
                   List list = ProjectileAimPlanner.computeListForWorld2(
-                     mc.field_1687, this.clientPlayerEntity, getProjectileLaunch(this), this.computePredicate(), intValue
+                     mc.level, this.clientPlayerEntity, getProjectileLaunch(this), this.computePredicate(), intValue
                   );
                   if (!list.isEmpty() && list.get(0) != null) {
-                     class_638 world9 = MinecraftClientAccess44.getWorld(mc);
-                     List list2 = ProjectileAimPlanner.computeListForWorld3(world9, mc.field_1724, 82, this.yaw);
+                     ClientLevel world9 = MinecraftClientAccess44.getWorld(mc);
+                     List list2 = ProjectileAimPlanner.computeListForWorld3(world9, mc.player, 82, this.yaw);
 
                      string22 = switch (getIntArray2()[getInstaCartCycle(this).getInstaCartState4().ordinal()]) {
                         case 1 -> this.computeStringForList3(list, list2, intValue);
@@ -1385,7 +1385,7 @@ public final class InstaCartModule extends Module {
       }
    }
 
-   private class_3965 computeBlockHitResultForInstaCartState(InstaCartState instaCartState) {
+   private BlockHitResult computeBlockHitResultForInstaCartState(InstaCartState instaCartState) {
       return switch (getIntArray2()[instaCartState.ordinal()]) {
          case 1 -> this.computeBlockHitResult3();
          case 2 -> this.computeBlockHitResult();
@@ -1398,7 +1398,7 @@ public final class InstaCartModule extends Module {
       return RotationSpeedScale.toPercentage(this.doubleSetting.getValue()) * 21.6;
    }
 
-   public static void setClientWorld(InstaCartModule instaCartModule, class_638 clientWorld2) {
+   public static void setClientWorld(InstaCartModule instaCartModule, ClientLevel clientWorld2) {
       instaCartModule.clientWorld = clientWorld2;
    }
 }
