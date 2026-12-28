@@ -2,18 +2,18 @@ package cc.mochi;
 
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.class_1937;
-import net.minecraft.class_2338;
-import net.minecraft.class_238;
-import net.minecraft.class_2482;
-import net.minecraft.class_2680;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 
-public record CartCollisionScene(class_2338 rail, class_2338 slab, class_2680 slabState, class_238 cart, List<class_238> playerBoxes) {
-   boolean testBlockPos(class_2338 blockPos) {
-      class_238 box = new class_238(blockPos);
+public record CartCollisionScene(BlockPos rail, BlockPos slab, BlockState slabState, AABB cart, List<AABB> playerBoxes) {
+   boolean testBlockPos(BlockPos blockPos) {
+      AABB box = new AABB(blockPos);
 
-      for (class_238 box2 : getPlayerBoxes(this)) {
-         if (box.method_994(box2)) {
+      for (AABB box2 : getPlayerBoxes(this)) {
+         if (box.intersects(box2)) {
             return true;
          }
       }
@@ -21,23 +21,23 @@ public record CartCollisionScene(class_2338 rail, class_2338 slab, class_2680 sl
       return false;
    }
 
-   public static class_2338 getSlab(CartCollisionScene cartCollisionScene) {
+   public static BlockPos getSlab(CartCollisionScene cartCollisionScene) {
       return cartCollisionScene.slab;
    }
 
-   public static class_238 getCart(CartCollisionScene cartCollisionScene) {
+   public static AABB getCart(CartCollisionScene cartCollisionScene) {
       return cartCollisionScene.cart;
    }
 
-   public static class_2338 getRail(CartCollisionScene cartCollisionScene) {
+   public static BlockPos getRail(CartCollisionScene cartCollisionScene) {
       return cartCollisionScene.rail;
    }
 
-   public static class_2680 getSlabState(CartCollisionScene cartCollisionScene) {
+   public static BlockState getSlabState(CartCollisionScene cartCollisionScene) {
       return cartCollisionScene.slabState;
    }
 
-   public class_238 getCart2() {
+   public AABB getCart2() {
       return getCart(this);
    }
 
@@ -45,45 +45,45 @@ public record CartCollisionScene(class_2338 rail, class_2338 slab, class_2680 sl
       return getPlayerBoxes(this);
    }
 
-   class_238 computeBoxForWorld(class_1937 world) {
-      if (getSlab(this) != null && !(world.method_8320(this.slab).method_26204() instanceof class_2482)) {
-         double x = getSlab(this).method_10263();
-         double y = getSlab(this).method_10264();
-         double z = getSlab(this).method_10260();
-         double doubleValue = this.slab.method_10263() + 1;
-         double y2 = getSlab(this).method_10264();
+   AABB computeBoxForWorld(Level world) {
+      if (getSlab(this) != null && !(world.getBlockState(this.slab).getBlock() instanceof SlabBlock)) {
+         double x = getSlab(this).getX();
+         double y = getSlab(this).getY();
+         double z = getSlab(this).getZ();
+         double doubleValue = this.slab.getX() + 1;
+         double y2 = getSlab(this).getY();
          y2 += 0.5;
-         int z2 = getSlab(this).method_10260();
-         return new class_238(x, y, z, doubleValue, y2, z2 + 1);
+         int z2 = getSlab(this).getZ();
+         return new AABB(x, y, z, doubleValue, y2, z2 + 1);
       } else {
          return null;
       }
    }
 
-   public class_2680 getSlabState2() {
+   public BlockState getSlabState2() {
       return this.slabState;
    }
 
-   public class_2338 getSlab72() {
+   public BlockPos getSlab72() {
       return getSlab(this);
    }
 
-   public class_2338 getRail2() {
+   public BlockPos getRail2() {
       return getRail(this);
    }
 
-   class_2680 computeBlockStateForWorld(class_1937 world, class_2338 blockPos) {
+   BlockState computeBlockStateForWorld(Level world, BlockPos blockPos) {
       if (blockPos.equals(this.rail)) {
-         return BlocksAccess.getRAIL().method_9564();
+         return BlocksAccess.getRAIL().defaultBlockState();
       } else if (getSlab(this) != null && blockPos.equals(this.slab)) {
          ThreadLocalRandom.current().nextInt(4);
          return getSlabState(this);
       } else {
-         return world.method_8320(blockPos);
+         return world.getBlockState(blockPos);
       }
    }
 
-   public static List<class_238> getPlayerBoxes(CartCollisionScene cartCollisionScene) {
+   public static List<AABB> getPlayerBoxes(CartCollisionScene cartCollisionScene) {
       return cartCollisionScene.playerBoxes;
    }
 }
