@@ -32,107 +32,26 @@ public final class ModuleManager {
    }
 
    private void registerModules() {
-      Module[] moduleArray = new Module[]{
-         new TotemHitModule(),
-         new AntiMissModule(),
-         new KeyLavaModule(),
-         new AutoPotModule(),
-         new AutoWebModule(),
-         new CrystalOptimizerModule(),
+      // Minimal 26.2 build: priority combat / totem / mace / refill / xp / mouse-tweaks modules only
+      Module[] combatModules = new Module[]{
          new TriggerBotModule(),
          new AutoComboModule(),
-         new HitSelectModule(),
-         new BreachSwapModule(),
          new SpearReachModule(),
          new AutoMaceModule(),
-         new AutoAnchorModule(),
-         new SilentSafeAnchorModule(),
-         new LungeSwapModule(),
-         new KeyAnchorModule(),
-         new AimAssistModule(),
-         new AutoStunModule(),
          new InstaCartModule(),
-         new XbowCartModule(),
-         new AutoCrystalModule(),
-         new AutoHitCrystalModule(),
-         new AutoDrainModule(),
-         new RightClickShieldModule()
+         new XbowCartModule()
       };
-      this.addModules(moduleArray);
-      Module[] moduleArray2 = new Module[]{
-         new SprintModule(),
-         new SpeedModule(),
-         new SnapTapModule(),
-         new NoJumpDelayModule(),
-         new ScaffoldModule(),
-         new JumpResetModule(),
-         new AutoWindChargeModule(),
-         new AutoMLGModule(),
-         new PearlSwitchModule(),
-         new KeyPearlModule(),
-         new PearlCatchModule()
-      };
-      this.addModules(moduleArray2);
-      Module[] moduleArray3 = new Module[]{
+      this.addModules(combatModules);
+      Module[] utilityModules = new Module[]{
          new AutoTotemModule(),
          new HoverTotemModule(),
-         new PotRefillModule(),
          new AutoCartRefillModule(),
          new FastXPModule(),
-         new ReBuffNotifierModule(),
-         new NoBreakDelayModule(),
-         new NoHurtCamModule(),
-         new FreeCamModule(),
-         new AutoReconnectModule(),
-         new AutoRespawnModule(),
-         new NickModule(),
-         new MouseTweaksModule(),
-         new AutoToolModule()
+         new MouseTweaksModule()
       };
-      this.addModules(moduleArray3);
-      Module[] moduleArray4 = new Module[]{
-         new FullBrightModule(),
-         new DynamicIslandModule(),
-         new TargetHUDModule(),
-         new SwingSpeedModule(),
-         new NotificationsModule(),
-         new OutlineESPModule(),
-         new OutlinesModule(),
-         new TargetESPModule(),
-         new ArrayListModule(),
-         new TrajectoriesModule(),
-         new AntiDebuffModule(),
-         new HitFXModule(),
-         new JumpCirclesModule(),
-         new WatermarkModule(),
-         new KeyBindsModule(),
-         new StatsModule(),
-         new CoordinatesModule(),
-         new PotionsModule(),
-         new ArmorModule(),
-         new KeystrokesModule(),
-         new ESPModule(),
-         new NameTagsModule()
-      };
-      this.addModules(moduleArray4);
-      Object objectValue;
-      if (PlatformService.isMobile()) {
-         objectValue = new ClickGuiLauncherModule();
-      } else {
-         objectValue = new ClickGuiModule();
-      }
-
-      Object objectValue2 = objectValue;
-      Module[] moduleArray5 = new Module[]{
-         (Module)objectValue2,
-         new ConfigManagerModule(),
-         new ThemeManagerModule(),
-         new FriendsModule(),
-         new SelfDestructModule(),
-         new HudEditorModule(),
-         new ClickSimulationModule()
-      };
-      this.addModules(moduleArray5);
+      this.addModules(utilityModules);
+      Module guiModule = PlatformService.isMobile() ? new ClickGuiLauncherModule() : new ClickGuiModule();
+      this.addModules(guiModule);
    }
 
    private void addModules(Module... moduleArray) {
