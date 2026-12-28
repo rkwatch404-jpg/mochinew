@@ -4,9 +4,9 @@ import com.mojang.blaze3d.buffers.GpuBuffer;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.systems.CommandEncoder;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.systems.RenderSystem.class_5590;
+import com.mojang.blaze3d.systems.RenderSystem.AutoStorageIndexBuffer;
 import com.mojang.blaze3d.textures.GpuTextureView;
-import com.mojang.blaze3d.vertex.VertexFormat.class_5596;
+import com.mojang.blaze3d.vertex.VertexFormat.Mode;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
@@ -58,14 +58,14 @@ final class UiQuadRenderer {
          CommandEncoder commandEncoder = RenderSystem.getDevice().createCommandEncoder();
          GpuBuffer gpuBuffer = this.acquireVertexBuffer(requiredBytes);
          commandEncoder.writeToBuffer(gpuBuffer.slice(0L, requiredBytes), this.vertexData);
-         class_5590 sequentialBuffer = RenderSystem.getSequentialBuffer(class_5596.field_27382);
+         AutoStorageIndexBuffer sequentialBuffer = RenderSystem.getSequentialBuffer(Mode.QUADS);
          int intValue = 0;
 
          for (QuadBatch quadBatch : this.batches) {
             intValue = Math.max(intValue, quadBatch.quadCount());
          }
 
-         GpuBuffer indexBuffer = sequentialBuffer.method_68274(intValue * 6);
+         GpuBuffer indexBuffer = sequentialBuffer.getBuffer(intValue * 6);
          int width = targetView.getWidth(0);
          int height = targetView.getHeight(0);
 
@@ -78,7 +78,7 @@ final class UiQuadRenderer {
                renderPass.setPipeline(pipeline);
                renderPass.setUniform("MochiUi", uniforms);
                renderPass.setVertexBuffer(0, gpuBuffer);
-               renderPass.setIndexBuffer(indexBuffer, sequentialBuffer.method_31924());
+               renderPass.setIndexBuffer(indexBuffer, sequentialBuffer.type());
 
                for (QuadBatch quadBatch2 : this.batches) {
                   TextureHandle textureHandle = quadBatch2.texture() != null ? quadBatch2.texture() : fallbackTexture;

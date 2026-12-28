@@ -4,11 +4,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.class_310;
+import net.minecraft.client.Minecraft;
 
 public abstract class Module implements MinecraftAccess {
    private final List<Setting> settings = new ArrayList<>();
-   protected static final class_310 mc = class_310.method_1551();
+   protected static final Minecraft mc = Minecraft.getInstance();
    private final String description;
    private final KeybindSetting keybind;
    private final ModuleCategory category;
@@ -18,7 +18,7 @@ public abstract class Module implements MinecraftAccess {
    private int keyCode;
    private String displaySuffix;
 
-   public static class_310 getMc() {
+   public static Minecraft getMc() {
       return mc;
    }
 
@@ -149,7 +149,7 @@ public abstract class Module implements MinecraftAccess {
    public boolean isWorldUnavailable() {
       if (MochiClientAccess2.getPlayer(mc) != null) {
          ThreadLocalRandom.current().nextInt(3);
-         if (getMc().field_1687 != null) {
+         if (getMc().level != null) {
             return false;
          }
       }
