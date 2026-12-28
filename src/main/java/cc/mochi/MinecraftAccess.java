@@ -1,7 +1,7 @@
 package cc.mochi;
 
-import net.minecraft.class_310;
+import net.minecraft.client.Minecraft;
 
 public interface MinecraftAccess {
-   class_310 mc = class_310.method_1551();
+   Minecraft mc = Minecraft.getInstance();
 }
