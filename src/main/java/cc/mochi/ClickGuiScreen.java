@@ -3,15 +3,15 @@ package cc.mochi;
 import cc.mochi.utils.platform.PlatformService;
 import java.awt.Color;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.class_11905;
-import net.minecraft.class_11908;
-import net.minecraft.class_11909;
-import net.minecraft.class_2561;
-import net.minecraft.class_310;
-import net.minecraft.class_332;
-import net.minecraft.class_437;
+import net.minecraft.client.input.CharacterEvent;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
 
-public class ClickGuiScreen extends class_437 implements ClientGuiScreen {
+public class ClickGuiScreen extends Screen implements ClientGuiScreen {
    private static ClickGuiTab clickGuiTab;
    private long timestampNanos;
    private final ClickGuiRoot clickGuiRoot;
@@ -25,12 +25,12 @@ public class ClickGuiScreen extends class_437 implements ClientGuiScreen {
       return clickGuiScreen.clickGuiRoot;
    }
 
-   public void method_25394(class_332 drawContext, int mouseX, int mouseY, float tickDelta) {
+   public void render(GuiGraphics drawContext, int mouseX, int mouseY, float tickDelta) {
       long now = System.nanoTime();
       float delta = Math.min(0.1F, Math.max(1.0E-4F, (float)(now - this.timestampNanos) * 1.0E-9F));
       this.timestampNanos = now;
-      if (this.field_22789 > 0 && this.field_22790 > 0) {
-         UiRenderBackend target = HudBloomRenderer.computeUiRenderBackendForDrawContext(drawContext, this.field_22789, this.field_22790);
+      if (this.width > 0 && this.height > 0) {
+         UiRenderBackend target = HudBloomRenderer.computeUiRenderBackendForDrawContext(drawContext, this.width, this.height);
          UiRenderContext context = getUiRenderContext(this);
 
          try {
@@ -40,8 +40,8 @@ public class ClickGuiScreen extends class_437 implements ClientGuiScreen {
             if (!this.checkCondition(delta)) {
                float opacity = computeFloat2(this.floatState2);
                ThemeSnapshot theme = ThemeSnapshot.computeThemeSnapshot2(opacity);
-               float logicalWidth = this.field_22789 / scale;
-               float logicalHeight = this.field_22790 / scale;
+               float logicalWidth = this.width / scale;
+               float logicalHeight = this.height / scale;
                this.updateStateForUiRenderContext(context, theme, delta, logicalWidth, logicalHeight, opacity);
                double x = mouseX / scale;
                double y = mouseY / scale;
@@ -75,7 +75,7 @@ public class ClickGuiScreen extends class_437 implements ClientGuiScreen {
       return clickGuiScreen.booleanState;
    }
 
-   public boolean method_25401(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
+   public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
       getUiContext(this).getInputRouter().dispatchScroll(mouseX / this.computeFloat(), mouseY / this.computeFloat(), verticalAmount);
       return true;
    }
@@ -84,21 +84,21 @@ public class ClickGuiScreen extends class_437 implements ClientGuiScreen {
       return clickGuiScreen.floatState;
    }
 
-   public boolean method_25422() {
+   public boolean shouldCloseOnEsc() {
       return true;
    }
 
-   public boolean method_25400(class_11905 input) {
-      if (this.clickGuiRoot.checkCondition3((char)input.comp_4793())) {
+   public boolean charTyped(CharacterEvent input) {
+      if (this.clickGuiRoot.checkCondition3((char)input.codepoint())) {
          ThreadLocalRandom.current().nextInt(5);
          return true;
       } else {
-         return super.method_25400(input);
+         return super.charTyped(input);
       }
    }
 
    public ClickGuiScreen() {
-      super(class_2561.method_43470(MochiMetadata.NAME));
+      super(Component.literal(MochiMetadata.NAME));
       this.clickGuiRoot = new ClickGuiRoot(objectValue -> this.updateStateForClickGuiTab2((ClickGuiTab)objectValue));
       this.timestampNanos = System.nanoTime();
    }
@@ -123,8 +123,8 @@ public class ClickGuiScreen extends class_437 implements ClientGuiScreen {
       return clickGuiScreen.floatState2;
    }
 
-   protected void method_25426() {
-      super.method_25426();
+   protected void init() {
+      super.init();
       if (clickGuiTab != null) {
          ClickGuiTab clickGuiTab2 = getClickGuiTab();
          clickGuiTab = null;
@@ -141,11 +141,11 @@ public class ClickGuiScreen extends class_437 implements ClientGuiScreen {
       clickGuiTab = clickGuiTab2;
    }
 
-   public void method_25420(class_332 context, int mouseX, int mouseY, float deltaTicks) {
+   public void renderBackground(GuiGraphics context, int mouseX, int mouseY, float deltaTicks) {
    }
 
-   public void method_25432() {
-      super.method_25432();
+   public void removed() {
+      super.removed();
       getClickGuiRoot(this).updateState2();
       if (MochiClient.INSTANCE != null) {
          ProfileManager profileManager = MochiClientAccess.getINSTANCE().getProfileManager();
@@ -158,18 +158,18 @@ public class ClickGuiScreen extends class_437 implements ClientGuiScreen {
    }
 
    private float computeFloat() {
-      return WindowScaleMath.computeFloat(this.field_22789, this.field_22790) * Math.max(0.5F, ClickGuiModule.floatValue5());
+      return WindowScaleMath.computeFloat(this.width, this.height) * Math.max(0.5F, ClickGuiModule.floatValue5());
    }
 
-   public boolean method_25406(class_11909 click) {
-      this.uiContext.getInputRouter().endDrag(click.comp_4798() / this.computeFloat(), click.comp_4799() / this.computeFloat());
+   public boolean mouseReleased(MouseButtonEvent click) {
+      this.uiContext.getInputRouter().endDrag(click.x() / this.computeFloat(), click.y() / this.computeFloat());
       return true;
    }
 
    public static void updateStateForClickGuiTab(ClickGuiTab clickGuiTab2) {
-      class_310 minecraftClient = class_310.method_1551();
+      Minecraft minecraftClient = Minecraft.getInstance();
       if (minecraftClient != null) {
-         class_437 currentScreen = minecraftClient.field_1755;
+         Screen currentScreen = minecraftClient.screen;
          if (currentScreen instanceof ClickGuiScreen) {
             ThreadLocalRandom.current().nextInt(15);
             ClickGuiScreen currentScreen2 = (ClickGuiScreen)currentScreen;
@@ -177,27 +177,27 @@ public class ClickGuiScreen extends class_437 implements ClientGuiScreen {
          } else {
             ThreadLocalRandom.current().nextInt(12);
             setClickGuiTab(clickGuiTab2);
-            minecraftClient.method_1507(PlatformService.isMobile() ? new ClickGuiOverlayScreen() : new ClickGuiScreen());
+            minecraftClient.setScreen(PlatformService.isMobile() ? new ClickGuiOverlayScreen() : new ClickGuiScreen());
          }
       }
    }
 
-   public void method_25419() {
+   public void onClose() {
       if (!getBooleanState(this)) {
          ThreadLocalRandom.current().nextInt(8);
          setBooleanState(this, true);
          getClickGuiRoot(this).updateState2();
          ClientSounds.updateState5();
-         if (ClickGuiModule.computeInt2() <= 0 && this.field_22787 != null) {
-            this.field_22787.method_1507(null);
+         if (ClickGuiModule.computeInt2() <= 0 && this.minecraft != null) {
+            this.minecraft.setScreen(null);
          }
       } else {
          ThreadLocalRandom.current().nextInt(12);
       }
    }
 
-   public boolean method_25403(class_11909 click, double offsetX, double offsetY) {
-      this.uiContext.getInputRouter().updateDrag(click.comp_4798() / this.computeFloat(), click.comp_4799() / this.computeFloat());
+   public boolean mouseDragged(MouseButtonEvent click, double offsetX, double offsetY) {
+      this.uiContext.getInputRouter().updateDrag(click.x() / this.computeFloat(), click.y() / this.computeFloat());
       return true;
    }
 
@@ -210,7 +210,7 @@ public class ClickGuiScreen extends class_437 implements ClientGuiScreen {
          MochiClient.INSTANCE.getModuleManager().findFirst(SelfDestructModule.class).ifPresent(objectValue -> setEnabled((SelfDestructModule)objectValue));
       }
 
-      this.method_25419();
+      this.onClose();
    }
 
    public static int[] getIntArray3() {
@@ -218,11 +218,11 @@ public class ClickGuiScreen extends class_437 implements ClientGuiScreen {
    }
 
    private void updateStateForClickGuiTab2(ClickGuiTab clickGuiTab2) {
-      class_310 minecraftClient = class_310.method_1551();
+      Minecraft minecraftClient = Minecraft.getInstance();
       switch (getIntArray3()[clickGuiTab2.ordinal()]) {
          case 1:
             ClientSounds.updateState4();
-            minecraftClient.method_1507(new KeybindsScreen());
+            minecraftClient.setScreen(new KeybindsScreen());
             break;
          case 2:
             ClientSounds.updateState4();
@@ -267,17 +267,17 @@ public class ClickGuiScreen extends class_437 implements ClientGuiScreen {
       return AnimatedFloat.outCubic(progress);
    }
 
-   public boolean method_25402(class_11909 click, boolean doubled) {
+   public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
       if (this.booleanState) {
          return true;
       }
 
       this.clickGuiRoot
-         .updateStateForUiContext(this.uiContext, click.comp_4798() / this.computeFloat(), click.comp_4799() / this.computeFloat(), click.method_74245());
+         .updateStateForUiContext(this.uiContext, click.x() / this.computeFloat(), click.y() / this.computeFloat(), click.button());
       return true;
    }
 
-   public boolean method_25421() {
+   public boolean isPauseScreen() {
       return false;
    }
 
@@ -383,8 +383,8 @@ public class ClickGuiScreen extends class_437 implements ClientGuiScreen {
       float floatValue3 = 1.0F / Math.max(1.0E-4F, floatValue2);
       setFloatState2(this, Math.max(0.0F, Math.min(1.0F, this.floatState2 + (getBooleanState(this) ? -floatValue : floatValue) * floatValue3)));
       if (this.booleanState && getFloatState2(this) <= 0.001F) {
-         if (this.field_22787 != null) {
-            this.field_22787.method_1507(null);
+         if (this.minecraft != null) {
+            this.minecraft.setScreen(null);
          }
 
          return true;
@@ -393,17 +393,17 @@ public class ClickGuiScreen extends class_437 implements ClientGuiScreen {
       }
    }
 
-   public boolean method_25404(class_11908 input) {
+   public boolean keyPressed(KeyEvent input) {
       if (getBooleanState(this)) {
          return true;
-      } else if (getClickGuiRoot(this).checkCondition(input.comp_4795(), input.method_75377(), input.method_74239())) {
+      } else if (getClickGuiRoot(this).checkCondition(input.key(), input.scancode(), input.modifiers())) {
          ThreadLocalRandom.current().nextInt(13);
          return true;
-      } else if (input.method_74231()) {
-         this.method_25419();
+      } else if (input.hasShiftDown()) {
+         this.onClose();
          return true;
       } else {
-         return super.method_25404(input);
+         return super.keyPressed(input);
       }
    }
 }
