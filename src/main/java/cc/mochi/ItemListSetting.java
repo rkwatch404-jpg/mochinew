@@ -8,7 +8,7 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Predicate;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.core.registries.BuiltInRegistries;
 
 public final class ItemListSetting extends Setting {
@@ -38,7 +38,7 @@ public final class ItemListSetting extends Setting {
       if (string != null && !string.isBlank()) {
          for (String string2 : string.split(",")) {
             String string3 = string2.trim();
-            if (!string3.isEmpty() && ResourceLocation.tryParse(string3) != null) {
+            if (!string3.isEmpty() && Identifier.tryParse(string3) != null) {
                this.selectedIds.add(string3);
             }
          }
@@ -99,7 +99,7 @@ public final class ItemListSetting extends Setting {
       ArrayList arrayList = new ArrayList();
 
       for (String string : getSelectedIds(this)) {
-         ResourceLocation identifier = ResourceLocation.tryParse(string);
+         Identifier identifier = Identifier.tryParse(string);
          if (identifier != null && RegistriesAccess.getITEM().containsKey(identifier)) {
             Item item = (Item)BuiltInRegistries.ITEM.getValue(identifier);
             if (this.isAllowed(item)) {
