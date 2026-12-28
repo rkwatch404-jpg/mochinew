@@ -113,7 +113,6 @@ sourceSets {
                 'cc/mochi/ReBuffNotifierModule.java',
                 'cc/mochi/RightClickShieldModule.java',
                 'cc/mochi/ScaffoldModule.java',
-                'cc/mochi/SelfDestructModule.java',
                 'cc/mochi/SilentSafeAnchorModule.java',
                 'cc/mochi/SnapTapModule.java',
                 'cc/mochi/SpeedModule.java',
