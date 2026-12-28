@@ -5,9 +5,9 @@ import java.awt.Color;
 import java.util.ArrayDeque;
 import java.util.HashMap;
 import java.util.Map;
-import net.minecraft.class_1799;
-import net.minecraft.class_310;
-import net.minecraft.class_332;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
 import org.joml.Matrix3x2fStack;
 
 public final class UiRenderContext {
@@ -16,7 +16,7 @@ public final class UiRenderContext {
    private final Map<String, Float> fontHeightCache;
    private float clipWidth;
    private final Map<String, Float> textWidthCache = new HashMap<>();
-   private class_332 drawContext;
+   private GuiGraphics drawContext;
    private float clipHeight;
    private static final Color TRANSPARENT = new Color(0, 0, 0, 0);
    private boolean clipEnabled;
@@ -42,7 +42,7 @@ public final class UiRenderContext {
       getUiRenderBackend(this).popOpacity();
    }
 
-   public void setDrawContext(class_332 drawContext2) {
+   public void setDrawContext(GuiGraphics drawContext2) {
       setDrawContext(this, drawContext2);
    }
 
@@ -421,7 +421,7 @@ public final class UiRenderContext {
       this.uiRenderBackend.pushBloom(Math.max(0.0F, floatValue));
    }
 
-   public static class_332 getDrawContext(UiRenderContext uiRenderContext) {
+   public static GuiGraphics getDrawContext(UiRenderContext uiRenderContext) {
       return uiRenderContext.drawContext;
    }
 
@@ -518,7 +518,7 @@ public final class UiRenderContext {
       getClipStack(this).clear();
    }
 
-   public static void setDrawContext(UiRenderContext uiRenderContext, class_332 drawContext2) {
+   public static void setDrawContext(UiRenderContext uiRenderContext, GuiGraphics drawContext2) {
       uiRenderContext.drawContext = drawContext2;
    }
 
@@ -585,9 +585,9 @@ public final class UiRenderContext {
       uiRenderContext.clipWidth = clipWidth2;
    }
 
-   public void drawItemStack(class_1799 itemStack, float x, float y, float size) {
-      class_332 drawContext2 = getDrawContext(this);
-      if (drawContext2 != null && itemStack != null && !itemStack.method_7960() && !(size <= 0.0F)) {
+   public void drawItemStack(ItemStack itemStack, float x, float y, float size) {
+      GuiGraphics drawContext2 = getDrawContext(this);
+      if (drawContext2 != null && itemStack != null && !itemStack.isEmpty() && !(size <= 0.0F)) {
          float floatValue = x * this.scale;
          float floatValue2 = y * this.scale;
          float floatValue3 = size * getScale(this);
@@ -597,7 +597,7 @@ public final class UiRenderContext {
                && !(floatValue >= getClipX(this) + getClipWidth(this))
                && !(floatValue2 >= getClipY(this) + this.clipHeight)) {
             if (getClipEnabled(this)) {
-               drawContext2.method_44379(
+               drawContext2.enableScissor(
                   (int)Math.floor(this.clipX),
                   (int)Math.floor(this.clipY),
                   (int)Math.ceil(getClipX(this) + this.clipWidth),
@@ -605,18 +605,18 @@ public final class UiRenderContext {
                );
             }
 
-            Matrix3x2fStack matrices = drawContext2.method_51448();
+            Matrix3x2fStack matrices = drawContext2.pose();
             matrices.pushMatrix();
             matrices.translate(floatValue, floatValue2);
             matrices.scale(floatValue3 / 16.0F, floatValue3 / 16.0F);
-            drawContext2.method_51427(itemStack, 0, 0);
-            if (itemStack.method_7947() > 1) {
-               drawContext2.method_51431(class_310.method_1551().field_1772, itemStack, 0, 0);
+            drawContext2.renderItem(itemStack, 0, 0);
+            if (itemStack.getCount() > 1) {
+               drawContext2.renderItemDecorations(Minecraft.getInstance().font, itemStack, 0, 0);
             }
 
             matrices.popMatrix();
             if (this.clipEnabled) {
-               drawContext2.method_44380();
+               drawContext2.disableScissor();
             }
          }
       }

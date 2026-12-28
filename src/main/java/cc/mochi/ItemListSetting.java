@@ -6,17 +6,17 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Predicate;
-import net.minecraft.class_1792;
-import net.minecraft.class_1802;
-import net.minecraft.class_2960;
-import net.minecraft.class_7923;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 public final class ItemListSetting extends Setting {
-   private final Predicate<class_1792> filter;
+   private final Predicate<Item> filter;
    private final List<String> defaults;
    private final Set<String> selectedIds = new LinkedHashSet<>();
 
-   public void toggleItem(class_1792 item) {
+   public void toggleItem(Item item) {
       if (item != null) {
          String itemId = getItemId(item);
          if (!getSelectedIds(this).remove(itemId) && this.isAllowed(item)) {
@@ -25,8 +25,8 @@ public final class ItemListSetting extends Setting {
       }
    }
 
-   public boolean isAllowed(class_1792 item) {
-      return item != null && item != class_1802.field_8162 && this.filter.test(item);
+   public boolean isAllowed(Item item) {
+      return item != null && item != Items.AIR && this.filter.test(item);
    }
 
    public static Set<String> getSelectedIds(ItemListSetting itemListSetting) {
@@ -38,19 +38,19 @@ public final class ItemListSetting extends Setting {
       if (string != null && !string.isBlank()) {
          for (String string2 : string.split(",")) {
             String string3 = string2.trim();
-            if (!string3.isEmpty() && class_2960.method_12829(string3) != null) {
+            if (!string3.isEmpty() && ResourceLocation.tryParse(string3) != null) {
                this.selectedIds.add(string3);
             }
          }
       }
    }
 
-   public ItemListSetting(String name, Predicate predicate, class_1792... itemArray) {
+   public ItemListSetting(String name, Predicate predicate, Item... itemArray) {
       super(name);
       this.filter = predicate == null ? item -> acceptAllItems(item) : predicate;
       ArrayList arrayList = new ArrayList();
 
-      for (class_1792 item2 : itemArray) {
+      for (Item item2 : itemArray) {
          arrayList.add(getItemId(item2));
       }
 
@@ -58,11 +58,11 @@ public final class ItemListSetting extends Setting {
       this.selectedIds.addAll(this.defaults);
    }
 
-   private static String getItemId(class_1792 item) {
-      return RegistriesAccess.getITEM().method_10221(item).toString();
+   private static String getItemId(Item item) {
+      return RegistriesAccess.getITEM().getKey(item).toString();
    }
 
-   public boolean contains(class_1792 item) {
+   public boolean contains(Item item) {
       if (item != null) {
          if (this.selectedIds.contains(getItemId(item))) {
             return true;
@@ -85,11 +85,11 @@ public final class ItemListSetting extends Setting {
       return getSelectedIds(this).equals(new LinkedHashSet<>(this.defaults));
    }
 
-   private static boolean acceptAllItems(class_1792 item) {
+   private static boolean acceptAllItems(Item item) {
       return true;
    }
 
-   public void removeItem(class_1792 item) {
+   public void removeItem(Item item) {
       if (item != null) {
          getSelectedIds(this).remove(getItemId(item));
       }
@@ -99,9 +99,9 @@ public final class ItemListSetting extends Setting {
       ArrayList arrayList = new ArrayList();
 
       for (String string : getSelectedIds(this)) {
-         class_2960 identifier = class_2960.method_12829(string);
-         if (identifier != null && RegistriesAccess.getITEM().method_10250(identifier)) {
-            class_1792 item = (class_1792)class_7923.field_41178.method_63535(identifier);
+         ResourceLocation identifier = ResourceLocation.tryParse(string);
+         if (identifier != null && RegistriesAccess.getITEM().containsKey(identifier)) {
+            Item item = (Item)BuiltInRegistries.ITEM.getValue(identifier);
             if (this.isAllowed(item)) {
                ThreadLocalRandom.current().nextInt(10);
                arrayList.add(item);
