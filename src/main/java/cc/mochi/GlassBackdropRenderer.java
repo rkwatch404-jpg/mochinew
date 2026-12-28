@@ -1,9 +1,9 @@
 package cc.mochi;
 
+import com.mojang.blaze3d.opengl.GlTexture;
+import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.class_10868;
-import net.minecraft.class_276;
-import net.minecraft.class_310;
+import net.minecraft.client.Minecraft;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL13;
 import org.lwjgl.opengl.GL20;
@@ -32,12 +32,12 @@ public final class GlassBackdropRenderer {
          return false;
       }
 
-      class_310 minecraftClient = class_310.method_1551();
-      class_276 framebuffer = minecraftClient == null ? null : minecraftClient.method_1522();
-      if (framebuffer != null && framebuffer.method_30277() instanceof class_10868 var3) {
-         int glId = var3.method_68427();
-         int textureWidth = framebuffer.field_1482;
-         int textureHeight = framebuffer.field_1481;
+      Minecraft minecraftClient = Minecraft.getInstance();
+      RenderTarget framebuffer = minecraftClient == null ? null : minecraftClient.getMainRenderTarget();
+      if (framebuffer != null && framebuffer.getColorTexture() instanceof GlTexture var3) {
+         int glId = var3.glId();
+         int textureWidth = framebuffer.width;
+         int textureHeight = framebuffer.height;
          if (glId != 0 && textureWidth > 0 && textureHeight > 0 && GL11.glIsTexture(glId)) {
             OpenGlStateSnapshot openGlStateSnapshot = OpenGlStateSnapshot.capture();
 
