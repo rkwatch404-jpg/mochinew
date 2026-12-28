@@ -32,24 +32,18 @@ public final class ModuleManager {
    }
 
    private void registerModules() {
-      // Minimal 26.2 build: priority combat / totem / mace / refill / xp / mouse-tweaks modules only
-      Module[] combatModules = new Module[]{
+      // Minimal 26.2 build: 8 requested modules only
+      Module[] gameplayModules = new Module[]{
          new TriggerBotModule(),
-         new AutoComboModule(),
-         new SpearReachModule(),
-         new AutoMaceModule(),
+         new XbowCartModule(),
          new InstaCartModule(),
-         new XbowCartModule()
-      };
-      this.addModules(combatModules);
-      Module[] utilityModules = new Module[]{
-         new AutoTotemModule(),
-         new HoverTotemModule(),
-         new AutoCartRefillModule(),
+         new LungeSwapModule(),
+         new AutoMaceModule(),
          new FastXPModule(),
-         new MouseTweaksModule()
+         new AutoWebModule(),
+         new AutoStunModule()
       };
-      this.addModules(utilityModules);
+      this.addModules(gameplayModules);
       Module guiModule = PlatformService.isMobile() ? new ClickGuiLauncherModule() : new ClickGuiModule();
       this.addModules(guiModule);
    }
