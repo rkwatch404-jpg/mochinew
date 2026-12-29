@@ -37,7 +37,6 @@ public final class MochiClient implements ClientModInitializer {
 
    public static void cleanupRenderers() {
       try {
-         OutlinesModule.updateState();
       } catch (Throwable var7) {
       }
 

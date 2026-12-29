@@ -226,12 +226,6 @@ public class ClickGuiScreen extends Screen implements ClientGuiScreen {
             break;
          case 2:
             ClientSounds.updateState4();
-            if (MochiClientAccess.getINSTANCE() != null) {
-               MochiClientAccess.getINSTANCE()
-                  .getModuleManager()
-                  .findFirst(HudEditorModule.class)
-                  .ifPresent(objectValue -> ((HudEditorModule)objectValue).setScreen());
-            }
             break;
          case 3:
             MochiClientAccess.getConfirmationDialog(getClickGuiRoot(this).getModuleBrowser12())
