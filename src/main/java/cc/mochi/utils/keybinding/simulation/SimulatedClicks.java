@@ -35,7 +35,7 @@ public final class SimulatedClicks {
    }
 
    public static boolean canSimulate(Minecraft minecraftClient) {
-      return minecraftClient != null && minecraftClient.screen == null && minecraftClient.player != null;
+      return minecraftClient != null && ScreenAccess.getScreen(minecraftClient) == null && minecraftClient.player != null;
    }
 
    public static boolean tap(Minecraft minecraftClient, int intValue) {

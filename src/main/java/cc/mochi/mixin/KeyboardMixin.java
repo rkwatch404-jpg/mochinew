@@ -24,7 +24,7 @@ public class KeyboardMixin {
 
    @Inject(method = "keyPress", at = @At("HEAD"))
    private void onPress(long window, int action, KeyEvent keyInput, CallbackInfo ci) {
-      if (window == this.minecraft.getWindow().handle() && this.minecraft.screen == null) {
+      if (window == this.minecraft.getWindow().handle() && this.ScreenAccess.getScreen(minecraft) == null) {
          int intValue = keyInput.key();
          if (intValue == -1 || intValue == 0) {
             return;

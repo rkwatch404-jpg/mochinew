@@ -58,7 +58,7 @@ public class MinecraftClientAccess53 {
    }
 
    public static Screen getCurrentScreen(Minecraft minecraftClient) {
-      return minecraftClient.screen;
+      return ScreenAccess.getScreen(minecraftClient);
    }
 
    public static Item getFIREWORK_ROCKET() {

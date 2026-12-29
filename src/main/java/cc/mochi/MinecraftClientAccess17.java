@@ -34,7 +34,7 @@ public class MinecraftClientAccess17 {
    }
 
    public static Screen getCurrentScreen(Minecraft minecraftClient) {
-      return minecraftClient.screen;
+      return ScreenAccess.getScreen(minecraftClient);
    }
 
    public static Options getOptions(Minecraft minecraftClient) {

@@ -69,6 +69,12 @@ jobs:
                      net.minecraft.client.gui.GuiGraphics \
                      net.minecraft.world.inventory.ClickType \
                      net.minecraft.client.gui.screens.Screen \
+                     net.minecraft.client.Minecraft \
+                     net.minecraft.client.gui.Gui \
+                     net.minecraft.world.entity.EntityType \
+                     net.minecraft.world.entity.EntityDimensions \
+                     net.minecraft.world.item.Items \
+                     net.minecraft.world.level.block.Blocks \
                      net.minecraft.client.multiplayer.MultiPlayerGameMode \
                      net.minecraft.client.renderer.MultiBufferSource \
                      $(cat build/diagnostics/classes-in-errors.txt 2>/dev/null); do
@@ -78,6 +84,13 @@ jobs:
           } > build/diagnostics/javap-slices.txt || true
           echo "--- diagnostics ---"
           wc -l build/diagnostics/errors-full.txt build/diagnostics/errors-context.txt build/diagnostics/javap-slices.txt || true
+          ERR_COUNT=$(grep -c 'error:' build/diagnostics/errors-full.txt 2>/dev/null || echo 0)
+          {
+            echo "## Build summary"
+            echo ""
+            echo "- Gradle outcome: see 'Build mod' step"
+            echo "- compile errors: $ERR_COUNT (full list in errors-full.txt / artifact mochi-mapping-diagnostics)"
+          } >> "$GITHUB_STEP_SUMMARY" || true
 
       - name: Upload JAR artifact
         if: always()
@@ -101,3 +114,12 @@ jobs:
             build/diagnostics/errors-context.txt
             build/diagnostics/classes-in-errors.txt
             build/diagnostics/javap-slices.txt
+
+      - name: Push diagnostics to ci-diagnostics branch
+        if: always()
+        run: |
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git add -f build/diagnostics
+          git commit -m "ci diagnostics: run ${{ github.run_number }}" --allow-empty
+          git push -f origin HEAD:ci-diagnostics

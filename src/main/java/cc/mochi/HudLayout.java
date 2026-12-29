@@ -27,7 +27,7 @@ public class HudLayout {
    public void updateDragging() {
       Minecraft minecraftClient = Minecraft.getInstance();
       if (minecraftClient.mouseHandler != null && minecraftClient.getWindow() != null) {
-         if (minecraftClient.screen == null) {
+         if (ScreenAccess.getScreen(minecraftClient) == null) {
             this.dragging = false;
          } else {
             boolean pressed;

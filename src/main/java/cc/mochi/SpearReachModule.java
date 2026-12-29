@@ -38,7 +38,7 @@ public final class SpearReachModule extends Module {
          && !AttackActions.getBooleanState2()
          && !HeldItemOverride.checkCondition()) {
          LocalPlayer player = mc.player;
-         if (mc.screen == null) {
+         if (ScreenAccess.getScreen(mc) == null) {
             ThreadLocalRandom.current().nextInt(16);
             if (mc.gameMode != null
                && getAttackCooldown(mc) <= 0

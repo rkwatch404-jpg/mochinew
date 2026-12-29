@@ -23,7 +23,7 @@ public final class ModuleLookup {
       return false;
    }
 
-   public static Module computeModuleForClass(Class objectValue) {
+   public static <T> T computeModuleForClass(Class<T> objectValue) {
       ModuleManager moduleManager;
       label42: {
          label41: {
@@ -61,7 +61,7 @@ public final class ModuleLookup {
       }
 
       try {
-         return (Module)moduleManager2.findFirst(objectValue).orElse(null);
+         return (T)moduleManager2.findFirst(objectValue).orElse(null);
       } catch (Throwable failure5) {
          return null;
       }
@@ -153,7 +153,7 @@ public final class ModuleLookup {
       }
    }
 
-   public static List computeListForClass(Class objectValue) {
+   public static <T> List<T> computeListForClass(Class<T> objectValue) {
       ModuleManager moduleManager;
       label46: {
          label45: {

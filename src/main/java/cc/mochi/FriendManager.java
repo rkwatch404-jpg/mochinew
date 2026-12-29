@@ -63,7 +63,7 @@ public final class FriendManager {
       return friendEntryByString;
    }
 
-   public static List copyOf() {
+   public static <T> List<T> copyOf() {
       return List.copyOf(new ArrayList<>(getFriendEntryByString().values()));
    }
 

@@ -24,7 +24,7 @@ public class MediaFileAccess {
    }
 
    public static Screen getCurrentScreen(Minecraft minecraftClient) {
-      return minecraftClient.screen;
+      return ScreenAccess.getScreen(minecraftClient);
    }
 
    public static Gui getInGameHud(Minecraft minecraftClient) {

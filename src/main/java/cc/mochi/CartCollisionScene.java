@@ -41,7 +41,7 @@ public record CartCollisionScene(BlockPos rail, BlockPos slab, BlockState slabSt
       return getCart(this);
    }
 
-   public List getPlayerBoxes3() {
+   public List<AABB> getPlayerBoxes3() {
       return getPlayerBoxes(this);
    }
 

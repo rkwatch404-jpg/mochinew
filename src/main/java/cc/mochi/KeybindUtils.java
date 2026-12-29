@@ -108,7 +108,7 @@ public final class KeybindUtils implements MinecraftAccess {
    }
 
    public static boolean checkCondition(int intValue) {
-      return mc != null && mc.screen == null ? checkCondition2(intValue) : false;
+      return mc != null && ScreenAccess.getScreen(mc) == null ? checkCondition2(intValue) : false;
    }
 
    public static boolean checkCondition2(int intValue) {

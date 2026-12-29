@@ -54,7 +54,7 @@ public class MinecraftClientAccess40 {
    }
 
    public static Screen getCurrentScreen(Minecraft minecraftClient) {
-      return minecraftClient.screen;
+      return ScreenAccess.getScreen(minecraftClient);
    }
 
    public static TagKey<Item> getAXES() {
