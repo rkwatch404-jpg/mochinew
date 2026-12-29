@@ -26,16 +26,16 @@ public class MinecraftClientAccess4 {
       return ClipContext.Block.OUTLINE;
    }
 
-   public static Fluid getSOURCE_ONLY() {
-      return Fluid.SOURCE_ONLY;
+   public static ClipContext.Fluid getSOURCE_ONLY() {
+      return ClipContext.Fluid.SOURCE_ONLY;
    }
 
    public static Block getFIRE() {
       return Blocks.FIRE;
    }
 
-   public static Fluid getNONE() {
-      return Fluid.NONE;
+   public static ClipContext.Fluid getNONE() {
+      return ClipContext.Fluid.NONE;
    }
 
    public static double getX(Vec3 vec3d) {

@@ -686,6 +686,9 @@ public final class EntityTypeBridge {
             entity -> canHit2(clientPlayerEntity, entity),
             true
          );'''))
+    # --- AttackRange: maxRange() renamed maxReach() (javap run 32) ---
+    edit(SRC / 'HeldItemOverride.java', ('attackRangeComponent.maxRange()', 'attackRangeComponent.maxReach()'))
+
     # --- BlockPos.getCenter() removed in 26.2 -> Vec3.atCenterOf (javap-verified) ---
     edit(SRC / 'ProjectileAimPlanner.java',
         ('double doubleValue = vec3d.distanceToSqr(blockPos.getCenter());',
@@ -699,6 +702,12 @@ public final class EntityTypeBridge {
         ('import net.minecraft.world.level.ClipContext.Fluid;\n', 'import net.minecraft.world.level.ClipContext;\n'))
     edit(SRC / 'MinecraftClientAccess4.java',
         ('   public static Block getOUTLINE() {', '   public static ClipContext.Block getOUTLINE() {'))
+    edit(SRC / 'MinecraftClientAccess4.java',
+        ('   public static Fluid getSOURCE_ONLY() {', '   public static ClipContext.Fluid getSOURCE_ONLY() {'))
+    edit(SRC / 'MinecraftClientAccess4.java', ('return Fluid.SOURCE_ONLY;', 'return ClipContext.Fluid.SOURCE_ONLY;'))
+    edit(SRC / 'MinecraftClientAccess4.java',
+        ('   public static Fluid getNONE() {', '   public static ClipContext.Fluid getNONE() {'))
+    edit(SRC / 'MinecraftClientAccess4.java', ('return Fluid.NONE;', 'return ClipContext.Fluid.NONE;'))
     edit(SRC / 'EntityTypeAccess.java',
         ('import net.minecraft.world.level.ClipContext.Block;\n', 'import net.minecraft.world.level.ClipContext;\n'))
     edit(SRC / 'EntityTypeAccess.java',
@@ -710,10 +719,82 @@ public final class EntityTypeBridge {
          '''   public static ClipContext.Fluid getNONE() {
       return ClipContext.Fluid.NONE;
    }'''))
+    edit(SRC / 'EntityTypeAccess.java', ('return Block.COLLIDER;', 'return ClipContext.Block.COLLIDER;'))
     edit(SRC / 'CartGeometryAccess.java',
         ('import net.minecraft.world.level.material.Fluid;\n', 'import net.minecraft.world.level.material.Fluid;\nimport net.minecraft.world.level.ClipContext;\n'))
     edit(SRC / 'CartGeometryAccess.java',
         ('   public static Block getCOLLIDER() {', '   public static ClipContext.Block getCOLLIDER() {'))
+    # --- DripstoneThickness: class removed in 26.2 (jar-search, run 32);
+    #     wildcard property + TIP-check via serialized name ---
+    edit(SRC / 'BoxAccess.java',
+        ('import net.minecraft.world.level.block.state.properties.DripstoneThickness;\n', ''))
+    edit(SRC / 'BoxAccess.java',
+        ('   public static EnumProperty<DripstoneThickness> getTHICKNESS() {',
+         '   public static EnumProperty<?> getTHICKNESS() {'))
+    edit(SRC / 'BoxAccess.java',
+        ('''   public static DripstoneThickness getTIP() {
+      return DripstoneThickness.TIP;
+   }''',
+         ''))
+    edit(SRC / 'WorldHazardView.java',
+        ('blockState.getValue(BoxAccess.getTHICKNESS()) == BoxAccess.getTIP()',
+         'String.valueOf(blockState.getValue(BoxAccess.getTHICKNESS())).equalsIgnoreCase("tip")'))
+
+    # --- ChatAccess: 26.2 has NO ChatComponent accessor (Gui.getChat gone;
+    #     javap -p of Gui/Minecraft shows no chat field). Locate the live
+    #     ChatComponent reflectively (Gui, Minecraft, current screen). ---
+    write(SRC / 'ChatAccess.java', '''package cc.mochi;
+
+import java.lang.reflect.Field;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.ChatComponent;
+
+/**
+ * 26.2 bridge: the ChatComponent holder moved (Gui.getChat() is gone;
+ * javap of the 26.2 Gui/Minecraft shows no ChatComponent accessor or field).
+ * Locate the live instance reflectively: scan Gui, then Minecraft, then the
+ * current screen for a ChatComponent-typed field.
+ */
+public final class ChatAccess {
+   private ChatAccess() {
+   }
+
+   public static ChatComponent getChatComponent(Minecraft minecraftClient) {
+      try {
+         if (minecraftClient == null) {
+            return null;
+         }
+
+         Object[] holders = new Object[]{minecraftClient.gui, minecraftClient, ScreenAccess.getScreen(minecraftClient)};
+
+         for (Object holder : holders) {
+            if (holder == null) {
+               continue;
+            }
+
+            for (Class<?> type = holder.getClass(); type != null; type = type.getSuperclass()) {
+               for (Field field : type.getDeclaredFields()) {
+                  if (field.getType() == ChatComponent.class) {
+                     field.setAccessible(true);
+                     return (ChatComponent)field.get(holder);
+                  }
+               }
+            }
+         }
+
+         return null;
+      } catch (Throwable failure) {
+         return null;
+      }
+   }
+}
+''')
+    edit(SRC / 'ClientCleanup.java',
+        ('if (MediaFileAccess.getInGameHud(minecraftClient).getChat() == null) {',
+         'if (ChatAccess.getChatComponent(minecraftClient) == null) {'))
+    edit(SRC / 'ClientCleanup.java',
+        ('ChatComponent chatHud = minecraftClient.gui.getChat();',
+         'ChatComponent chatHud = ChatAccess.getChatComponent(minecraftClient);'))
 
     # --- cut RenderBackendManager (HUD render lifecycle) from kept mixins:
     #     the 4-module mod has no HUD renderers to refresh ---
@@ -737,7 +818,7 @@ public final class EntityTypeBridge {
     # (it did not exist when reachability was computed).
     bgp = REPO / 'build.gradle'
     bg = bgp.read_text(encoding='utf-8')
-    for keep in ('cc/mochi/ScreenAccess.java', 'cc/mochi/EntityTypeBridge.java'):
+    for keep in ('cc/mochi/ScreenAccess.java', 'cc/mochi/EntityTypeBridge.java', 'cc/mochi/ChatAccess.java'):
         for line_form in (f"    '{keep}',\n", f"    '{keep}'\n"):
             if line_form in bg:
                 bg = bg.replace(line_form, '')

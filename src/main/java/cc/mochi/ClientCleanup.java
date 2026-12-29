@@ -359,7 +359,7 @@ public final class ClientCleanup {
       }
 
       try {
-         if (MediaFileAccess.getInGameHud(minecraftClient).getChat() == null) {
+         if (ChatAccess.getChatComponent(minecraftClient) == null) {
             return;
          }
       } catch (Throwable failure3) {
@@ -367,7 +367,7 @@ public final class ClientCleanup {
       }
 
       try {
-         ChatComponent chatHud = minecraftClient.gui.getChat();
+         ChatComponent chatHud = ChatAccess.getChatComponent(minecraftClient);
          chatHud.clearMessages(true);
       } catch (Throwable failure4) {
          return;

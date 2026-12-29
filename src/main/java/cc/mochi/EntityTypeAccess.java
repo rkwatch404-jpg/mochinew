@@ -10,7 +10,7 @@ import net.minecraft.world.level.ClipContext;
 
 public class EntityTypeAccess {
    public static ClipContext.Block getCOLLIDER() {
-      return Block.COLLIDER;
+      return ClipContext.Block.COLLIDER;
    }
 
    public static EntityType<MinecartTNT> getTNT_MINECART() {

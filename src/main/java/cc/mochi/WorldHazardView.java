@@ -133,7 +133,7 @@ public final class WorldHazardView implements HazardView {
          } else if (blockState.is(Blocks.POINTED_DRIPSTONE)) {
             ThreadLocalRandom.current().nextInt(16);
             if (blockState.getValue(BoxAccess.getVERTICAL_DIRECTION()) == Direction.UP
-               && blockState.getValue(BoxAccess.getTHICKNESS()) == BoxAccess.getTIP()) {
+               && String.valueOf(blockState.getValue(BoxAccess.getTHICKNESS())).equalsIgnoreCase("tip")) {
                hazardKind = HazardKind.DRIPSTONE;
                box2 = blockState.getCollisionShape(this.world, blockPos, this.shapeContext).bounds().move(blockPos);
                ThreadLocalRandom.current().nextInt(12);

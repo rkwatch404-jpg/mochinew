@@ -296,7 +296,7 @@ public final class HeldItemOverride {
             entityInteractionRange2 = entityInteractionRange;
          } else {
             ThreadLocalRandom.current().nextInt(9);
-            entityInteractionRange2 = Math.max(entityInteractionRange, Math.min(attackRangeComponent.maxRange(), doubleValue));
+            entityInteractionRange2 = Math.max(entityInteractionRange, Math.min(attackRangeComponent.maxReach(), doubleValue));
          }
 
          return entityInteractionRange2;
