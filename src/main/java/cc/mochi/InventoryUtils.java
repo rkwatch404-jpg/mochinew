@@ -123,7 +123,7 @@ public final class InventoryUtils implements MinecraftAccess {
 
    public static boolean testInventoryScreen(InventoryScreen inventoryScreen, Slot slot, int intValue) {
       if (MinecraftClientAccess39.getPlayer(mc) != null
-         && inventoryScreen == mc.screen
+         && inventoryScreen == ScreenAccess.getScreen(mc)
          && slot != null
          && MinecraftClientAccess39.getPlayer(mc).containerMenu == inventoryScreen.getMenu()
          && ((InventoryMenu)inventoryScreen.getMenu()).getCarried().isEmpty()
@@ -343,7 +343,7 @@ public final class InventoryUtils implements MinecraftAccess {
    public static boolean checkCondition3() {
       if (mc.player != null
          && mc.gameMode != null
-         && mc.screen == null
+         && ScreenAccess.getScreen(mc) == null
          && mc.player.containerMenu == MinecraftClientAccess39.getPlayer(mc).inventoryMenu) {
          if (MinecraftClientAccess39.getPlayer(mc).inventoryMenu.getCarried().isEmpty()) {
             if (!mc.player.isUsingItem()) {

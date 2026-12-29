@@ -127,8 +127,8 @@ public class ShaderProgramCache {
       }
    }
 
-   private static Map createUniformCache(String string) {
-      return new HashMap();
+   private static Map<String, Integer> createUniformCache(String string) {
+      return new HashMap<>();
    }
 
    private static Integer glGetUniformLocation(Integer integer, String string, String string2) {

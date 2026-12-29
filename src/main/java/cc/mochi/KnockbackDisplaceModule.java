@@ -711,7 +711,7 @@ public final class KnockbackDisplaceModule extends Module implements AttackInput
 
    @Override
    public boolean shouldBlockAttackTarget(Entity entity) {
-      if (!this.isWorldUnavailable() && mc.screen == null) {
+      if (!this.isWorldUnavailable() && ScreenAccess.getScreen(mc) == null) {
          if (getKnockbackDisplaceState(this) != KnockbackDisplaceState.IDLE) {
             return true;
          }
@@ -1255,7 +1255,7 @@ public final class KnockbackDisplaceModule extends Module implements AttackInput
    }
 
    private boolean checkCondition11() {
-      if (mc.screen == null) {
+      if (ScreenAccess.getScreen(mc) == null) {
          if (getPlayerEntity(this) != null) {
             ThreadLocalRandom.current().nextInt(9);
             if (getPlayerEntity(this).isAlive()) {

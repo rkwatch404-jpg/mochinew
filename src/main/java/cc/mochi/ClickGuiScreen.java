@@ -169,7 +169,7 @@ public class ClickGuiScreen extends Screen implements ClientGuiScreen {
    public static void updateStateForClickGuiTab(ClickGuiTab clickGuiTab2) {
       Minecraft minecraftClient = Minecraft.getInstance();
       if (minecraftClient != null) {
-         Screen currentScreen = minecraftClient.screen;
+         Screen currentScreen = ScreenAccess.getScreen(minecraftClient);
          if (currentScreen instanceof ClickGuiScreen) {
             ThreadLocalRandom.current().nextInt(15);
             ClickGuiScreen currentScreen2 = (ClickGuiScreen)currentScreen;

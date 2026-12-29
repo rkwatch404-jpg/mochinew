@@ -426,7 +426,7 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
    }
 
    private boolean checkCondition4() {
-      if (EntityBoundsAccess.getPlayer(mc) != null && EntityBoundsAccess.getWorld(mc) != null && mc.screen == null) {
+      if (EntityBoundsAccess.getPlayer(mc) != null && EntityBoundsAccess.getWorld(mc) != null && ScreenAccess.getScreen(mc) == null) {
          ThreadLocalRandom.current().nextInt(5);
          return true;
       } else {

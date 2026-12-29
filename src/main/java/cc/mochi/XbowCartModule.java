@@ -810,7 +810,7 @@ public final class XbowCartModule extends Module {
 
    private boolean checkCondition5() {
       int keyCode = getActivationKeySetting(this).getKeyCode();
-      return keyCode != -1 && keyCode != 0 && mc.screen == null ? KeybindUtils.checkCondition2(keyCode) : false;
+      return keyCode != -1 && keyCode != 0 && ScreenAccess.getScreen(mc) == null ? KeybindUtils.checkCondition2(keyCode) : false;
    }
 
    private static boolean testBlockHitResult2(BlockHitResult blockHitResult) {
@@ -1113,7 +1113,7 @@ public final class XbowCartModule extends Module {
       setLongState2(this, this.longState = Long.MIN_VALUE);
    }
 
-   private List computeList() {
+   private <T> List<T> computeList() {
       ThreadLocalRandom.current().nextInt(10);
       List list = ProjectileAimPlanner.computeListForWorld3(mc.level, MinecraftClientAccess53.getPlayer(mc), 8, getYaw2(this));
       ArrayList arrayList = new ArrayList();

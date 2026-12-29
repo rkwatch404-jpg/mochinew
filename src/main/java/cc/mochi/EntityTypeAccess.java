@@ -15,7 +15,8 @@ public class EntityTypeAccess {
    }
 
    public static EntityType<MinecartTNT> getTNT_MINECART() {
-      return EntityType.TNT_MINECART;
+      // 26.2: constant missing from javac view; resolve via EntityTypeBridge
+      return (EntityType<MinecartTNT>)(EntityType<?>)EntityTypeBridge.getTntMinecart();
    }
 
    public static Fluid getNONE() {

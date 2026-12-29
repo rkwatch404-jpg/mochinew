@@ -5,6 +5,6 @@ import net.minecraft.client.gui.screens.Screen;
 
 public class MinecraftClientAccess18 {
    public static Screen getCurrentScreen(Minecraft minecraftClient) {
-      return minecraftClient.screen;
+      return ScreenAccess.getScreen(minecraftClient);
    }
 }

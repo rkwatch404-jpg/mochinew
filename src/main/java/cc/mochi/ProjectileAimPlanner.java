@@ -319,7 +319,7 @@ public final class ProjectileAimPlanner {
       return new AABB(doubleValue, doubleValue2, doubleValue3, doubleValue4, doubleValue6, z + 0.5 + 0.49);
    }
 
-   static Set computeSetForList(List list, Vec3 vec3d, double doubleValue) {
+   static <T> Set<T> computeSetForList(List list, Vec3 vec3d, double doubleValue) {
       LinkedHashSet linkedHashSet = new LinkedHashSet();
       AABB box = new AABB(vec3d, vec3d);
       AABB box2 = box.inflate(doubleValue + 1.0);

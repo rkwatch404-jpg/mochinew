@@ -46,8 +46,8 @@ public final class ModuleManager {
       getModules2(this).addAll(Arrays.asList(moduleArray));
    }
 
-   public List toList(Class objectValue) {
-      return getModules2(this)
+   public <T> List<T> toList(Class<T> objectValue) {
+      return (List<T>)(List)getModules2(this)
          .stream()
          .filter(module -> module.isEnabled())
          .filter(module2 -> objectValue.isInstance(module2))
@@ -59,7 +59,7 @@ public final class ModuleManager {
       return getModules2(this).stream().filter(module -> module.isEnabled()).toList();
    }
 
-   public List getModules() {
+   public List<Module> getModules() {
       return this.modules;
    }
 

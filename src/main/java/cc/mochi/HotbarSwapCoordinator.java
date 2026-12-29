@@ -132,7 +132,7 @@ public final class HotbarSwapCoordinator implements MinecraftAccess {
          && mc.level == clientWorld
          && clientPlayerEntity2.isAlive()
          && (!booleanState || System.nanoTime() < deadlineNanos2 && clientPlayerEntity2.getInventory().getSelectedSlot() != intState)) {
-         return mc.screen == null && clientPlayerEntity2.getInventory().getSelectedSlot() == intState2;
+         return ScreenAccess.getScreen(mc) == null && clientPlayerEntity2.getInventory().getSelectedSlot() == intState2;
       }
 
       updateState(object);

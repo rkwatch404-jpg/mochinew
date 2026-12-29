@@ -99,7 +99,8 @@ public final class ProjectilePhysics {
    public static ProjectileLanding computeProjectileLandingForWorld2(
       Level world, Entity entity, Vec3 vec3d, Vec3 vec3d2, int intValue, Predicate predicate, int intValue2
    ) {
-      Arrow arrowEntity = new Arrow(EntityType.ARROW, world);
+      EntityType<Arrow> arrowType = (EntityType<Arrow>)(EntityType<?>)EntityTypeBridge.getArrow();
+      Arrow arrowEntity = new Arrow(arrowType, world);
       arrowEntity.setOwner(entity);
       Vec3 vec3d3 = vec3d;
       Vec3 vec3d22 = vec3d2;

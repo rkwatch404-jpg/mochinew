@@ -162,7 +162,7 @@ public final class CartExplosionPlanner {
       return margin >= 0.03 ? shotAngle : null;
    }
 
-   private static List computeListForBox(AABB box, Direction direction, double doubleValue) {
+   private static <T> List<T> computeListForBox(AABB box, Direction direction, double doubleValue) {
       ArrayList arrayList = new ArrayList();
       int intValue = direction.getAxisDirection() == AxisDirection.POSITIVE ? 1 : 0;
       switch (CartAxisSwitchMap.intArray2[direction.getAxis().ordinal()]) {

@@ -87,7 +87,7 @@ public final class CombatPredicates {
       return entityHitResult.getEntity() instanceof Player var1 && FriendManager.testPlayerEntity(var1);
    }
 
-   public static Collection computeCollectionForClientPlayerEntity3(
+   public static <T> Collection<T> computeCollectionForClientPlayerEntity3(
       LocalPlayer clientPlayerEntity, ItemStack itemStack, Vec3 vec3d, Vec3 vec3d2, float floatValue
    ) {
       AttackRange attackRangeComponent = (AttackRange)itemStack.get(DataComponentTypesAccess.getATTACK_RANGE());
@@ -106,7 +106,7 @@ public final class CombatPredicates {
          AABB box = AABB.ofSize(vec3d3, attackRangeComponent.hitboxMargin(), attackRangeComponent.hitboxMargin(), attackRangeComponent.hitboxMargin())
             .expandTowards(pos.subtract(vec3d3));
          AABB box2 = box.inflate(1.0);
-         return ProjectileUtil.getManyEntityHitResult(
+         return (Collection<T>)(Collection)ProjectileUtil.getManyEntityHitResult(
             clientPlayerEntity.level(),
             clientPlayerEntity,
             vec3d3,

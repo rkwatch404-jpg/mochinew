@@ -1,5 +1,7 @@
 package cc.mochi.utils.keybinding.simulation;
 
+import cc.mochi.ScreenAccess;
+
 import cc.mochi.event.impl.player.TickEndEvent;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.world.entity.Entity;
@@ -35,7 +37,7 @@ public final class SimulatedClicks {
    }
 
    public static boolean canSimulate(Minecraft minecraftClient) {
-      return minecraftClient != null && minecraftClient.screen == null && minecraftClient.player != null;
+      return minecraftClient != null && ScreenAccess.getScreen(minecraftClient) == null && minecraftClient.player != null;
    }
 
    public static boolean tap(Minecraft minecraftClient, int intValue) {
