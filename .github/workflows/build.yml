@@ -47,7 +47,7 @@ jobs:
         run: |
           mkdir -p build/diagnostics
           set +e
-          gradle build --console=plain > build/diagnostics/build-full-log.txt 2>&1
+          gradle build --console=plain -PbuildNumber=${{ github.run_number }} > build/diagnostics/build-full-log.txt 2>&1
           STATUS=$?
           echo "gradle exit=$STATUS" >> build/diagnostics/build-full-log.txt
           tail -n 40 build/diagnostics/build-full-log.txt
