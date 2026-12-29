@@ -22,24 +22,6 @@ jobs:
           echo "---"
           gradle --version
 
-      - name: Remap Intermediary -> Mojang (1.21.11 baseline) + dump diagnostics
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          python3 scripts/remap_intermediary.py --verify
-          mkdir -p build/diagnostics
-          find ~/.gradle/caches -maxdepth 6 -type f -name '*.jar' | grep -E 'minecraft|loom|mojmap|remapped' > build/diagnostics/loom-jars.txt || true
-          cp ~/.cache/mochi-mappings/1.21.11.tiny ~/.cache/mochi-mappings/client-1.21.11.txt build/diagnostics/ 2>/dev/null || true
-          echo "--- mapping diagnostics ---"
-          wc -l build/diagnostics/loom-jars.txt || true
-
-      - name: Upload mapping diagnostics
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: mochi-mapping-diagnostics
-          path: build/diagnostics/**
-
       - name: Find 26.2 GUI & ClickType classes
         run: |
           find ~/.gradle/caches -maxdepth 6 -type f -name '*.jar' | grep -E 'minecraft|loom|mojmap|remapped' || true
