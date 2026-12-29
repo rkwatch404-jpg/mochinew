@@ -9,7 +9,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.Container;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 
 public class MinecraftClientAccess39 {
@@ -65,7 +65,7 @@ public class MinecraftClientAccess39 {
       return screenHandler.containerId;
    }
 
-   public static ClickType getPICKUP() {
-      return ClickType.PICKUP;
+   public static ContainerInput getPICKUP() {
+      return ContainerInput.PICKUP;
    }
 }

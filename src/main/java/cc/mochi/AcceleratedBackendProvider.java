@@ -1,7 +1,7 @@
 package cc.mochi;
 
 import net.minecraft.resources.Identifier;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 public final class AcceleratedBackendProvider implements RenderBackendProvider {
    static float fontWeight(FontFace fontFace) {
@@ -29,13 +29,13 @@ public final class AcceleratedBackendProvider implements RenderBackendProvider {
    }
 
    @Override
-   public UiRenderBackend openUnscaled(GuiGraphics drawContext, int intValue, int intValue2) {
+   public UiRenderBackend openUnscaled(GuiGraphicsExtractor drawContext, int intValue, int intValue2) {
       return openFrame(intValue, intValue2);
    }
 
    @Override
    public void drawTexture(
-      GuiGraphics drawContext,
+      GuiGraphicsExtractor drawContext,
       int intValue,
       int intValue2,
       Identifier identifier,
@@ -69,7 +69,7 @@ public final class AcceleratedBackendProvider implements RenderBackendProvider {
    }
 
    @Override
-   public UiRenderBackend openScaled(GuiGraphics drawContext, int intValue, int intValue2) {
+   public UiRenderBackend openScaled(GuiGraphicsExtractor drawContext, int intValue, int intValue2) {
       return openFrame(intValue, intValue2);
    }
 

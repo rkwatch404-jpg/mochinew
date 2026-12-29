@@ -1,8 +1,8 @@
 package cc.mochi;
 
-import n;
+import net.minecraft.world.entity.player.Input;
 import net.minecraft.world.entity.Entity;
-import n;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.PoweredRailBlock;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.client.player.ClientInput;
 import net.minecraft.client.player.LocalPlayer;
-import n;
+import net.minecraft.core.Direction.AxisDirection;
 import net.minecraft.core.Direction.Plane;
 import net.minecraft.world.phys.HitResult.Type;
 import net.minecraft.world.level.ClipContext.Fluid;

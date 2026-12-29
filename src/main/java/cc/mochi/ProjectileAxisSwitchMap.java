@@ -1,6 +1,6 @@
 package cc.mochi;
 
-import n;
+import net.minecraft.core.Direction.Axis;
 
 public class ProjectileAxisSwitchMap {
    static final int[] intArray2 = new int[Axis.values().length];

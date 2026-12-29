@@ -8,7 +8,7 @@ import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.MeshData;
 import org.joml.Matrix4f;
@@ -16,7 +16,7 @@ import org.joml.Matrix4f;
 public final class RenderUtils {
    public static boolean booleanState = true;
 
-   private static void updateStateForDrawContext(GuiGraphics drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6) {
+   private static void updateStateForDrawContext(GuiGraphicsExtractor drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6) {
       float intValue32 = intValue3;
 
       for (int intValue7 = 0; intValue7 < intValue3; intValue7++) {
@@ -59,7 +59,7 @@ public final class RenderUtils {
       }
    }
 
-   public static void updateStateForDrawContext2(GuiGraphics drawContext, int intValue, int intValue2, int intValue3, int intValue4) {
+   public static void updateStateForDrawContext2(GuiGraphicsExtractor drawContext, int intValue, int intValue2, int intValue3, int intValue4) {
       for (int intValue5 = -intValue3; intValue5 <= intValue3; intValue5++) {
          for (int intValue6 = -intValue3; intValue6 <= intValue3; intValue6++) {
             if (intValue6 * intValue6 + intValue5 * intValue5 <= intValue3 * intValue3) {
@@ -117,7 +117,7 @@ public final class RenderUtils {
    }
 
    public static void updateStateForDrawContext3(
-      GuiGraphics drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6, int intValue7
+      GuiGraphicsExtractor drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6, int intValue7
    ) {
       for (int intValue8 = 1; intValue8 <= intValue7; intValue8++) {
          int intValue9 = (int)((intValue6 >> 24 & 0xFF) * (1.0F - (float)intValue8 / intValue7) * 0.3F);
@@ -128,7 +128,7 @@ public final class RenderUtils {
       }
    }
 
-   private static void updateStateForDrawContext4(GuiGraphics drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5) {
+   private static void updateStateForDrawContext4(GuiGraphicsExtractor drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5) {
       float intValue32 = intValue3;
 
       for (float floatValue2 = 0.0F; floatValue2 < intValue3; floatValue2 += 0.5F) {
@@ -185,7 +185,7 @@ public final class RenderUtils {
    }
 
    public static void updateStateForDrawContext5(
-      GuiGraphics drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6, int intValue7
+      GuiGraphicsExtractor drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6, int intValue7
    ) {
       drawContext.fillGradient(intValue + intValue5, intValue2, intValue + intValue3 - intValue5, intValue2 + intValue4, intValue6, intValue7);
       drawContext.fillGradient(intValue, intValue2 + intValue5, intValue + intValue5, intValue2 + intValue4 - intValue5, intValue6, intValue7);
@@ -198,7 +198,7 @@ public final class RenderUtils {
       updateStateForDrawContext(drawContext, intValue + intValue3 - intValue5, intValue2 + intValue4 - intValue5, intValue5, intValue6, intValue7, 3);
    }
 
-   private static void updateStateForDrawContext6(GuiGraphics drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5) {
+   private static void updateStateForDrawContext6(GuiGraphicsExtractor drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5) {
       float intValue32 = intValue3;
 
       for (int intValue6 = 0; intValue6 < intValue3; intValue6++) {
@@ -239,7 +239,7 @@ public final class RenderUtils {
       }
    }
 
-   public static void updateStateForDrawContext7(GuiGraphics drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5) {
+   public static void updateStateForDrawContext7(GuiGraphicsExtractor drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5) {
       drawContext.fill(intValue, intValue2, intValue + intValue3, intValue2 + intValue4, intValue5);
       int intValue6 = intValue5 & 16777215 | (intValue5 >> 24 & 0xFF) / 2 << 24;
       drawContext.fill(intValue - 1, intValue2, intValue, intValue2 + intValue4, intValue6);
@@ -344,7 +344,7 @@ public final class RenderUtils {
    }
 
    public static void updateStateForDrawContext8(
-      GuiGraphics drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, float floatValue
+      GuiGraphicsExtractor drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, float floatValue
    ) {
       Color color = new Color(intValue5, true);
 
@@ -375,7 +375,7 @@ public final class RenderUtils {
    }
 
    public static void updateStateForDrawContext9(
-      GuiGraphics drawContext, Font textRenderer, String string, int intValue, int intValue2, int intValue3, float floatValue
+      GuiGraphicsExtractor drawContext, Font textRenderer, String string, int intValue, int intValue2, int intValue3, float floatValue
    ) {
       Color color = new Color(intValue3, true);
 
@@ -411,7 +411,7 @@ public final class RenderUtils {
    }
 
    public static void updateStateForDrawContext10(
-      GuiGraphics drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6
+      GuiGraphicsExtractor drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6
    ) {
       drawContext.fill(intValue + intValue5, intValue2, intValue + intValue3 - intValue5, intValue2 + intValue4, intValue6);
       drawContext.fill(intValue, intValue2 + intValue5, intValue + intValue5, intValue2 + intValue4 - intValue5, intValue6);
@@ -452,7 +452,7 @@ public final class RenderUtils {
    }
 
    public static void updateStateForDrawContext11(
-      GuiGraphics drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6
+      GuiGraphicsExtractor drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6
    ) {
       drawContext.fill(intValue + intValue5, intValue2, intValue + intValue3 - intValue5, intValue2 + intValue4, intValue6);
       drawContext.fill(intValue, intValue2 + intValue5, intValue + intValue5, intValue2 + intValue4 - intValue5, intValue6);
@@ -463,7 +463,7 @@ public final class RenderUtils {
       updateStateForDrawContext6(drawContext, intValue + intValue3 - intValue5, intValue2 + intValue4 - intValue5, intValue5, intValue6, 3);
    }
 
-   public static void fillGradient(GuiGraphics drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6) {
+   public static void fillGradient(GuiGraphicsExtractor drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6) {
       drawContext.fillGradient(intValue, intValue2, intValue + intValue3, intValue2 + intValue4, intValue5, intValue6);
    }
 }

@@ -2,7 +2,7 @@ package cc.mochi;
 
 import net.minecraft.world.item.component.AttackRange;
 import net.minecraft.world.item.Item;
-import n;
+import net.minecraft.world.item.Items;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;

@@ -3,7 +3,7 @@ package cc.mochi;
 import java.util.Objects;
 import java.util.function.Supplier;
 import net.minecraft.resources.Identifier;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.slf4j.Logger;
 import org.slf4j.helpers.NOPLogger;
 
@@ -38,7 +38,7 @@ public final class RenderBackendManager {
       }
    }
 
-   private UiRenderBackend computeUiRenderBackendForDrawContext(GuiGraphics drawContext, int intValue, int intValue2, boolean booleanValue) {
+   private UiRenderBackend computeUiRenderBackendForDrawContext(GuiGraphicsExtractor drawContext, int intValue, int intValue2, boolean booleanValue) {
       this.updateState();
       RenderBackendProvider renderBackendProvider2 = this.computeRenderBackendProvider2();
 
@@ -83,7 +83,7 @@ public final class RenderBackendManager {
       return this.booleanState3;
    }
 
-   public UiRenderBackend computeUiRenderBackendForDrawContext2(GuiGraphics drawContext, int intValue, int intValue2) {
+   public UiRenderBackend computeUiRenderBackendForDrawContext2(GuiGraphicsExtractor drawContext, int intValue, int intValue2) {
       return this.computeUiRenderBackendForDrawContext(drawContext, intValue, intValue2, true);
    }
 
@@ -163,7 +163,7 @@ public final class RenderBackendManager {
       return this.computeRenderBackendProvider2().isFallback();
    }
 
-   public UiRenderBackend computeUiRenderBackendForDrawContext3(GuiGraphics drawContext, int intValue, int intValue2) {
+   public UiRenderBackend computeUiRenderBackendForDrawContext3(GuiGraphicsExtractor drawContext, int intValue, int intValue2) {
       return this.computeUiRenderBackendForDrawContext(drawContext, intValue, intValue2, false);
    }
 
@@ -177,7 +177,7 @@ public final class RenderBackendManager {
    }
 
    public void updateStateForDrawContext(
-      GuiGraphics drawContext,
+      GuiGraphicsExtractor drawContext,
       int intValue,
       int intValue2,
       Identifier identifier,

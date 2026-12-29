@@ -1,7 +1,7 @@
 package cc.mochi;
 
 import net.minecraft.world.item.Item;
-import n;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;

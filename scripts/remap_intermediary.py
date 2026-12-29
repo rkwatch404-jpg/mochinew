@@ -58,28 +58,37 @@ SPECIAL_CLASS = {'class_5596': 'com.mojang.blaze3d.vertex.VertexFormat.Mode'}
 SPECIAL_BARE = {'class_5596': 'Mode', 'field_27377': 'LINES', 'field_27379': 'TRIANGLES',
                 'field_27382': 'QUADS', 'field_29344': 'QUAD_STRIP', 'field_29345': 'TRIANGLE_FAN'}
 
-# Confirmed 26.2 divergences from the CI #24 javap slice (Loom cache, MC 26.2 jar):
-#   - net.minecraft.client.gui.screens.Screen.render takes GuiGraphicsExtractor
-#     (GuiGraphics itself still exists in 26.2, so a blanket rename of every
-#      class_332 token would change method-call receivers without per-method
-#      verification -> kept PENDING until the per-method javap artifact lands).
-#   - MultiPlayerGameMode click handling is exposed as handleContainerInput
-#     (signature/parameter shape not yet javap-verified -> PENDING).
-# Applied entries move from *_PENDING to *_APPLIED only after per-method verification.
-CLASS_OVERRIDES_26_2_APPLIED = {}
-CLASS_OVERRIDES_26_2_PENDING = {
-    'class_332': 'net.minecraft.client.gui.GuiGraphicsExtractor',
+# Verified 26.2 divergences (javap against the actual MC 26.2 jar from the Loom
+# cache, CI run #27 artifact mochi-mapping-diagnostics/javap-slices.txt):
+#   - net.minecraft.client.gui.GuiGraphics      -> DOES NOT EXIST in 26.2,
+#     replaced by net.minecraft.client.gui.GuiGraphicsExtractor
+#   - net.minecraft.world.inventory.ClickType   -> DOES NOT EXIST in 26.2,
+#     replaced by net.minecraft.world.inventory.ContainerInput (enum:
+#     PICKUP/QUICK_MOVE/SWAP/CLONE/...)
+#   - MultiPlayerGameMode.handleInventoryMouseClick(I,I,I,ClickType,Player)
+#     -> handleContainerInput(I,I,I,ContainerInput,Player)
+# Applied as VALUE-based renames over the joined intermediary->Mojang maps.
+CLASS_VALUE_RENAMES_26_2 = {
+    'net.minecraft.client.gui.GuiGraphics': 'net.minecraft.client.gui.GuiGraphicsExtractor',
+    'net.minecraft.world.inventory.ClickType': 'net.minecraft.world.inventory.ContainerInput',
 }
-METHOD_OVERRIDES_26_2_APPLIED = {}
-METHOD_OVERRIDES_26_2_PENDING = {
+METHOD_VALUE_RENAMES_26_2 = {
     'handleInventoryMouseClick': 'handleContainerInput',
 }
-FIELD_OVERRIDES_26_2_PENDING = {
+FIELD_VALUE_RENAMES_26_2 = {
     'clickType': 'containerInputType',
 }
 
 # Bare yarn/legacy selector names present in mixin sources but ABSENT from the
 # 1.21.11 refmap (verified against client.txt/tiny by hand):
+# Literal type names from early hand-migrations (pre-script files) — GuiGraphics /
+# ClickType do not exist in 26.2 at all (javap-verified), so bare occurrences in
+# code must be renamed too (word-boundary, strings excluded by earlier guarding).
+LITERAL_TYPE_RENAMES_26_2 = {
+    'GuiGraphics': 'GuiGraphicsExtractor',
+    'ClickType': 'ContainerInput',
+}
+
 SPECIAL_MEMBER_NAMES = {
     'blockBreakingCooldown': 'destroyDelay',          # MultiPlayerGameMode field_3716
     'syncSelectedSlot': 'ensureHasSentCarriedItem',   # MultiPlayerGameMode method_2911
@@ -305,15 +314,24 @@ def build_maps(cache: pathlib.Path):
             continue
         mth_map.setdefault(inter, moj_name)
 
+    # verified 26.2 value renames (see javap evidence above)
+    for k in cls_fqn:
+        if cls_fqn[k] in CLASS_VALUE_RENAMES_26_2:
+            cls_fqn[k] = CLASS_VALUE_RENAMES_26_2[cls_fqn[k]]
+    cls_bare = {k.rsplit('.', 1)[-1].split('$')[-1]: v.rsplit('.', 1)[-1].split('$')[-1]
+                for k, v in cls_fqn.items()}
+    for k, v in mth_map.items():
+        if v in METHOD_VALUE_RENAMES_26_2:
+            mth_map[k] = METHOD_VALUE_RENAMES_26_2[v]
+    for k, v in fld_map.items():
+        if v in FIELD_VALUE_RENAMES_26_2:
+            fld_map[k] = FIELD_VALUE_RENAMES_26_2[v]
+
     # documented special cases + 26.2 override tables
     fld_map.update({k: v for k, v in SPECIAL_BARE.items() if k.startswith('field_')})
     mth_map.update({k: v for k, v in SPECIAL_BARE.items() if k.startswith(('method_', 'comp_'))})
     cls_fqn.update(SPECIAL_CLASS)
     cls_bare.update({k: v.rsplit('.', 1)[-1] for k, v in SPECIAL_CLASS.items()})
-    cls_fqn.update(CLASS_OVERRIDES_26_2_APPLIED)
-    cls_bare.update({k.rsplit('.', 1)[-1].split('$')[-1]: v.rsplit('.', 1)[-1].split('$')[-1]
-                     for k, v in CLASS_OVERRIDES_26_2_APPLIED.items()})
-    mth_map.update(METHOD_OVERRIDES_26_2_APPLIED)
     stats = {'ambiguous': ambiguous, 'unresolved': unresolved,
              'classes': len(cls_fqn), 'fields': len(fld_map), 'methods': len(mth_map),
              'lambda_mapped': lambda_mapped, 'member_counts': member_counts}
@@ -413,6 +431,17 @@ def build_suffix_index(cls_fqn):
     return values_dot, suffix
 
 
+def rewrite_renamed_imports(text: str, rename_map):
+    if not rename_map:
+        return text
+
+    def sub(m):
+        fq = m.group(1)
+        return f'import {rename_map[fq]};' if fq in rename_map else m.group(0)
+
+    return re.sub(r'^import ([\w.$]+);', sub, text, flags=re.M)
+
+
 def repair_imports(text: str, values_dot, suffix, report, filename, member_counts):
     """Fix bare simple-name imports produced from 'import net.minecraft.class_X;'."""
     imports = {}
@@ -458,9 +487,10 @@ def repair_imports(text: str, values_dot, suffix, report, filename, member_count
                     if len(nm) == 1:
                         cands = nm
                     elif nm:
-                        cands = max(nm, key=lambda c: member_counts.get(c, 0))
+                        best = max(nm, key=lambda c: member_counts.get(c, 0))
+                        cands = [best]
                         report.setdefault('tiebreak_member_count', set()).add(
-                            f'{filename}: {fq} -> {cands}')
+                            f'{filename}: {fq} -> {best}')
                     else:
                         report.setdefault('ambiguous_imports', set()).add(
                             f'{filename}: {fq} -> {cands}')
@@ -544,10 +574,8 @@ def main():
     cls_fqn, cls_bare, fld_map, mth_map, stats = build_maps(args.cache_dir)
     print(f"maps: classes={stats['classes']} fields={stats['fields']} methods={stats['methods']} "
           f"(ambiguous={stats['ambiguous']}, unresolved-owners={stats['unresolved']})")
-    print(f"26.2 overrides applied: classes={CLASS_OVERRIDES_26_2_APPLIED or '{}'} "
-          f"methods={METHOD_OVERRIDES_26_2_APPLIED or '{}'}; "
-          f"pending: classes={CLASS_OVERRIDES_26_2_PENDING} methods={METHOD_OVERRIDES_26_2_PENDING} "
-          f"fields={FIELD_OVERRIDES_26_2_PENDING}")
+    print(f"26.2 value renames applied: classes={CLASS_VALUE_RENAMES_26_2} "
+          f"methods={METHOD_VALUE_RENAMES_26_2} fields={FIELD_VALUE_RENAMES_26_2}")
 
     files = compile_set()
     print(f'compile set: {len(files)} files')
@@ -561,6 +589,10 @@ def main():
     else:
         print('refmap NOT found, annotation rebuild limited to intermediary strings')
     values_dot, suffix = build_suffix_index(cls_fqn)
+    # renamed-away class simple names still appear as bare imports; alias them
+    for _old_fq, _new_fq in CLASS_VALUE_RENAMES_26_2.items():
+        suffix.setdefault(_old_fq.split('.')[-1], set()).add(_new_fq)
+        values_dot.add(_new_fq)
     member_counts = stats['member_counts']
 
     total = collections.Counter()
@@ -577,8 +609,11 @@ def main():
         else:
             new, counts = remap_file(text, cls_fqn, cls_bare, fld_map, mth_map)
             total.update(counts)
+        for _old, _new in LITERAL_TYPE_RENAMES_26_2.items():
+            new = re.sub(rf'\b{_old}\b', _new, new)
         section = refmap.get(p.name)
         new = rebuild_annotations(new, section, cls_fqn, cls_bare, mth_map, fld_map, report)
+        new = rewrite_renamed_imports(new, CLASS_VALUE_RENAMES_26_2)
         new = repair_imports(new, values_dot, suffix, report, rel, member_counts)
         # lambda$ synthetic references (decompiler artifacts) must not survive remap
         for m in LAMBDA_RE.finditer(new):
@@ -605,7 +640,7 @@ def main():
               '(see report)')
     else:
         print('lambda$ synthetic references: 0')
-    for key in ('yarn_leftover_strings', 'unresolved_imports', 'ambiguous_imports'):
+    for key in ('yarn_leftover_strings', 'unresolved_imports', 'ambiguous_imports', 'tiebreak_member_count'):
         items = report.get(key)
         if items:
             print(f'{key}: {len(items)}')
@@ -634,21 +669,35 @@ def main():
                  f'in {len(lambda_refs)} files '
                  f'(sorted: {dict(sorted(lambda_refs.items())) if lambda_refs else "0"})', '',
                  '## 26.2 divergence tables', '',
-                 '- APPLIED: classes=' + str(CLASS_OVERRIDES_26_2_APPLIED or {}) +
-                 ', methods=' + str(METHOD_OVERRIDES_26_2_APPLIED or {}) +
-                 ', special (VertexFormat$Mode): ' + str(SPECIAL_CLASS) + ' / ' + str(SPECIAL_BARE),
-                 '- PENDING (javap-confirmed in CI #24, applied after per-method verification):',
-                 '  - classes: ' + str(CLASS_OVERRIDES_26_2_PENDING),
-                 '  - methods: ' + str(METHOD_OVERRIDES_26_2_PENDING),
-                 '  - fields: ' + str(FIELD_OVERRIDES_26_2_PENDING)]
+                 '- Verified 26.2 value renames (javap of MC 26.2 jar, CI #27 artifact): '
+                 + str(CLASS_VALUE_RENAMES_26_2) + ' / ' + str(METHOD_VALUE_RENAMES_26_2)
+                 + ' / ' + str(FIELD_VALUE_RENAMES_26_2),
+                 '- special (VertexFormat$Mode): ' + str(SPECIAL_CLASS) + ' / ' + str(SPECIAL_BARE)]
         args.report.write_text('\n'.join(lines) + '\n', encoding='utf-8')
         print(f'report written: {args.report}')
 
     if args.verify:
-        still = sum(1 for p in files if TOK_RE.search(p.read_text(encoding='utf-8',
-                                                                errors='replace')))
-        print(f'--verify: {still} files still contain intermediary tokens')
-        sys.exit(1 if still else 0)
+        still = 0
+        bad_imports = []
+        for p in files:
+            text = p.read_text(encoding='utf-8', errors='replace')
+            if TOK_RE.search(text):
+                still += 1
+            if re.search(r'^import [\w]+;$', text, flags=re.M):
+                bad_imports.append(f'{p.relative_to(REPO_ROOT)}: dotless import statement')
+            for m in re.finditer(r'^import ((?:net\.minecraft|com\.mojang)\.[\w.$]+);',
+                                 text, flags=re.M):
+                fq = m.group(1)
+                # net.minecraft classes are fully covered by the mappings; blaze3d
+                # classes carry real (unobfuscated) names absent from client.txt
+                strict = fq.startswith('net.minecraft.') or fq.count('.') < 3
+                if strict and fq not in values_dot:
+                    bad_imports.append(f'{p.relative_to(REPO_ROOT)}: unknown class import {fq}')
+        print(f'--verify: {still} files still contain intermediary tokens, '
+              f'{len(bad_imports)} bad imports')
+        for b in bad_imports[:20]:
+            print(f'  {b}')
+        sys.exit(1 if (still or bad_imports) else 0)
 
 
 if __name__ == '__main__':

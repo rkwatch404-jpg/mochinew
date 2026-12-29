@@ -1,6 +1,6 @@
 package cc.mochi;
 
-import n;
+import net.minecraft.world.entity.player.Input;
 import net.minecraft.client.player.ClientInput;
 
 public class InputAccess {
