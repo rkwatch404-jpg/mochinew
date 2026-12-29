@@ -1,30 +1,30 @@
 package cc.mochi;
 
-import net.minecraft.InteractionHand;
-import net.minecraft.Item;
-import net.minecraft.Items;
-import net.minecraft.Minecraft;
-import net.minecraft.MultiPlayerGameMode;
-import net.minecraft.LocalPlayer;
+import net.minecraft.class_1268;
+import net.minecraft.class_1792;
+import net.minecraft.class_1802;
+import net.minecraft.class_310;
+import net.minecraft.class_636;
+import net.minecraft.class_746;
 
 public class MinecraftClientAccess11 {
-   public static LocalPlayer getPlayer(Minecraft minecraftClient) {
-      return minecraftClient.player;
+   public static class_746 getPlayer(class_310 minecraftClient) {
+      return minecraftClient.field_1724;
    }
 
-   public static InteractionHand getMAIN_HAND() {
-      return InteractionHand.MAIN_HAND;
+   public static class_1268 getMAIN_HAND() {
+      return class_1268.field_5808;
    }
 
-   public static Item getCOBWEB() {
-      return Items.COBWEB;
+   public static class_1792 getCOBWEB() {
+      return class_1802.field_8786;
    }
 
    public static ActionPriority getHIGH() {
       return ActionPriority.HIGH;
    }
 
-   public static MultiPlayerGameMode getInteractionManager(Minecraft minecraftClient) {
-      return minecraftClient.gameMode;
+   public static class_636 getInteractionManager(class_310 minecraftClient) {
+      return minecraftClient.field_1761;
    }
 }

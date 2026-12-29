@@ -8,9 +8,9 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
-import net.minecraft.Identifier;
-import net.minecraft.Minecraft;
-import net.minecraft.Resource;
+import net.minecraft.resources.Identifier;
+import net.minecraft.client.Minecraft;
+import net.minecraft.server.packs.resources.Resource;
 import org.lwjgl.opengl.GL20;
 
 public class ShaderProgramCache {

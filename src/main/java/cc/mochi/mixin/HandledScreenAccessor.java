@@ -1,25 +1,25 @@
 package cc.mochi.mixin;
 
-import net.minecraft.Slot;
-import net.minecraft.AbstractContainerScreen;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
 @Mixin(AbstractContainerScreen.class)
 public interface HandledScreenAccessor {
-   @Invoker("getSlotAt")
+   @Invoker("getHoveredSlot")
    Slot invokeGetSlotAt(double var1, double var3);
 
-   @Accessor("focusedSlot")
+   @Accessor("hoveredSlot:Lnet/minecraft/world/inventory/Slot;")
    Slot getFocusedSlot();
 
-   @Accessor("focusedSlot")
+   @Accessor("hoveredSlot:Lnet/minecraft/world/inventory/Slot;")
    void setFocusedSlot(Slot var1);
 
-   @Accessor("y")
+   @Accessor("topPos:I")
    int getY();
 
-   @Accessor("x")
+   @Accessor("leftPos:I")
    int getX();
 }

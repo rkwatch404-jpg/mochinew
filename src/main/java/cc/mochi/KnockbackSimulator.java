@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.AABB;
-import net.minecraft.Vec3;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 public final class KnockbackSimulator {
    private static boolean testVec3d(Vec3 vec3d) {

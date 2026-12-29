@@ -1,17 +1,17 @@
 package cc.mochi;
 
-import net.minecraft.AttackRange;
-import net.minecraft.Item;
-import net.minecraft.Items;
-import net.minecraft.KeyMapping;
-import net.minecraft.Minecraft;
-import net.minecraft.Options;
-import net.minecraft.MultiPlayerGameMode;
-import net.minecraft.ClientLevel;
-import net.minecraft.LocalPlayer;
-import net.minecraft.DataComponentType;
-import net.minecraft.DataComponents;
-import net.minecraft.HitResult.Type;
+import net.minecraft.world.item.component.AttackRange;
+import net.minecraft.world.item.Item;
+import n;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Options;
+import net.minecraft.client.multiplayer.MultiPlayerGameMode;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.phys.HitResult.Type;
 
 public class MinecraftClientAccess47 {
    public static MultiPlayerGameMode getInteractionManager(Minecraft minecraftClient) {

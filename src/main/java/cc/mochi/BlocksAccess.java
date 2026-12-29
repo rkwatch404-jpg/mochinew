@@ -1,7 +1,7 @@
 package cc.mochi;
 
-import net.minecraft.Blocks;
-import net.minecraft.Block;
+import n;
+import net.minecraft.world.level.block.Block;
 
 public class BlocksAccess {
    public static Block getRAIL() {

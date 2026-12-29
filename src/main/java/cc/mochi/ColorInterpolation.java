@@ -1,7 +1,7 @@
 package cc.mochi;
 
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.Mth;
+import net.minecraft.util.Mth;
 
 public final class ColorInterpolation {
    public static int computeInt(int intValue) {

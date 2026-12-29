@@ -1,6 +1,6 @@
 package cc.mochi;
 
-import net.minecraft.Vec3;
+import net.minecraft.world.phys.Vec3;
 
 public class Vec3dAccess4 {
    public static Vec3 getZERO() {

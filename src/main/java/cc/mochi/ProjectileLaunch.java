@@ -3,7 +3,7 @@ package cc.mochi;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.Vec3;
+import net.minecraft.world.phys.Vec3;
 
 public record ProjectileLaunch(Vec3 origin, Vec3 direction, double speed, Vec3 inherited, Vec3 exactVelocity) {
    public List computeList() {

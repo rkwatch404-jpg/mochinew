@@ -1,10 +1,10 @@
 package cc.mochi;
 
-import net.minecraft.Minecraft;
-import net.minecraft.LocalPlayer;
-import net.minecraft.ItemEnchantments;
-import net.minecraft.DataComponentType;
-import net.minecraft.DataComponents;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
 
 public class MinecraftClientAccess42 {
    public static LocalPlayer getPlayer(Minecraft minecraftClient) {

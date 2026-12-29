@@ -24,15 +24,15 @@ import cc.mochi.event.impl.player.TickEndEvent;
 import cc.mochi.event.impl.player.TickEvent;
 import cc.mochi.event.impl.world.WorldChangeEvent;
 import java.util.Optional;
-import net.minecraft.Player;
-import net.minecraft.HitResult;
-import net.minecraft.Minecraft;
-import net.minecraft.EntityHitResult;
-import net.minecraft.MultiPlayerGameMode;
-import net.minecraft.ClientLevel;
-import net.minecraft.LocalPlayer;
-import net.minecraft.HitResult.Type;
-import net.minecraft.DeltaTracker.Timer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.client.multiplayer.MultiPlayerGameMode;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.phys.HitResult.Type;
+import net.minecraft.client.DeltaTracker.Timer;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -79,7 +79,7 @@ public class MinecraftClientMixin implements MinecraftAccess {
       return RotationManager.computeFloat2();
    }
 
-   @Inject(method = "handleBlockBreaking", at = @At("HEAD"), cancellable = true)
+   @Inject(method = "continueAttack", at = @At("HEAD"), cancellable = true)
    public void handleBlockBreakingInject(boolean breaking, CallbackInfo ci) {
       // Minimal 26.2 build: anchor / crystal hit modules unhooked (not registered)
       if (true) {
@@ -131,7 +131,7 @@ public class MinecraftClientMixin implements MinecraftAccess {
       }
    }
 
-   @Inject(method = "doItemUse", at = @At("RETURN"))
+   @Inject(method = "startUseItem", at = @At("RETURN"))
    public final void doItemUseReturnInject(CallbackInfo ci) {
       if (this.reroutedItemUse) {
          if (this.player != null) {
@@ -144,7 +144,7 @@ public class MinecraftClientMixin implements MinecraftAccess {
       }
    }
 
-   @Inject(method = "stop", at = @At("HEAD"))
+   @Inject(method = "destroy", at = @At("HEAD"))
    public void stopInject(CallbackInfo ci) {
       if (MochiClient.INSTANCE != null) {
          ProfileManager profileManager = MochiClient.INSTANCE.getProfileManager();
@@ -160,7 +160,7 @@ public class MinecraftClientMixin implements MinecraftAccess {
       return RotationManager.checkCondition4() && this.player != null;
    }
 
-   @Inject(method = "onDisconnected", at = @At("HEAD"))
+   @Inject(method = "clearDownloadedResourcePacks", at = @At("HEAD"))
    public final void onDisconnected(CallbackInfo ci) {
       IncomingPacketQueue.getINSTANCE().updateState5();
       OutgoingPacketQueue.getINSTANCE2().updateState3();
@@ -171,7 +171,7 @@ public class MinecraftClientMixin implements MinecraftAccess {
       }
    }
 
-   @Inject(method = "handleBlockBreaking", at = @At("RETURN"))
+   @Inject(method = "continueAttack", at = @At("RETURN"))
    public void handleBlockBreakingReturnInject(boolean breaking, CallbackInfo ci) {
       if (this.reroutedBreaking) {
          if (this.player != null) {
@@ -184,7 +184,7 @@ public class MinecraftClientMixin implements MinecraftAccess {
       }
    }
 
-   @Inject(method = "doAttack", at = @At("HEAD"), cancellable = true)
+   @Inject(method = "startAttack", at = @At("HEAD"), cancellable = true)
    public final void doAttackInject(CallbackInfoReturnable<Boolean> cir) {
       if (SpearReachModule.checkCondition(true)) {
          cir.setReturnValue(false);
@@ -229,7 +229,7 @@ public class MinecraftClientMixin implements MinecraftAccess {
       }
    }
 
-   @Inject(method = "doAttack", at = @At("RETURN"))
+   @Inject(method = "startAttack", at = @At("RETURN"))
    public final void doAttackReturnInject(CallbackInfoReturnable<Boolean> cir) {
       if (this.reroutedAttack) {
          if (this.player != null) {
@@ -242,7 +242,7 @@ public class MinecraftClientMixin implements MinecraftAccess {
       }
    }
 
-   @Inject(method = "doItemUse", at = @At("HEAD"), cancellable = true)
+   @Inject(method = "startUseItem", at = @At("HEAD"), cancellable = true)
    public final void doItemUseInject(CallbackInfo ci) {
       if (HeldItemOverride.checkCondition2()) {
          ci.cancel();
@@ -276,7 +276,7 @@ public class MinecraftClientMixin implements MinecraftAccess {
       }
    }
 
-   @Inject(method = "setWorld", at = @At("HEAD"))
+   @Inject(method = "updateLevelInEngines", at = @At("HEAD"))
    public void onWorldChangeInject(ClientLevel newWorld, boolean isNewWorld, CallbackInfo ci) {
       if (this.level != newWorld) {
          IncomingPacketQueue.getINSTANCE().updateState5();

@@ -5,10 +5,10 @@ import java.util.ArrayDeque;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.Connection;
-import net.minecraft.Packet;
-import net.minecraft.Minecraft;
-import net.minecraft.ClientPacketListener;
+import n;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientPacketListener;
 
 public final class OutgoingPacketQueue {
    private static final int MAX_QUEUED_PACKETS = 4096;

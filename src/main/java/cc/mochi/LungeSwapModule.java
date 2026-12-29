@@ -5,11 +5,11 @@ import cc.mochi.mixin.LivingEntityAccessor;
 import it.unimi.dsi.fastutil.objects.Object2IntMap.Entry;
 import java.util.concurrent.ThreadLocalRandom;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.ItemStack;
-import net.minecraft.Enchantment;
-import net.minecraft.ResourceKey;
-import net.minecraft.Holder;
-import net.minecraft.ItemEnchantments;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.Holder;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 
 public class LungeSwapModule extends Module {
    private boolean booleanState;

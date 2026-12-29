@@ -1,26 +1,26 @@
 package cc.mochi.mixin;
 
-import net.minecraft.HitResult;
-import net.minecraft.Minecraft;
-import net.minecraft.MouseHandler;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.MouseHandler;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
 @Mixin(Minecraft.class)
 public interface MinecraftClientAccessor {
-   @Invoker("doItemUse")
+   @Invoker("startUseItem")
    void invokeDoItemUse();
 
-   @Accessor("itemUseCooldown")
+   @Accessor("rightClickDelay:I")
    void setItemUseCooldown(int var1);
 
-   @Invoker("doAttack")
+   @Invoker("startAttack")
    boolean invokeDoAttack();
 
-   @Accessor("crosshairTarget")
+   @Accessor("hitResult:Lnet/minecraft/world/phys/HitResult;")
    void setCrosshairTarget(HitResult var1);
 
-   @Accessor("mouse")
+   @Accessor("mouseHandler:Lnet/minecraft/client/MouseHandler;")
    MouseHandler getMouse();
 }

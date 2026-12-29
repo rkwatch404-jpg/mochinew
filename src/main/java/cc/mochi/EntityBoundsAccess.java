@@ -1,13 +1,13 @@
 package cc.mochi;
 
-import net.minecraft.Item;
-import net.minecraft.Items;
-import net.minecraft.AABB;
-import net.minecraft.HitResult;
-import net.minecraft.Vec3;
-import net.minecraft.Minecraft;
-import net.minecraft.ClientLevel;
-import net.minecraft.LocalPlayer;
+import net.minecraft.world.item.Item;
+import n;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.LocalPlayer;
 
 public class EntityBoundsAccess {
    public static LocalPlayer getPlayer(Minecraft minecraftClient) {

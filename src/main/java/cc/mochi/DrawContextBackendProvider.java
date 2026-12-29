@@ -1,9 +1,9 @@
 package cc.mochi;
 
-import net.minecraft.RenderPipelines;
-import net.minecraft.Identifier;
-import net.minecraft.Minecraft;
-import net.minecraft.GuiGraphics;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.resources.Identifier;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
 import org.joml.Matrix3x2fStack;
 
 public final class DrawContextBackendProvider implements RenderBackendProvider {

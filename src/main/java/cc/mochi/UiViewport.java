@@ -1,6 +1,6 @@
 package cc.mochi;
 
-import net.minecraft.Minecraft;
+import net.minecraft.client.Minecraft;
 
 public final class UiViewport {
    public static double toViewportY(double doubleValue) {

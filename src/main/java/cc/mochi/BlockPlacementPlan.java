@@ -1,7 +1,7 @@
 package cc.mochi;
 
-import net.minecraft.BlockPos;
-import net.minecraft.Direction;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 
 public record BlockPlacementPlan(BlockPos cell, BlockPos support, Direction face, boolean plannedSupport) {
    public boolean getPlannedSupport2() {

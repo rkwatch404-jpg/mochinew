@@ -1,16 +1,16 @@
 package cc.mochi;
 
-import net.minecraft.Item;
-import net.minecraft.Blocks;
-import net.minecraft.Block;
-import net.minecraft.Direction;
-import net.minecraft.AABB;
-import net.minecraft.Vec3;
-import net.minecraft.SlabType;
-import net.minecraft.BlockTags;
-import net.minecraft.ItemTags;
-import net.minecraft.TagKey;
-import net.minecraft.HitResult.Type;
+import net.minecraft.world.item.Item;
+import n;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.core.Direction;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.block.state.properties.SlabType;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.phys.HitResult.Type;
 
 public class BlockShapeAccess {
    public static double getMinZ(AABB box) {

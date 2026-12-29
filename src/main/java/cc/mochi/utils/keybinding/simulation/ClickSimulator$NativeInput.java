@@ -1,6 +1,6 @@
 package cc.mochi.utils.keybinding.simulation;
 
-import net.minecraft.InputConstants.Key;
+import com.mojang.blaze3d.platform.InputConstants.Key;
 
 interface ClickSimulator$NativeInput {
    void keyDown(Key var1);

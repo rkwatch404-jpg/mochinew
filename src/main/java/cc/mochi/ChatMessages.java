@@ -2,10 +2,10 @@ package cc.mochi;
 
 import java.awt.Color;
 import net.minecraft.ChatFormatting;
-import net.minecraft.Component;
-import net.minecraft.Style;
-import net.minecraft.MutableComponent;
-import net.minecraft.TextColor;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.TextColor;
 
 public final class ChatMessages implements MinecraftAccess {
    private static final MutableComponent mutableText = Component.empty().setStyle(Style.EMPTY.applyFormat(ChatFormatting.GRAY));

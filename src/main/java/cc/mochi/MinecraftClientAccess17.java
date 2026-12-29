@@ -1,16 +1,16 @@
 package cc.mochi;
 
-import net.minecraft.LivingEntity;
-import net.minecraft.AABB;
-import net.minecraft.HitResult;
-import net.minecraft.Vec3;
-import net.minecraft.KeyMapping;
-import net.minecraft.Minecraft;
-import net.minecraft.Options;
-import net.minecraft.Screen;
-import net.minecraft.MultiPlayerGameMode;
-import net.minecraft.ClientLevel;
-import net.minecraft.LocalPlayer;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Options;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.multiplayer.MultiPlayerGameMode;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.LocalPlayer;
 
 public class MinecraftClientAccess17 {
    public static LocalPlayer getPlayer(Minecraft minecraftClient) {

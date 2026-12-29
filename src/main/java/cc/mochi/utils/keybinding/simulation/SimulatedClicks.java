@@ -2,12 +2,12 @@ package cc.mochi.utils.keybinding.simulation;
 
 import cc.mochi.event.impl.player.TickEndEvent;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.Entity;
-import net.minecraft.BlockPos;
-import net.minecraft.Minecraft;
-import net.minecraft.BlockHitResult;
-import net.minecraft.EntityHitResult;
-import net.minecraft.HitResult.Type;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult.Type;
 
 public final class SimulatedClicks {
    private static final int BUTTONS = 3;

@@ -1,24 +1,24 @@
 package cc.mochi;
 
-import net.minecraft.InteractionHand;
-import net.minecraft.Item;
-import net.minecraft.Items;
-import net.minecraft.Block;
-import net.minecraft.Direction;
-import net.minecraft.AABB;
-import net.minecraft.Minecraft;
-import net.minecraft.BlockTags;
-import net.minecraft.ItemTags;
-import net.minecraft.Screen;
-import net.minecraft.MultiPlayerGameMode;
-import net.minecraft.ClientLevel;
-import net.minecraft.TagKey;
-import net.minecraft.LocalPlayer;
-import net.minecraft.ChargedProjectiles;
-import net.minecraft.DataComponentType;
-import net.minecraft.DataComponents;
-import net.minecraft.InteractionResult.SwingSource;
-import net.minecraft.HitResult.Type;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.Item;
+import n;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.core.Direction;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.client.Minecraft;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.multiplayer.MultiPlayerGameMode;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.tags.TagKey;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.item.component.ChargedProjectiles;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.InteractionResult.SwingSource;
+import net.minecraft.world.phys.HitResult.Type;
 
 public class MinecraftClientAccess53 {
    public static LocalPlayer getPlayer(Minecraft minecraftClient) {

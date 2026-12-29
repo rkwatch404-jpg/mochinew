@@ -1,19 +1,19 @@
 package cc.mochi;
 
-import net.minecraft.Input;
-import net.minecraft.Entity;
-import net.minecraft.Blocks;
-import net.minecraft.Block;
-import net.minecraft.AABB;
-import net.minecraft.Vec3;
-import net.minecraft.PoweredRailBlock;
-import net.minecraft.BooleanProperty;
-import net.minecraft.ClientInput;
-import net.minecraft.LocalPlayer;
-import net.minecraft.Direction.AxisDirection;
-import net.minecraft.Direction.Plane;
-import net.minecraft.HitResult.Type;
-import net.minecraft.ClipContext.Fluid;
+import n;
+import net.minecraft.world.entity.Entity;
+import n;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.block.PoweredRailBlock;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.client.player.ClientInput;
+import net.minecraft.client.player.LocalPlayer;
+import n;
+import net.minecraft.core.Direction.Plane;
+import net.minecraft.world.phys.HitResult.Type;
+import net.minecraft.world.level.ClipContext.Fluid;
 
 public class RedstoneCartAccess {
    public static BooleanProperty getPOWERED() {

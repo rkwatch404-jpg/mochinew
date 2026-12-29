@@ -1,19 +1,19 @@
 package cc.mochi;
 
-import net.minecraft.Item;
-import net.minecraft.AABB;
-import net.minecraft.HitResult;
-import net.minecraft.Vec3;
-import net.minecraft.KeyMapping;
-import net.minecraft.Minecraft;
-import net.minecraft.Options;
-import net.minecraft.ItemTags;
-import net.minecraft.ClientLevel;
-import net.minecraft.TagKey;
-import net.minecraft.LocalPlayer;
-import net.minecraft.ItemEnchantments;
-import net.minecraft.DataComponentType;
-import net.minecraft.DataComponents;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Options;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.tags.TagKey;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
 
 public class MinecraftClientAccess38 {
    public static LocalPlayer getPlayer(Minecraft minecraftClient) {

@@ -1,7 +1,7 @@
 package cc.mochi;
 
 import com.mojang.blaze3d.textures.TextureFormat;
-import net.minecraft.GlTexture;
+import com.mojang.blaze3d.opengl.GlTexture;
 
 final class BorrowedGlTexture extends GlTexture {
    public void close() {

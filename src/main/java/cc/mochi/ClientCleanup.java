@@ -43,8 +43,8 @@ import java.util.zip.GZIPOutputStream;
 import meteordevelopment.orbit.IEventBus;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
-import net.minecraft.Minecraft;
-import net.minecraft.ChatComponent;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.ChatComponent;
 import org.slf4j.ILoggerFactory;
 import org.slf4j.LoggerFactory;
 

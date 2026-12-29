@@ -1,12 +1,12 @@
 package cc.mochi;
 
 import java.util.List;
-import net.minecraft.Item;
-import net.minecraft.BlockPos;
-import net.minecraft.Direction;
-import net.minecraft.AABB;
-import net.minecraft.Vec3;
-import net.minecraft.BlockState;
+import net.minecraft.world.item.Item;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.block.state.BlockState;
 
 public record CoverPlacementPlan(
    BlockPos cell,

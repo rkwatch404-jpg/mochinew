@@ -7,8 +7,8 @@ import com.sun.jna.platform.unix.X11.KeySym;
 import com.sun.jna.platform.unix.X11.XTest;
 import java.util.HashMap;
 import java.util.Map;
-import net.minecraft.InputConstants.Key;
-import net.minecraft.InputConstants.Type;
+import com.mojang.blaze3d.platform.InputConstants.Key;
+import com.mojang.blaze3d.platform.InputConstants.Type;
 
 final class ClickSimulator$LinuxInput implements ClickSimulator$NativeInput {
    private final Object lock = new Object();

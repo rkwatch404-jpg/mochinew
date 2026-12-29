@@ -2,10 +2,10 @@ package cc.mochi;
 
 import cc.mochi.mixin.InputAccessor;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.Input;
-import net.minecraft.Vec2;
-import net.minecraft.Mth;
-import net.minecraft.ClientInput;
+import n;
+import net.minecraft.world.phys.Vec2;
+import net.minecraft.util.Mth;
+import net.minecraft.client.player.ClientInput;
 
 public final class MovementInputOverride {
    private static Boolean booleanValue;

@@ -3,8 +3,8 @@ package cc.mochi.utils.keybinding.simulation;
 import com.sun.jna.Pointer;
 import java.util.HashMap;
 import java.util.Map;
-import net.minecraft.InputConstants.Key;
-import net.minecraft.InputConstants.Type;
+import com.mojang.blaze3d.platform.InputConstants.Key;
+import com.mojang.blaze3d.platform.InputConstants.Type;
 
 final class ClickSimulator$MacInput implements ClickSimulator$NativeInput {
    private static final int EVENT_RIGHT_DOWN = 3;

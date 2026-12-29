@@ -8,10 +8,10 @@ import cc.mochi.event.impl.network.PacketEvent;
 import cc.mochi.event.types.TransferOrder;
 import io.netty.channel.ChannelFutureListener;
 import io.netty.channel.ChannelHandlerContext;
-import net.minecraft.Connection;
-import net.minecraft.PacketListener;
-import net.minecraft.Packet;
-import net.minecraft.ProtocolInfo;
+import n;
+import net.minecraft.network.PacketListener;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.ProtocolInfo;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -21,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Connection.class)
 public class MixinClientConnection {
    @Inject(
-      method = "handlePacket(Lnet/minecraft/network/packet/Packet;Lnet/minecraft/network/listener/PacketListener;)V",
+      method = "Lnet/minecraft/network/Connection;genericsFtw(Lnet/minecraft/network/protocol/Packet;Lnet/minecraft/network/PacketListener;)V",
       at = @At("HEAD"),
       cancellable = true
    )
@@ -43,10 +43,10 @@ public class MixinClientConnection {
    }
 
    @Inject(
-      method = "channelRead0(Lio/netty/channel/ChannelHandlerContext;Lnet/minecraft/network/packet/Packet;)V",
+      method = "Lnet/minecraft/network/Connection;channelRead0(Lio/netty/channel/ChannelHandlerContext;Lnet/minecraft/network/protocol/Packet;)V",
       at = @At(
          value = "INVOKE",
-         target = "Lnet/minecraft/network/ClientConnection;handlePacket(Lnet/minecraft/network/packet/Packet;Lnet/minecraft/network/listener/PacketListener;)V"
+         target = "Lnet/minecraft/network/Connection;genericsFtw(Lnet/minecraft/network/protocol/Packet;Lnet/minecraft/network/PacketListener;)V"
       ),
       cancellable = true
    )
@@ -54,19 +54,19 @@ public class MixinClientConnection {
       postPacketEvent(packet, TransferOrder.RECEIVE, ci);
    }
 
-   @Inject(method = "sendInternal", at = @At("HEAD"), cancellable = true)
+   @Inject(method = "doSendPacket", at = @At("HEAD"), cancellable = true)
    private void sendPacketEventInject(Packet<?> packet, ChannelFutureListener callbacks, boolean flush, CallbackInfo ci) {
       postPacketEvent(packet, TransferOrder.SEND, ci);
    }
 
-   @Inject(method = "send(Lnet/minecraft/network/packet/Packet;Lio/netty/channel/ChannelFutureListener;Z)V", at = @At("HEAD"), cancellable = true)
+   @Inject(method = "Lnet/minecraft/network/Connection;send(Lnet/minecraft/network/protocol/Packet;Lio/netty/channel/ChannelFutureListener;Z)V", at = @At("HEAD"), cancellable = true)
    private void holdOutboundInject(Packet<?> packet, ChannelFutureListener callbacks, boolean flush, CallbackInfo ci) {
       if (OutgoingPacketQueue.getINSTANCE2().testClientConnection2((Connection)this, packet, callbacks, flush)) {
          ci.cancel();
       }
    }
 
-   @Inject(method = "transitionOutbound", at = @At("HEAD"))
+   @Inject(method = "setupOutboundProtocol", at = @At("HEAD"))
    private void releaseHeldBeforeTransitionInject(ProtocolInfo<?> state, CallbackInfo ci) {
       OutgoingPacketQueue.getINSTANCE2().updateStateForClientConnection((Connection)this);
    }

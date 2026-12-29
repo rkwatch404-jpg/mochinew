@@ -1,8 +1,8 @@
 package cc.mochi;
 
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
-import net.minecraft.PoseStack;
-import net.minecraft.PoseStack.Pose;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fc;

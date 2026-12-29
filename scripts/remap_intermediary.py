@@ -31,6 +31,7 @@ Usage:
 
 import argparse
 import collections
+import json
 import os
 import pathlib
 import re
@@ -77,6 +78,16 @@ FIELD_OVERRIDES_26_2_PENDING = {
     'clickType': 'containerInputType',
 }
 
+# Bare yarn/legacy selector names present in mixin sources but ABSENT from the
+# 1.21.11 refmap (verified against client.txt/tiny by hand):
+SPECIAL_MEMBER_NAMES = {
+    'blockBreakingCooldown': 'destroyDelay',          # MultiPlayerGameMode field_3716
+    'syncSelectedSlot': 'ensureHasSentCarriedItem',   # MultiPlayerGameMode method_2911
+}
+
+REFMAP_PATH = REPO_ROOT / 'src_decompiled' / 'mochi.refmap.json'
+STRING_RE = re.compile(r'"(?:[^"\\\n]|\\.)*"')
+INTER_CLASS_SLASH_RE = re.compile(r'L?(net/minecraft/class_\d+(?:\$class_\d+)*)')
 TOK_RE = re.compile(r'\b((?:class|method|field|comp)_\d+)\b')
 FQCN_RE = re.compile(r'\bnet\.minecraft\.class_\d+(?:\.class_\d+)*\b')
 BARE_CHAIN_RE = re.compile(r'\bclass_\d+\.class_\d+\b')
@@ -226,6 +237,15 @@ def build_maps(cache: pathlib.Path):
     fetch(TINY_URL, cache / '1.21.11.tiny')
     fetch(CLIENT_URL, cache / 'client-1.21.11.txt')
     cls_moj, fld_moj, methods = parse_client_txt(cache / 'client-1.21.11.txt')
+    member_counts = {}
+    for (owner_obf, _obf), cands in methods.items():
+        moj = cls_moj.get(owner_obf)
+        if moj:
+            member_counts[moj] = member_counts.get(moj, 0) + len(cands)
+    for (owner_obf, _obf), name in fld_moj.items():
+        moj = cls_moj.get(owner_obf)
+        if moj:
+            member_counts[moj] = member_counts.get(moj, 0) + 1
     cls_obf, fld_pairs, mth_pairs = parse_tiny(cache / '1.21.11.tiny')
 
     # class maps
@@ -296,8 +316,162 @@ def build_maps(cache: pathlib.Path):
     mth_map.update(METHOD_OVERRIDES_26_2_APPLIED)
     stats = {'ambiguous': ambiguous, 'unresolved': unresolved,
              'classes': len(cls_fqn), 'fields': len(fld_map), 'methods': len(mth_map),
-             'lambda_mapped': lambda_mapped}
+             'lambda_mapped': lambda_mapped, 'member_counts': member_counts}
     return cls_fqn, cls_bare, fld_map, mth_map, stats
+
+
+def convert_intermediary_string(s: str, cls_fqn, mth_map, fld_map):
+    """Convert an intermediary-form annotation string (refmap value or raw) to
+    final 26.2 mojmap form: Lnet/minecraft/class_X; -> L<moj slashed>; and bare
+    method_/field_ tokens -> moj names."""
+    def cls_sub(m):
+        key = m.group(1).replace('/', '.')
+        parent, last = key.rsplit('.', 1)
+        moj = cls_fqn.get(key) or cls_fqn.get(f'{parent}${last}')
+        if moj is None:
+            return m.group(0)
+        path = moj.replace('.', '/')
+        return ('L' + path) if m.group(0).startswith('L') else path
+    out = INTER_CLASS_SLASH_RE.sub(cls_sub, s)
+    out = re.sub(r'\b(method_|comp_)\d+\b',
+                 lambda m: mth_map.get(m.group(0), m.group(0)), out)
+    out = re.sub(r'\bfield_\d+\b',
+                 lambda m: fld_map.get(m.group(0), m.group(0)), out)
+    return out
+
+
+def rebuild_annotations(text: str, refmap_section, cls_fqn, cls_bare_map, mth_map, fld_map, report):
+    """Rebuild mixin annotation strings. refmap_section: {yarn_key: intermediary_value}
+    or None for non-mixin files."""
+    changes = []
+
+    def sub(m):
+        raw = m.group(0)
+        content = raw[1:-1]
+        new_content = None
+        if refmap_section is not None and content in SPECIAL_MEMBER_NAMES:
+            new_content = SPECIAL_MEMBER_NAMES[content]
+        elif refmap_section and content in refmap_section:
+            value = refmap_section[content]
+            if '(' not in content and ';' not in content and '.' not in content:
+                # bare yarn key; value forms:
+                #   'method_1536()Z'                    -> name only
+                #   'Lowner;method_1466(...)'           -> name only
+                #   'field_1661:I'                      -> name:type
+                #   'field_1655:Lnet/...class_X;'       -> name:converted-type
+                ids = re.findall(r'\b(?:method_|field_|comp_)\d+\b', value)
+                if not ids:
+                    return raw
+                member_id = ids[0]
+                table = fld_map if member_id.startswith('field_') else mth_map
+                mapped = table.get(member_id, member_id)
+                rest = value.partition(member_id)[2]
+                if rest.startswith('('):
+                    new_content = mapped  # method target: bare name, desc dropped
+                elif rest.startswith(':'):
+                    rest = rest[1:]
+                    if re.search(r'(?:class|method|field|comp)_\d+', rest):
+                        rest = convert_intermediary_string(rest, cls_fqn, mth_map, fld_map)
+                    new_content = f'{mapped}:{rest}'
+                else:
+                    new_content = mapped
+            else:
+                new_content = convert_intermediary_string(value, cls_fqn, mth_map, fld_map)
+        elif re.fullmatch(r'(?:method_|comp_)\d+', content):
+            new_content = mth_map.get(content, content)
+        elif re.fullmatch(r'field_\d+', content):
+            new_content = fld_map.get(content, content)
+        elif re.fullmatch(r'(?:field_\d+|method_\d+|comp_\d+):.+', content):
+            name, suffix_type = content.split(':', 1)
+            if name.startswith('field_'):
+                name = fld_map.get(name, name)
+            else:
+                name = mth_map.get(name, name)
+            new_content = f'{name}:{suffix_type}'
+        elif 'net/minecraft/class_' in content:
+            new_content = convert_intermediary_string(content, cls_fqn, mth_map, fld_map)
+        elif content.startswith('Lnet/minecraft/'):
+            report.setdefault('yarn_leftover_strings', []).append(content)
+            return raw
+        if new_content is not None and new_content != content:
+            changes.append((content, new_content))
+            return '"' + new_content + '"'
+        return raw
+
+    return STRING_RE.sub(sub, text)
+
+
+def build_suffix_index(cls_fqn):
+    """suffix -> set of ORIGINAL moj fqns (with '$' for inner classes)."""
+    values_dot = {v.replace('$', '.') for v in cls_fqn.values()}
+    suffix = {}
+    for v in set(cls_fqn.values()):
+        parts = v.replace('$', '.').split('.')
+        for i in range(len(parts) - 1, 0, -1):
+            if parts[i][:1].isupper():
+                suffix.setdefault('.'.join(parts[i:]), set()).add(v)
+    return values_dot, suffix
+
+
+def repair_imports(text: str, values_dot, suffix, report, filename, member_counts):
+    """Fix bare simple-name imports produced from 'import net.minecraft.class_X;'."""
+    imports = {}
+
+    def collect(m):
+        fq = m.group(1)
+        imports[fq] = None
+        return m.group(0)
+
+    text = re.sub(r'^import ((?:net\.minecraft|com\.mojang)\.[A-Z][\w.$]*);', collect, text,
+                  flags=re.M)
+    resolved = {}
+    for fq in imports:
+        if fq in values_dot:
+            continue  # already a real class path
+        if fq.startswith('net.minecraft.'):
+            X = fq[len('net.minecraft.'):]
+        elif fq.startswith('com.mojang.'):
+            X = fq[len('com.mojang.'):]
+        else:
+            continue
+        cands = sorted(suffix.get(X, ()))
+        if not cands:
+            report.setdefault('unresolved_imports', set()).add(f'{filename}: {fq}')
+            continue
+        if len(cands) > 1:
+            # source imported a TOP-LEVEL intermediary class: prefer candidates that
+            # are top-level classes (no '$'), then parent-imported in this file,
+            # then net.minecraft over com.mojang, then the class with the most
+            # mapped members (tiny obf classes vs incidental same-name classes)
+            top = [c for c in cands if '$' not in c]
+            if len(top) == 1:
+                cands = top
+            else:
+                if top:
+                    cands = top
+                in_file = {i for i in imports if i in values_dot}
+                hit = [c for c in cands if c.rsplit('.', 1)[0] in in_file]
+                if len(hit) == 1:
+                    cands = hit
+                else:
+                    nm = [c for c in cands if c.startswith('net.minecraft.')]
+                    if len(nm) == 1:
+                        cands = nm
+                    elif nm:
+                        cands = max(nm, key=lambda c: member_counts.get(c, 0))
+                        report.setdefault('tiebreak_member_count', set()).add(
+                            f'{filename}: {fq} -> {cands}')
+                    else:
+                        report.setdefault('ambiguous_imports', set()).add(
+                            f'{filename}: {fq} -> {cands}')
+        resolved[fq] = cands[0].replace('$', '.')
+    if not resolved:
+        return text
+    def sub2(m):
+        fq = m.group(1)
+        return f'import {resolved.get(fq, fq)};' if fq in resolved else m.group(0)
+    return re.sub(r'^import ((?:net\.minecraft|com\.mojang)\.[A-Z][\w.$]*);', sub2, text,
+                  flags=re.M)
 
 
 def compile_set():
@@ -344,11 +518,20 @@ def remap_file(text: str, cls_fqn, cls_bare, fld_map, mth_map):
         counts[kind] += 1
         return moj
 
-    text = VF_CHAIN_RE.sub(vf_sub, text)
-    text = FQCN_RE.sub(fqcn_sub, text)
-    text = BARE_CHAIN_RE.sub(bare_chain_sub, text)
-    text = TOK_RE.sub(tok_sub, text)
-    return text, counts
+    # protect string literals: annotation/mixin strings are rebuilt by the
+    # dedicated refmap-driven pass, not by identifier substitution
+    strings = []
+    def _stash(m):
+        strings.append(m.group(0))
+        return f'\x00{len(strings)-1}\x00'
+    protected = STRING_RE.sub(_stash, text)
+    protected = VF_CHAIN_RE.sub(vf_sub, protected)
+    protected = FQCN_RE.sub(fqcn_sub, protected)
+    protected = BARE_CHAIN_RE.sub(bare_chain_sub, protected)
+    protected = TOK_RE.sub(tok_sub, protected)
+    def _restore(m):
+        return strings[int(m.group(1))]
+    return re.sub(r'\x00(\d+)\x00', _restore, protected), counts
 
 
 def main():
@@ -369,25 +552,41 @@ def main():
     files = compile_set()
     print(f'compile set: {len(files)} files')
 
+    refmap = {}
+    if REFMAP_PATH.exists():
+        raw = json.loads(REFMAP_PATH.read_text(encoding='utf-8'))['mappings']
+        for mixin_path, section in raw.items():
+            refmap[mixin_path.split('/')[-1] + '.java'] = section
+        print(f'refmap sections loaded: {len(refmap)}')
+    else:
+        print('refmap NOT found, annotation rebuild limited to intermediary strings')
+    values_dot, suffix = build_suffix_index(cls_fqn)
+    member_counts = stats['member_counts']
+
     total = collections.Counter()
     leftover = collections.Counter()
     leftover_files = collections.defaultdict(set)
     lambda_refs = collections.defaultdict(list)
     changed_files = []
+    report = {}
     for p in files:
+        rel = p.relative_to(REPO_ROOT).as_posix()
         text = p.read_text(encoding='utf-8', errors='replace')
         if not TOK_RE.search(text):
             new = text
         else:
             new, counts = remap_file(text, cls_fqn, cls_bare, fld_map, mth_map)
             total.update(counts)
+        section = refmap.get(p.name)
+        new = rebuild_annotations(new, section, cls_fqn, cls_bare, mth_map, fld_map, report)
+        new = repair_imports(new, values_dot, suffix, report, rel, member_counts)
         # lambda$ synthetic references (decompiler artifacts) must not survive remap
         for m in LAMBDA_RE.finditer(new):
             lambda_refs[p.relative_to(REPO_ROOT).as_posix()].append(m.group(0))
         rest = collections.Counter(TOK_RE.findall(new))
         if rest:
             leftover.update(rest)
-            leftover_files[p.relative_to(REPO_ROOT).as_posix()].update(rest)
+            leftover_files[rel].update(rest)
         if new != text:
             p.write_text(new, encoding='utf-8')
             changed_files.append(p.relative_to(REPO_ROOT).as_posix())
@@ -403,9 +602,17 @@ def main():
     if lambda_refs:
         n = sum(len(v) for v in lambda_refs.values())
         print(f'lambda$ synthetic references remaining: {n} in {len(lambda_refs)} files '
-              '(invalid by definition; see report)')
+              '(see report)')
     else:
         print('lambda$ synthetic references: 0')
+    for key in ('yarn_leftover_strings', 'unresolved_imports', 'ambiguous_imports'):
+        items = report.get(key)
+        if items:
+            print(f'{key}: {len(items)}')
+            for item in sorted(items)[:15]:
+                print(f'  {item}')
+        else:
+            print(f'{key}: 0')
 
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)

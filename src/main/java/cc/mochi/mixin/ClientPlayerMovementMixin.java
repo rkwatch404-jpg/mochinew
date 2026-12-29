@@ -4,8 +4,8 @@ import cc.mochi.ActionSchedulers;
 import cc.mochi.MochiClient;
 import cc.mochi.RotationManager;
 import cc.mochi.event.impl.player.MovementSendEvent;
-import net.minecraft.Vec3;
-import net.minecraft.LocalPlayer;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.client.player.LocalPlayer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -34,7 +34,7 @@ public class ClientPlayerMovementMixin {
       RotationManager.updateStateForClientPlayerEntity2((LocalPlayer)this);
    }
 
-   @Inject(method = "sendMovementPackets", at = @At("HEAD"))
+   @Inject(method = "sendPosition", at = @At("HEAD"))
    private void beforeMovementSend(CallbackInfo ci) {
       if (MochiClient.INSTANCE != null) {
          Vec3 vec3d = Double.isFinite(this.mochi$lastEyeHeight)
@@ -45,7 +45,7 @@ public class ClientPlayerMovementMixin {
       }
    }
 
-   @Inject(method = "sendMovementPackets", at = @At("RETURN"))
+   @Inject(method = "sendPosition", at = @At("RETURN"))
    private void afterMovementSend(CallbackInfo ci) {
       LocalPlayer clientPlayerEntity = (LocalPlayer)this;
       this.mochi$lastEyeHeight = clientPlayerEntity.getEyeY() - clientPlayerEntity.getY();

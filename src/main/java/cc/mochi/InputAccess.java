@@ -1,7 +1,7 @@
 package cc.mochi;
 
-import net.minecraft.Input;
-import net.minecraft.ClientInput;
+import n;
+import net.minecraft.client.player.ClientInput;
 
 public class InputAccess {
    public static void setPlayerInput(ClientInput input, Input playerInput) {

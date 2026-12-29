@@ -5,17 +5,17 @@ import cc.mochi.event.impl.player.TickEvent;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.Entity;
-import net.minecraft.Player;
-import net.minecraft.AxeItem;
-import net.minecraft.ItemStack;
-import net.minecraft.AABB;
-import net.minecraft.HitResult;
-import net.minecraft.Vec3;
-import net.minecraft.Minecraft;
-import net.minecraft.Mth;
-import net.minecraft.EntityHitResult;
-import net.minecraft.HitResult.Type;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult.Type;
 
 public class AutoStunModule extends Module implements AttackInputBlocker, PlayerStatusListener, AttackTargetBlocker {
    private StunState stunState;

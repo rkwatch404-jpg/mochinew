@@ -1,7 +1,7 @@
 package cc.mochi;
 
 import cc.mochi.utils.platform.OverlayWindowManager;
-import net.minecraft.Screen;
+import net.minecraft.class_437;
 
 public final class GlCapabilities {
    public static boolean checkCondition() {
@@ -24,7 +24,7 @@ public final class GlCapabilities {
       return false;
    }
 
-   public static void updateStateForScreen(Screen screen, Runnable runnable, Runnable runnable2) {
+   public static void updateStateForScreen(class_437 screen, Runnable runnable, Runnable runnable2) {
       if (!StreamRenderLayers.checkCondition5() || !StreamRenderLayers.checkCondition3()) {
          runnable.run();
       } else if (screen instanceof ClientGuiScreen && returnFalse22()) {

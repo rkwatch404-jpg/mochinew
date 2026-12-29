@@ -4,17 +4,17 @@ import java.lang.reflect.Method;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.ItemStack;
-import net.minecraft.Enchantment;
-import net.minecraft.Enchantments;
-import net.minecraft.Level;
-import net.minecraft.Registry;
-import net.minecraft.ResourceKey;
-import net.minecraft.RegistryAccess;
-import net.minecraft.Holder;
-import net.minecraft.Registries;
-import net.minecraft.ItemEnchantments;
-import net.minecraft.DataComponents;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.Level;
+import net.minecraft.core.Registry;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.core.component.DataComponents;
 
 public final class EnchantmentUtils {
    private static Boolean contains(String string, ResourceKey registryKey) {

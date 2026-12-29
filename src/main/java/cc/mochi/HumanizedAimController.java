@@ -1,8 +1,8 @@
 package cc.mochi;
 
 import java.util.Random;
-import net.minecraft.Vec3;
-import net.minecraft.Mth;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.util.Mth;
 
 public final class HumanizedAimController {
    private final double[] doubleArray;

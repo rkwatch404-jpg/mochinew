@@ -2,15 +2,15 @@ package cc.mochi;
 
 import com.mojang.blaze3d.vertex.VertexFormat.Mode;
 import java.awt.Color;
-import net.minecraft.AABB;
-import net.minecraft.Vec3;
-import net.minecraft.BufferBuilder;
-import net.minecraft.Tesselator;
-import net.minecraft.DefaultVertexFormat;
-import net.minecraft.Font;
-import net.minecraft.GuiGraphics;
-import net.minecraft.PoseStack;
-import net.minecraft.MeshData;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.Tesselator;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.MeshData;
 import org.joml.Matrix4f;
 
 public final class RenderUtils {

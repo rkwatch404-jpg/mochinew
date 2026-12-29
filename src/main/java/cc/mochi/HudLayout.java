@@ -1,7 +1,7 @@
 package cc.mochi;
 
-import net.minecraft.Minecraft;
-import net.minecraft.Mth;
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.Mth;
 import org.lwjgl.glfw.GLFW;
 
 public class HudLayout {

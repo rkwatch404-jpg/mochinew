@@ -10,32 +10,25 @@
     "ClientPlayerInteractionManagerMixin$ClientPlayerInteractionManagerAccessor",
     "FireBlockAccessor",
     "GameRendererAccessor",
-    "GameRendererMixin",
-    "InGameHudMixin",
     "KeyboardMixin",
     "MinecraftClientAccessor",
     "MinecraftClientMixin",
     "MixinClientConnection",
     "MouseHandlerAccessor",
     "PlayerEntityMixin",
-    "PersistentProjectileAccessor",
-    "WorldRendererMixin"
+    "PersistentProjectileAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
   },
   "client": [
     "ArmedEntityRenderStateMixin",
-    "BatchingRenderCommandQueueMixin",
     "ClientPlayNetworkHandlerMixin",
-    "EntityRenderManagerMixin",
     "EntityS2CPacketAccessor",
     "FramebufferAccessor",
-    "GuiRendererMixin",
     "HandledScreenAccessor",
     "HeldItemRendererMixin",
     "InputAccessor",
-    "ItemRenderStateMixin",
     "KeyBindingAccessor",
     "LivingEntityAccessor",
     "LivingEntityRendererMixin",

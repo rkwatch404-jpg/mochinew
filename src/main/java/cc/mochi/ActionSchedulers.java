@@ -7,7 +7,7 @@ import java.util.ArrayDeque;
 import java.util.Iterator;
 import java.util.concurrent.locks.LockSupport;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.Minecraft;
+import net.minecraft.client.Minecraft;
 
 public final class ActionSchedulers {
    private final TickActionScheduler tickActionScheduler;
