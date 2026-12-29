@@ -203,7 +203,7 @@ public final class WorldHazardView implements HazardView {
    }
 
    @Override
-   public List computeList() {
+   public List<HazardVolume> computeList() {
       return this.hazardVolumeList;
    }
 

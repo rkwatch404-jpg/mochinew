@@ -162,7 +162,7 @@ public final class CartExplosionPlanner {
       return margin >= 0.03 ? shotAngle : null;
    }
 
-   private static <T> List<T> computeListForBox(AABB box, Direction direction, double doubleValue) {
+   private static List<Vec3> computeListForBox(AABB box, Direction direction, double doubleValue) {
       ArrayList arrayList = new ArrayList();
       int intValue = direction.getAxisDirection() == AxisDirection.POSITIVE ? 1 : 0;
       switch (CartAxisSwitchMap.intArray2[direction.getAxis().ordinal()]) {
@@ -278,7 +278,7 @@ public final class CartExplosionPlanner {
       if (itemStack.getItem() instanceof BlockItem var7 && var7.getBlock() instanceof SlabBlock) {
          BlockState blockState = (BlockState)var7.getBlock().defaultBlockState().setValue(CartGeometryAccess.getTYPE(), SlabType.BOTTOM);
          Vec3 vec3d3 = ProjectileAimPlanner.computeVec3dForBlockPos(cartCollisionScene.getRail2());
-         ArrayList arrayList = new ArrayList();
+         ArrayList<CartExposureScene> arrayList = new ArrayList<>();
 
          for (Direction direction : CartGeometryAccess.getHORIZONTAL()) {
             for (BlockPos blockPos : new BlockPos[]{
@@ -786,7 +786,7 @@ public final class CartExplosionPlanner {
       return null;
    }
 
-   static List computeList(float floatValue, float floatValue2, boolean booleanValue) {
+   static List<Vec3> computeList(float floatValue, float floatValue2, boolean booleanValue) {
       Vec3 vec3d = computeVec3d(floatValue, floatValue2).normalize();
       ArrayList arrayList = new ArrayList(booleanValue ? 15 : 1);
       arrayList.add(vec3d.scale(3.15));
@@ -853,7 +853,7 @@ public final class CartExplosionPlanner {
    static PlacementShot computePlacementShotForWorld(
       Level world, LocalPlayer clientPlayerEntity, CartCollisionScene cartCollisionScene, Vec3 vec3d, Vec3 vec3d2, float floatValue
    ) {
-      ArrayList arrayList = new ArrayList();
+      ArrayList<PlacementShot> arrayList = new ArrayList<>();
       Vec3 vec3d3 = Vec3.atCenterOf(cartCollisionScene.getRail2());
       int intValue = -1;
 

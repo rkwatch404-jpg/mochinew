@@ -13,7 +13,6 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.tags.TagKey;
 import net.minecraft.core.Direction.Plane;
-import net.minecraft.world.level.ClipContext.Block;
 
 public class CartGeometryAccess {
    public static SlabType getBOTTOM() {
@@ -73,7 +72,7 @@ public class CartGeometryAccess {
    }
 
    public static Block getCOLLIDER() {
-      return Block.COLLIDER;
+      return ClipContext.Block.COLLIDER;
    }
 
    public static Direction getNORTH() {

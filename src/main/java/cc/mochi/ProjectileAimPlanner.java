@@ -44,7 +44,7 @@ public final class ProjectileAimPlanner {
                }
 
                AABB box = new AABB(blockPos);
-               return world.getEntities(null, box.inflate(0.05), entity -> testEntity(entity)).isEmpty();
+               return world.getEntities((Entity)null, box.inflate(0.05), entity -> testEntity(entity)).isEmpty();
             }
 
             return false;
@@ -319,7 +319,7 @@ public final class ProjectileAimPlanner {
       return new AABB(doubleValue, doubleValue2, doubleValue3, doubleValue4, doubleValue6, z + 0.5 + 0.49);
    }
 
-   static <T> Set<T> computeSetForList(List list, Vec3 vec3d, double doubleValue) {
+   static Set<BlockPos> computeSetForList(List list, Vec3 vec3d, double doubleValue) {
       LinkedHashSet linkedHashSet = new LinkedHashSet();
       AABB box = new AABB(vec3d, vec3d);
       AABB box2 = box.inflate(doubleValue + 1.0);

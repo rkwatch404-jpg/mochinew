@@ -33,7 +33,7 @@ public final class KnockbackSimulator {
          && hazardView != null
          && hazardView.testBox3(box3(knockbackSimulationInput))
          && hazardView.testBox(knockbackSimulationInput.box())) {
-         ArrayList arrayList = new ArrayList();
+         ArrayList<KnockbackCandidate> arrayList = new ArrayList<>();
          byte byteValue = 0;
 
          do {
@@ -635,7 +635,7 @@ public final class KnockbackSimulator {
       return false;
    }
 
-   private static double computeDoubleForBox(AABB box, double doubleValue, int intValue, List list) {
+   private static double computeDoubleForBox(AABB box, double doubleValue, int intValue, List<AABB> list) {
       for (AABB box2 : list) {
          byte byteValue2 = switch (intValue) {
             case 0 -> {

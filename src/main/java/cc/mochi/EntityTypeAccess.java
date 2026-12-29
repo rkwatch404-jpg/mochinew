@@ -6,7 +6,6 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.phys.HitResult.Type;
-import net.minecraft.world.level.ClipContext.Fluid;
 import net.minecraft.world.level.ClipContext.Block;
 
 public class EntityTypeAccess {
@@ -20,7 +19,7 @@ public class EntityTypeAccess {
    }
 
    public static Fluid getNONE() {
-      return Fluid.NONE;
+      return ClipContext.Fluid.NONE;
    }
 
    public static Type getBLOCK() {

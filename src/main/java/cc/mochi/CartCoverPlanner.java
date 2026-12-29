@@ -33,7 +33,7 @@ public final class CartCoverPlanner {
          == BlockShapeAccess.getMISS();
    }
 
-   static List computeListForBox(AABB box) {
+   static List<Vec3> computeListForBox(AABB box) {
       double lengthX = box.getXsize();
       double doubleValue = 1.0 / (lengthX * 2.0 + 1.0);
       double doubleValue2 = box.getYsize() * 2.0;
@@ -109,7 +109,7 @@ public final class CartCoverPlanner {
       }
    }
 
-   private static List toList(Level world, BlockPos blockPos, BlockState blockState) {
+   private static List<AABB> toList(Level world, BlockPos blockPos, BlockState blockState) {
       return blockState.getCollisionShape(world, blockPos).toAabbs().stream().map(box -> offset(blockPos, box)).toList();
    }
 
@@ -156,7 +156,7 @@ public final class CartCoverPlanner {
    }
 
    private static boolean testWorld3(
-      Level world, LocalPlayer clientPlayerEntity, CartInterceptPlan cartInterceptPlan, BlockPos blockPos, BlockState blockState, List list
+      Level world, LocalPlayer clientPlayerEntity, CartInterceptPlan cartInterceptPlan, BlockPos blockPos, BlockState blockState, List<AABB> list
    ) {
       if (testWorld5(world, cartInterceptPlan, blockPos) && !list.isEmpty()) {
          AABB box = ProjectileAimPlanner.computeBoxForBlockPos(cartInterceptPlan.getRail2());
@@ -231,7 +231,7 @@ public final class CartCoverPlanner {
       );
    }
 
-   static boolean testList2(List list, int intValue, List list2, int intValue2) {
+   static boolean testList2(List list, int intValue, List<AABB> list2, int intValue2) {
       for (int intValue3 = Math.max(1, intValue2 + 1); intValue3 <= intValue && intValue3 < list.size(); intValue3++) {
          for (AABB box : list2) {
             if (box.contains((Vec3)list.get(intValue3 - 1))
@@ -249,7 +249,7 @@ public final class CartCoverPlanner {
    }
 
    public static CoverPlacementPlan computeCoverPlacementPlanForWorld2(
-      Level world, LocalPlayer clientPlayerEntity, CartInterceptPlan cartInterceptPlan, float floatValue, List list
+      Level world, LocalPlayer clientPlayerEntity, CartInterceptPlan cartInterceptPlan, float floatValue, List<ItemStack> list
    ) {
       if (cartInterceptPlan.getIntercept2() >= 1 && !list.isEmpty()) {
          Vec3 vec3d = cartInterceptPlan.computeVec3d();
@@ -263,7 +263,7 @@ public final class CartCoverPlanner {
          }
 
          double doubleValue2 = (double)list5.size() / list4.size();
-         ArrayList arrayList = new ArrayList();
+         ArrayList<CoverPlacementScore> arrayList = new ArrayList<>();
          AABB exposedBox2 = cartInterceptPlan.getExposedBox2();
          double x = BlockShapeAccess.getX(exposedBox2.getCenter());
          double minY = BlockShapeAccess.getMinY(exposedBox2);
@@ -279,7 +279,7 @@ public final class CartCoverPlanner {
                do {
                   BlockPos blockPos2 = blockPos.offset(intValue, intValue3, intValue2);
                   if (testBox(exposedBox2, vec3d, blockPos2) && testWorld5(world, cartInterceptPlan, blockPos2)) {
-                     HashMap hashMap = new HashMap();
+                     HashMap<List<AABB>, ExposureScore> hashMap = new HashMap<>();
 
                      for (ItemStack itemStack : list) {
                         if (testItemStack(itemStack)) {

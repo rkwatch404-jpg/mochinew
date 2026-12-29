@@ -693,7 +693,7 @@ public final class XbowCartModule extends Module {
          }
 
          boolean booleanValue2 = this.testBlockPos2(blockPos22);
-         List list = this.computeList();
+         List<AABB> list = this.computeList();
          AABB box = CartExplosionPlanner.computeBoxForBlockPos(blockPos22);
 
          for (AABB box2 : list) {
@@ -1113,7 +1113,7 @@ public final class XbowCartModule extends Module {
       setLongState2(this, this.longState = Long.MIN_VALUE);
    }
 
-   private <T> List<T> computeList() {
+   private List<AABB> computeList() {
       ThreadLocalRandom.current().nextInt(10);
       List list = ProjectileAimPlanner.computeListForWorld3(mc.level, MinecraftClientAccess53.getPlayer(mc), 8, getYaw2(this));
       ArrayList arrayList = new ArrayList();

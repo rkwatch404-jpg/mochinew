@@ -112,16 +112,12 @@ public final class CombatTargetTracker {
          ThreadLocalRandom.current().nextInt(16);
          if (minecraftClient.player != null && minecraftClient.level != null && entity != MinecraftClientAccess41.getPlayer(minecraftClient)) {
             if (!entity.isRemoved() && entity instanceof LivingEntity var3 && var3.isAlive()) {
-               boolean var5;
                if (entity.level() == minecraftClient.level) {
-                  var5 = 1;
+                  return true;
                } else {
-                  var5 = 18;
                   ThreadLocalRandom.current().nextInt(10);
-                  var5 = 0;
+                  return false;
                }
-
-               return (boolean)var5;
             }
 
             return false;

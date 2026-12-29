@@ -188,7 +188,7 @@ public abstract class Module implements MinecraftAccess {
       return this.subscribedToEvents;
    }
 
-   public List getSettings() {
+   public List<Setting> getSettings() {
       return this.settings;
    }
 }

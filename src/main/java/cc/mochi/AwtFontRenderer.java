@@ -162,7 +162,7 @@ public class AwtFontRenderer implements Closeable {
          Identifier identifier2 = (Identifier)objectIterator.next();
          GL11.glTexParameteri(3553, 10241, 9728);
          GL11.glTexParameteri(3553, 10240, 9728);
-         List list = (List)object2ObjectArrayMap.get(identifier2);
+         List<GlyphDraw> list = (List<GlyphDraw>)object2ObjectArrayMap.get(identifier2);
          BufferBuilder bufferBuilder = Tesselator.getInstance().begin(Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
 
          for (GlyphDraw glyphDraw2 : list) {

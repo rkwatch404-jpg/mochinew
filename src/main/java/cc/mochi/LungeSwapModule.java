@@ -181,7 +181,7 @@ public class LungeSwapModule extends Module {
       }
 
       for (Entry entry : itemEnchantmentsComponent.entrySet()) {
-         Holder key = (Holder)entry.getKey();
+         Holder<?> key = (Holder<?>)entry.getKey();
          String string = key.unwrapKey().map(objectValue -> getPath((ResourceKey)objectValue)).orElse("").toLowerCase();
          String string2 = ((Enchantment)key.value()).description().getString().toLowerCase();
          if (string.contains("lunge") || string2.contains("lunge")) {

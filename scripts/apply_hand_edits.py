@@ -415,6 +415,158 @@ public final class EntityTypeBridge {
          );'''),
         optional=True)
 
+    # 9. round-2 generics: CONCRETE element types (Java enhanced-for does NOT
+    #    target-type generic calls: `for (BlockPos b : <T>m())` infers T=Object).
+    #    Sites taken from CI run 30 errors-full.txt.
+    def edit_nth(path, old, new, nth=0, optional=False):
+        t = path.read_text(encoding='utf-8')
+        idx = -1
+        start = 0
+        for _ in range(nth + 1):
+            idx = t.find(old, start)
+            if idx < 0:
+                break
+            start = idx + 1
+        if idx < 0:
+            if not optional:
+                LOG.append(f'FATAL-MISS {path.name}: {old[:60]!r}')
+            else:
+                LOG.append(f'OPTIONAL-SKIP {path.name}: {old[:60]!r}')
+            return
+        t = t[:idx] + new + t[idx + len(old):]
+        path.write_text(t, encoding='utf-8')
+        LOG.append(f'{path.name}: nth({nth}) applied')
+
+    def add_import(path, imp):
+        t = path.read_text(encoding='utf-8')
+        if f'import {imp};' in t:
+            return
+        lines = t.split('\n')
+        last_imp = 0
+        for i, line in enumerate(lines):
+            if line.startswith('import '):
+                last_imp = i
+        lines.insert(last_imp + 1, f'import {imp};')
+        path.write_text('\n'.join(lines), encoding='utf-8')
+        LOG.append(f'{path.name}: +import {imp}')
+
+    # --- raw-collection method returns / locals (Object cannot be converted to X) ---
+    edit(SRC / 'Module.java', ('   public List getSettings() {', '   public List<Setting> getSettings() {'))
+    edit(SRC / 'WorldHazardView.java', ('   public List computeList() {', '   public List<HazardVolume> computeList() {'))
+    edit(SRC / 'ProjectileAimPlanner.java',
+        ('   static <T> Set<T> computeSetForList(List list, Vec3 vec3d, double doubleValue) {',
+         '   static Set<BlockPos> computeSetForList(List list, Vec3 vec3d, double doubleValue) {'))
+    edit(SRC / 'CombatPredicates.java',
+        ('   public static <T> Collection<T> computeCollectionForClientPlayerEntity3(',
+         '   public static Collection<EntityHitResult> computeCollectionForClientPlayerEntity3('))
+    edit(SRC / 'CombatPredicates.java',
+        ('Player playerEntity, Vec3 vec3d, Collection collection, boolean booleanValue, double doubleValue',
+         'Player playerEntity, Vec3 vec3d, Collection<EntityHitResult> collection, boolean booleanValue, double doubleValue'))
+    edit(SRC / 'CartExplosionPlanner.java',
+        ('   private static <T> List<T> computeListForBox(AABB box, Direction direction, double doubleValue) {',
+         '   private static List<Vec3> computeListForBox(AABB box, Direction direction, double doubleValue) {'))
+    edit(SRC / 'CartExplosionPlanner.java',
+        ('   static List computeList(float floatValue, float floatValue2, boolean booleanValue) {',
+         '   static List<Vec3> computeList(float floatValue, float floatValue2, boolean booleanValue) {'))
+    edit_nth(SRC / 'CartExplosionPlanner.java',
+        '         ArrayList arrayList = new ArrayList();',
+        '         ArrayList<CartExposureScene> arrayList = new ArrayList<>();', nth=0)
+    edit_nth(SRC / 'CartExplosionPlanner.java',
+        '      ArrayList arrayList = new ArrayList();',
+        '      ArrayList<PlacementShot> arrayList = new ArrayList<>();', nth=1)
+    edit(SRC / 'CartCoverPlanner.java', ('   static List computeListForBox(AABB box) {', '   static List<Vec3> computeListForBox(AABB box) {'))
+    edit(SRC / 'CartCoverPlanner.java', ('   private static List toList(Level world, BlockPos blockPos, BlockState blockState) {', '   private static List<AABB> toList(Level world, BlockPos blockPos, BlockState blockState) {'))
+    edit(SRC / 'CartCoverPlanner.java', ('BlockState blockState, List list\n   ) {', 'BlockState blockState, List<AABB> list\n   ) {'))
+    edit(SRC / 'CartCoverPlanner.java', ('   static boolean testList2(List list, int intValue, List list2, int intValue2) {', '   static boolean testList2(List list, int intValue, List<AABB> list2, int intValue2) {'))
+    edit(SRC / 'CartCoverPlanner.java', ('Level world, LocalPlayer clientPlayerEntity, CartInterceptPlan cartInterceptPlan, float floatValue, List list\n   ) {', 'Level world, LocalPlayer clientPlayerEntity, CartInterceptPlan cartInterceptPlan, float floatValue, List<ItemStack> list\n   ) {'))
+    edit_nth(SRC / 'CartCoverPlanner.java',
+        '         ArrayList arrayList = new ArrayList();',
+        '         ArrayList<CoverPlacementScore> arrayList = new ArrayList<>();', nth=0)
+    edit(SRC / 'CartCoverPlanner.java', ('HashMap hashMap = new HashMap();', 'HashMap<List<AABB>, ExposureScore> hashMap = new HashMap<>();'))
+    edit_nth(SRC / 'KnockbackSimulator.java',
+        '         ArrayList arrayList = new ArrayList();',
+        '         ArrayList<KnockbackCandidate> arrayList = new ArrayList<>();', nth=0)
+    edit(SRC / 'KnockbackSimulator.java', ('   private static double computeDoubleForBox(AABB box, double doubleValue, int intValue, List list) {', '   private static double computeDoubleForBox(AABB box, double doubleValue, int intValue, List<AABB> list) {'))
+    edit(SRC / 'GlyphPage.java', ('         ArrayList arrayList = new ArrayList();', '         ArrayList<Glyph> arrayList = new ArrayList<>();'))
+    edit(SRC / 'FontResourceCache.java', ('      ArrayList arrayList = new ArrayList();', '      ArrayList<StbFontRenderer> arrayList = new ArrayList<>();'))
+    edit(SRC / 'Render2D.java', ('         ArrayList arrayList = new ArrayList<>(runnableList);', '         ArrayList<Runnable> arrayList = new ArrayList<>(runnableList);'))
+    edit_nth(SRC / 'TickActionScheduler.java', '      List list = List.copyOf(this.scheduledActions);', '      List<ScheduledTickAction> list = List.copyOf(this.scheduledActions);', nth=0)
+    edit_nth(SRC / 'TickActionScheduler.java', '      List list = List.copyOf(this.scheduledActions);', '      List<ScheduledTickAction> list = List.copyOf(this.scheduledActions);', nth=0)
+    edit(SRC / 'ClientCleanup.java', ('   static List computeListForList(List list) {', '   static List<String> computeListForList(List<String> list) {'))
+    edit(SRC / 'ClientCleanup.java', ('         List modules = moduleManager.getModules();', '         List<Module> modules = moduleManager.getModules();'))
+    edit(SRC / 'ClientCleanup.java', ('            for (Module module : new ArrayList(modules)) {', '            for (Module module : new ArrayList<>(modules)) {'))
+    edit(SRC / 'ClientCleanup.java', ('            for (String string : new ArrayList(asJsonObject.keySet())) {', '            for (String string : new ArrayList<>(asJsonObject.keySet())) {'))
+    edit(SRC / 'ClientCleanup.java', ('            minecraftClient.setScreen(null);', '            minecraftClient.gui.setScreen(null);'))
+    edit(SRC / 'HotbarSwapSession.java', ('int intState22, List list) {', 'int intState22, List<Integer> list) {'))
+    edit(SRC / 'XbowCartModule.java', ('   private <T> List<T> computeList() {', '   private List<AABB> computeList() {'))
+    edit(SRC / 'XbowCartModule.java', ('         List list = this.computeList();', '         List<AABB> list = this.computeList();'))
+    edit(SRC / 'AwtFontRenderer.java', ('         List list = (List)object2ObjectArrayMap.get(identifier2);', '         List<GlyphDraw> list = (List<GlyphDraw>)object2ObjectArrayMap.get(identifier2);'))
+    edit(SRC / 'FriendManager.java', ('   public static <T> List<T> copyOf() {', '   public static List<FriendEntry> copyOf() {'))
+    edit_nth(SRC / 'EnchantmentUtils.java', 'for (Holder registryEntry : itemEnchantmentsComponent.keySet()) {', 'for (Holder<Enchantment> registryEntry : itemEnchantmentsComponent.keySet()) {', nth=0)
+    edit_nth(SRC / 'EnchantmentUtils.java', 'for (Holder registryEntry : itemEnchantmentsComponent.keySet()) {', 'for (Holder<Enchantment> registryEntry : itemEnchantmentsComponent.keySet()) {', nth=0)
+    edit(SRC / 'LungeSwapModule.java', ('         Holder key = (Holder)entry.getKey();', '         Holder<?> key = (Holder<?>)entry.getKey();'))
+
+    # --- CombatTargetTracker: Vineflower tableswitch junk (int assigned to boolean) ---
+    edit(SRC / 'CombatTargetTracker.java',
+        ('''               boolean var5;
+               if (entity.level() == minecraftClient.level) {
+                  var5 = 1;
+               } else {
+                  var5 = 18;
+                  ThreadLocalRandom.current().nextInt(10);
+                  var5 = 0;
+               }
+
+               return (boolean)var5;''',
+         '''               if (entity.level() == minecraftClient.level) {
+                  return true;
+               } else {
+                  ThreadLocalRandom.current().nextInt(10);
+                  return false;
+               }'''))
+
+    # --- Level.getEntities ambiguity: pin the (Entity, AABB, Predicate) overload ---
+    edit(SRC / 'ProjectileAimPlanner.java',
+        ('world.getEntities(null, box.inflate(0.05), entity -> testEntity(entity))',
+         'world.getEntities((Entity)null, box.inflate(0.05), entity -> testEntity(entity))'))
+
+    # --- 26.2 evidence (run-30 javap): GuiGraphicsExtractor.drawString -> text ---
+    edit(SRC / 'DrawContextRenderBackend.java',
+        ('this.drawContext.drawString(Minecraft.getInstance().font, Component.literal(text), 0, 0, color.getRGB(), false);',
+         'this.drawContext.text(Minecraft.getInstance().font, Component.literal(text), 0, 0, color.getRGB(), false);'))
+    edit(SRC / 'RenderUtils.java',
+        ('drawContext.drawString(textRenderer, string, intValue + byteValue, intValue2 + byteValue2, rgb, false);',
+         'drawContext.text(textRenderer, string, intValue + byteValue, intValue2 + byteValue2, rgb, false);'))
+
+    # --- 26.2 evidence: createRenderPass clear color OptionalInt -> Optional<Vector4fc>;
+    #     clearColorTexture int -> Vector4fc ---
+    edit(SRC / 'AuroraBackdropRenderer.java',
+        ('commandEncoder.createRenderPass(() -> getStringConstant(), gpuTextureView, OptionalInt.empty())',
+         'commandEncoder.createRenderPass(() -> getStringConstant(), gpuTextureView, Optional.empty())'))
+    edit(SRC / 'BloomRenderTargets.java',
+        ('commandEncoder.createRenderPass(() -> computeString(string), gpuTextureView, OptionalInt.empty())',
+         'commandEncoder.createRenderPass(() -> computeString(string), gpuTextureView, Optional.empty())'))
+    edit(SRC / 'UiQuadRenderer.java',
+        ('clearTarget ? OptionalInt.of(0) : OptionalInt.empty()',
+         'clearTarget ? Optional.<Vector4fc>of(new Vector4f(0.0F, 0.0F, 0.0F, 0.0F)) : Optional.<Vector4fc>empty()'))
+    edit(SRC / 'GlyphAtlasPage.java',
+        ('commandEncoder.clearColorTexture(this.gpuTexture, 0)',
+         'commandEncoder.clearColorTexture(this.gpuTexture, new Vector4f(0.0F, 0.0F, 0.0F, 0.0F))'))
+    add_import(SRC / 'UiQuadRenderer.java', 'java.util.Optional')
+    add_import(SRC / 'UiQuadRenderer.java', 'org.joml.Vector4f')
+    add_import(SRC / 'UiQuadRenderer.java', 'org.joml.Vector4fc')
+    add_import(SRC / 'AuroraBackdropRenderer.java', 'java.util.Optional')
+    add_import(SRC / 'BloomRenderTargets.java', 'java.util.Optional')
+    add_import(SRC / 'GlyphAtlasPage.java', 'org.joml.Vector4f')
+
+    # --- ClipContext nested-enum imports collide with world Block/Fluid ---
+    edit(SRC / 'MinecraftClientAccess4.java', ('import net.minecraft.world.level.ClipContext.Block;\n', ''))
+    edit(SRC / 'MinecraftClientAccess4.java', ('return Block.OUTLINE;', 'return ClipContext.Block.OUTLINE;'))
+    edit(SRC / 'CartGeometryAccess.java', ('import net.minecraft.world.level.ClipContext.Block;\n', ''))
+    edit(SRC / 'CartGeometryAccess.java', ('return Block.COLLIDER;', 'return ClipContext.Block.COLLIDER;'))
+    edit(SRC / 'EntityTypeAccess.java', ('import net.minecraft.world.level.ClipContext.Fluid;\n', ''))
+    edit(SRC / 'EntityTypeAccess.java', ('return Fluid.NONE;', 'return ClipContext.Fluid.NONE;'))
+
     # un-exclude files created/rewritten by this script that consumers reference:
     # ScreenAccess.java was swept into mochiMinimalExcludes by the closure pass
     # (it did not exist when reachability was computed).
