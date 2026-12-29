@@ -1,19 +1,19 @@
 package cc.mochi;
 
 import cc.mochi.event.types.TransferOrder;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameType;
-import net.minecraft.core.Direction;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.client.KeyMapping;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.Options;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.multiplayer.MultiPlayerGameMode;
-import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.InteractionHand;
+import net.minecraft.Item;
+import net.minecraft.Items;
+import net.minecraft.GameType;
+import net.minecraft.Direction;
+import net.minecraft.AABB;
+import net.minecraft.KeyMapping;
+import net.minecraft.Minecraft;
+import net.minecraft.Options;
+import net.minecraft.Screen;
+import net.minecraft.MultiPlayerGameMode;
+import net.minecraft.ClientLevel;
+import net.minecraft.LocalPlayer;
 
 public class MinecraftClientAccess44 {
    public static LocalPlayer getPlayer(Minecraft minecraftClient) {

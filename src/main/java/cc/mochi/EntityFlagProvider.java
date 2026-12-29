@@ -1,6 +1,6 @@
 package cc.mochi;
 
-import net.minecraft.world.entity.Entity;
+import net.minecraft.Entity;
 
 @FunctionalInterface
 public interface EntityFlagProvider {

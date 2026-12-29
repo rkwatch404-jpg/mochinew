@@ -1,8 +1,8 @@
 package cc.mochi;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.Minecraft;
+import net.minecraft.Screen;
+import net.minecraft.LocalPlayer;
 
 public class MinecraftClientAccess35 {
    public static LocalPlayer getPlayer(Minecraft minecraftClient) {

@@ -1,13 +1,13 @@
 package cc.mochi;
 
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.vehicle.minecart.MinecartTNT;
-import net.minecraft.tags.FluidTags;
-import net.minecraft.world.level.material.Fluid;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.phys.HitResult.Type;
-import net.minecraft.world.level.ClipContext.Fluid;
-import net.minecraft.world.level.ClipContext.Block;
+import net.minecraft.EntityType;
+import net.minecraft.MinecartTNT;
+import net.minecraft.FluidTags;
+import net.minecraft.Fluid;
+import net.minecraft.TagKey;
+import net.minecraft.HitResult.Type;
+import net.minecraft.ClipContext.Fluid;
+import net.minecraft.ClipContext.Block;
 
 public class EntityTypeAccess {
    public static Block getCOLLIDER() {

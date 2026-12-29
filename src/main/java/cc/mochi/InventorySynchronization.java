@@ -4,7 +4,7 @@ import cc.mochi.mixin.KeyBindingAccessor;
 import cc.mochi.mixin.MinecraftClientAccessor;
 import cc.mochi.utils.keybinding.simulation.SimulatedClicks;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.client.Minecraft;
+import net.minecraft.Minecraft;
 
 public final class InventorySynchronization {
    private static volatile long longState = 0L;

@@ -3,7 +3,7 @@ package cc.mochi;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.Vec3;
 
 public record ProjectileLaunch(Vec3 origin, Vec3 direction, double speed, Vec3 inherited, Vec3 exactVelocity) {
    public List computeList() {
@@ -38,7 +38,7 @@ public record ProjectileLaunch(Vec3 origin, Vec3 direction, double speed, Vec3 i
 
             Vec3 vec3d = new Vec3(doubleValue2, doubleValue3, intValue == 2 ? doubleValue : 0.0);
             Vec3 vec3d2 = vec3d;
-            arrayList.add(this.direction.reverse(vec3d2).z(getSpeed(this)).reverse(this.inherited));
+            arrayList.add(this.direction.add(vec3d2).scale(getSpeed(this)).add(this.inherited));
             byteValue = (byte)(byteValue + 2);
          } while (byteValue <= 1);
       }
@@ -63,7 +63,7 @@ public record ProjectileLaunch(Vec3 origin, Vec3 direction, double speed, Vec3 i
    }
 
    public Vec3 computeVec3d() {
-      return this.checkCondition() ? this.exactVelocity : this.direction.z(getSpeed(this)).reverse(getInherited(this));
+      return this.checkCondition() ? this.exactVelocity : this.direction.scale(getSpeed(this)).add(getInherited(this));
    }
 
    public boolean checkCondition() {

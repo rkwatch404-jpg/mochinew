@@ -2,10 +2,10 @@ package cc.mochi;
 
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.client.Minecraft;
+import net.minecraft.Entity;
+import net.minecraft.LivingEntity;
+import net.minecraft.Player;
+import net.minecraft.Minecraft;
 
 public final class CombatTargetTracker {
    private static volatile long timestampMillis;

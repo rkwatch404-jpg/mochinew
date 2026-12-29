@@ -7,7 +7,7 @@ public final class ClickGuiLauncherModule extends ClickGuiModule {
    public void onEnable() {
       if (MinecraftClientAccess18.getCurrentScreen(mc) == null) {
          ThreadLocalRandom.current().nextInt(5);
-         mc.lambda$new$2(new ClickGuiOverlayScreen());
+         mc.setScreen(new ClickGuiOverlayScreen());
       }
 
       this.setEnabled(false);

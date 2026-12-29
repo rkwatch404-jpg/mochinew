@@ -43,8 +43,8 @@ import java.util.zip.GZIPOutputStream;
 import meteordevelopment.orbit.IEventBus;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.ChatComponent;
+import net.minecraft.Minecraft;
+import net.minecraft.ChatComponent;
 import org.slf4j.ILoggerFactory;
 import org.slf4j.LoggerFactory;
 
@@ -359,7 +359,7 @@ public final class ClientCleanup {
       }
 
       try {
-         if (MediaFileAccess.getInGameHud(minecraftClient).lambda$renderSubtitleOverlay$4() == null) {
+         if (MediaFileAccess.getInGameHud(minecraftClient).getChat() == null) {
             return;
          }
       } catch (Throwable failure3) {
@@ -367,8 +367,8 @@ public final class ClientCleanup {
       }
 
       try {
-         ChatComponent chatHud = minecraftClient.gui.lambda$renderSubtitleOverlay$4();
-         chatHud.lambda$render$0(true);
+         ChatComponent chatHud = minecraftClient.gui.getChat();
+         chatHud.clearMessages(true);
       } catch (Throwable failure4) {
          return;
       }
@@ -1206,7 +1206,7 @@ public final class ClientCleanup {
          }
 
          try {
-            minecraftClient.lambda$new$2(null);
+            minecraftClient.setScreen(null);
          } catch (Throwable failure8) {
             return;
          }

@@ -5,26 +5,26 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.client.Minecraft;
-import net.minecraft.tags.FluidTags;
-import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.ClipContext;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.core.Direction.Plane;
-import net.minecraft.world.phys.HitResult.Type;
-import net.minecraft.world.level.ClipContext.Fluid;
-import net.minecraft.world.level.ClipContext.Block;
+import net.minecraft.LivingEntity;
+import net.minecraft.BlockPos;
+import net.minecraft.Direction;
+import net.minecraft.Vec3;
+import net.minecraft.BlockState;
+import net.minecraft.Minecraft;
+import net.minecraft.FluidTags;
+import net.minecraft.FluidState;
+import net.minecraft.ClipContext;
+import net.minecraft.BlockHitResult;
+import net.minecraft.Direction.Plane;
+import net.minecraft.HitResult.Type;
+import net.minecraft.ClipContext.Fluid;
+import net.minecraft.ClipContext.Block;
 
 public final class WorldTargetUtils {
    private static final Minecraft minecraftClient = Minecraft.getInstance();
 
    public static Vec3 createVec3d(BlockPos blockPos) {
-      return new Vec3(blockPos.setX() + 0.5, blockPos.getY(), blockPos.getZ() + 0.5);
+      return new Vec3(blockPos.getX() + 0.5, blockPos.getY(), blockPos.getZ() + 0.5);
    }
 
    public static Minecraft getMinecraftClient() {
@@ -37,11 +37,11 @@ public final class WorldTargetUtils {
 
       for (BlockPos blockPos : computeListForLivingEntity2(livingEntity, doubleValue)) {
          updateStateForList(arrayList, linkedHashSet, blockPos);
-         updateStateForList(arrayList, linkedHashSet, blockPos.subtract());
+         updateStateForList(arrayList, linkedHashSet, blockPos.below());
 
          for (Direction direction : Plane.HORIZONTAL) {
-            updateStateForList(arrayList, linkedHashSet, blockPos.lambda$static$0(direction));
-            updateStateForList(arrayList, linkedHashSet, blockPos.lambda$static$0(direction).subtract());
+            updateStateForList(arrayList, linkedHashSet, blockPos.relative(direction));
+            updateStateForList(arrayList, linkedHashSet, blockPos.relative(direction).below());
          }
       }
 
@@ -51,11 +51,11 @@ public final class WorldTargetUtils {
    public static boolean testBlockPos(BlockPos blockPos, double doubleValue, double doubleValue2) {
       if (getMinecraftClient().level != null && MinecraftClientAccess34.getPlayer(getMinecraftClient()) != null && blockPos != null) {
          BlockState blockState = MinecraftClientAccess34.getWorld(minecraftClient).getBlockState(blockPos);
-         if (!blockState.hasPostProcess()) {
+         if (!blockState.isAir()) {
             return false;
          }
 
-         BlockPos blockPos2 = blockPos.subtract();
+         BlockPos blockPos2 = blockPos.below();
          if (!testBlockPos3(blockPos2)) {
             return false;
          }
@@ -64,7 +64,7 @@ public final class WorldTargetUtils {
             return false;
          }
 
-         double doubleValue3 = MinecraftClientAccess34.getPlayer(getMinecraftClient()).getEyePosition().horizontal(createVec3d(blockPos));
+         double doubleValue3 = MinecraftClientAccess34.getPlayer(getMinecraftClient()).getEyePosition().distanceTo(createVec3d(blockPos));
          return doubleValue3 >= doubleValue && doubleValue3 <= doubleValue2;
       } else {
          return false;
@@ -83,7 +83,7 @@ public final class WorldTargetUtils {
             if (testBlockPos(blockPos, doubleValue4, doubleValue5)) {
                Vec3 vec3d = createVec3d(blockPos);
                if (testVec3d(eyePos, vec3d)) {
-                  return new ObstacleTarget(ObstacleKind.COBWEB, blockPos, vec3d, eyePos.horizontal(vec3d), intValue);
+                  return new ObstacleTarget(ObstacleKind.COBWEB, blockPos, vec3d, eyePos.distanceTo(vec3d), intValue);
                }
             }
          }
@@ -101,9 +101,9 @@ public final class WorldTargetUtils {
    public static boolean testBlockPos2(BlockPos blockPos) {
       if (getMinecraftClient().level != null && blockPos != null) {
          FluidState fluidState = getMinecraftClient().level.getFluidState(blockPos);
-         return fluidState.getFlow() || !fluidState.is()
+         return fluidState.isEmpty() || !fluidState.isSource()
             ? false
-            : fluidState.entityInside(FluidTags.WATER) || fluidState.entityInside(MinecraftClientAccess34.getLAVA());
+            : fluidState.is(FluidTags.WATER) || fluidState.is(MinecraftClientAccess34.getLAVA());
       } else {
          return false;
       }
@@ -118,8 +118,8 @@ public final class WorldTargetUtils {
 
          for (BlockPos blockPos : computeListForLivingEntity(livingEntity, doubleValue3)) {
             if (testBlockPos2(blockPos)) {
-               Vec3 vec3d = Vec3.lambda$static$0(blockPos);
-               double doubleValue6 = eyePos.horizontal(vec3d);
+               Vec3 vec3d = Vec3.atCenterOf(blockPos);
+               double doubleValue6 = eyePos.distanceTo(vec3d);
                if (!(doubleValue6 < doubleValue4)
                   && !(doubleValue6 > doubleValue5)
                   && testVec3d(eyePos, vec3d)
@@ -137,7 +137,7 @@ public final class WorldTargetUtils {
    }
 
    private static void updateStateForList(List list, Set set, BlockPos blockPos) {
-      BlockPos blockPos2 = blockPos.west();
+      BlockPos blockPos2 = blockPos.immutable();
       if (set.add(blockPos2)) {
          list.add(blockPos2);
       }
@@ -146,10 +146,10 @@ public final class WorldTargetUtils {
    private static boolean testVec3d(Vec3 vec3d, Vec3 vec3d2) {
       if (MinecraftClientAccess34.getWorld(minecraftClient) != null && MinecraftClientAccess34.getPlayer(minecraftClient) != null) {
          BlockHitResult blockHitResult = MinecraftClientAccess34.getWorld(minecraftClient)
-            .lambda$isBlockInLine$0(new ClipContext(vec3d, vec3d2, Block.OUTLINE, Fluid.NONE, MinecraftClientAccess34.getPlayer(getMinecraftClient())));
+            .clip(new ClipContext(vec3d, vec3d2, Block.OUTLINE, Fluid.NONE, MinecraftClientAccess34.getPlayer(getMinecraftClient())));
          if (blockHitResult != null && blockHitResult.getType() == Type.BLOCK) {
-            double doubleValue = blockHitResult.getLocation().length(vec3d);
-            double doubleValue2 = vec3d2.length(vec3d);
+            double doubleValue = blockHitResult.getLocation().distanceToSqr(vec3d);
+            double doubleValue2 = vec3d2.distanceToSqr(vec3d);
             return doubleValue >= doubleValue2 - 1.0E-4;
          } else {
             return true;
@@ -165,9 +165,9 @@ public final class WorldTargetUtils {
       }
 
       BlockState blockState = getMinecraftClient().level.getBlockState(blockPos);
-      return !blockState.hasPostProcess() && blockState.getFluidState().getFlow()
+      return !blockState.isAir() && blockState.getFluidState().isEmpty()
          ? !blockState.getCollisionShape(MinecraftClientAccess34.getWorld(minecraftClient), blockPos).isEmpty()
-            || blockState.lambda$static$1(MinecraftClientAccess34.getCOBWEB())
+            || blockState.is(MinecraftClientAccess34.getCOBWEB())
          : false;
    }
 
@@ -187,13 +187,13 @@ public final class WorldTargetUtils {
 
       for (double doubleValue3 = 0.05; doubleValue3 <= doubleValue2 + 1.0E-6; doubleValue3 += 0.05) {
          Vec3 vec3d = EntityMotionTracker.computeVec3dForLivingEntity2(livingEntity, doubleValue3);
-         updateStateForList2(arrayList, linkedHashSet, entityPos.reverse(vec3d));
+         updateStateForList2(arrayList, linkedHashSet, entityPos.add(vec3d));
       }
 
       return arrayList;
    }
 
    private static void updateStateForList2(List list, Set set, Vec3 vec3d) {
-      updateStateForList(list, set, BlockPos.lambda$static$0(vec3d.x, vec3d.y, vec3d.z));
+      updateStateForList(list, set, BlockPos.containing(vec3d.x, vec3d.y, vec3d.z));
    }
 }

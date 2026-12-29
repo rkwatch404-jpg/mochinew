@@ -1,14 +1,14 @@
 package cc.mochi;
 
-import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.client.Minecraft;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.core.Holder;
-import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.Attribute;
+import net.minecraft.Enchantment;
+import net.minecraft.Enchantments;
+import net.minecraft.Vec3;
+import net.minecraft.Minecraft;
+import net.minecraft.Attributes;
+import net.minecraft.ResourceKey;
+import net.minecraft.Holder;
+import net.minecraft.LocalPlayer;
 
 public class Vec3dAccess2 {
    public static double getX(Vec3 vec3d) {

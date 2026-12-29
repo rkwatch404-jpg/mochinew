@@ -7,9 +7,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.IntConsumer;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.Item;
+import net.minecraft.ItemStack;
+import net.minecraft.BuiltInRegistries;
 
 public final class ItemListEditor {
    private static List<Item> itemList;
@@ -191,7 +191,7 @@ public final class ItemListEditor {
             && (
                string2.isEmpty()
                   || getString(item).toLowerCase(TextStyleAccess4.getROOT()).contains(string2)
-                  || BuiltInRegistries.ITEM.lambda$referenceHolderWithLifecycle$5(item).lambda$read$0().contains(string2)
+                  || BuiltInRegistries.ITEM.getKey(item).getPath().contains(string2)
             )) {
             arrayList.add(item);
          }

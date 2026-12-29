@@ -7,23 +7,23 @@ import cc.mochi.mixin.KeyBindingAccessor;
 import java.util.Iterator;
 import java.util.concurrent.ThreadLocalRandom;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.AxeItem;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ShieldItem;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.client.KeyMapping;
-import net.minecraft.tags.ItemTags;
-import net.minecraft.util.Mth;
-import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.world.item.MaceItem;
+import net.minecraft.InteractionHand;
+import net.minecraft.MobEffects;
+import net.minecraft.Entity;
+import net.minecraft.LivingEntity;
+import net.minecraft.Player;
+import net.minecraft.AxeItem;
+import net.minecraft.ItemStack;
+import net.minecraft.ShieldItem;
+import net.minecraft.AABB;
+import net.minecraft.Vec3;
+import net.minecraft.KeyMapping;
+import net.minecraft.ItemTags;
+import net.minecraft.Mth;
+import net.minecraft.EntityHitResult;
+import net.minecraft.ClientLevel;
+import net.minecraft.LocalPlayer;
+import net.minecraft.MaceItem;
 import org.lwjgl.glfw.GLFW;
 
 public class TriggerBotModule extends Module {
@@ -97,7 +97,7 @@ public class TriggerBotModule extends Module {
       }
 
       for (InteractionHand hand : InteractionHand.values()) {
-         if (MinecraftClientAccess17.getPlayer(mc).lambda$readAdditionalSaveData$7(hand).lambda$static$0() instanceof ShieldItem) {
+         if (MinecraftClientAccess17.getPlayer(mc).getItemInHand(hand).getItem() instanceof ShieldItem) {
             return true;
          }
       }
@@ -126,7 +126,7 @@ public class TriggerBotModule extends Module {
          && !mc.player.onGround()
          && !mc.player.onClimbable()
          && !mc.player.isInWater()
-         && !mc.player.lambda$readAdditionalSaveData$5(MobEffects.BLINDNESS)
+         && !mc.player.hasEffect(MobEffects.BLINDNESS)
          && MinecraftClientAccess17.getPlayer(mc).getVehicle() == null;
    }
 
@@ -156,9 +156,9 @@ public class TriggerBotModule extends Module {
          return new EntityHitResult(
             livingEntity,
             new Vec3(
-               Mth.lambda$static$0(MinecraftClientAccess17.getX(eyePos), boundingBox.minX, boundingBox.maxX),
-               Mth.lambda$static$0(eyePos.y, MinecraftClientAccess17.getMinY(boundingBox), boundingBox.maxY),
-               Mth.lambda$static$0(eyePos.z, MinecraftClientAccess17.getMinZ(boundingBox), boundingBox.maxZ)
+               Mth.clamp(MinecraftClientAccess17.getX(eyePos), boundingBox.minX, boundingBox.maxX),
+               Mth.clamp(eyePos.y, MinecraftClientAccess17.getMinY(boundingBox), boundingBox.maxY),
+               Mth.clamp(eyePos.z, MinecraftClientAccess17.getMinZ(boundingBox), boundingBox.maxZ)
             )
          );
       } else {
@@ -173,7 +173,7 @@ public class TriggerBotModule extends Module {
       }
 
       byte byteValue;
-      if (mc.player.permissions(0.0F) >= (float)this.computeDouble()) {
+      if (mc.player.getAttackStrengthScale(0.0F) >= (float)this.computeDouble()) {
          byteValue = 1;
       } else {
          byteValue = 20;
@@ -212,7 +212,7 @@ public class TriggerBotModule extends Module {
    private LivingEntity computeLivingEntity() {
       if (mc.level != null && getId(this) != Integer.MIN_VALUE) {
          LivingEntity livingEntity;
-         if (MinecraftClientAccess17.getWorld(mc).lambda$getEntities$0(getId(this)) instanceof LivingEntity var2) {
+         if (MinecraftClientAccess17.getWorld(mc).getEntity(getId(this)) instanceof LivingEntity var2) {
             livingEntity = var2;
          } else {
             livingEntity = null;
@@ -271,15 +271,15 @@ public class TriggerBotModule extends Module {
       }
 
       ItemStack mainHandStack = mc.player.getMainHandItem();
-      return mc.player.cannotAttackWithItem(mainHandStack, 0) ? false : MinecraftClientAccess17.getPlayer(mc).permissions(0.0F) >= (float)this.computeDouble();
+      return mc.player.cannotAttackWithItem(mainHandStack, 0) ? false : MinecraftClientAccess17.getPlayer(mc).getAttackStrengthScale(0.0F) >= (float)this.computeDouble();
    }
 
    private boolean testItemStack(ItemStack itemStack) {
-      if (itemStack == null || itemStack.lambda$validateStrict$8()) {
+      if (itemStack == null || itemStack.isEmpty()) {
          return false;
       } else {
-         return !(itemStack.lambda$static$0() instanceof AxeItem) && !(itemStack.lambda$static$0() instanceof MaceItem)
-            ? itemStack.lambda$static$2(ItemTags.SWORDS)
+         return !(itemStack.getItem() instanceof AxeItem) && !(itemStack.getItem() instanceof MaceItem)
+            ? itemStack.is(ItemTags.SWORDS)
             : true;
       }
    }
@@ -304,7 +304,7 @@ public class TriggerBotModule extends Module {
                   label82: {
                      try {
                         if (!getSpearReachSetting(this).isOn()
-                           || !(livingEntity.getBoundingBox().hasNaN(MinecraftClientAccess17.getPlayer(mc).getEyePosition()) > 9.001)) {
+                           || !(livingEntity.getBoundingBox().distanceToSqr(MinecraftClientAccess17.getPlayer(mc).getEyePosition()) > 9.001)) {
                            break label82;
                         }
                      } catch (Throwable failure) {
@@ -384,7 +384,7 @@ public class TriggerBotModule extends Module {
       if (!mc.player.onGround() && !mc.player.onClimbable()) {
          ThreadLocalRandom.current().nextInt(13);
          if (!MinecraftClientAccess17.getPlayer(mc).isInWater()
-            && !MinecraftClientAccess17.getPlayer(mc).lambda$readAdditionalSaveData$5(MobEffects.BLINDNESS)
+            && !MinecraftClientAccess17.getPlayer(mc).hasEffect(MobEffects.BLINDNESS)
             && mc.player.getVehicle() == null) {
             return true;
          }
@@ -404,9 +404,9 @@ public class TriggerBotModule extends Module {
       }
 
       ItemStack activeItem = livingEntity.getUseItem();
-      if (!activeItem.lambda$validateStrict$8()) {
+      if (!activeItem.isEmpty()) {
          ThreadLocalRandom.current().nextInt(8);
-         if (activeItem.lambda$static$0() instanceof ShieldItem) {
+         if (activeItem.getItem() instanceof ShieldItem) {
             return true;
          }
       }
@@ -415,7 +415,7 @@ public class TriggerBotModule extends Module {
    }
 
    private boolean testLivingEntity4(LivingEntity livingEntity) {
-      return MinecraftClientAccess17.getPlayer(mc).getY(livingEntity) <= getCritDistanceSetting(this).getRoundedValue();
+      return MinecraftClientAccess17.getPlayer(mc).distanceTo(livingEntity) <= getCritDistanceSetting(this).getRoundedValue();
    }
 
    public static boolean getBooleanState2(TriggerBotModule triggerBotModule) {
@@ -425,12 +425,12 @@ public class TriggerBotModule extends Module {
    private void updateState() {
       if (mc.player != null) {
          if (MinecraftClientAccess17.getInteractionManager(mc) != null) {
-            mc.options.keyUse.lambda$set$1(false);
+            mc.options.keyUse.setDown(false);
             if (!this.testLivingEntity3(mc.player) && !mc.player.isUsingItem()) {
                return;
             }
 
-            MinecraftClientAccess17.getInteractionManager(mc).lambda$continueDestroyBlock$2(MinecraftClientAccess17.getPlayer(mc));
+            MinecraftClientAccess17.getInteractionManager(mc).releaseUsingItem(MinecraftClientAccess17.getPlayer(mc));
             return;
          }
 
@@ -486,9 +486,9 @@ public class TriggerBotModule extends Module {
                   this.updateState6();
                } else {
                   KeyMapping forwardKey = MinecraftClientAccess17.getForwardKey(mc.options);
-                  forwardKey.lambda$set$1(false);
+                  forwardKey.setDown(false);
                   LocalPlayer player18 = MinecraftClientAccess17.getPlayer(mc);
-                  player18.getSharedFlag(false);
+                  player18.setSprinting(false);
                }
             }
 
@@ -581,7 +581,7 @@ public class TriggerBotModule extends Module {
          ThreadLocalRandom.current().nextInt(13);
          ThreadLocalRandom.current().nextInt(5);
          if (MinecraftClientAccess17.getPlayer(mc) != null && this.checkCondition()) {
-            MinecraftClientAccess17.getOptions(mc).keyUse.lambda$set$1(true);
+            MinecraftClientAccess17.getOptions(mc).keyUse.setDown(true);
             if (mc.missTime <= 0) {
                InventorySynchronization.updateStateForMinecraftClient4(mc);
             }
@@ -693,7 +693,7 @@ public class TriggerBotModule extends Module {
    private boolean testLivingEntity6(LivingEntity livingEntity) {
       if (MinecraftClientAccess17.getPlayer(mc) != null && MinecraftClientAccess17.getWorld(mc) != null) {
          AABB boundingBox = mc.player.getBoundingBox();
-         AABB box = boundingBox.getYsize(1.0, 0.25, 1.0);
+         AABB box = boundingBox.inflate(1.0, 0.25, 1.0);
          Iterator iterator = MinecraftClientAccess17.getWorld(mc).getEntities(MinecraftClientAccess17.getPlayer(mc), box).iterator();
 
          while (true) {
@@ -743,9 +743,9 @@ public class TriggerBotModule extends Module {
       if (!this.booleanState2) {
          this.booleanState2 = true;
          this.booleanState4 = this.testKeyBinding(MinecraftClientAccess17.getForwardKey(mc.options));
-         mc.options.keyUp.lambda$set$1(false);
+         mc.options.keyUp.setDown(false);
          LocalPlayer player10 = MinecraftClientAccess17.getPlayer(mc);
-         player10.getSharedFlag(false);
+         player10.setSprinting(false);
          getTriggerCooldown(this).beginDelay();
       }
    }
@@ -774,7 +774,7 @@ public class TriggerBotModule extends Module {
 
       if (mc.player != null) {
          if (entityHitResult != null) {
-            double doubleValue = MinecraftClientAccess17.getPlayer(mc).getEyePosition().horizontal(entityHitResult.getLocation());
+            double doubleValue = MinecraftClientAccess17.getPlayer(mc).getEyePosition().distanceTo(entityHitResult.getLocation());
             double doubleValue2 = Math.min(this.distanceRangeSetting.getLowerValue2(), getDistanceRangeSetting(this).getUpperValue3());
             double doubleValue3 = Math.max(this.distanceRangeSetting.getLowerValue2(), this.distanceRangeSetting.getUpperValue3());
             if (doubleValue >= doubleValue2) {
@@ -930,7 +930,7 @@ public class TriggerBotModule extends Module {
    private boolean testEntityHitResult2(EntityHitResult entityHitResult, double doubleValue) {
       if (MinecraftClientAccess17.getPlayer(mc) != null) {
          if (entityHitResult != null) {
-            double doubleValue2 = MinecraftClientAccess17.getPlayer(mc).getEyePosition().horizontal(entityHitResult.getLocation());
+            double doubleValue2 = MinecraftClientAccess17.getPlayer(mc).getEyePosition().distanceTo(entityHitResult.getLocation());
             if (doubleValue2 <= doubleValue + 1.0E-4) {
                ThreadLocalRandom.current().nextInt(16);
                return true;
@@ -972,8 +972,8 @@ public class TriggerBotModule extends Module {
             setBooleanState(this, (boolean)intValue);
             KeyMapping useKey2 = MinecraftClientAccess17.getUseKey(MinecraftClientAccess17.getOptions(mc));
             intValue = 1697428678;
-            useKey2.lambda$set$1(false);
-            MinecraftClientAccess17.getInteractionManager(mc).lambda$continueDestroyBlock$2(MinecraftClientAccess17.getPlayer(mc));
+            useKey2.setDown(false);
+            MinecraftClientAccess17.getInteractionManager(mc).releaseUsingItem(MinecraftClientAccess17.getPlayer(mc));
             setShieldAttackState(this, ShieldAttackState.LOWER_SHIELD);
             this.id = livingEntity.getId();
             long longValue = System.currentTimeMillis();
@@ -1002,7 +1002,7 @@ public class TriggerBotModule extends Module {
             ThreadLocalRandom.current().nextInt(15);
          }
 
-         forwardKey.lambda$set$1(byteValue != 0);
+         forwardKey.setDown(byteValue != 0);
       }
    }
 
@@ -1056,8 +1056,8 @@ public class TriggerBotModule extends Module {
    }
 
    private boolean testItemStack2(ItemStack itemStack) {
-      if (itemStack != null && !itemStack.lambda$validateStrict$8()) {
-         if (itemStack.lambda$static$0() instanceof MaceItem) {
+      if (itemStack != null && !itemStack.isEmpty()) {
+         if (itemStack.getItem() instanceof MaceItem) {
             return true;
          }
 

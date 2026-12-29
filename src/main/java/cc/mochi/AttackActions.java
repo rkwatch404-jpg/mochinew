@@ -2,14 +2,14 @@ package cc.mochi;
 
 import cc.mochi.mixin.MinecraftClientAccessor;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.GameType;
-import net.minecraft.client.Minecraft;
-import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.world.phys.HitResult.Type;
+import net.minecraft.InteractionHand;
+import net.minecraft.Entity;
+import net.minecraft.Player;
+import net.minecraft.ItemStack;
+import net.minecraft.GameType;
+import net.minecraft.Minecraft;
+import net.minecraft.EntityHitResult;
+import net.minecraft.HitResult.Type;
 
 public class AttackActions {
    private static boolean booleanState = false;
@@ -25,8 +25,8 @@ public class AttackActions {
       } else if (minecraftClient.hitResult == null) {
          return false;
       } else {
-         ItemStack stackInHand = minecraftClient.player.lambda$readAdditionalSaveData$7(InteractionHand.MAIN_HAND);
-         if (!stackInHand.lambda$validateStrict$8() && !stackInHand.lambda$static$2(MinecraftClientAccess28.getWorld(minecraftClient).enabledFeatures())) {
+         ItemStack stackInHand = minecraftClient.player.getItemInHand(InteractionHand.MAIN_HAND);
+         if (!stackInHand.isEmpty() && !stackInHand.isItemEnabled(MinecraftClientAccess28.getWorld(minecraftClient).enabledFeatures())) {
             return false;
          } else if (MinecraftClientAccess28.getInteractionManager(minecraftClient).getPlayerMode() == MinecraftClientAccess28.getSPECTATOR()) {
             return false;
@@ -81,12 +81,12 @@ public class AttackActions {
                if (entity.isAttackable()) {
                   double doubleValue2 = Math.max(3.0, doubleValue);
                   double doubleValue3 = doubleValue2 + 0.001;
-                  if (entity.getBoundingBox().hasNaN(MinecraftClientAccess28.getPlayer(minecraftClient).getEyePosition()) > doubleValue3 * doubleValue3) {
+                  if (entity.getBoundingBox().distanceToSqr(MinecraftClientAccess28.getPlayer(minecraftClient).getEyePosition()) > doubleValue3 * doubleValue3) {
                      return false;
                   }
 
-                  ItemStack stackInHand = minecraftClient.player.lambda$readAdditionalSaveData$7(InteractionHand.MAIN_HAND);
-                  if (!stackInHand.lambda$validateStrict$8() && !stackInHand.lambda$static$2(MinecraftClientAccess28.getWorld(minecraftClient).enabledFeatures())) {
+                  ItemStack stackInHand = minecraftClient.player.getItemInHand(InteractionHand.MAIN_HAND);
+                  if (!stackInHand.isEmpty() && !stackInHand.isItemEnabled(MinecraftClientAccess28.getWorld(minecraftClient).enabledFeatures())) {
                      return false;
                   }
 
@@ -104,7 +104,7 @@ public class AttackActions {
                      Throwable throwable;
                      label56: {
                         try {
-                           minecraftClient.gameMode.lambda$startDestroyBlock$1(MinecraftClientAccess28.getPlayer(minecraftClient), entity);
+                           minecraftClient.gameMode.attack(MinecraftClientAccess28.getPlayer(minecraftClient), entity);
                            if (minecraftClient.player.isSpectator()) {
                               break label77;
                            }
@@ -114,7 +114,7 @@ public class AttackActions {
                         }
 
                         try {
-                           minecraftClient.player.lambda$addAdditionalSaveData$2(MinecraftClientAccess28.getMAIN_HAND());
+                           minecraftClient.player.swing(MinecraftClientAccess28.getMAIN_HAND());
                            break label77;
                         } catch (Throwable failure2) {
                            throwable = failure2;
@@ -182,8 +182,8 @@ public class AttackActions {
                return false;
             }
 
-            ItemStack stackInHand = minecraftClient.player.lambda$readAdditionalSaveData$7(InteractionHand.MAIN_HAND);
-            if (!stackInHand.lambda$validateStrict$8() && !stackInHand.lambda$static$2(MinecraftClientAccess28.getWorld(minecraftClient).enabledFeatures())) {
+            ItemStack stackInHand = minecraftClient.player.getItemInHand(InteractionHand.MAIN_HAND);
+            if (!stackInHand.isEmpty() && !stackInHand.isItemEnabled(MinecraftClientAccess28.getWorld(minecraftClient).enabledFeatures())) {
                return false;
             }
 

@@ -1,7 +1,7 @@
 package cc.mochi;
 
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.core.Direction.Axis;
+import net.minecraft.Direction.Axis;
 
 public class CartAxisSwitchMap {
    static final int[] intArray2 = new int[Axis.values().length];

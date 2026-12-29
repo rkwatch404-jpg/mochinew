@@ -5,17 +5,17 @@ import cc.mochi.event.impl.player.TickEvent;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.AxeItem;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.HitResult;
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.client.Minecraft;
-import net.minecraft.util.Mth;
-import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.world.phys.HitResult.Type;
+import net.minecraft.Entity;
+import net.minecraft.Player;
+import net.minecraft.AxeItem;
+import net.minecraft.ItemStack;
+import net.minecraft.AABB;
+import net.minecraft.HitResult;
+import net.minecraft.Vec3;
+import net.minecraft.Minecraft;
+import net.minecraft.Mth;
+import net.minecraft.EntityHitResult;
+import net.minecraft.HitResult.Type;
 
 public class AutoStunModule extends Module implements AttackInputBlocker, PlayerStatusListener, AttackTargetBlocker {
    private StunState stunState;
@@ -91,7 +91,7 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
          if (!this.checkCondition3()) {
             this.updateState10(true);
          } else {
-            EntityBoundsAccess.getPlayer(mc).getInventory().addResource(this.intState2);
+            EntityBoundsAccess.getPlayer(mc).getInventory().setSelectedSlot(this.intState2);
             if (mc.missTime <= 0) {
                if (!this.checkCondition()) {
                   if (getAttackCooldown(mc) <= 0) {
@@ -185,12 +185,12 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
 
    private boolean testPlayerEntity(Player playerEntity2) {
       if (playerEntity2 != null) {
-         if (playerEntity2.getMainHandItem().lambda$static$2(EntityBoundsAccess.getSHIELD())) {
+         if (playerEntity2.getMainHandItem().is(EntityBoundsAccess.getSHIELD())) {
             return true;
          }
 
          ThreadLocalRandom.current().nextInt(3);
-         if (playerEntity2.getOffhandItem().lambda$static$2(EntityBoundsAccess.getSHIELD())) {
+         if (playerEntity2.getOffhandItem().is(EntityBoundsAccess.getSHIELD())) {
             return true;
          }
 
@@ -212,7 +212,7 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
    }
 
    private boolean checkCondition2() {
-      return mc.player.getMainHandItem().lambda$static$0() instanceof AxeItem;
+      return mc.player.getMainHandItem().getItem() instanceof AxeItem;
    }
 
    public static void setIntState(AutoStunModule autoStunModule, int intState4) {
@@ -278,7 +278,7 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
                      longState42 = longState43 - getLongState4(this);
                      long longValue2 = -8381349490041325767L;
                      if (longState42 / 50L >= getIntState3(this)) {
-                        setIntState(this, mc.player.getInventory().createInventoryUpdatePacket());
+                        setIntState(this, mc.player.getInventory().getSelectedSlot());
                         setUUID(this, playerEntity2.getUUID());
                         this.intState2 = intState22;
                         this.booleanState2 = getIntState(this) != intState22;
@@ -352,7 +352,7 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
                   && this.testPlayerEntity2(playerEntity2)
                   && this.testPlayerEntity8(playerEntity2)
                   && this.testPlayerEntity4(playerEntity2)) {
-                  EntityBoundsAccess.getPlayer(mc).getInventory().addResource(getIntState2(this));
+                  EntityBoundsAccess.getPlayer(mc).getInventory().setSelectedSlot(getIntState2(this));
                   if (!this.checkCondition()) {
                      this.updateState10(true);
                      return;
@@ -385,9 +385,9 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
    private boolean testPlayerEntity3(Player playerEntity2) {
       Vec3 eyePos = mc.player.getEyePosition();
       AABB boundingBox = playerEntity2.getBoundingBox();
-      double doubleValue = Mth.lambda$static$0(EntityBoundsAccess.getX(eyePos), EntityBoundsAccess.getMinX(boundingBox), boundingBox.maxX);
-      double doubleValue2 = Mth.lambda$static$0(EntityBoundsAccess.getY(eyePos), EntityBoundsAccess.getMinY(boundingBox), boundingBox.maxY);
-      double doubleValue3 = Mth.lambda$static$0(eyePos.z, EntityBoundsAccess.getMinZ(boundingBox), boundingBox.maxZ);
+      double doubleValue = Mth.clamp(EntityBoundsAccess.getX(eyePos), EntityBoundsAccess.getMinX(boundingBox), boundingBox.maxX);
+      double doubleValue2 = Mth.clamp(EntityBoundsAccess.getY(eyePos), EntityBoundsAccess.getMinY(boundingBox), boundingBox.maxY);
+      double doubleValue3 = Mth.clamp(eyePos.z, EntityBoundsAccess.getMinZ(boundingBox), boundingBox.maxZ);
       double doubleValue4 = EntityBoundsAccess.getX(eyePos) - doubleValue;
       double doubleValue5 = EntityBoundsAccess.getY(eyePos) - doubleValue2;
       double doubleValue6 = eyePos.z - doubleValue3;
@@ -440,7 +440,7 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
 
    private boolean testPlayerEntity4(Player playerEntity2) {
       if (mc.hitResult instanceof EntityHitResult var2 && var2.getEntity() == playerEntity2) {
-         double doubleValue = Mth.lambda$static$0(0.15, 0.0, 1.0);
+         double doubleValue = Mth.clamp(0.15, 0.0, 1.0);
          if (doubleValue <= 0.0) {
             ThreadLocalRandom.current().nextInt(13);
             return true;
@@ -449,7 +449,7 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
             Vec3 pos = var2.getLocation();
             AABB boundingBox = playerEntity2.getBoundingBox();
             double doubleValue2 = Math.min(pos.x - boundingBox.minX, boundingBox.maxX - EntityBoundsAccess.getX(pos))
-               / Math.max(0.001, boundingBox.clip() / 2.0);
+               / Math.max(0.001, boundingBox.getXsize() / 2.0);
             return doubleValue2 >= doubleValue;
          }
       } else {
@@ -697,7 +697,7 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
 
    private int computeInt() {
       for (int intValue = 0; intValue < 9; intValue++) {
-         if (EntityBoundsAccess.getPlayer(mc).getInventory().lambda$hasAnyOf$0(intValue).lambda$static$0() instanceof AxeItem) {
+         if (EntityBoundsAccess.getPlayer(mc).getInventory().getItem(intValue).getItem() instanceof AxeItem) {
             return intValue;
          }
       }
@@ -722,7 +722,7 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
                && (this.contains() || this.checkCondition2())) {
                int intState22 = this.computeInt();
                if (intState22 >= 0 && this.testPlayerEntity6(playerEntity2)) {
-                  setIntState(this, mc.player.getInventory().createInventoryUpdatePacket());
+                  setIntState(this, mc.player.getInventory().getSelectedSlot());
                   setUUID(this, playerEntity2.getUUID());
                   this.playerEntity = playerEntity2;
                   this.intState2 = intState22;
@@ -780,7 +780,7 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
       if (mc.player != null) {
          ThreadLocalRandom.current().nextInt(7);
          if (this.intState >= 0 && getIntState(this) < 9) {
-            EntityBoundsAccess.getPlayer(mc).getInventory().addResource(getIntState(this));
+            EntityBoundsAccess.getPlayer(mc).getInventory().setSelectedSlot(getIntState(this));
             ThreadLocalRandom.current().nextInt(6);
          }
       }
@@ -793,7 +793,7 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
    }
 
    private boolean contains() {
-      return EntityBoundsAccess.getPlayer(mc).getMainHandItem().lambda$static$0().toString().toLowerCase().contains("sword");
+      return EntityBoundsAccess.getPlayer(mc).getMainHandItem().getItem().toString().toLowerCase().contains("sword");
    }
 
    @Override
@@ -831,7 +831,7 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
 
    private boolean checkCondition6() {
       ItemStack mainHandStack = mc.player.getMainHandItem();
-      return mainHandStack.lambda$static$0() instanceof AxeItem || mainHandStack.lambda$static$0().toString().toLowerCase().contains("sword");
+      return mainHandStack.getItem() instanceof AxeItem || mainHandStack.getItem().toString().toLowerCase().contains("sword");
    }
 
    private boolean equals() {

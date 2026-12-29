@@ -1,10 +1,10 @@
 package cc.mochi;
 
 import com.mojang.blaze3d.vertex.VertexFormat.Mode;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import net.minecraft.client.Minecraft;
+import net.minecraft.AABB;
+import net.minecraft.Vec3;
+import net.minecraft.BufferBuilder;
+import net.minecraft.Minecraft;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fc;
 import org.joml.Quaternionf;
@@ -175,10 +175,10 @@ public final class Render3D {
    public static void updateStateForVec3d(
       Vec3 vec3d, Vec3 vec3d2, double doubleValue, double doubleValue2, int intValue, int intValue2, int intValue3, boolean booleanValue
    ) {
-      Vec3 vec3d3 = vec3d2.lengthSqr() < 1.0E-9 ? new Vec3(0.0, 1.0, 0.0) : vec3d2.multiply();
+      Vec3 vec3d3 = vec3d2.lengthSqr() < 1.0E-9 ? new Vec3(0.0, 1.0, 0.0) : vec3d2.normalize();
       Vec3 vec3d4 = Math.abs(vec3d3.y) < 0.9 ? new Vec3(0.0, 1.0, 0.0) : new Vec3(1.0, 0.0, 0.0);
-      Vec3 vec3d5 = vec3d3.z(vec3d4).multiply();
-      Vec3 vec3d6 = vec3d3.z(vec3d5);
+      Vec3 vec3d5 = vec3d3.cross(vec3d4).normalize();
+      Vec3 vec3d6 = vec3d3.cross(vec3d5);
       int intValue4 = Math.max(3, intValue3);
       double doubleValue62 = 1.0;
       double doubleValue72 = 0.0;
@@ -420,14 +420,14 @@ public final class Render3D {
             floatValue8 /= floatValue11;
             floatValue9 /= floatValue11;
             floatValue10 /= floatValue11;
-            bufferBuilder.addVertexWith2DPose(floatValue2, floatValue3, floatValue4)
-               .addVertexWith2DPose(intValue)
+            bufferBuilder.addVertex(floatValue2, floatValue3, floatValue4)
+               .setColor(intValue)
                .setNormal(floatValue8, floatValue9, floatValue10)
-               .addVertexWith2DPose(floatValue);
-            bufferBuilder.addVertexWith2DPose(floatValue5, floatValue6, floatValue7)
-               .addVertexWith2DPose(intValue)
+               .setLineWidth(floatValue);
+            bufferBuilder.addVertex(floatValue5, floatValue6, floatValue7)
+               .setColor(intValue)
                .setNormal(floatValue8, floatValue9, floatValue10)
-               .addVertexWith2DPose(floatValue);
+               .setLineWidth(floatValue);
          }
       }
    }
@@ -449,9 +449,9 @@ public final class Render3D {
    ) {
       if (booleanState && (intValue | intValue2 | intValue3) >>> 24 != 0) {
          BufferBuilder bufferBuilder = (booleanValue ? worldRenderBatch2 : worldRenderBatch).computeBufferBuilder();
-         bufferBuilder.addVertexWith2DPose((float)(doubleValue - x), (float)(doubleValue2 - y), (float)(doubleValue3 - z)).addVertexWith2DPose(intValue);
-         bufferBuilder.addVertexWith2DPose((float)(doubleValue4 - x), (float)(doubleValue5 - y), (float)(doubleValue6 - z)).addVertexWith2DPose(intValue2);
-         bufferBuilder.addVertexWith2DPose((float)(doubleValue7 - x), (float)(doubleValue8 - y), (float)(doubleValue9 - z)).addVertexWith2DPose(intValue3);
+         bufferBuilder.addVertex((float)(doubleValue - x), (float)(doubleValue2 - y), (float)(doubleValue3 - z)).setColor(intValue);
+         bufferBuilder.addVertex((float)(doubleValue4 - x), (float)(doubleValue5 - y), (float)(doubleValue6 - z)).setColor(intValue2);
+         bufferBuilder.addVertex((float)(doubleValue7 - x), (float)(doubleValue8 - y), (float)(doubleValue9 - z)).setColor(intValue3);
       }
    }
 

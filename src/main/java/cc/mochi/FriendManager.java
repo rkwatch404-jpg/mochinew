@@ -11,7 +11,7 @@ import java.util.UUID;
 import java.util.Map.Entry;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Collectors;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.Player;
 
 public final class FriendManager {
    private static final Map<String, FriendEntry> friendEntryByString = new LinkedHashMap<>();

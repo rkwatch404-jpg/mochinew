@@ -8,19 +8,19 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import net.minecraft.client.renderer.entity.state.EntityRenderState;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import com.mojang.blaze3d.opengl.GlTexture;
-import net.minecraft.client.renderer.rendertype.RenderSetup;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.model.Model;
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.renderer.rendertype.RenderSetup.TextureAndSampler;
-import com.mojang.blaze3d.vertex.PoseStack.Pose;
+import net.minecraft.EntityRenderState;
+import net.minecraft.TextureAtlasSprite;
+import net.minecraft.GlTexture;
+import net.minecraft.RenderSetup;
+import net.minecraft.Entity;
+import net.minecraft.RenderType;
+import net.minecraft.Model;
+import net.minecraft.PoseStack;
+import net.minecraft.VertexConsumer;
+import net.minecraft.ModelPart;
+import net.minecraft.BakedQuad;
+import net.minecraft.RenderSetup.TextureAndSampler;
+import net.minecraft.PoseStack.Pose;
 import org.joml.Matrix4fc;
 
 public final class ItemMeshRenderer {
@@ -82,7 +82,7 @@ public final class ItemMeshRenderer {
    }
 
    private static VertexConsumer computeVertexConsumerForSprite(TextureAtlasSprite sprite) {
-      return sprite == null ? vertexCollector : sprite.uploadSpriteUbo(vertexCollector);
+      return sprite == null ? vertexCollector : sprite.wrap(vertexCollector);
    }
 
    public static void updateState() {
@@ -172,7 +172,7 @@ public final class ItemMeshRenderer {
    ) {
       if (checkCondition() && testRenderLayer(renderLayer)) {
          try {
-            modelPart.lambda$getExtentsForGui$0(matrixStack, computeVertexConsumerForSprite(sprite), intValue, intValue2);
+            modelPart.render(matrixStack, computeVertexConsumerForSprite(sprite), intValue, intValue2);
          } catch (RuntimeException var10) {
          } finally {
             vertexCollector.updateState();
@@ -186,7 +186,7 @@ public final class ItemMeshRenderer {
       if (checkCondition() && testRenderLayer(renderLayer)) {
          try {
             model.setupAnim(objectValue);
-            model.setupAnim(matrixStack, computeVertexConsumerForSprite(sprite), intValue, intValue2, -1);
+            model.renderToBuffer(matrixStack, computeVertexConsumerForSprite(sprite), intValue, intValue2, -1);
          } catch (RuntimeException var11) {
          } finally {
             vertexCollector.updateState();
@@ -200,7 +200,7 @@ public final class ItemMeshRenderer {
             Pose entry = matrixStack.last();
 
             for (BakedQuad bakedQuad : list) {
-               vertexCollector.addVertexWith2DPose(entry, bakedQuad, 1.0F, 1.0F, 1.0F, 1.0F, intValue, intValue2);
+               vertexCollector.putBulkData(entry, bakedQuad, 1.0F, 1.0F, 1.0F, 1.0F, intValue, intValue2);
                vertexCollector.updateState();
             }
          } catch (RuntimeException var11) {

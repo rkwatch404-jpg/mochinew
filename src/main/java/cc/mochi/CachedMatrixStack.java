@@ -1,8 +1,8 @@
 package cc.mochi;
 
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.PoseStack.Pose;
+import net.minecraft.PoseStack;
+import net.minecraft.PoseStack.Pose;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fc;
@@ -12,7 +12,7 @@ public class CachedMatrixStack extends PoseStack {
    private final ObjectArrayList<MatrixSnapshot> objectArrayList = new ObjectArrayList(8);
    private MatrixSnapshot matrixSnapshot;
 
-   public void mulPose() {
+   public void pushPose() {
       this.objectArrayList
          .add(this.matrixSnapshot = new MatrixSnapshot(new Matrix4f(this.matrixSnapshot.positionMatrix()), new Matrix3f(this.matrixSnapshot.normalMatrix())));
    }
@@ -21,7 +21,7 @@ public class CachedMatrixStack extends PoseStack {
       this.objectArrayList.add(this.matrixSnapshot = new MatrixSnapshot(new Matrix4f(), new Matrix3f()));
    }
 
-   public void mulPose(Quaternionfc quaternion, float originX, float originY, float originZ) {
+   public void rotateAround(Quaternionfc quaternion, float originX, float originY, float originZ) {
       this.matrixSnapshot.positionMatrix().rotateAround(quaternion, originX, originY, originZ);
       this.matrixSnapshot.normalMatrix().rotate(quaternion);
    }
@@ -36,7 +36,7 @@ public class CachedMatrixStack extends PoseStack {
       this.matrixSnapshot.normalMatrix().rotate(quaternion);
    }
 
-   public void popPose(float x, float y, float z) {
+   public void scale(float x, float y, float z) {
       this.matrixSnapshot.positionMatrix().scale(x, y, z);
       if (x != y || y != z) {
          float floatValue = 1.0F / x;
@@ -49,14 +49,14 @@ public class CachedMatrixStack extends PoseStack {
       }
    }
 
-   public void mulPose(float x, float y, float z) {
+   public void translate(float x, float y, float z) {
       this.matrixSnapshot.positionMatrix().translate(x, y, z);
    }
 
    public Pose last() {
       Pose entry = new Pose();
-      entry.mulPose().set(this.matrixSnapshot.positionMatrix());
-      entry.scale().set(this.matrixSnapshot.normalMatrix());
+      entry.pose().set(this.matrixSnapshot.positionMatrix());
+      entry.normal().set(this.matrixSnapshot.normalMatrix());
       return entry;
    }
 

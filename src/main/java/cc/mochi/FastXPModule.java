@@ -5,8 +5,8 @@ import cc.mochi.mixin.MinecraftClientAccessor;
 import cc.mochi.utils.keybinding.simulation.ClickSimulator;
 import java.util.concurrent.ThreadLocalRandom;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.world.item.ExperienceBottleItem;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.ExperienceBottleItem;
+import net.minecraft.ItemStack;
 
 public class FastXPModule extends Module {
    private final DoubleSetting skipChanceSetting;
@@ -119,8 +119,8 @@ public class FastXPModule extends Module {
          && !this.checkCondition()) {
          ItemStack mainHandStack = MinecraftClientAccess33.getPlayer(mc).getMainHandItem();
          ItemStack offHandStack = mc.player.getOffhandItem();
-         boolean booleanValue = mainHandStack.lambda$static$0() instanceof ExperienceBottleItem;
-         boolean booleanValue2 = offHandStack.lambda$static$0() instanceof ExperienceBottleItem;
+         boolean booleanValue = mainHandStack.getItem() instanceof ExperienceBottleItem;
+         boolean booleanValue2 = offHandStack.getItem() instanceof ExperienceBottleItem;
          if (booleanValue || this.offHandSetting.isOn() && booleanValue2) {
             long longValue = System.currentTimeMillis();
             if (longValue >= getLongState(this)) {

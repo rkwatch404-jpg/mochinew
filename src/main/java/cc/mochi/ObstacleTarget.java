@@ -1,7 +1,7 @@
 package cc.mochi;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.BlockPos;
+import net.minecraft.Vec3;
 
 public record ObstacleTarget(ObstacleKind kind, BlockPos cell, Vec3 aimPoint, double distance, int ticksAhead) {
    public static int getTicksAhead(ObstacleTarget obstacleTarget) {

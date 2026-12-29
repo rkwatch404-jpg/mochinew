@@ -11,8 +11,8 @@ import java.awt.geom.AffineTransform;
 import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
-import net.minecraft.resources.Identifier;
-import net.minecraft.client.Minecraft;
+import net.minecraft.Identifier;
+import net.minecraft.Minecraft;
 
 class GlyphPage {
    boolean booleanState;

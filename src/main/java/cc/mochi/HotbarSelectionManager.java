@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.client.KeyMapping;
+import net.minecraft.KeyMapping;
 
 public final class HotbarSelectionManager implements MinecraftAccess {
    private static final Set<Object> objectSet = Collections.newSetFromMap(new IdentityHashMap<>());
@@ -183,7 +183,7 @@ public final class HotbarSelectionManager implements MinecraftAccess {
    private static void updateState5(int intValue, boolean booleanValue) {
       KeyMapping keyBinding = computeKeyBinding(intValue);
       if (keyBinding != null) {
-         keyBinding.lambda$set$1(booleanValue);
+         keyBinding.setDown(booleanValue);
       }
    }
 
@@ -203,7 +203,7 @@ public final class HotbarSelectionManager implements MinecraftAccess {
                KeyMapping keyBinding = computeKeyBinding(intValue);
                booleanArray[intValue] = false;
                if (keyBinding != null && testKeyBinding(keyBinding)) {
-                  keyBinding.lambda$set$1(true);
+                  keyBinding.setDown(true);
                }
             }
          }

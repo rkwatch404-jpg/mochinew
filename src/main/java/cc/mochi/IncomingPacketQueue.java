@@ -6,10 +6,10 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentLinkedDeque;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.atomic.AtomicBoolean;
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.network.PacketListener;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientboundMoveEntityPacket;
+import net.minecraft.Vec3;
+import net.minecraft.PacketListener;
+import net.minecraft.Packet;
+import net.minecraft.ClientboundMoveEntityPacket;
 import org.slf4j.Logger;
 import org.slf4j.helpers.NOPLogger;
 
@@ -237,7 +237,7 @@ public final class IncomingPacketQueue {
    }
 
    private static void apply(PacketListener packetListener, Packet packet) {
-      packet.codec(packetListener);
+      packet.handle(packetListener);
    }
 
    public static long getExpiresAtMillis(PacketDelayLease packetDelayLease) {

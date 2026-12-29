@@ -1,10 +1,10 @@
 package cc.mochi.mixin;
 
 import cc.mochi.RotationManager;
-import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.util.Mth;
-import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.LivingEntityRenderState;
+import net.minecraft.LivingEntity;
+import net.minecraft.Mth;
+import net.minecraft.LivingEntityRenderer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -20,7 +20,7 @@ public class LivingEntityRendererMixin {
       if (!state.isUpsideDown) {
          float[] floatArray = RotationManager.computeFloatArrayForEntity(entity, tickDelta);
          if (floatArray != null) {
-            state.yRot = Mth.lengthSquared(floatArray[0] - state.bodyRot);
+            state.yRot = Mth.wrapDegrees(floatArray[0] - state.bodyRot);
             state.xRot = floatArray[1];
          }
       }

@@ -1,11 +1,11 @@
 package cc.mochi;
 
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.MeshData;
+import net.minecraft.BufferBuilder;
+import net.minecraft.MeshData;
 
 public class BufferSubmission {
    public static void updateStateForBufferBuilder(BufferBuilder bufferBuilder) {
-      MeshData builtBuffer = bufferBuilder.normalIntValue();
+      MeshData builtBuffer = bufferBuilder.buildOrThrow();
       if (builtBuffer != null) {
          builtBuffer.close();
       }

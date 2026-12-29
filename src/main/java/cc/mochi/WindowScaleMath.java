@@ -1,7 +1,7 @@
 package cc.mochi;
 
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.Screen;
 
 public final class WindowScaleMath {
    public static float computeFloat(int intValue, int intValue2) {

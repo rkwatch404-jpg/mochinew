@@ -1,13 +1,13 @@
 package cc.mochi;
 
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.alchemy.PotionContents;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.component.DataComponents;
+import net.minecraft.Item;
+import net.minecraft.ItemStack;
+import net.minecraft.Items;
+import net.minecraft.PotionContents;
+import net.minecraft.Minecraft;
+import net.minecraft.LocalPlayer;
+import net.minecraft.DataComponentType;
+import net.minecraft.DataComponents;
 
 public class PotionItemAccess {
    public static ItemStack getEMPTY() {

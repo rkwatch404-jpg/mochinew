@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.AABB;
+import net.minecraft.Vec3;
 
 public final class KnockbackSimulator {
    private static boolean testVec3d(Vec3 vec3d) {
@@ -104,26 +104,26 @@ public final class KnockbackSimulator {
    }
 
    static boolean testBox(AABB box, Vec3 vec3d, AABB box2) {
-      double doubleValue = box.clip() * 0.5 + 0.001;
+      double doubleValue = box.getXsize() * 0.5 + 0.001;
       double doubleValue2 = box.getYsize() * 0.5 + 0.001;
-      double doubleValue3 = box.distanceToSqr() * 0.5;
-      AABB box3 = box2.getYsize(doubleValue, doubleValue2, doubleValue3 + 0.001);
-      return box3.distanceToSqr(box.getCenter()) || box3.clip(box.getCenter(), box.getCenter().reverse(vec3d)).isPresent();
+      double doubleValue3 = box.getZsize() * 0.5;
+      AABB box3 = box2.inflate(doubleValue, doubleValue2, doubleValue3 + 0.001);
+      return box3.contains(box.getCenter()) || box3.clip(box.getCenter(), box.getCenter().add(vec3d)).isPresent();
    }
 
    public static Vec3 computeVec3dForBox(AABB box, Vec3 vec3d, List list) {
       double doubleValue = WorldVectorAccess.getY(vec3d);
       double doubleValue2 = computeDoubleForBox(box, doubleValue, 1, list);
-      box = box.distanceToSqr(0.0, doubleValue2, 0.0);
+      box = box.move(0.0, doubleValue2, 0.0);
       double doubleValue3;
       double doubleValue4;
       if (Math.abs(vec3d.x) < Math.abs(WorldVectorAccess.getZ(vec3d))) {
          doubleValue4 = computeDoubleForBox(box, WorldVectorAccess.getZ(vec3d), 2, list);
-         doubleValue3 = computeDoubleForBox(box.distanceToSqr(0.0, 0.0, doubleValue4), vec3d.x, 0, list);
+         doubleValue3 = computeDoubleForBox(box.move(0.0, 0.0, doubleValue4), vec3d.x, 0, list);
       } else {
          doubleValue = WorldVectorAccess.getX(vec3d);
          doubleValue3 = computeDoubleForBox(box, doubleValue, 0, list);
-         doubleValue4 = computeDoubleForBox(box.distanceToSqr(doubleValue3, 0.0, 0.0), WorldVectorAccess.getZ(vec3d), 2, list);
+         doubleValue4 = computeDoubleForBox(box.move(doubleValue3, 0.0, 0.0), WorldVectorAccess.getZ(vec3d), 2, list);
       }
 
       return new Vec3(doubleValue3, doubleValue2, doubleValue4);
@@ -319,13 +319,13 @@ public final class KnockbackSimulator {
       Vec3 vec3d2 = new Vec3(
          vec3d.x - knockbackSimulationInput.attacker().x, 0.0, vec3d.z - WorldVectorAccess.getZ(knockbackSimulationInput.attacker())
       );
-      double doubleValue = vec3d2.addLocalCoordinates();
+      double doubleValue = vec3d2.horizontalDistanceSqr();
       if (doubleValue < 1.0E-5) {
          return Vec3.ZERO;
       }
 
       Vec3 vec3d3 = velocity2(knockbackSimulationInput);
-      Vec3 vec3d4 = vec3d2.multiply();
+      Vec3 vec3d4 = vec3d2.normalize();
       Vec3 vec3d5 = computeVec3dForVec3d(vec3d3, vec3d4, 0.4, knockbackSimulationInput);
       double doubleValue2 = Math.toRadians(floatValue);
       double doubleValue3 = -Math.sin(doubleValue2);
@@ -387,7 +387,7 @@ public final class KnockbackSimulator {
          AABB box22 = box4(knockbackSimulationInput);
 
          for (int intValue3 = 0; intValue3 < Math.clamp(knockbackSimulationInput.leadTicks(), 0, 4); intValue3++) {
-            box22 = box22.getYsize(hazardView.computeVec3dForBox(box22, knockbackSimulationInput.velocity()));
+            box22 = box22.move(hazardView.computeVec3dForBox(box22, knockbackSimulationInput.velocity()));
             if (!hazardView.testBox3(box22) || !hazardView.testBox(box22)) {
                return null;
             }
@@ -423,17 +423,17 @@ public final class KnockbackSimulator {
 
          while (true) {
             Vec3 vec3d2 = hazardView.computeVec3dForBox(box22, vec3d52);
-            AABB box2 = box22.getYsize(vec3d2);
+            AABB box2 = box22.move(vec3d2);
             if (!hazardView.testBox3(box2)) {
                return null;
             }
 
-            AABB box3 = box22.clip(box2);
-            AABB box4 = box3.getBottomCenter(0.001);
+            AABB box3 = box22.minmax(box2);
+            AABB box4 = box3.inflate(0.001);
             KnockbackCandidate knockbackCandidate22 = null;
 
             for (HazardVolume hazardVolume : hazardView.computeList()) {
-               if (box4.getYsize(box8(hazardVolume)) && !knockbackSimulationInput.box().getBottomCenter(0.001).getYsize(hazardVolume.box())) {
+               if (box4.intersects(box8(hazardVolume)) && !knockbackSimulationInput.box().inflate(0.001).intersects(hazardVolume.box())) {
                   if (hazardVolume.danger() == HazardKind.DRIPSTONE) {
                      if (!fallsHurt2(knockbackSimulationInput) || doubleValue < 0.6) {
                         continue;
@@ -562,7 +562,7 @@ public final class KnockbackSimulator {
             Vec3 vec3d5 = new Vec3(doubleValue15, doubleValue17, doubleValue18 > 1.0E-7 ? 0.0 : vec3d52.z * doubleValue122);
             vec3d52 = vec3d5;
             box22 = box2;
-            if (intValue22 == 0 || !(vec3d52.addLocalCoordinates() < 1.0E-6)) {
+            if (intValue22 == 0 || !(vec3d52.horizontalDistanceSqr() < 1.0E-6)) {
                if (++intValue6 <= 40) {
                   continue;
                }
@@ -612,13 +612,13 @@ public final class KnockbackSimulator {
                Vec3 vec3d = new Vec3(doubleValue2, 0.0, doubleValue3 * 0.03);
                if (testKnockbackCandidate(
                      computeKnockbackCandidateForKnockbackSimulationInput2(
-                        knockbackSimulationInput.createKnockbackSimulationInput(velocity3(knockbackSimulationInput).reverse(vec3d)), hazardView, floatValue
+                        knockbackSimulationInput.createKnockbackSimulationInput(velocity3(knockbackSimulationInput).add(vec3d)), hazardView, floatValue
                      ),
                      hazardVolume
                   )
                   && testKnockbackCandidate(
                      computeKnockbackCandidateForKnockbackSimulationInput2(
-                        knockbackSimulationInput.createKnockbackSimulationInput(velocity(knockbackSimulationInput).multiply(vec3d)), hazardView, floatValue
+                        knockbackSimulationInput.createKnockbackSimulationInput(velocity(knockbackSimulationInput).subtract(vec3d)), hazardView, floatValue
                      ),
                      hazardVolume
                   )) {
@@ -796,11 +796,11 @@ public final class KnockbackSimulator {
       }
 
       Vec3 vec3d2 = computeVec3dForKnockbackSimulationInput(knockbackSimulationInput, 0.0F);
-      Vec3 vec3d3 = vec3d2.lambda$static$1(0.0, 0.0, doubleValue3);
-      Vec3 vec3d4 = vec3d.multiply(computeVec3dForBox2(box2(knockbackSimulationInput)));
-      Vec3 vec3d5 = vec3d4.multiply(1.0, 0.0, 1.0).multiply();
+      Vec3 vec3d3 = vec3d2.subtract(0.0, 0.0, doubleValue3);
+      Vec3 vec3d4 = vec3d.subtract(computeVec3dForBox2(box2(knockbackSimulationInput)));
+      Vec3 vec3d5 = vec3d4.multiply(1.0, 0.0, 1.0).normalize();
       double doubleValue4 = vec3d3.x * WorldVectorAccess.getX(vec3d5) + vec3d3.z * WorldVectorAccess.getZ(vec3d5);
-      double doubleValue5 = vec3d3.addLocalCoordinates() - doubleValue4 * doubleValue4;
+      double doubleValue5 = vec3d3.horizontalDistanceSqr() - doubleValue4 * doubleValue4;
       doubleValue = doubleValue3 * doubleValue3;
       double doubleValue6 = doubleValue - Math.max(0.0, doubleValue5);
       if (doubleValue6 < 0.0) {
@@ -813,7 +813,7 @@ public final class KnockbackSimulator {
          return null;
       }
 
-      Vec3 vec3d6 = vec3d5.z(doubleValue7).multiply(vec3d3);
+      Vec3 vec3d6 = vec3d5.scale(doubleValue7).subtract(vec3d3);
       Vec3 vec3d7 = vec3d6.multiply(1.0, 0.0, 1.0);
       return (float)Math.toDegrees(Math.atan2(-vec3d7.x, vec3d7.z));
    }

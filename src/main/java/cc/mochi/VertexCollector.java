@@ -1,6 +1,6 @@
 package cc.mochi;
 
-import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.VertexConsumer;
 
 final class VertexCollector implements VertexConsumer {
    private float x2;
@@ -11,13 +11,13 @@ final class VertexCollector implements VertexConsumer {
    private boolean booleanState;
    private float u2;
 
-   public VertexConsumer addVertexWith2DPose(float u, float v) {
+   public VertexConsumer setUv(float u, float v) {
       this.u2 = u;
       this.v2 = v;
       return this;
    }
 
-   public VertexConsumer addVertexWith2DPose(float x, float y, float z) {
+   public VertexConsumer addVertex(float x, float y, float z) {
       this.updateState();
       this.x2 = x;
       this.y2 = y;
@@ -27,7 +27,7 @@ final class VertexCollector implements VertexConsumer {
       return this;
    }
 
-   public VertexConsumer setNormal(int u, int v) {
+   public VertexConsumer setUv2(int u, int v) {
       return this;
    }
 
@@ -46,19 +46,19 @@ final class VertexCollector implements VertexConsumer {
       this.booleanState = false;
    }
 
-   public VertexConsumer addVertexWith2DPose(int red, int green, int blue, int alpha) {
+   public VertexConsumer setColor(int red, int green, int blue, int alpha) {
       return this;
    }
 
-   public VertexConsumer addVertexWith2DPose(int u, int v) {
+   public VertexConsumer setUv1(int u, int v) {
       return this;
    }
 
-   public VertexConsumer addVertexWith2DPose(int argb) {
+   public VertexConsumer setColor(int argb) {
       return this;
    }
 
-   public VertexConsumer addVertexWith2DPose(float width) {
+   public VertexConsumer setLineWidth(float width) {
       return this;
    }
 

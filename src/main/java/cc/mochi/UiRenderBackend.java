@@ -1,7 +1,7 @@
 package cc.mochi;
 
 import java.awt.Color;
-import net.minecraft.resources.Identifier;
+import net.minecraft.Identifier;
 
 public interface UiRenderBackend extends AutoCloseable {
    default void drawShadow(float x, float y, float width, float height, float radius, float blur, float offset, Color color) {

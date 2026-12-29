@@ -1,7 +1,7 @@
 package cc.mochi.event.impl.render;
 
 import cc.mochi.event.types.Event;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.GuiGraphics;
 
 public class Render2DEvent implements Event {
    private int width;

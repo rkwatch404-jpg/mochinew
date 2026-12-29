@@ -1,7 +1,7 @@
 package cc.mochi.mixin;
 
-import net.minecraft.world.phys.Vec2;
-import net.minecraft.client.player.ClientInput;
+import net.minecraft.Vec2;
+import net.minecraft.ClientInput;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 

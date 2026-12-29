@@ -5,18 +5,18 @@ import cc.mochi.mixin.KeyBindingAccessor;
 import java.util.Objects;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Predicate;
-import net.minecraft.client.input.KeyEvent;
-import net.minecraft.world.inventory.ClickType;
-import net.minecraft.world.inventory.InventoryMenu;
-import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.client.KeyMapping;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
-import net.minecraft.tags.TagKey;
-import com.mojang.blaze3d.platform.InputConstants.Key;
-import com.mojang.blaze3d.platform.InputConstants.Type;
+import net.minecraft.KeyEvent;
+import net.minecraft.ClickType;
+import net.minecraft.InventoryMenu;
+import net.minecraft.Slot;
+import net.minecraft.Item;
+import net.minecraft.ItemStack;
+import net.minecraft.KeyMapping;
+import net.minecraft.AbstractContainerScreen;
+import net.minecraft.InventoryScreen;
+import net.minecraft.TagKey;
+import net.minecraft.InputConstants.Key;
+import net.minecraft.InputConstants.Type;
 import org.lwjgl.glfw.GLFW;
 
 public final class InventoryUtils implements MinecraftAccess {
@@ -24,8 +24,8 @@ public final class InventoryUtils implements MinecraftAccess {
 
    public static boolean testItem(int intValue, Item item) {
       if (MinecraftClientAccess39.getPlayer(mc) != null && intValue >= 0 && intValue < 9) {
-         ItemStack stack = MinecraftClientAccess39.getPlayer(mc).getInventory().lambda$hasAnyOf$0(intValue);
-         if (!stack.lambda$validateStrict$8() && stack.lambda$static$2(item)) {
+         ItemStack stack = MinecraftClientAccess39.getPlayer(mc).getInventory().getItem(intValue);
+         if (!stack.isEmpty() && stack.is(item)) {
             ThreadLocalRandom.current().nextInt(5);
             return true;
          } else {
@@ -39,7 +39,7 @@ public final class InventoryUtils implements MinecraftAccess {
    public static int computeIntForPredicate(Predicate predicate) {
       if (mc.player != null && predicate != null) {
          for (int intValue = 0; intValue < 36; intValue++) {
-            if (predicate.test(mc.player.getInventory().lambda$hasAnyOf$0(intValue))) {
+            if (predicate.test(mc.player.getInventory().getItem(intValue))) {
                return intValue;
             }
 
@@ -55,8 +55,8 @@ public final class InventoryUtils implements MinecraftAccess {
    public static boolean testTagKey(TagKey tagKey) {
       byte byteValue = 0;
 
-      while (byteValue < Objects.requireNonNull(MinecraftClientAccess39.getPlayer(mc)).getInventory().canPlaceItem()) {
-         if (MinecraftClientAccess39.getPlayer(mc).getInventory().lambda$hasAnyOf$0(byteValue).lambda$static$2(tagKey)) {
+      while (byteValue < Objects.requireNonNull(MinecraftClientAccess39.getPlayer(mc)).getInventory().getContainerSize()) {
+         if (MinecraftClientAccess39.getPlayer(mc).getInventory().getItem(byteValue).is(tagKey)) {
             return true;
          }
 
@@ -71,11 +71,11 @@ public final class InventoryUtils implements MinecraftAccess {
       byte byteValue = 0;
 
       while (getBooleanState() || MinecraftClientAccess39.getPlayer(mc) != null) {
-         ItemStack stack = MinecraftClientAccess39.getPlayer(mc).getInventory().lambda$hasAnyOf$0(byteValue);
-         if (stack.lambda$validateStrict$8()) {
+         ItemStack stack = MinecraftClientAccess39.getPlayer(mc).getInventory().getItem(byteValue);
+         if (stack.isEmpty()) {
             ThreadLocalRandom.current().nextInt(7);
-         } else if (stack.lambda$static$0().equals(item)) {
-            MinecraftClientAccess39.getPlayer(mc).getInventory().addResource(byteValue);
+         } else if (stack.getItem().equals(item)) {
+            MinecraftClientAccess39.getPlayer(mc).getInventory().setSelectedSlot(byteValue);
             return;
          }
 
@@ -93,19 +93,19 @@ public final class InventoryUtils implements MinecraftAccess {
          return false;
       }
 
-      mc.player.getInventory().addResource(intValue);
+      mc.player.getInventory().setSelectedSlot(intValue);
       return true;
    }
 
    public static boolean checkCondition(int intValue, int intValue2) {
       if (checkCondition3() && intValue >= 9 && intValue < 36 && intValue2 >= 0 && intValue2 < 9) {
-         Slot slot = MinecraftClientAccess39.getPlayer(mc).inventoryMenu.findSlot(computeInt2(intValue));
-         Slot slot2 = mc.player.inventoryMenu.findSlot(computeInt2(intValue2));
+         Slot slot = MinecraftClientAccess39.getPlayer(mc).inventoryMenu.getSlot(computeInt2(intValue));
+         Slot slot2 = mc.player.inventoryMenu.getSlot(computeInt2(intValue2));
          if (slot.container == mc.player.getInventory() && slot.getContainerSlot() == intValue && slot.hasItem()) {
             ThreadLocalRandom.current().nextInt(17);
-            if (slot.tryRemove(mc.player)) {
-               if (slot2.tryRemove(MinecraftClientAccess39.getPlayer(mc))) {
-                  if (slot2.tryRemove(slot.getItem()) && slot.tryRemove(slot2.getItem())) {
+            if (slot.mayPickup(mc.player)) {
+               if (slot2.mayPickup(MinecraftClientAccess39.getPlayer(mc))) {
+                  if (slot2.mayPlace(slot.getItem()) && slot.mayPlace(slot2.getItem())) {
                      updateState2(MinecraftClientAccess39.getId(slot), intValue2);
                      return true;
                   }
@@ -126,36 +126,36 @@ public final class InventoryUtils implements MinecraftAccess {
          && inventoryScreen == mc.screen
          && slot != null
          && MinecraftClientAccess39.getPlayer(mc).containerMenu == inventoryScreen.getMenu()
-         && ((InventoryMenu)inventoryScreen.getMenu()).getCarried().lambda$validateStrict$8()
+         && ((InventoryMenu)inventoryScreen.getMenu()).getCarried().isEmpty()
          && ((InventoryMenu)inventoryScreen.getMenu()).slots.contains(slot)
          && intValue >= 0
          && intValue < 9) {
          KeyMapping keyBinding = mc.options.keyHotbarSlots[intValue];
          Key boundKey = ((KeyBindingAccessor)keyBinding).getBoundKey();
-         if (boundKey != null && boundKey.lambda$new$0() != Type.MOUSE && boundKey.getValue() >= 0) {
+         if (boundKey != null && boundKey.getType() != Type.MOUSE && boundKey.getValue() >= 0) {
             int code;
-            if (boundKey.lambda$new$0() == MinecraftClientAccess39.getKEYSYM()) {
+            if (boundKey.getType() == MinecraftClientAccess39.getKEYSYM()) {
                code = boundKey.getValue();
             } else {
                code = -1;
             }
 
             int code2 = code;
-            int intValue2 = boundKey.lambda$new$0() == MinecraftClientAccess39.getSCANCODE() ? boundKey.getValue() : GLFW.glfwGetKeyScancode(code2);
+            int intValue2 = boundKey.getType() == MinecraftClientAccess39.getSCANCODE() ? boundKey.getValue() : GLFW.glfwGetKeyScancode(code2);
             KeyEvent keyInput = new KeyEvent(code2, intValue2, 0);
-            if (keyBinding.lambda$set$1(keyInput) && code2 != 256) {
-               if (!MinecraftClientAccess39.getInventoryKey(MinecraftClientAccess39.getOptions(mc)).lambda$set$1(keyInput)) {
-                  if (!MinecraftClientAccess39.getDropKey(mc.options).lambda$set$1(keyInput) && !mc.options.keySwapOffhand.lambda$set$1(keyInput)) {
-                     if (!mc.options.keyPickItem.lambda$set$1(keyInput)) {
+            if (keyBinding.matches(keyInput) && code2 != 256) {
+               if (!MinecraftClientAccess39.getInventoryKey(MinecraftClientAccess39.getOptions(mc)).matches(keyInput)) {
+                  if (!MinecraftClientAccess39.getDropKey(mc.options).matches(keyInput) && !mc.options.keySwapOffhand.matches(keyInput)) {
+                     if (!mc.options.keyPickItem.matches(keyInput)) {
                         for (int intValue3 = 0; intValue3 < intValue; intValue3++) {
-                           if (MinecraftClientAccess39.getHotbarKeys(MinecraftClientAccess39.getOptions(mc))[intValue3].lambda$set$1(keyInput)) {
+                           if (MinecraftClientAccess39.getHotbarKeys(MinecraftClientAccess39.getOptions(mc))[intValue3].matches(keyInput)) {
                               ThreadLocalRandom.current().nextInt(17);
                               return false;
                            }
                         }
 
                         ((HandledScreenAccessor)inventoryScreen).setFocusedSlot(slot);
-                        inventoryScreen.nextFocusPath(keyInput);
+                        inventoryScreen.keyPressed(keyInput);
                         HotbarSelectionManager.updateState6();
                         return true;
                      }
@@ -198,7 +198,7 @@ public final class InventoryUtils implements MinecraftAccess {
             ThreadLocalRandom.current().nextInt(17);
             int intValue = 0;
 
-            while (!predicate.test(MinecraftClientAccess39.getPlayer(mc).getInventory().lambda$hasAnyOf$0(intValue))) {
+            while (!predicate.test(MinecraftClientAccess39.getPlayer(mc).getInventory().getItem(intValue))) {
                if (++intValue >= 9) {
                   return -1;
                }
@@ -212,32 +212,32 @@ public final class InventoryUtils implements MinecraftAccess {
    }
 
    public static void updateStateForTagKey(TagKey tagKey) {
-      for (byte byteValue = 0; byteValue < Objects.requireNonNull(mc.player).getInventory().canPlaceItem(); byteValue++) {
-         ItemStack stack = mc.player.getInventory().lambda$hasAnyOf$0(byteValue);
-         if (stack.lambda$static$2(tagKey)) {
-            MinecraftClientAccess39.getPlayer(mc).getInventory().addResource(byteValue);
+      for (byte byteValue = 0; byteValue < Objects.requireNonNull(mc.player).getInventory().getContainerSize(); byteValue++) {
+         ItemStack stack = mc.player.getInventory().getItem(byteValue);
+         if (stack.is(tagKey)) {
+            MinecraftClientAccess39.getPlayer(mc).getInventory().setSelectedSlot(byteValue);
             break;
          }
       }
    }
 
    public static int computeInt() {
-      return MinecraftClientAccess39.getPlayer(mc) == null ? -1 : MinecraftClientAccess39.getPlayer(mc).getInventory().createInventoryUpdatePacket();
+      return MinecraftClientAccess39.getPlayer(mc) == null ? -1 : MinecraftClientAccess39.getPlayer(mc).getInventory().getSelectedSlot();
    }
 
    public static boolean testItem3(Item item) {
       ItemStack itemStack = computeItemStack();
-      return !itemStack.lambda$validateStrict$8() && itemStack.lambda$static$2(item);
+      return !itemStack.isEmpty() && itemStack.is(item);
    }
 
    private static boolean isOf(Item item, ItemStack itemStack) {
-      return itemStack.lambda$static$2(item);
+      return itemStack.is(item);
    }
 
    public static boolean testItem4(Item item) {
-      for (byte byteValue = 0; byteValue < Objects.requireNonNull(mc.player).getInventory().canPlaceItem(); byteValue++) {
-         ItemStack stack = MinecraftClientAccess39.getPlayer(mc).getInventory().lambda$hasAnyOf$0(byteValue);
-         if (stack.lambda$static$0() == item) {
+      for (byte byteValue = 0; byteValue < Objects.requireNonNull(mc.player).getInventory().getContainerSize(); byteValue++) {
+         ItemStack stack = MinecraftClientAccess39.getPlayer(mc).getInventory().getItem(byteValue);
+         if (stack.getItem() == item) {
             return true;
          }
       }
@@ -247,23 +247,23 @@ public final class InventoryUtils implements MinecraftAccess {
 
    public static boolean checkCondition2(int intValue, int intValue2) {
       if (checkCondition3() && intValue >= 0 && intValue < 36 && intValue2 >= 0 && intValue2 < 9 && intValue != intValue2) {
-         Slot slot = MinecraftClientAccess39.getPlayer(mc).inventoryMenu.findSlot(computeInt2(intValue));
-         Slot slot2 = mc.player.inventoryMenu.findSlot(computeInt2(intValue2));
+         Slot slot = MinecraftClientAccess39.getPlayer(mc).inventoryMenu.getSlot(computeInt2(intValue));
+         Slot slot2 = mc.player.inventoryMenu.getSlot(computeInt2(intValue2));
          if (MinecraftClientAccess39.getInventory(slot) == mc.player.getInventory() && slot.getContainerSlot() == intValue) {
             ThreadLocalRandom.current().nextInt(8);
             ItemStack stack = slot.getItem();
             ItemStack stack2 = slot2.getItem();
-            if (stack.lambda$validateStrict$8()) {
-               if (stack2.lambda$validateStrict$8()) {
+            if (stack.isEmpty()) {
+               if (stack2.isEmpty()) {
                   return true;
                }
             } else {
                ThreadLocalRandom.current().nextInt(5);
             }
 
-            if (stack.lambda$validateStrict$8() || slot.tryRemove(MinecraftClientAccess39.getPlayer(mc)) && slot2.tryRemove(stack)) {
-               if (!stack2.lambda$validateStrict$8()) {
-                  if (!slot.tryRemove(stack2)) {
+            if (stack.isEmpty() || slot.mayPickup(MinecraftClientAccess39.getPlayer(mc)) && slot2.mayPlace(stack)) {
+               if (!stack2.isEmpty()) {
+                  if (!slot.mayPlace(stack2)) {
                      return false;
                   }
 
@@ -300,20 +300,20 @@ public final class InventoryUtils implements MinecraftAccess {
    }
 
    public static void updateStateForClass(Class objectValue) {
-      for (byte byteValue = 0; byteValue < Objects.requireNonNull(mc.player).getInventory().canPlaceItem(); byteValue++) {
-         ItemStack stack = mc.player.getInventory().lambda$hasAnyOf$0(byteValue);
-         if (objectValue.isInstance(stack.lambda$static$0())) {
-            MinecraftClientAccess39.getPlayer(mc).getInventory().addResource(byteValue);
+      for (byte byteValue = 0; byteValue < Objects.requireNonNull(mc.player).getInventory().getContainerSize(); byteValue++) {
+         ItemStack stack = mc.player.getInventory().getItem(byteValue);
+         if (objectValue.isInstance(stack.getItem())) {
+            MinecraftClientAccess39.getPlayer(mc).getInventory().setSelectedSlot(byteValue);
             break;
          }
       }
    }
 
    public static boolean testClass(Class objectValue) {
-      for (byte byteValue = 0; byteValue < Objects.requireNonNull(MinecraftClientAccess39.getPlayer(mc)).getInventory().canPlaceItem(); byteValue++) {
+      for (byte byteValue = 0; byteValue < Objects.requireNonNull(MinecraftClientAccess39.getPlayer(mc)).getInventory().getContainerSize(); byteValue++) {
          ThreadLocalRandom.current().nextInt(11);
-         ItemStack stack = mc.player.getInventory().lambda$hasAnyOf$0(byteValue);
-         if (objectValue.isInstance(stack.lambda$static$0())) {
+         ItemStack stack = mc.player.getInventory().getItem(byteValue);
+         if (objectValue.isInstance(stack.getItem())) {
             ThreadLocalRandom.current().nextInt(7);
             return true;
          }
@@ -328,7 +328,7 @@ public final class InventoryUtils implements MinecraftAccess {
 
    public static void updateState3(int intValue) {
       if (mc.player != null && intValue >= 0 && intValue < 9) {
-         MinecraftClientAccess39.getPlayer(mc).getInventory().addResource(intValue);
+         MinecraftClientAccess39.getPlayer(mc).getInventory().setSelectedSlot(intValue);
       }
    }
 
@@ -345,7 +345,7 @@ public final class InventoryUtils implements MinecraftAccess {
          && mc.gameMode != null
          && mc.screen == null
          && mc.player.containerMenu == MinecraftClientAccess39.getPlayer(mc).inventoryMenu) {
-         if (MinecraftClientAccess39.getPlayer(mc).inventoryMenu.getCarried().lambda$validateStrict$8()) {
+         if (MinecraftClientAccess39.getPlayer(mc).inventoryMenu.getCarried().isEmpty()) {
             if (!mc.player.isUsingItem()) {
                ThreadLocalRandom.current().nextInt(7);
                return true;
@@ -363,7 +363,7 @@ public final class InventoryUtils implements MinecraftAccess {
          int intValue = 9;
          ThreadLocalRandom.current().nextInt(10);
 
-         while (!predicate.test(mc.player.getInventory().lambda$hasAnyOf$0(intValue))) {
+         while (!predicate.test(mc.player.getInventory().getItem(intValue))) {
             if (++intValue >= 36) {
                return -1;
             }
@@ -378,7 +378,7 @@ public final class InventoryUtils implements MinecraftAccess {
    private static void updateStateForSlotActionType(int intValue, int intValue2, ClickType slotActionType) {
       if (mc.player != null && MinecraftClientAccess39.getInteractionManager(mc) != null && intValue >= 0) {
          MinecraftClientAccess39.getInteractionManager(mc)
-            .lambda$startDestroyBlock$1(
+            .handleInventoryMouseClick(
                MinecraftClientAccess39.getSyncId(MinecraftClientAccess39.getPlayer(mc).containerMenu),
                intValue,
                intValue2,

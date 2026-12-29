@@ -1,6 +1,6 @@
 package cc.mochi.mixin;
 
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 

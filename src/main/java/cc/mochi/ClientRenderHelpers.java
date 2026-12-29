@@ -9,14 +9,14 @@ import java.util.Random;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import javax.imageio.ImageIO;
-import com.mojang.blaze3d.platform.NativeImage;
-import net.minecraft.client.renderer.texture.DynamicTexture;
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.resources.Identifier;
-import net.minecraft.client.Minecraft;
-import net.minecraft.util.Mth;
-import net.minecraft.client.Camera;
-import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.NativeImage;
+import net.minecraft.DynamicTexture;
+import net.minecraft.Vec3;
+import net.minecraft.Identifier;
+import net.minecraft.Minecraft;
+import net.minecraft.Mth;
+import net.minecraft.Camera;
+import net.minecraft.PoseStack;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.ApiStatus.Internal;
 import org.joml.Matrix4f;
@@ -67,7 +67,7 @@ public class ClientRenderHelpers {
          throw new NullPointerException("in is marked non-null but is null");
       }
 
-      Matrix4f positionMatrix = matrixStack.last().mulPose();
+      Matrix4f positionMatrix = matrixStack.last().pose();
       Vector4f vector4f2 = new Vector4f((float)vec3d.x, (float)vec3d.y, (float)vec3d.z, 1.0F);
       vector4f2.mul(positionMatrix);
       return new Vec3(vector4f2.x(), vector4f2.y(), vector4f2.z());
@@ -95,11 +95,11 @@ public class ClientRenderHelpers {
 
    @Contract(value = "-> new", pure = true)
    public static Identifier computeIdentifier() {
-      return Identifier.lambda$read$0("renderer", "temp/" + collect());
+      return Identifier.fromNamespaceAndPath("renderer", "temp/" + collect());
    }
 
    public static int floor(int intValue, int intValue2, double doubleValue) {
-      return (int)Math.floor(intValue + (intValue2 - intValue) * Mth.lambda$static$0(doubleValue, 0.0, 1.0));
+      return (int)Math.floor(intValue + (intValue2 - intValue) * Mth.clamp(doubleValue, 0.0, 1.0));
    }
 
    @Contract(value = "_,_,_ -> new", pure = true)
@@ -112,7 +112,7 @@ public class ClientRenderHelpers {
       matrix4f2.mul(matrix4f3, matrix4f)
          .mul(matrix4f4, matrix4f)
          .unproject((float)doubleValue / width * intArray[2], (float)(height - doubleValue2) / height * intArray[3], (float)doubleValue3, intArray, vector3f);
-      return new Vec3(vector3f.x, vector3f.y, vector3f.z).reverse(camera.position());
+      return new Vec3(vector3f.x, vector3f.y, vector3f.z).add(camera.position());
    }
 
    public static void updateState() {
@@ -157,11 +157,11 @@ public class ClientRenderHelpers {
    }
 
    public static double computeDouble(double doubleValue, double doubleValue2, double doubleValue3) {
-      return doubleValue + (doubleValue2 - doubleValue) * Mth.lambda$static$0(doubleValue3, 0.0, 1.0);
+      return doubleValue + (doubleValue2 - doubleValue) * Mth.clamp(doubleValue3, 0.0, 1.0);
    }
 
    private static void registerTexture(Identifier identifier, DynamicTexture nativeImageBackedTexture) {
-      Minecraft.getInstance().getTextureManager().lambda$reload$1(identifier, nativeImageBackedTexture);
+      Minecraft.getInstance().getTextureManager().register(identifier, nativeImageBackedTexture);
    }
 
    public static void updateStateForIdentifier(Identifier identifier, BufferedImage bufferedImage) {
@@ -179,7 +179,7 @@ public class ClientRenderHelpers {
          byte[] byteArray = byteArrayOutputStream.toByteArray();
          ByteBuffer byteBuffer = BufferUtils.createByteBuffer(byteArray.length).put(byteArray);
          byteBuffer.flip();
-         DynamicTexture nativeImageBackedTexture = new DynamicTexture(() -> getStringConstant(), NativeImage.resizeSubRectTo(byteBuffer));
+         DynamicTexture nativeImageBackedTexture = new DynamicTexture(() -> getStringConstant(), NativeImage.read(byteBuffer));
          Minecraft.getInstance().execute(() -> registerTexture(identifier, nativeImageBackedTexture));
       } catch (Exception var6) {
       }
@@ -200,10 +200,10 @@ public class ClientRenderHelpers {
       Camera camera = minecraftClient.gameRenderer.getMainCamera();
       float floatValue = (float)Math.toRadians(-camera.yRot());
       float floatValue2 = (float)Math.toRadians(-camera.xRot());
-      float floatValue3 = Mth.outFromOrigin(floatValue - (float) Math.PI);
-      float floatValue4 = Mth.lambda$static$0(floatValue - (float) Math.PI);
-      float floatValue5 = -Mth.outFromOrigin(floatValue2);
-      float floatValue6 = Mth.lambda$static$0(floatValue2);
-      return new Vec3(floatValue4 * floatValue5, floatValue6, floatValue3 * floatValue5).reverse(camera.position());
+      float floatValue3 = Mth.cos(floatValue - (float) Math.PI);
+      float floatValue4 = Mth.sin(floatValue - (float) Math.PI);
+      float floatValue5 = -Mth.cos(floatValue2);
+      float floatValue6 = Mth.sin(floatValue2);
+      return new Vec3(floatValue4 * floatValue5, floatValue6, floatValue3 * floatValue5).add(camera.position());
    }
 }

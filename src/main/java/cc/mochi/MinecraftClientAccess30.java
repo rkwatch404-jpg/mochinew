@@ -1,8 +1,8 @@
 package cc.mochi;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.Minecraft;
+import net.minecraft.ClientLevel;
+import net.minecraft.LocalPlayer;
 
 public class MinecraftClientAccess30 {
    public static LocalPlayer getPlayer(Minecraft minecraftClient) {

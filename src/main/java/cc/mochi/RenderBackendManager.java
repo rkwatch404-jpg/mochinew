@@ -2,8 +2,8 @@ package cc.mochi;
 
 import java.util.Objects;
 import java.util.function.Supplier;
-import net.minecraft.resources.Identifier;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.Identifier;
+import net.minecraft.GuiGraphics;
 import org.slf4j.Logger;
 import org.slf4j.helpers.NOPLogger;
 

@@ -1,7 +1,7 @@
 package cc.mochi;
 
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.core.Direction;
+import net.minecraft.Direction;
 
 public class InteractionDirectionSwitchMap {
    static final int[] intArray3 = new int[Direction.values().length];

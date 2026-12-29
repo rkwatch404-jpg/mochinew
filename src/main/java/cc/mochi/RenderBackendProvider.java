@@ -1,7 +1,7 @@
 package cc.mochi;
 
-import net.minecraft.resources.Identifier;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.Identifier;
+import net.minecraft.GuiGraphics;
 
 public interface RenderBackendProvider {
    void resetResources();

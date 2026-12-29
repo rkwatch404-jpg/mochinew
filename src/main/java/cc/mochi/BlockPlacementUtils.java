@@ -10,53 +10,53 @@ import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.BiPredicate;
 import java.util.function.Predicate;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.AnvilBlock;
-import net.minecraft.world.level.block.BasePressurePlateBlock;
-import net.minecraft.world.level.block.BaseEntityBlock;
-import net.minecraft.world.level.block.BedBlock;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.CactusBlock;
-import net.minecraft.world.level.block.ButtonBlock;
-import net.minecraft.world.level.block.CakeBlock;
-import net.minecraft.world.level.block.CraftingTableBlock;
-import net.minecraft.world.level.block.DoorBlock;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.block.FallingBlock;
-import net.minecraft.world.level.block.FenceGateBlock;
-import net.minecraft.core.Direction;
-import net.minecraft.world.level.block.FlowerPotBlock;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.level.block.LeavesBlock;
-import net.minecraft.world.level.block.LeverBlock;
-import net.minecraft.world.level.block.MagmaBlock;
-import net.minecraft.world.level.block.ObserverBlock;
-import net.minecraft.world.level.block.NoteBlock;
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.block.RedStoneOreBlock;
-import net.minecraft.world.level.block.SlimeBlock;
-import net.minecraft.world.level.block.SoulSandBlock;
-import net.minecraft.world.level.block.TntBlock;
-import net.minecraft.world.level.block.TrapDoorBlock;
-import net.minecraft.world.level.block.WebBlock;
-import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraft.world.level.block.piston.PistonBaseBlock;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.EmptyBlockGetter;
-import net.minecraft.util.Mth;
-import net.minecraft.world.level.block.BellBlock;
-import net.minecraft.world.level.block.ScaffoldingBlock;
-import net.minecraft.world.level.block.ComposterBlock;
-import net.minecraft.world.level.block.HoneyBlock;
-import net.minecraft.world.level.block.RespawnAnchorBlock;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.level.block.PowderSnowBlock;
-import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.core.Direction.Axis;
-import net.minecraft.core.Direction.AxisDirection;
+import net.minecraft.Entity;
+import net.minecraft.BlockItem;
+import net.minecraft.ItemStack;
+import net.minecraft.Level;
+import net.minecraft.AnvilBlock;
+import net.minecraft.BasePressurePlateBlock;
+import net.minecraft.BaseEntityBlock;
+import net.minecraft.BedBlock;
+import net.minecraft.Block;
+import net.minecraft.CactusBlock;
+import net.minecraft.ButtonBlock;
+import net.minecraft.CakeBlock;
+import net.minecraft.CraftingTableBlock;
+import net.minecraft.DoorBlock;
+import net.minecraft.BlockPos;
+import net.minecraft.FallingBlock;
+import net.minecraft.FenceGateBlock;
+import net.minecraft.Direction;
+import net.minecraft.FlowerPotBlock;
+import net.minecraft.AABB;
+import net.minecraft.LeavesBlock;
+import net.minecraft.LeverBlock;
+import net.minecraft.MagmaBlock;
+import net.minecraft.ObserverBlock;
+import net.minecraft.NoteBlock;
+import net.minecraft.Vec3;
+import net.minecraft.RedStoneOreBlock;
+import net.minecraft.SlimeBlock;
+import net.minecraft.SoulSandBlock;
+import net.minecraft.TntBlock;
+import net.minecraft.TrapDoorBlock;
+import net.minecraft.WebBlock;
+import net.minecraft.VoxelShape;
+import net.minecraft.PistonBaseBlock;
+import net.minecraft.BlockState;
+import net.minecraft.EmptyBlockGetter;
+import net.minecraft.Mth;
+import net.minecraft.BellBlock;
+import net.minecraft.ScaffoldingBlock;
+import net.minecraft.ComposterBlock;
+import net.minecraft.HoneyBlock;
+import net.minecraft.RespawnAnchorBlock;
+import net.minecraft.Attributes;
+import net.minecraft.PowderSnowBlock;
+import net.minecraft.LocalPlayer;
+import net.minecraft.Direction.Axis;
+import net.minecraft.Direction.AxisDirection;
 
 public final class BlockPlacementUtils {
    private static final Direction[] directionArray;
@@ -126,24 +126,24 @@ public final class BlockPlacementUtils {
       for (int intValue = 0; intValue < length; intValue++) {
          ThreadLocalRandom.current().nextInt(14);
          Direction direction = directionArray3[intValue];
-         BlockPos blockPos2 = blockPos.lambda$static$0(direction);
+         BlockPos blockPos2 = blockPos.relative(direction);
          BlockState blockState = world.getBlockState(blockPos2);
-         if (!blockState.hasPostProcess() && !blockState.canBeReplaced() && !testBlockState(blockState)) {
+         if (!blockState.isAir() && !blockState.canBeReplaced() && !testBlockState(blockState)) {
             VoxelShape outlineShape = blockState.getShape(world, blockPos2);
             if (!outlineShape.isEmpty()) {
-               AABB box = outlineShape.lambda$optimize$0().ofSize(blockPos2);
-               Direction opposite = direction.lambda$static$0();
+               AABB box = outlineShape.bounds().move(blockPos2);
+               Direction opposite = direction.getOpposite();
                Vec3 vec3d3 = computeVec3dForVec3d2(vec3d, vec3d2, box, opposite, doubleValue);
-               long longValue2 = blockPos2.lambda$static$0();
+               long longValue2 = blockPos2.asLong();
                Vec3 vec3d4 = computeVec3dForVec3d(vec3d3, box, opposite, doubleValue, longValue ^ longValue2 * 31L + opposite.ordinal());
-               if (!(vec3d.length(vec3d4) > doubleValue2 * doubleValue2)) {
+               if (!(vec3d.distanceToSqr(vec3d4) > doubleValue2 * doubleValue2)) {
                   List list = computeListForVec3d(vec3d, box, opposite, doubleValue, floatValue3, vec3d4);
                   if (testVec3d(vec3d, box, opposite)) {
                      ArrayList arrayList = new ArrayList(list);
                      arrayList.addAll(computeListForVec3d2(vec3d4, box, opposite, doubleValue));
 
                      for (Vec3 vec3d5 : arrayList) {
-                        if (!(vec3d.length(vec3d5) > blockInteractionRange * blockInteractionRange)) {
+                        if (!(vec3d.distanceToSqr(vec3d5) > blockInteractionRange * blockInteractionRange)) {
                            float[] floatArray = RotationMath.computeFloatArrayForVec3d(vec3d, vec3d5, floatValue);
                            double doubleValue3 = computeDouble2(floatValue, floatValue2, floatArray, floatValue3);
                            if (!(doubleValue3 >= maxValue)) {
@@ -185,10 +185,10 @@ public final class BlockPlacementUtils {
    }
 
    public static boolean testItemStack(ItemStack itemStack, boolean booleanValue, boolean booleanValue2) {
-      if (!itemStack.lambda$validateStrict$8()) {
-         if (itemStack.lambda$static$0() instanceof BlockItem var3) {
+      if (!itemStack.isEmpty()) {
+         if (itemStack.getItem() instanceof BlockItem var3) {
             Block block = var3.getBlock();
-            BlockState defaultState = block.withPropertiesOf();
+            BlockState defaultState = block.defaultBlockState();
             if (!(block instanceof FallingBlock)
                && !(block instanceof TntBlock)
                && !(block instanceof MagmaBlock)
@@ -209,7 +209,7 @@ public final class BlockPlacementUtils {
                      return false;
                   }
 
-                  if (!defaultState.getFluidState().getFlow()) {
+                  if (!defaultState.getFluidState().isEmpty()) {
                      return false;
                   }
 
@@ -236,7 +236,7 @@ public final class BlockPlacementUtils {
                               }
 
                               try {
-                                 if (Block.lambda$dropFromBlockInteractLootTable$1(collisionShape)) {
+                                 if (Block.isShapeFullBlock(collisionShape)) {
                                     break label116;
                                  }
                               } catch (RuntimeException failure3) {
@@ -286,7 +286,7 @@ public final class BlockPlacementUtils {
    }
 
    public static boolean testBlockState(BlockState blockState) {
-      Block block = blockState.lambda$static$0();
+      Block block = blockState.getBlock();
       if (!(block instanceof BaseEntityBlock)
          && !(block instanceof CraftingTableBlock)
          && !(block instanceof AnvilBlock)
@@ -330,7 +330,7 @@ public final class BlockPlacementUtils {
 
    public static boolean testWorld(Level world, BlockPos blockPos) {
       BlockState blockState = world.getBlockState(blockPos);
-      if (blockState.hasPostProcess()) {
+      if (blockState.isAir()) {
          ThreadLocalRandom.current().nextInt(12);
          return false;
       } else {
@@ -341,7 +341,7 @@ public final class BlockPlacementUtils {
    public static boolean testWorld2(Level world, BlockState blockState, BlockPos blockPos) {
       VoxelShape collisionShape = blockState.getCollisionShape(world, blockPos);
       return !collisionShape.isEmpty()
-         && collisionShape.isEmpty(BoxAccess2.getY5()) >= 0.999
+         && collisionShape.max(BoxAccess2.getY5()) >= 0.999
          && blockState.isFaceSturdy(world, blockPos, Direction.UP);
    }
 
@@ -356,8 +356,8 @@ public final class BlockPlacementUtils {
       double doubleValue = Math.sqrt(intValue * intValue + intValue2 * intValue2);
       double doubleValue2 = intValue2 / doubleValue;
       double doubleValue3 = intValue / doubleValue;
-      float floatValue2 = Mth.lambda$static$0(floatValue * (float) (Math.PI / 180.0));
-      float floatValue3 = Mth.outFromOrigin(floatValue * (float) (Math.PI / 180.0));
+      float floatValue2 = Mth.sin(floatValue * (float) (Math.PI / 180.0));
+      float floatValue3 = Mth.cos(floatValue * (float) (Math.PI / 180.0));
       double doubleValue4 = doubleValue2 * floatValue3 - doubleValue3 * floatValue2;
       return new Vec3(doubleValue4, 0.0, doubleValue3 * floatValue3 + doubleValue2 * floatValue2);
    }
@@ -372,13 +372,13 @@ public final class BlockPlacementUtils {
    }
 
    public static int floor(double doubleValue) {
-      return Mth.lambda$outFromOrigin$1(doubleValue - 0.5);
+      return Mth.floor(doubleValue - 0.5);
    }
 
    public static boolean testWorld3(Level world, BlockPos blockPos) {
       for (Direction direction : directionArray) {
-         BlockState blockState = world.getBlockState(blockPos.lambda$static$0(direction));
-         if (!blockState.hasPostProcess() && !blockState.canBeReplaced() && !testBlockState(blockState)) {
+         BlockState blockState = world.getBlockState(blockPos.relative(direction));
+         if (!blockState.isAir() && !blockState.canBeReplaced() && !testBlockState(blockState)) {
             return true;
          }
       }
@@ -396,25 +396,25 @@ public final class BlockPlacementUtils {
    public static Vec3 computeVec3dForVec3d2(Vec3 vec3d, Vec3 vec3d2, AABB box, Direction direction, double doubleValue) {
       Axis axis = direction.getAxis();
       double doubleValue2;
-      if (direction.lambda$static$1() == AxisDirection.POSITIVE) {
-         doubleValue2 = box.clip(axis);
+      if (direction.getAxisDirection() == AxisDirection.POSITIVE) {
+         doubleValue2 = box.max(axis);
       } else {
-         doubleValue2 = box.ofSize(axis);
+         doubleValue2 = box.min(axis);
       }
 
       double doubleValue22 = doubleValue2;
-      double componentAlongAxis = vec3d2.lambda$static$1(axis);
+      double componentAlongAxis = vec3d2.get(axis);
       doubleValue2 = Math.abs(componentAlongAxis);
       if (doubleValue2 < 1.0E-6) {
          doubleValue2 = -1.0;
       } else {
-         doubleValue2 = (doubleValue22 - vec3d.lambda$static$1(axis)) / componentAlongAxis;
+         doubleValue2 = (doubleValue22 - vec3d.get(axis)) / componentAlongAxis;
       }
 
       double doubleValue23 = doubleValue2;
       Vec3 center;
       if (doubleValue23 > 0.0) {
-         center = vec3d.reverse(vec3d2.z(doubleValue23));
+         center = vec3d.add(vec3d2.scale(doubleValue23));
       } else {
          center = box.getCenter();
       }
@@ -466,12 +466,12 @@ public final class BlockPlacementUtils {
          label135: {
             ThreadLocalRandom.current().nextInt(15);
             if (booleanValue2 && intValue22 != 0 && intValue8 == 0) {
-               float floatValue2 = (float)clientPlayerEntity.lambda$activeLocationDependentEnchantments$14(Attributes.JUMP_STRENGTH) + clientPlayerEntity.getJumpBoostPower();
+               float floatValue2 = (float)clientPlayerEntity.getAttributeValue(Attributes.JUMP_STRENGTH) + clientPlayerEntity.getJumpBoostPower();
                vec3d4 = new Vec3(vec3d4.x, Math.max(floatValue2, vec3d4.y), BoxAccess2.getZ(vec3d4));
                if (booleanValue) {
                   float floatValue3 = floatValue * (float) (Math.PI / 180.0);
-                  double doubleValue2 = -Mth.lambda$static$0(floatValue3);
-                  vec3d4 = vec3d4.lambda$static$0(doubleValue2 * 0.2, 0.0, Mth.outFromOrigin(floatValue3) * 0.2);
+                  double doubleValue2 = -Mth.sin(floatValue3);
+                  vec3d4 = vec3d4.add(doubleValue2 * 0.2, 0.0, Mth.cos(floatValue3) * 0.2);
                }
 
                intValue22 = 0;
@@ -479,8 +479,8 @@ public final class BlockPlacementUtils {
             } else if (intValue22 != 0) {
                double x = boundingBox.getCenter().x;
                double minY = boundingBox.minY;
-               slipperiness = world.getBlockState(BlockPos.lambda$static$0(x, minY - 0.5000001, BoxAccess2.getZ(boundingBox.getCenter())))
-                  .lambda$static$0()
+               slipperiness = world.getBlockState(BlockPos.containing(x, minY - 0.5000001, BoxAccess2.getZ(boundingBox.getCenter())))
+                  .getBlock()
                   .getFriction();
                break label135;
             }
@@ -495,8 +495,8 @@ public final class BlockPlacementUtils {
          double x2 = BoxAccess2.getX(vec3d);
          double doubleValue3 = x2 * 0.98 * floatValue4;
          double z = vec3d.z;
-         vec3d4 = vec3d4.lambda$static$0(doubleValue3, 0.0, z * 0.98 * floatValue4);
-         Vec3 vec3d2 = Entity.lambda$checkInsideBlocks$0(clientPlayerEntity, vec3d4, boundingBox, world, List.of());
+         vec3d4 = vec3d4.add(doubleValue3, 0.0, z * 0.98 * floatValue4);
+         Vec3 vec3d2 = Entity.collideBoundingBox(clientPlayerEntity, vec3d4, boundingBox, world, List.of());
          byte byteValue = 0;
          if (intValue7 != 0) {
             if (BoxAccess2.getMinY(boundingBox) >= doubleValue - 1.0E-6) {
@@ -512,7 +512,7 @@ public final class BlockPlacementUtils {
 
          int intValue3;
          label111: {
-            boundingBox = boundingBox.getYsize(vec3d2);
+            boundingBox = boundingBox.move(vec3d2);
             arrayList.add(boundingBox);
             if (byteValue == 0) {
                double doubleValue4 = Math.abs(vec3d2.y - vec3d4.y);
@@ -572,10 +572,10 @@ public final class BlockPlacementUtils {
          if (direction.getAxis() != Axis.Y) {
             Axis axis = direction.getAxis();
             double doubleValue2;
-            if (direction.lambda$static$1() == BoxAccess2.getPOSITIVE()) {
-               doubleValue2 = box.clip(axis);
+            if (direction.getAxisDirection() == BoxAccess2.getPOSITIVE()) {
+               doubleValue2 = box.max(axis);
             } else {
-               doubleValue2 = box.ofSize(axis);
+               doubleValue2 = box.min(axis);
             }
 
             double doubleValue22 = doubleValue2;
@@ -622,7 +622,7 @@ public final class BlockPlacementUtils {
 
    static List computeListForVec3d2(Vec3 vec3d, AABB box, Direction direction, double doubleValue) {
       Axis axis = direction.getAxis();
-      double componentAlongAxis = vec3d.lambda$static$1(axis);
+      double componentAlongAxis = vec3d.get(axis);
       ArrayList arrayList = new ArrayList(10);
       arrayList.add(vec3d);
       double[] doubleArray = computeDoubleArray(box.minX, BoxAccess2.getMaxX(box), doubleValue);
@@ -681,7 +681,7 @@ public final class BlockPlacementUtils {
             }
       }
 
-      arrayList2.sort(Comparator.comparingDouble(vec3d::length));
+      arrayList2.sort(Comparator.comparingDouble(vec3d::distanceToSqr));
       arrayList.addAll(arrayList2);
       return arrayList;
    }
@@ -692,7 +692,7 @@ public final class BlockPlacementUtils {
       }
 
       for (Direction direction : Direction.values()) {
-         if (set.contains(blockPos.lambda$static$0(direction))) {
+         if (set.contains(blockPos.relative(direction))) {
             return true;
          }
       }
@@ -701,7 +701,7 @@ public final class BlockPlacementUtils {
    }
 
    public static BlockPos createBlockPos(double doubleValue, double doubleValue2, double doubleValue3) {
-      return new BlockPos(Mth.lambda$outFromOrigin$1(doubleValue), floor(doubleValue3), Mth.lambda$outFromOrigin$1(doubleValue2));
+      return new BlockPos(Mth.floor(doubleValue), floor(doubleValue3), Mth.floor(doubleValue2));
    }
 
    private static double[] computeDoubleArray(double doubleValue, double doubleValue2, double doubleValue3) {
@@ -750,7 +750,7 @@ public final class BlockPlacementUtils {
          int intValue2 = (Integer)hashMap2.get(blockPos2);
          if (intValue2 < intValue) {
             for (Direction direction : directionArray2) {
-               BlockPos blockPos3 = blockPos2.lambda$static$0(direction);
+               BlockPos blockPos3 = blockPos2.relative(direction);
                if (!hashMap.containsKey(blockPos3) && predicate.test(blockPos3)) {
                   ThreadLocalRandom.current().nextInt(13);
                   hashMap.put(blockPos3, blockPos2);
@@ -808,10 +808,10 @@ public final class BlockPlacementUtils {
       }
 
       ArrayList arrayList = new ArrayList();
-      int intValue = Mth.lambda$outFromOrigin$1(doubleValue);
-      int intValue2 = Mth.lambda$outFromOrigin$1(doubleValue2);
-      int intValue3 = Mth.lambda$outFromOrigin$1(doubleValue3);
-      int intValue4 = Mth.lambda$outFromOrigin$1(doubleValue4);
+      int intValue = Mth.floor(doubleValue);
+      int intValue2 = Mth.floor(doubleValue2);
+      int intValue3 = Mth.floor(doubleValue3);
+      int intValue4 = Mth.floor(doubleValue4);
       int[] intArray = new int[]{intValue, intValue2};
       arrayList.add(intArray);
       double doubleValue5 = doubleValue3 - doubleValue;
@@ -926,7 +926,7 @@ public final class BlockPlacementUtils {
 
    static double computeDouble(double doubleValue, double doubleValue2, double doubleValue3, double doubleValue4) {
       double doubleValue5 = Math.min(doubleValue4, (doubleValue3 - doubleValue2) / 2.0);
-      return Mth.lambda$static$0(doubleValue, doubleValue2 + doubleValue5, doubleValue3 - doubleValue5);
+      return Mth.clamp(doubleValue, doubleValue2 + doubleValue5, doubleValue3 - doubleValue5);
    }
 
    public static boolean testVec3d(Vec3 vec3d, AABB box, Direction direction) {
@@ -967,10 +967,10 @@ public final class BlockPlacementUtils {
 
    private static List computeList2(double doubleValue, double doubleValue2, double doubleValue3, double doubleValue4) {
       ArrayList arrayList = new ArrayList();
-      int intValue = Mth.lambda$outFromOrigin$1(doubleValue);
-      int intValue2 = Mth.lambda$outFromOrigin$1(doubleValue2);
-      int intValue3 = Mth.lambda$outFromOrigin$1(doubleValue3);
-      int intValue4 = Mth.lambda$outFromOrigin$1(doubleValue4);
+      int intValue = Mth.floor(doubleValue);
+      int intValue2 = Mth.floor(doubleValue2);
+      int intValue3 = Mth.floor(doubleValue3);
+      int intValue4 = Mth.floor(doubleValue4);
       int[] intArray = new int[]{intValue, 0};
       intArray[1] = intValue2;
       arrayList.add(intArray);
@@ -1051,7 +1051,7 @@ public final class BlockPlacementUtils {
          return 0.0;
       }
 
-      double doubleValue = Math.abs(Mth.lengthSquared(floatValue2 - floatValue)) % 45.0;
+      double doubleValue = Math.abs(Mth.wrapDegrees(floatValue2 - floatValue)) % 45.0;
       return Math.min(doubleValue, 45.0 - doubleValue);
    }
 

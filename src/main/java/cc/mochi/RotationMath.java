@@ -1,7 +1,7 @@
 package cc.mochi;
 
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.util.Mth;
+import net.minecraft.Vec3;
+import net.minecraft.Mth;
 
 public final class RotationMath {
    public static Vec3 computeVec3d(float floatValue, float floatValue2) {
@@ -10,11 +10,11 @@ public final class RotationMath {
       double doubleValue = -Math.sin(floatValue3) * Math.cos(floatValue4);
       double doubleValue2 = -Math.sin(floatValue4);
       double doubleValue3 = Math.cos(floatValue3) * Math.cos(floatValue4);
-      return new Vec3(doubleValue, doubleValue2, doubleValue3).multiply();
+      return new Vec3(doubleValue, doubleValue2, doubleValue3).normalize();
    }
 
    public static float computeFloat(float floatValue, float floatValue2) {
-      return floatValue2 + Mth.lengthSquared(floatValue - floatValue2);
+      return floatValue2 + Mth.wrapDegrees(floatValue - floatValue2);
    }
 
    public static float computeFloat2(double doubleValue) {
@@ -23,11 +23,11 @@ public final class RotationMath {
    }
 
    public static float clamp(float floatValue) {
-      return Mth.lambda$static$0(floatValue, -90.0F, 90.0F);
+      return Mth.clamp(floatValue, -90.0F, 90.0F);
    }
 
    public static float wrapDegrees(float floatValue, float floatValue2) {
-      return Mth.lengthSquared(floatValue2 - floatValue);
+      return Mth.wrapDegrees(floatValue2 - floatValue);
    }
 
    public static float[] computeFloatArray(
@@ -46,7 +46,7 @@ public final class RotationMath {
    }
 
    public static double computeDouble(double doubleValue, double doubleValue2, boolean booleanValue) {
-      return booleanValue ? Mth.lengthSquared((float)(doubleValue2 - doubleValue)) : doubleValue2 - doubleValue;
+      return booleanValue ? Mth.wrapDegrees((float)(doubleValue2 - doubleValue)) : doubleValue2 - doubleValue;
    }
 
    public static float[] computeFloatArrayForVec3d(Vec3 vec3d, Vec3 vec3d2, float floatValue) {

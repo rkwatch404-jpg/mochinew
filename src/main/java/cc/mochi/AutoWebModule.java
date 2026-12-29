@@ -6,16 +6,16 @@ import cc.mochi.event.impl.world.WorldChangeEvent;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Supplier;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.Entity;
+import net.minecraft.LivingEntity;
+import net.minecraft.Player;
+import net.minecraft.Item;
+import net.minecraft.ItemStack;
+import net.minecraft.Items;
+import net.minecraft.Blocks;
+import net.minecraft.BlockPos;
+import net.minecraft.Vec3;
+import net.minecraft.BlockHitResult;
 
 public class AutoWebModule extends Module implements PlayerStatusListener {
    private long longState;
@@ -84,7 +84,7 @@ public class AutoWebModule extends Module implements PlayerStatusListener {
                      setBlockPos(this, obstacleTarget.getCell());
                      this.vec3d = obstacleTarget.getAimPoint();
                      setLongState4(this, System.currentTimeMillis());
-                     this.selectedSlot3 = MinecraftClientAccess11.getPlayer(mc).getInventory().createInventoryUpdatePacket();
+                     this.selectedSlot3 = MinecraftClientAccess11.getPlayer(mc).getInventory().getSelectedSlot();
                      ActionPriority high = ActionPriority.HIGH;
                      Supplier supplier = () -> this.getVec3d3();
                      RotationProfile rotationProfile = RotationProfile.createRotationProfile().withMaxRotationSpeed(getAimSpeedSetting(this).getValue() * 60.0);
@@ -313,12 +313,12 @@ public class AutoWebModule extends Module implements PlayerStatusListener {
          return false;
       }
 
-      if (MinecraftClientAccess11.getPlayer(mc).getInventory().createInventoryUpdatePacket() != intState32) {
-         MinecraftClientAccess11.getPlayer(mc).getInventory().addResource(intState32);
+      if (MinecraftClientAccess11.getPlayer(mc).getInventory().getSelectedSlot() != intState32) {
+         MinecraftClientAccess11.getPlayer(mc).getInventory().setSelectedSlot(intState32);
       }
 
       this.intState3 = intState32;
-      mc.gameMode.lambda$startDestroyBlock$1(mc.player, MinecraftClientAccess11.getMAIN_HAND(), blockHitResult);
+      mc.gameMode.useItemOn(mc.player, MinecraftClientAccess11.getMAIN_HAND(), blockHitResult);
       return true;
    }
 
@@ -326,10 +326,10 @@ public class AutoWebModule extends Module implements PlayerStatusListener {
       if (mc.player != null
          && this.swapBackSetting.isOn()
          && getIntState4(this) >= 0
-         && MinecraftClientAccess11.getPlayer(mc).getInventory().createInventoryUpdatePacket() == getIntState4(this)) {
+         && MinecraftClientAccess11.getPlayer(mc).getInventory().getSelectedSlot() == getIntState4(this)) {
          int intValue = this.computeInt();
          if (intValue >= 0 && intValue < 9) {
-            MinecraftClientAccess11.getPlayer(mc).getInventory().addResource(intValue);
+            MinecraftClientAccess11.getPlayer(mc).getInventory().setSelectedSlot(intValue);
          }
       }
    }
@@ -392,7 +392,7 @@ public class AutoWebModule extends Module implements PlayerStatusListener {
       if (this.blockPos != null && mc.level != null) {
          int intState22 = 18;
          ThreadLocalRandom.current().nextInt(12);
-         if (!mc.level.getBlockState(this.blockPos).lambda$static$1(Blocks.COBWEB)) {
+         if (!mc.level.getBlockState(this.blockPos).is(Blocks.COBWEB)) {
             if (System.currentTimeMillis() < getLongState(this)) {
                return;
             }
@@ -435,8 +435,8 @@ public class AutoWebModule extends Module implements PlayerStatusListener {
    private void updateState9() {
       RotationManager.updateState(this);
       if (getBooleanState2(this) && getIntState6(this) >= 0 && this.intState6 < 9 && MinecraftClientAccess11.getPlayer(mc) != null) {
-         if (mc.player.getInventory().createInventoryUpdatePacket() == this.intState5) {
-            mc.player.getInventory().addResource(getIntState6(this));
+         if (mc.player.getInventory().getSelectedSlot() == this.intState5) {
+            mc.player.getInventory().setSelectedSlot(getIntState6(this));
          } else {
             ThreadLocalRandom.current().nextInt(14);
          }
@@ -483,7 +483,7 @@ public class AutoWebModule extends Module implements PlayerStatusListener {
       if (this.webPlacementState == WebPlacementState.IDLE && this.checkCondition()) {
          setIntState4(this, this.computeIntForItem(Items.COBWEB));
          if (this.intState4 >= 0) {
-            this.selectedSlot4 = mc.player.getInventory().createInventoryUpdatePacket();
+            this.selectedSlot4 = mc.player.getInventory().getSelectedSlot();
             long longValue = Math.max(0L, Math.round(this.placeDelaySetting.getValue()));
             if (longValue <= 0L) {
                this.updateState17();
@@ -591,10 +591,10 @@ public class AutoWebModule extends Module implements PlayerStatusListener {
             return;
          case AWAIT_SWAPBACK:
             if (longValue >= this.deadlineMillis && getLongState5(this) > getLongState3(this)) {
-               if (mc.player.getInventory().createInventoryUpdatePacket() == getIntState4(this)) {
+               if (mc.player.getInventory().getSelectedSlot() == getIntState4(this)) {
                   int intValue = this.computeInt();
                   if (intValue >= 0 && intValue < 9 && intValue != getIntState4(this)) {
-                     mc.player.getInventory().addResource(intValue);
+                     mc.player.getInventory().setSelectedSlot(intValue);
                   }
                }
 
@@ -802,9 +802,9 @@ public class AutoWebModule extends Module implements PlayerStatusListener {
       int intValue = 0;
 
       do {
-         ItemStack stack = MinecraftClientAccess11.getPlayer(mc).getInventory().lambda$hasAnyOf$0(intValue);
-         if (!stack.lambda$validateStrict$8()) {
-            if (stack.lambda$static$0() == item) {
+         ItemStack stack = MinecraftClientAccess11.getPlayer(mc).getInventory().getItem(intValue);
+         if (!stack.isEmpty()) {
+            if (stack.getItem() == item) {
                ThreadLocalRandom.current().nextInt(9);
                return intValue;
             }
@@ -831,8 +831,8 @@ public class AutoWebModule extends Module implements PlayerStatusListener {
          this.longState2 = 0L;
          if (MinecraftClientAccess11.getPlayer(mc) != null && getIntState6(this) >= 0) {
             ThreadLocalRandom.current().nextInt(4);
-            if (getIntState6(this) < 9 && mc.player.getInventory().createInventoryUpdatePacket() == getIntState5(this)) {
-               MinecraftClientAccess11.getPlayer(mc).getInventory().addResource(getIntState6(this));
+            if (getIntState6(this) < 9 && mc.player.getInventory().getSelectedSlot() == getIntState5(this)) {
+               MinecraftClientAccess11.getPlayer(mc).getInventory().setSelectedSlot(getIntState6(this));
             }
          }
 
@@ -846,7 +846,7 @@ public class AutoWebModule extends Module implements PlayerStatusListener {
       if (mc.player == null) {
          selectedSlot = -1;
       } else {
-         selectedSlot = mc.player.getInventory().createInventoryUpdatePacket();
+         selectedSlot = mc.player.getInventory().getSelectedSlot();
       }
 
       int selectedSlot2 = selectedSlot;
@@ -886,7 +886,7 @@ public class AutoWebModule extends Module implements PlayerStatusListener {
             }
          }
 
-         int selectedSlot = MinecraftClientAccess11.getPlayer(mc).getInventory().createInventoryUpdatePacket();
+         int selectedSlot = MinecraftClientAccess11.getPlayer(mc).getInventory().getSelectedSlot();
          byte byteValue;
          if (selectedSlot != getIntState4(this)) {
             byteValue = 1;
@@ -896,13 +896,13 @@ public class AutoWebModule extends Module implements PlayerStatusListener {
 
          byte byteValue2 = byteValue;
          if (byteValue2 != 0) {
-            MinecraftClientAccess11.getPlayer(mc).getInventory().addResource(this.intState4);
+            MinecraftClientAccess11.getPlayer(mc).getInventory().setSelectedSlot(this.intState4);
          }
 
          boolean booleanValue = InteractionActions.testMinecraftClient2(mc, "combat.use.place.auto_web");
          if (!booleanValue) {
             if (byteValue2 != 0 && selectedSlot >= 0 && selectedSlot < 9) {
-               mc.player.getInventory().addResource(selectedSlot);
+               mc.player.getInventory().setSelectedSlot(selectedSlot);
             }
 
             setWebPlacementState(this, WebPlacementState.IDLE);
@@ -915,7 +915,7 @@ public class AutoWebModule extends Module implements PlayerStatusListener {
                   && intValue >= 0
                   && intValue < 9
                   && intValue != this.intState4
-                  && mc.player.getInventory().createInventoryUpdatePacket() == getIntState4(this)
+                  && mc.player.getInventory().getSelectedSlot() == getIntState4(this)
                ? 1
                : 0;
             if (intValue2 == 0) {

@@ -1,7 +1,7 @@
 package cc.mochi;
 
 import com.mojang.blaze3d.textures.GpuTextureView;
-import com.mojang.blaze3d.textures.GpuSampler;
+import net.minecraft.GpuSampler;
 
 public record TextureHandle(GpuTextureView view, GpuSampler sampler, int width, int height, boolean premultiplied, boolean flipY) {
    public int getHeight() {

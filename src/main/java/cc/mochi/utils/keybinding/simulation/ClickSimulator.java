@@ -3,10 +3,10 @@ package cc.mochi.utils.keybinding.simulation;
 import cc.mochi.mixin.KeyBindingAccessor;
 import cc.mochi.utils.platform.PlatformService;
 import com.sun.jna.Platform;
-import net.minecraft.client.KeyMapping;
-import net.minecraft.client.Minecraft;
-import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.blaze3d.platform.InputConstants.Key;
+import net.minecraft.KeyMapping;
+import net.minecraft.Minecraft;
+import net.minecraft.InputConstants;
+import net.minecraft.InputConstants.Key;
 import org.slf4j.Logger;
 import org.slf4j.helpers.NOPLogger;
 
@@ -50,14 +50,14 @@ public final class ClickSimulator {
          if (input == null) {
             fallbackTapKey(keyBinding);
          } else if (longValue <= 0L) {
-            keyBinding.lambda$set$1(true);
+            keyBinding.setDown(true);
             if (!nativeCall(() -> callback$tapKey$5(input, keyBinding))) {
                fallbackPressKey(keyBinding);
             }
 
-            keyBinding.lambda$set$1(false);
+            keyBinding.setDown(false);
          } else {
-            keyBinding.lambda$set$1(true);
+            keyBinding.setDown(true);
             if (!nativeCall(() -> callback$tapKey$6(input, keyBinding))) {
                fallbackPressKey(keyBinding);
             } else {
@@ -126,7 +126,7 @@ public final class ClickSimulator {
          if (input == null) {
             fallbackPressKey(keyBinding);
          } else {
-            keyBinding.lambda$set$1(true);
+            keyBinding.setDown(true);
             if (!nativeCall(() -> callback$pressKey$8(input, keyBinding))) {
                fallbackPressKey(keyBinding);
             }
@@ -174,7 +174,7 @@ public final class ClickSimulator {
          } else if (!nativeCall(() -> callback$releaseKey$9(input, keyBinding))) {
             fallbackReleaseKey(keyBinding);
          } else {
-            keyBinding.lambda$set$1(false);
+            keyBinding.setDown(false);
          }
       }
    }
@@ -188,7 +188,7 @@ public final class ClickSimulator {
    }
 
    private static void fallbackPressKey(KeyMapping keyBinding) {
-      keyBinding.lambda$set$1(true);
+      keyBinding.setDown(true);
       if (keyBinding instanceof KeyBindingAccessor var1) {
          var1.setTimesPressed(var1.getTimesPressed() + 1);
       }
@@ -210,7 +210,7 @@ public final class ClickSimulator {
    }
 
    private static Key boundKey(KeyMapping keyBinding) {
-      return InputConstants.updateRawMouseInput(keyBinding.saveString());
+      return InputConstants.getKey(keyBinding.saveString());
    }
 
    private static void callback$tap$0(ClickSimulator$NativeInput objectValue, int intValue) {
@@ -234,7 +234,7 @@ public final class ClickSimulator {
    }
 
    private static void fallbackReleaseKey(KeyMapping keyBinding) {
-      keyBinding.lambda$set$1(false);
+      keyBinding.setDown(false);
    }
 
    private static void fallbackTap(int intValue) {

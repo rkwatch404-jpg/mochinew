@@ -1,11 +1,11 @@
 package cc.mochi;
 
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.util.Mth;
-import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.LivingEntity;
+import net.minecraft.Inventory;
+import net.minecraft.ItemStack;
+import net.minecraft.Mth;
+import net.minecraft.ClientLevel;
+import net.minecraft.LocalPlayer;
 
 public final class HotbarSwapCoordinator implements MinecraftAccess {
    private static Object object;
@@ -47,7 +47,7 @@ public final class HotbarSwapCoordinator implements MinecraftAccess {
          object = object2;
          clientPlayerEntity2 = clientPlayerEntity3;
          clientWorld = clientWorld2;
-         itemStack = clientPlayerEntity3.getInventory().lambda$hasAnyOf$0(intValue);
+         itemStack = clientPlayerEntity3.getInventory().getItem(intValue);
          intState2 = intValue;
          intState = intValue;
          booleanState = false;
@@ -87,14 +87,14 @@ public final class HotbarSwapCoordinator implements MinecraftAccess {
       }
 
       if (mc.player == clientPlayerEntity3 && clientPlayerEntity3.isAlive()) {
-         float floatValue3 = Mth.lambda$static$0(handEquippingProgress + (clientPlayerEntity3.tickCount - age + floatValue) / floatState, 0.0F, 1.0F);
+         float floatValue3 = Mth.clamp(handEquippingProgress + (clientPlayerEntity3.tickCount - age + floatValue) / floatState, 0.0F, 1.0F);
          if (checkCondition()) {
             deadlineNanos = System.nanoTime() + 3000000000L;
             return floatValue3;
          }
 
          ItemStack mainHandStack = clientPlayerEntity3.getMainHandItem();
-         if ((mainHandStack == itemStack2 || ItemStack.lambda$static$2(mainHandStack, itemStack2))
+         if ((mainHandStack == itemStack2 || ItemStack.matches(mainHandStack, itemStack2))
             && !(floatValue2 >= floatValue3)
             && System.nanoTime() < deadlineNanos) {
             return floatValue3;
@@ -113,7 +113,7 @@ public final class HotbarSwapCoordinator implements MinecraftAccess {
          booleanState = true;
          deadlineNanos2 = System.nanoTime() + 1000000000L;
          deadlineNanos = System.nanoTime() + 3000000000L;
-         if (mc.player != clientPlayerEntity2 || mc.level != clientWorld || clientPlayerEntity2.getInventory().createInventoryUpdatePacket() == intState) {
+         if (mc.player != clientPlayerEntity2 || mc.level != clientWorld || clientPlayerEntity2.getInventory().getSelectedSlot() == intState) {
             updateState(objectValue);
          }
       }
@@ -131,8 +131,8 @@ public final class HotbarSwapCoordinator implements MinecraftAccess {
       if (mc.player == clientPlayerEntity2
          && mc.level == clientWorld
          && clientPlayerEntity2.isAlive()
-         && (!booleanState || System.nanoTime() < deadlineNanos2 && clientPlayerEntity2.getInventory().createInventoryUpdatePacket() != intState)) {
-         return mc.screen == null && clientPlayerEntity2.getInventory().createInventoryUpdatePacket() == intState2;
+         && (!booleanState || System.nanoTime() < deadlineNanos2 && clientPlayerEntity2.getInventory().getSelectedSlot() != intState)) {
+         return mc.screen == null && clientPlayerEntity2.getInventory().getSelectedSlot() == intState2;
       }
 
       updateState(object);

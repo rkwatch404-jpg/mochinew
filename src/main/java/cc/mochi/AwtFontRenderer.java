@@ -14,11 +14,11 @@ import java.awt.Color;
 import java.awt.Font;
 import java.io.Closeable;
 import java.util.List;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import net.minecraft.resources.Identifier;
-import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.BufferBuilder;
+import net.minecraft.Tesselator;
+import net.minecraft.DefaultVertexFormat;
+import net.minecraft.Identifier;
+import net.minecraft.PoseStack;
 import org.joml.Matrix4f;
 import org.lwjgl.opengl.GL11;
 
@@ -108,14 +108,14 @@ public class AwtFontRenderer implements Closeable {
       float floatValue32 = floatValue3;
       float floatValue42 = floatValue4;
       float floatValue52 = floatValue5;
-      matrixStack.mulPose();
-      matrixStack.mulPose(floatValue, floatValue2, 0.0F);
-      matrixStack.popPose(1.0F / this.intState4, 1.0F / this.intState4, 1.0F);
+      matrixStack.pushPose();
+      matrixStack.translate(floatValue, floatValue2, 0.0F);
+      matrixStack.scale(1.0F / this.intState4, 1.0F / this.intState4, 1.0F);
       GlStateManager._enableBlend();
       GlStateManager._blendFuncSeparate(770, 771, 1, 0);
       GlStateManager._disableCull();
       RenderSystemAccess.updateState2();
-      Matrix4f positionMatrix = matrixStack.last().mulPose();
+      Matrix4f positionMatrix = matrixStack.last().pose();
       char[] charArray = string.toCharArray();
       float floatValue10 = 0.0F;
       float floatValue11 = 0.0F;
@@ -179,18 +179,18 @@ public class AwtFontRenderer implements Closeable {
             float floatValue18 = (float)glyph2.getV() / owner.height;
             float floatValue19 = (float)(glyph2.getU() + glyph2.getWidth()) / owner.width;
             float floatValue20 = (float)(glyph2.getV() + glyph2.getHeight()) / owner.height;
-            bufferBuilder.addVertexWith2DPose(positionMatrix, floatValue12 + 0.0F, floatValue13 + height, 0.0F)
-               .addVertexWith2DPose(floatValue17, floatValue20)
-               .addVertexWith2DPose(floatValue14, floatValue15, floatValue16, floatValue6);
-            bufferBuilder.addVertexWith2DPose(positionMatrix, floatValue12 + width, floatValue13 + height, 0.0F)
-               .addVertexWith2DPose(floatValue19, floatValue20)
-               .addVertexWith2DPose(floatValue14, floatValue15, floatValue16, floatValue6);
-            bufferBuilder.addVertexWith2DPose(positionMatrix, floatValue12 + width, floatValue13 + 0.0F, 0.0F)
-               .addVertexWith2DPose(floatValue19, floatValue18)
-               .addVertexWith2DPose(floatValue14, floatValue15, floatValue16, floatValue6);
-            bufferBuilder.addVertexWith2DPose(positionMatrix, floatValue12 + 0.0F, floatValue13 + 0.0F, 0.0F)
-               .addVertexWith2DPose(floatValue17, floatValue18)
-               .addVertexWith2DPose(floatValue14, floatValue15, floatValue16, floatValue6);
+            bufferBuilder.addVertex(positionMatrix, floatValue12 + 0.0F, floatValue13 + height, 0.0F)
+               .setUv(floatValue17, floatValue20)
+               .setColor(floatValue14, floatValue15, floatValue16, floatValue6);
+            bufferBuilder.addVertex(positionMatrix, floatValue12 + width, floatValue13 + height, 0.0F)
+               .setUv(floatValue19, floatValue20)
+               .setColor(floatValue14, floatValue15, floatValue16, floatValue6);
+            bufferBuilder.addVertex(positionMatrix, floatValue12 + width, floatValue13 + 0.0F, 0.0F)
+               .setUv(floatValue19, floatValue18)
+               .setColor(floatValue14, floatValue15, floatValue16, floatValue6);
+            bufferBuilder.addVertex(positionMatrix, floatValue12 + 0.0F, floatValue13 + 0.0F, 0.0F)
+               .setUv(floatValue17, floatValue18)
+               .setColor(floatValue14, floatValue15, floatValue16, floatValue6);
          }
 
          BufferSubmission.updateStateForBufferBuilder(bufferBuilder);

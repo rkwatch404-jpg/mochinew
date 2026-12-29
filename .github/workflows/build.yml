@@ -32,8 +32,50 @@ jobs:
             javap -cp "$j" net.minecraft.client.multiplayer.MultiPlayerGameMode 2>/dev/null | grep -iE 'click|input|slot' | head -n 20 || true
           done
 
-      - name: Build mod
-        run: gradle build --console=plain
+      - name: Remap Intermediary -> Mojang (1.21.11 baseline, descriptor join)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/remap_intermediary.py --verify
+          mkdir -p build/diagnostics
+          cp ~/.cache/mochi-mappings/1.21.11.tiny ~/.cache/mochi-mappings/client-1.21.11.txt build/diagnostics/ 2>/dev/null || true
+
+      - name: Build mod (full log captured, no truncation)
+        run: |
+          mkdir -p build/diagnostics
+          set +e
+          gradle build --console=plain > build/diagnostics/build-full-log.txt 2>&1
+          echo "gradle exit=$?" >> build/diagnostics/build-full-log.txt
+          tail -n 40 build/diagnostics/build-full-log.txt
+
+      - name: Extract full error list + javap slices
+        if: always()
+        run: |
+          mkdir -p build/diagnostics
+          grep -E 'error:' build/diagnostics/build-full-log.txt > build/diagnostics/errors-full.txt || true
+          grep -B1 -A3 'error:' build/diagnostics/build-full-log.txt > build/diagnostics/errors-context.txt || true
+          grep -oE 'net\.minecraft\.[a-zA-Z0-9_$.]+' build/diagnostics/errors-full.txt | sort -u > build/diagnostics/classes-in-errors.txt || true
+          MC_JAR=$(find ~/.gradle/caches -type f -name '*.jar' | grep -E 'minecraft.*(client|merged|mapped|26\.2)' | head -n 1)
+          {
+            for c in net.minecraft.world.phys.Vec3 \
+                     net.minecraft.world.phys.AABB \
+                     net.minecraft.world.entity.projectile.ProjectileUtil \
+                     net.minecraft.client.player.LocalPlayer \
+                     net.minecraft.client.multiplayer.ClientLevel \
+                     net.minecraft.client.gui.GuiGraphicsExtractor \
+                     net.minecraft.world.inventory.ContainerInput \
+                     net.minecraft.client.gui.GuiGraphics \
+                     net.minecraft.world.inventory.ClickType \
+                     net.minecraft.client.gui.screens.Screen \
+                     net.minecraft.client.multiplayer.MultiPlayerGameMode \
+                     net.minecraft.client.renderer.MultiBufferSource \
+                     $(cat build/diagnostics/classes-in-errors.txt 2>/dev/null); do
+              echo "### $c"
+              javap -cp "$MC_JAR" "$c" 2>/dev/null || echo "(javap failed for $c)"
+            done
+          } > build/diagnostics/javap-slices.txt || true
+          echo "--- diagnostics ---"
+          wc -l build/diagnostics/errors-full.txt build/diagnostics/errors-context.txt build/diagnostics/javap-slices.txt || true
 
       - name: Upload JAR artifact
         if: always()
@@ -43,3 +85,17 @@ jobs:
           path: |
             build/libs/*.jar
             build/reports/**
+
+      - name: Upload mapping & error diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mochi-mapping-diagnostics
+          path: |
+            build/diagnostics/1.21.11.tiny
+            build/diagnostics/client-1.21.11.txt
+            build/diagnostics/build-full-log.txt
+            build/diagnostics/errors-full.txt
+            build/diagnostics/errors-context.txt
+            build/diagnostics/classes-in-errors.txt
+            build/diagnostics/javap-slices.txt

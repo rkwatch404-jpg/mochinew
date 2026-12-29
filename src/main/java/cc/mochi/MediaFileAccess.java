@@ -6,9 +6,9 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
 import java.util.Locale;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
-import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.Minecraft;
+import net.minecraft.Gui;
+import net.minecraft.Screen;
 
 public class MediaFileAccess {
    public static StandardOpenOption getCREATE() {

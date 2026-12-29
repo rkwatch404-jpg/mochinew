@@ -1,8 +1,8 @@
 package cc.mochi;
 
-import net.minecraft.world.item.Item;
-import net.minecraft.core.DefaultedRegistry;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.Item;
+import net.minecraft.DefaultedRegistry;
+import net.minecraft.BuiltInRegistries;
 
 public class RegistriesAccess {
    public static DefaultedRegistry<Item> getITEM() {

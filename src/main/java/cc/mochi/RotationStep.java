@@ -1,7 +1,7 @@
 package cc.mochi;
 
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.util.Mth;
+import net.minecraft.Mth;
 
 public record RotationStep(float yaw, float pitch, float step) {
    public static float getStep(RotationStep rotationStep) {
@@ -25,7 +25,7 @@ public record RotationStep(float yaw, float pitch, float step) {
          return floatArray;
       }
 
-      float floatValue = this.yaw + (float)((double)Math.round(Mth.lengthSquared(floatArray[0] - this.yaw) / this.step) * this.step);
+      float floatValue = this.yaw + (float)((double)Math.round(Mth.wrapDegrees(floatArray[0] - this.yaw) / this.step) * this.step);
 
       float floatValue2;
       for (floatValue2 = this.pitch + (float)((double)Math.round((floatArray[1] - this.pitch) / getStep(this)) * this.step);

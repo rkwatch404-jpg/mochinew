@@ -7,18 +7,18 @@ import java.util.Optional;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.BiFunction;
 import java.util.function.Predicate;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.projectile.arrow.Arrow;
-import net.minecraft.world.entity.projectile.ProjectileUtil;
-import net.minecraft.world.level.Level;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.ClipContext;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult.Type;
-import net.minecraft.world.level.ClipContext.Block;
+import net.minecraft.Entity;
+import net.minecraft.EntityType;
+import net.minecraft.Arrow;
+import net.minecraft.ProjectileUtil;
+import net.minecraft.Level;
+import net.minecraft.BlockPos;
+import net.minecraft.AABB;
+import net.minecraft.Vec3;
+import net.minecraft.ClipContext;
+import net.minecraft.BlockHitResult;
+import net.minecraft.HitResult.Type;
+import net.minecraft.ClipContext.Block;
 
 public final class ProjectilePhysics {
    static int computeIntForList(List list, BlockPos blockPos, double doubleValue, double doubleValue2) {
@@ -26,13 +26,13 @@ public final class ProjectilePhysics {
    }
 
    private static Vec3 computeVec3dForWorld(Level world, Entity entity, Vec3 vec3d, Vec3 vec3d2) {
-      BlockHitResult collisionsIncludingWorldBorder = world.lambda$getBlockCollisionsFromContext$1(new ClipContext(vec3d, vec3d2, Block.COLLIDER, EntityTypeAccess.getNONE(), entity));
+      BlockHitResult collisionsIncludingWorldBorder = world.clipIncludingBorder(new ClipContext(vec3d, vec3d2, Block.COLLIDER, EntityTypeAccess.getNONE(), entity));
       return collisionsIncludingWorldBorder.getType() == Type.BLOCK ? collisionsIncludingWorldBorder.getLocation() : vec3d2;
    }
 
    public static Vec3 computeVec3dForVec3d(Vec3 vec3d) {
-      Vec3 vec3d2 = vec3d.z(0.99F);
-      return vec3d2.lambda$static$0(0.0, -0.05, 0.0);
+      Vec3 vec3d2 = vec3d.scale(0.99F);
+      return vec3d2.add(0.0, -0.05, 0.0);
    }
 
    public static ProjectileLanding computeProjectileLandingForWorld(Level world, Entity entity, Vec3 vec3d, Vec3 vec3d2, int intValue) {
@@ -50,10 +50,10 @@ public final class ProjectilePhysics {
       double doubleValue3 = doubleValue / 2.0;
       double y = blockPos.getY();
       double doubleValue4 = y + 0.0625;
-      double doubleValue5 = blockPos.setX() + 0.5 - doubleValue3;
+      double doubleValue5 = blockPos.getX() + 0.5 - doubleValue3;
       double z = blockPos.getZ();
       z = z + 0.5 - doubleValue3;
-      double x = blockPos.setX();
+      double x = blockPos.getX();
       AABB box = new AABB(
          doubleValue5, doubleValue4, z, x + 0.5 + doubleValue3, doubleValue4 + doubleValue2, blockPos.getZ() + 0.5 + doubleValue3
       );
@@ -70,7 +70,7 @@ public final class ProjectilePhysics {
          }
 
          if (!(floatValue2 <= 0.0F)) {
-            Optional optional = box.getBottomCenter(floatValue2).clip(vec3d, vec3d2);
+            Optional optional = box.inflate(floatValue2).clip(vec3d, vec3d2);
             if (optional.isPresent()
                && box.clip((Vec3)optional.get(), (Vec3)biFunction.apply((Vec3)optional.get(), box.getCenter())).isPresent()) {
                return intValue2;
@@ -100,12 +100,12 @@ public final class ProjectilePhysics {
       Level world, Entity entity, Vec3 vec3d, Vec3 vec3d2, int intValue, Predicate predicate, int intValue2
    ) {
       Arrow arrowEntity = new Arrow(EntityType.ARROW, world);
-      arrowEntity.shoot(entity);
+      arrowEntity.setOwner(entity);
       Vec3 vec3d3 = vec3d;
       Vec3 vec3d22 = vec3d2;
       AABB boundingBox = entity.getBoundingBox();
       byte byteValue;
-      if (!boundingBox.getBottomCenter(1.0).distanceToSqr(vec3d)) {
+      if (!boundingBox.inflate(1.0).contains(vec3d)) {
          byteValue = 1;
       } else {
          byteValue = 0;
@@ -118,19 +118,19 @@ public final class ProjectilePhysics {
       int intValue4 = 0;
 
       do {
-         Vec3 vec3d5 = vec3d3.reverse(vec3d22);
-         if (!world.hasChunkAt(BlockPos.lambda$static$0(vec3d3)) || !world.hasChunkAt(BlockPos.lambda$static$0(vec3d5))) {
+         Vec3 vec3d5 = vec3d3.add(vec3d22);
+         if (!world.hasChunkAt(BlockPos.containing(vec3d3)) || !world.hasChunkAt(BlockPos.containing(vec3d5))) {
             return null;
          }
 
          if (raining) {
-            if (world.isRainingAt(BlockPos.lambda$static$0(vec3d3))) {
+            if (world.isRainingAt(BlockPos.containing(vec3d3))) {
                return null;
             }
 
             double x = vec3d3.x;
             double y = vec3d3.y;
-            if (world.isRainingAt(BlockPos.lambda$static$0(x, y + 0.5, vec3d3.z))) {
+            if (world.isRainingAt(BlockPos.containing(x, y + 0.5, vec3d3.z))) {
                return null;
             }
          }
@@ -138,17 +138,17 @@ public final class ProjectilePhysics {
          int intValue5 = Math.max(1, (int)Math.ceil(vec3d22.length() * 8.0));
 
          for (int intValue6 = 0; intValue6 <= intValue5; intValue6++) {
-            BlockPos blockPos = BlockPos.lambda$static$0(vec3d3.lambda$static$1(vec3d5, (double)intValue6 / intValue5));
-            if (!world.hasChunkAt(blockPos) || world.getFluidState(blockPos).entityInside(EntityTypeAccess.getWATER())) {
+            BlockPos blockPos = BlockPos.containing(vec3d3.lerp(vec3d5, (double)intValue6 / intValue5));
+            if (!world.hasChunkAt(blockPos) || world.getFluidState(blockPos).is(EntityTypeAccess.getWATER())) {
                return null;
             }
          }
 
-         arrowEntity.lambda$load$2(vec3d3);
+         arrowEntity.setPos(vec3d3);
          arrowEntity.setDeltaMovement(vec3d22);
          arrowEntity.tickCount = intValue + intValue4;
          byte byteValue2;
-         if (!entity.getBoundingBox().getYsize(arrowEntity.getBoundingBox().clip(vec3d22).getBottomCenter(1.0))) {
+         if (!entity.getBoundingBox().intersects(arrowEntity.getBoundingBox().expandTowards(vec3d22).inflate(1.0))) {
             ThreadLocalRandom.current().nextInt(10);
             byteValue2 = 1;
          } else {
@@ -161,7 +161,7 @@ public final class ProjectilePhysics {
             arrayList.add(vec3d5);
             vec3d22 = computeVec3dForVec3d(vec3d22);
          } else {
-            BlockHitResult collisionsIncludingWorldBorder = world.lambda$getBlockCollisionsFromContext$1(
+            BlockHitResult collisionsIncludingWorldBorder = world.clipIncludingBorder(
                new ClipContext(vec3d3, vec3d5, EntityTypeAccess.getCOLLIDER(), EntityTypeAccess.getNONE(), arrowEntity)
             );
             Vec3 vec3d4;
@@ -173,12 +173,12 @@ public final class ProjectilePhysics {
 
             Vec3 vec3d6 = vec3d4;
             boolean escapedOwner = byteValue3 != 0;
-            Collection collection = ProjectileUtil.getMobArrow(
+            Collection collection = ProjectileUtil.getManyEntityHitResult(
                world,
                arrowEntity,
                vec3d3,
                vec3d6,
-               arrowEntity.getBoundingBox().clip(vec3d22).getBottomCenter(1.0),
+               arrowEntity.getBoundingBox().expandTowards(vec3d22).inflate(1.0),
                entity2 -> testPredicate(predicate, escapedOwner, entity, entity2),
                false
             );

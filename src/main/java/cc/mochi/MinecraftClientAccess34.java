@@ -1,13 +1,13 @@
 package cc.mochi;
 
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.client.Minecraft;
-import net.minecraft.tags.FluidTags;
-import net.minecraft.world.level.material.Fluid;
-import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.tags.TagKey;
-import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.Blocks;
+import net.minecraft.Block;
+import net.minecraft.Minecraft;
+import net.minecraft.FluidTags;
+import net.minecraft.Fluid;
+import net.minecraft.ClientLevel;
+import net.minecraft.TagKey;
+import net.minecraft.LocalPlayer;
 
 public class MinecraftClientAccess34 {
    public static LocalPlayer getPlayer(Minecraft minecraftClient) {

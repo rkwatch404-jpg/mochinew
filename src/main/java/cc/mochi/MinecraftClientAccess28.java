@@ -1,13 +1,13 @@
 package cc.mochi;
 
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.level.GameType;
-import net.minecraft.world.phys.HitResult;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.MultiPlayerGameMode;
-import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.world.phys.HitResult.Type;
+import net.minecraft.InteractionHand;
+import net.minecraft.GameType;
+import net.minecraft.HitResult;
+import net.minecraft.Minecraft;
+import net.minecraft.MultiPlayerGameMode;
+import net.minecraft.ClientLevel;
+import net.minecraft.LocalPlayer;
+import net.minecraft.HitResult.Type;
 
 public class MinecraftClientAccess28 {
    public static InteractionHand getMAIN_HAND() {

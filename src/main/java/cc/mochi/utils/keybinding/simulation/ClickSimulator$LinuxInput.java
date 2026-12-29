@@ -7,8 +7,8 @@ import com.sun.jna.platform.unix.X11.KeySym;
 import com.sun.jna.platform.unix.X11.XTest;
 import java.util.HashMap;
 import java.util.Map;
-import com.mojang.blaze3d.platform.InputConstants.Key;
-import com.mojang.blaze3d.platform.InputConstants.Type;
+import net.minecraft.InputConstants.Key;
+import net.minecraft.InputConstants.Type;
 
 final class ClickSimulator$LinuxInput implements ClickSimulator$NativeInput {
    private final Object lock = new Object();
@@ -17,7 +17,7 @@ final class ClickSimulator$LinuxInput implements ClickSimulator$NativeInput {
    private static final Map<Integer, Long> XK_MAP = new HashMap<>();
 
    private int keycode(Key key) {
-      if (key.lambda$new$0() != Type.KEYSYM) {
+      if (key.getType() != Type.KEYSYM) {
          return 0;
       }
 

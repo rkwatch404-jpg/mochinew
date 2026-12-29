@@ -8,9 +8,9 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
-import net.minecraft.resources.Identifier;
-import net.minecraft.client.Minecraft;
-import net.minecraft.server.packs.resources.Resource;
+import net.minecraft.Identifier;
+import net.minecraft.Minecraft;
+import net.minecraft.Resource;
 import org.lwjgl.opengl.GL20;
 
 public class ShaderProgramCache {
@@ -60,7 +60,7 @@ public class ShaderProgramCache {
       Minecraft minecraftClient = Minecraft.getInstance();
       if (minecraftClient != null && minecraftClient.getResourceManager() != null) {
          try {
-            Identifier identifier = Identifier.lambda$read$0("mochi", string);
+            Identifier identifier = Identifier.fromNamespaceAndPath("mochi", string);
             Resource resource = (Resource)minecraftClient.getResourceManager().getResource(identifier).orElse(null);
             if (resource == null) {
                return 0;

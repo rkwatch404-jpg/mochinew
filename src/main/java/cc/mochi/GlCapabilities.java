@@ -1,7 +1,7 @@
 package cc.mochi;
 
 import cc.mochi.utils.platform.OverlayWindowManager;
-import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.Screen;
 
 public final class GlCapabilities {
    public static boolean checkCondition() {

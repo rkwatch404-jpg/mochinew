@@ -3,18 +3,18 @@ package cc.mochi;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.client.Minecraft;
-import net.minecraft.util.Mth;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.client.multiplayer.PlayerInfo;
-import net.minecraft.core.Holder;
-import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.Entity;
+import net.minecraft.LivingEntity;
+import net.minecraft.Player;
+import net.minecraft.ItemStack;
+import net.minecraft.EnchantmentHelper;
+import net.minecraft.Vec3;
+import net.minecraft.Minecraft;
+import net.minecraft.Mth;
+import net.minecraft.Attributes;
+import net.minecraft.PlayerInfo;
+import net.minecraft.Holder;
+import net.minecraft.ItemEnchantments;
 
 public final class EntityMotionTracker {
    private static final Minecraft minecraftClient = Minecraft.getInstance();
@@ -100,12 +100,12 @@ public final class EntityMotionTracker {
    private static void updateStateForEntityMotionHistory(EntityMotionHistory entityMotionHistory) {
       setIntState(entityMotionHistory, -1);
       Vec3 vec3d5 = entityMotionHistory.vec3d5;
-      Vec3 vec3d = getVec3d2(entityMotionHistory).multiply(entityMotionHistory.vec3d3);
+      Vec3 vec3d = getVec3d2(entityMotionHistory).subtract(entityMotionHistory.vec3d3);
       double doubleValue = Vec3dAccess2.getX(vec3d) * Vec3dAccess2.getX(vec3d5) + Vec3dAccess2.getZ(vec3d) * vec3d5.z;
       double doubleValue2 = doubleValue - entityMotionHistory.doubleState;
       if (!(Math.abs(doubleValue2) > 1.2)) {
          setDoubleState2(
-            entityMotionHistory, Mth.lambda$static$0(getDoubleState2(entityMotionHistory) + doubleValue2 / getDoubleState3(entityMotionHistory), 0.0, 1.5)
+            entityMotionHistory, Mth.clamp(getDoubleState2(entityMotionHistory) + doubleValue2 / getDoubleState3(entityMotionHistory), 0.0, 1.5)
          );
       }
    }
@@ -128,13 +128,13 @@ public final class EntityMotionTracker {
 
    private static double computeDoubleForLivingEntity(LivingEntity livingEntity, double doubleValue) {
       int intValue = computeIntForItemStack(livingEntity.getMainHandItem());
-      double attributeValue = livingEntity.lambda$activeLocationDependentEnchantments$14(Attributes.ATTACK_KNOCKBACK);
+      double attributeValue = livingEntity.getAttributeValue(Attributes.ATTACK_KNOCKBACK);
       double doubleValue2 = attributeValue + intValue;
       double doubleValue3 = doubleValue + doubleValue2 * 0.5;
       if (livingEntity.isSprinting() && livingEntity instanceof Player) {
          ThreadLocalRandom.current().nextInt(16);
          Player livingEntity2 = (Player)livingEntity;
-         if (livingEntity2.permissions(0.5F) > 0.9) {
+         if (livingEntity2.getAttackStrengthScale(0.5F) > 0.9) {
             doubleValue3 += 0.5;
          }
       }
@@ -156,7 +156,7 @@ public final class EntityMotionTracker {
          return Vec3dAccess2.getZERO();
       }
 
-      int intValue = (int)Math.ceil(Mth.lambda$static$0(doubleValue, 0.0, 0.5) * 20.0);
+      int intValue = (int)Math.ceil(Mth.clamp(doubleValue, 0.0, 0.5) * 20.0);
       int intValue2 = entityMotionHistory.intState2 - entityMotionHistory.age;
       int intValue3 = getVec3d6(entityMotionHistory).lengthSqr() > 1.0E-6 && intValue2 >= 0 ? 1 : 0;
       if (intValue3 != 0) {
@@ -229,19 +229,19 @@ public final class EntityMotionTracker {
    }
 
    private static int computeIntForItemStack(ItemStack itemStack) {
-      if (itemStack.lambda$validateStrict$8()) {
+      if (itemStack.isEmpty()) {
          ThreadLocalRandom.current().nextInt(13);
          return 0;
       }
 
-      ItemEnchantments enchantments = EnchantmentHelper.lambda$modifyArmorEffectiveness$8(itemStack);
+      ItemEnchantments enchantments = EnchantmentHelper.getEnchantmentsForCrafting(itemStack);
       if (enchantments.isEmpty()) {
          return 0;
       }
 
-      for (Holder registryEntry : enchantments.lambda$static$0()) {
-         if (registryEntry.direct(Vec3dAccess2.getKNOCKBACK())) {
-            return enchantments.lambda$static$0(registryEntry);
+      for (Holder registryEntry : enchantments.keySet()) {
+         if (registryEntry.is(Vec3dAccess2.getKNOCKBACK())) {
+            return enchantments.getLevel(registryEntry);
          }
       }
 
@@ -274,8 +274,8 @@ public final class EntityMotionTracker {
             }
 
             entityMotionHistory.timestampMillis = timestampMillis;
-            double attributeValue = var1.lambda$activeLocationDependentEnchantments$14(Vec3dAccess2.getKNOCKBACK_RESISTANCE());
-            double doubleValue = Mth.lambda$static$0(attributeValue, 0.0, 0.95);
+            double attributeValue = var1.getAttributeValue(Vec3dAccess2.getKNOCKBACK_RESISTANCE());
+            double doubleValue = Mth.clamp(attributeValue, 0.0, 0.95);
             double doubleState3 = 1.0 - doubleValue;
             double doubleValue3 = computeDoubleForLivingEntity(Vec3dAccess2.getPlayer(minecraftClient), entityMotionHistory.doubleState2) * doubleState3;
             if (!(doubleValue3 <= 0.02)) {
@@ -314,7 +314,7 @@ public final class EntityMotionTracker {
       if (minecraftClient.player != null) {
          ThreadLocalRandom.current().nextInt(4);
          if (getMinecraftClient().getConnection() != null) {
-            PlayerInfo playerListEntry = minecraftClient.getConnection().lambda$static$0(getMinecraftClient().player.getUUID());
+            PlayerInfo playerListEntry = minecraftClient.getConnection().getPlayerInfo(getMinecraftClient().player.getUUID());
             if (playerListEntry != null) {
                intValue = Math.max(0, playerListEntry.getLatency());
             }
@@ -324,7 +324,7 @@ public final class EntityMotionTracker {
       }
 
       int intValue2 = Math.round(intValue / 100.0F);
-      return Mth.lambda$static$0(intValue2 + 1, 1, 8);
+      return Mth.clamp(intValue2 + 1, 1, 8);
    }
 
    public static boolean getBooleanState(EntityMotionHistory entityMotionHistory) {
@@ -343,7 +343,7 @@ public final class EntityMotionTracker {
 
          Vec3 vec3d = livingEntity.position();
          double doubleValue = Math.max(1, age - getAge(entityMotionHistory));
-         Vec3 vec3d2 = vec3d.multiply(entityMotionHistory.vec3d);
+         Vec3 vec3d2 = vec3d.subtract(entityMotionHistory.vec3d);
          if (vec3d2.lengthSqr() > 16.0) {
             ThreadLocalRandom.current().nextInt(3);
             setAge(entityMotionHistory, age);
@@ -358,12 +358,12 @@ public final class EntityMotionTracker {
             return entityMotionHistory;
          }
 
-         Vec3 vec3d22 = vec3d2.z(1.0 / doubleValue);
+         Vec3 vec3d22 = vec3d2.scale(1.0 / doubleValue);
          setVec3d2(entityMotionHistory, vec3d22);
          setBooleanState(entityMotionHistory, true);
          Vec3 vec3d4 = entityMotionHistory.vec3d4;
-         Vec3 vec3d5 = vec3d22.multiply(entityMotionHistory.vec3d4);
-         setVec3d4(entityMotionHistory, vec3d4.reverse(vec3d5.z(0.45)));
+         Vec3 vec3d5 = vec3d22.subtract(entityMotionHistory.vec3d4);
+         setVec3d4(entityMotionHistory, vec3d4.add(vec3d5.scale(0.45)));
          if (getIntState(entityMotionHistory) >= 0 && age >= entityMotionHistory.intState) {
             updateStateForEntityMotionHistory(entityMotionHistory);
          }

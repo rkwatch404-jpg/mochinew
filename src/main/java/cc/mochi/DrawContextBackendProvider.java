@@ -1,9 +1,9 @@
 package cc.mochi;
 
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.resources.Identifier;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.RenderPipelines;
+import net.minecraft.Identifier;
+import net.minecraft.Minecraft;
+import net.minecraft.GuiGraphics;
 import org.joml.Matrix3x2fStack;
 
 public final class DrawContextBackendProvider implements RenderBackendProvider {
@@ -34,7 +34,7 @@ public final class DrawContextBackendProvider implements RenderBackendProvider {
       Matrix3x2fStack matrices = drawContext.pose();
       matrices.pushMatrix();
       matrices.scale((float)intValue7 / Math.max(1, intValue), (float)intValue8 / Math.max(1, intValue2));
-      drawContext.lambda$renderItem$2(
+      drawContext.blit(
          RenderPipelines.GUI_TEXTURED,
          identifier,
          Math.round(floatValue),

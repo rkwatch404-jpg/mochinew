@@ -1,9 +1,9 @@
 package cc.mochi;
 
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.client.Minecraft;
-import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.Minecraft;
+import net.minecraft.EntityHitResult;
+import net.minecraft.LocalPlayer;
 
 public final class SpearReachModule extends Module {
    private final ChoiceSetting swapModeSetting;
@@ -46,7 +46,7 @@ public final class SpearReachModule extends Module {
                && !player.isSpectator()
                && !player.isPassenger()
                && !player.isUsingItem()) {
-               if (mc.hitResult instanceof EntityHitResult var3 && var3.getEntity().getBoundingBox().hasNaN(player.getEyePosition()) <= 9.0) {
+               if (mc.hitResult instanceof EntityHitResult var3 && var3.getEntity().getBoundingBox().distanceToSqr(player.getEyePosition()) <= 9.0) {
                   return false;
                }
 

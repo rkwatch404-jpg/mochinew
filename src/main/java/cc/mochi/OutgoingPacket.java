@@ -1,7 +1,7 @@
 package cc.mochi;
 
 import io.netty.channel.ChannelFutureListener;
-import net.minecraft.network.protocol.Packet;
+import net.minecraft.Packet;
 
 public record OutgoingPacket(Packet<?> packet, ChannelFutureListener listener) {
    public static Packet<?> getPacket(OutgoingPacket outgoingPacket) {

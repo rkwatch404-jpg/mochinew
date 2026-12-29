@@ -1,17 +1,17 @@
 package cc.mochi;
 
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.level.GameType;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.HitResult;
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.multiplayer.MultiPlayerGameMode;
-import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.world.phys.HitResult.Type;
-import net.minecraft.world.level.ClipContext.Fluid;
+import net.minecraft.InteractionHand;
+import net.minecraft.GameType;
+import net.minecraft.AABB;
+import net.minecraft.HitResult;
+import net.minecraft.Vec3;
+import net.minecraft.Minecraft;
+import net.minecraft.Screen;
+import net.minecraft.MultiPlayerGameMode;
+import net.minecraft.ClientLevel;
+import net.minecraft.LocalPlayer;
+import net.minecraft.HitResult.Type;
+import net.minecraft.ClipContext.Fluid;
 
 public class PlayerHitAccess {
    public static double getY(Vec3 vec3d) {

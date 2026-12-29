@@ -1,8 +1,8 @@
 package cc.mochi;
 
 import cc.mochi.mixin.KeyBindingAccessor;
-import net.minecraft.client.KeyMapping;
-import com.mojang.blaze3d.platform.InputConstants.Key;
+import net.minecraft.KeyMapping;
+import net.minecraft.InputConstants.Key;
 import org.apache.commons.lang3.StringUtils;
 import org.lwjgl.glfw.GLFW;
 
@@ -148,13 +148,13 @@ public final class KeybindUtils implements MinecraftAccess {
       KeyMapping keyBinding2 = keyBinding;
       keyBinding = null;
       if (keyBinding2 != null && !testKeyBinding(keyBinding2)) {
-         keyBinding2.lambda$set$1(false);
+         keyBinding2.setDown(false);
       }
    }
 
    public static void updateStateForKeyBinding(KeyMapping keyBinding2) {
       if (keyBinding2 != null && mc != null && mc.player != null) {
-         keyBinding2.lambda$set$1(true);
+         keyBinding2.setDown(true);
          keyBinding = keyBinding2;
          age = mc.player.tickCount;
       }
@@ -174,7 +174,7 @@ public final class KeybindUtils implements MinecraftAccess {
       if (keyBinding2 != null && (mc == null || mc.player == null || mc.player.tickCount != age)) {
          keyBinding = null;
          if (!testKeyBinding(keyBinding2)) {
-            keyBinding2.lambda$set$1(false);
+            keyBinding2.setDown(false);
          }
       }
    }

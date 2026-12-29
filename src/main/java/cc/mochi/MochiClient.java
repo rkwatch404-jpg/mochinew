@@ -13,7 +13,7 @@ import meteordevelopment.orbit.IEventBus;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.ClientStopping;
-import net.minecraft.client.Minecraft;
+import net.minecraft.Minecraft;
 import org.slf4j.Logger;
 import org.slf4j.helpers.NOPLogger;
 
