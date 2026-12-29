@@ -686,6 +686,10 @@ public final class EntityTypeBridge {
             entity -> canHit2(clientPlayerEntity, entity),
             true
          );'''))
+    # --- UncheckedExceptions: Vineflower dropped the (E) cast in the sneaky-throw
+    #     helper; without it javac demands `throws Throwable` instead of `throws E` ---
+    edit(SRC / 'UncheckedExceptions.java', ('      throw error;', '      throw (E)error;'))
+
     # --- AttackRange: maxRange() renamed maxReach() (javap run 32) ---
     edit(SRC / 'HeldItemOverride.java', ('attackRangeComponent.maxRange()', 'attackRangeComponent.maxReach()'))
 

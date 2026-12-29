@@ -9,6 +9,6 @@ final class UncheckedExceptions {
    }
 
    private static <E extends Throwable, R> R throwAny(Throwable error) throws E {
-      throw error;
+      throw (E)error;
    }
 }
