@@ -72,7 +72,7 @@ public final class ProjectileAimPlanner {
       List path2 = projectileLanding2.getPath2();
 
       for (BlockPos blockPos : computeSetForList(path2, vec3d, blockInteractionRange + 1.5)) {
-         double doubleValue = vec3d.distanceToSqr(blockPos.getCenter());
+         double doubleValue = vec3d.distanceToSqr(Vec3.atCenterOf(blockPos));
          if (!(doubleValue > (blockInteractionRange + 1.5) * (blockInteractionRange + 1.5)) && !computeBoxForBlockPos(blockPos).intersects(box)) {
             int intValue = ProjectilePhysics.computeIntForWorld(world, clientPlayerEntity, projectileLanding2, blockPos);
             if (intValue < 1) {

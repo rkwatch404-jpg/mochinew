@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.tags.TagKey;
 import net.minecraft.core.Direction.Plane;
 
@@ -71,7 +72,7 @@ public class CartGeometryAccess {
       return Plane.HORIZONTAL;
    }
 
-   public static Block getCOLLIDER() {
+   public static ClipContext.Block getCOLLIDER() {
       return ClipContext.Block.COLLIDER;
    }
 

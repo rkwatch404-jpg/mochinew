@@ -4,8 +4,8 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
-import com.mojang.blaze3d.pipeline.RenderTarget;
-import net.minecraft.client.Minecraft;
+import net.minecraft.class_276;
+import net.minecraft.class_310;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL13;
 import org.lwjgl.opengl.GL20;
@@ -105,13 +105,13 @@ public final class GlassPanelRenderer {
          return false;
       }
 
-      Minecraft minecraftClient = Minecraft.getInstance();
-      RenderTarget framebuffer = minecraftClient == null ? null : minecraftClient.getMainRenderTarget();
-      if (framebuffer == null || framebuffer.width <= 0 || framebuffer.height <= 0) {
+      class_310 minecraftClient = class_310.method_1551();
+      class_276 framebuffer = minecraftClient == null ? null : minecraftClient.method_1522();
+      if (framebuffer == null || framebuffer.field_1482 <= 0 || framebuffer.field_1481 <= 0) {
          return false;
       }
 
-      if (!checkCondition4(framebuffer.width, framebuffer.height)) {
+      if (!checkCondition4(framebuffer.field_1482, framebuffer.field_1481)) {
          return false;
       }
 

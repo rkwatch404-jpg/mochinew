@@ -305,7 +305,7 @@ public final class CartCoverPlanner {
                                           list6,
                                           exposureScore.getAfter2(),
                                           exposureScore.getScore(),
-                                          exposedBox2.getCenter().distanceToSqr(blockPos2.getCenter())
+                                          exposedBox2.getCenter().distanceToSqr(Vec3.atCenterOf(blockPos2))
                                        )
                                     );
                                  }

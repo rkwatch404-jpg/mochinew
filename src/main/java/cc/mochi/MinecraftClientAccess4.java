@@ -7,7 +7,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.phys.HitResult.Type;
-import net.minecraft.world.level.ClipContext.Fluid;
+import net.minecraft.world.level.ClipContext;
 
 public class MinecraftClientAccess4 {
    public static Type getBLOCK() {
@@ -22,7 +22,7 @@ public class MinecraftClientAccess4 {
       return minecraftClient.player;
    }
 
-   public static Block getOUTLINE() {
+   public static ClipContext.Block getOUTLINE() {
       return ClipContext.Block.OUTLINE;
    }
 

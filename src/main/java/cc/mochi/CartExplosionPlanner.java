@@ -577,7 +577,7 @@ public final class CartExplosionPlanner {
       }
    }
 
-   private static boolean testClientPlayerEntity(LocalPlayer clientPlayerEntity, Vec3 vec3d, Vec3 vec3d2, List list) {
+   private static boolean testClientPlayerEntity(LocalPlayer clientPlayerEntity, Vec3 vec3d, Vec3 vec3d2, List<AABB> list) {
       for (AABB box : list) {
          if (box != null) {
             if (testVec3d(vec3d, vec3d2, box)) {

@@ -13,10 +13,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BooleanSupplier;
 import java.util.function.DoubleSupplier;
-import com.mojang.blaze3d.pipeline.RenderTarget;
-import net.minecraft.resources.Identifier;
-import net.minecraft.client.Minecraft;
-import com.mojang.blaze3d.platform.NativeImage.Format;
+import net.minecraft.class_276;
+import net.minecraft.class_2960;
+import net.minecraft.class_310;
+import net.minecraft.class_1011.class_1012;
 import org.lwjgl.system.MemoryStack;
 import org.lwjgl.system.MemoryUtil;
 import org.slf4j.Logger;
@@ -318,14 +318,14 @@ public final class Render2D {
          initialize();
       }
 
-      Minecraft minecraftClient = Minecraft.getInstance();
-      RenderTarget framebuffer = minecraftClient == null ? null : minecraftClient.getMainRenderTarget();
-      if (framebuffer != null && framebuffer.width > 0 && framebuffer.height > 0 && !(viewportWidth2 <= 0.0F) && !(viewportHeight2 <= 0.0F)) {
+      class_310 minecraftClient = class_310.method_1551();
+      class_276 framebuffer = minecraftClient == null ? null : minecraftClient.method_1522();
+      if (framebuffer != null && framebuffer.field_1482 > 0 && framebuffer.field_1481 > 0 && !(viewportWidth2 <= 0.0F) && !(viewportHeight2 <= 0.0F)) {
          UiRenderPipelines.precompileAll();
          viewportWidth = viewportWidth2;
          viewportHeight = viewportHeight2;
-         framebufferWidth = framebuffer.width;
-         framebufferHeight = framebuffer.height;
+         framebufferWidth = framebuffer.field_1482;
+         framebufferHeight = framebuffer.field_1481;
          pixelScaleX = framebufferWidth / viewportWidth2;
          pixelScaleY = framebufferHeight / viewportHeight2;
          transform00 = 1.0F;
@@ -710,9 +710,9 @@ public final class Render2D {
    }
 
    private static GpuTextureView computeGpuTextureView() {
-      Minecraft minecraftClient = Minecraft.getInstance();
-      RenderTarget framebuffer = minecraftClient == null ? null : minecraftClient.getMainRenderTarget();
-      GpuTextureView gpuTextureView2 = framebuffer == null ? null : framebuffer.getColorTextureView();
+      class_310 minecraftClient = class_310.method_1551();
+      class_276 framebuffer = minecraftClient == null ? null : minecraftClient.method_1522();
+      GpuTextureView gpuTextureView2 = framebuffer == null ? null : framebuffer.method_71639();
       return gpuTextureView2 != null && !gpuTextureView2.isClosed() ? gpuTextureView2 : null;
    }
 
@@ -1211,7 +1211,7 @@ public final class Render2D {
 
    public static void updateState21() {
       if (!runnableList.isEmpty()) {
-         ArrayList<Runnable> arrayList = new ArrayList<>(runnableList);
+         ArrayList arrayList = new ArrayList<>(runnableList);
          runnableList.clear();
 
          for (Runnable runnable : arrayList) {
@@ -1305,7 +1305,7 @@ public final class Render2D {
    }
 
    public static void updateStateForIdentifier(
-      Identifier identifier,
+      class_2960 identifier,
       float floatValue,
       float floatValue2,
       float floatValue3,
@@ -1586,13 +1586,13 @@ public final class Render2D {
             ByteBuffer byteBuffer = MemoryUtil.memAlloc(4).put((byte)-1).put((byte)-1).put((byte)-1).put((byte)-1).flip();
 
             try {
-               device.createCommandEncoder().writeToTexture(gpuTexture, byteBuffer, Format.RGBA, 0, 0, 0, 0, 1, 1);
+               device.createCommandEncoder().writeToTexture(gpuTexture, byteBuffer, class_1012.field_4997, 0, 0, 0, 0, 1, 1);
             } finally {
                MemoryUtil.memFree(byteBuffer);
             }
 
             gpuTextureView = device.createTextureView(gpuTexture);
-            textureHandle = new TextureHandle(gpuTextureView, RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST), 1, 1, true, false);
+            textureHandle = new TextureHandle(gpuTextureView, RenderSystem.getSamplerCache().method_75294(FilterMode.NEAREST), 1, 1, true, false);
             gpuBuffer = device.createBuffer(() -> getStringConstant(), 136, 32L);
             initialized = true;
             logger.info("2D renderer ready (Blaze3D)");

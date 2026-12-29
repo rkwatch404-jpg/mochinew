@@ -12,9 +12,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.OptionalInt;
 import org.lwjgl.system.MemoryUtil;
-import java.util.Optional;
-import org.joml.Vector4f;
-import org.joml.Vector4fc;
 
 final class UiQuadRenderer {
    private int scissorX;
@@ -74,7 +71,7 @@ final class UiQuadRenderer {
 
          try {
             com.mojang.blaze3d.systems.RenderPass renderPass = commandEncoder.createRenderPass(
-               () -> this.getString(), targetView, clearTarget ? Optional.<Vector4fc>of(new Vector4f(0.0F, 0.0F, 0.0F, 0.0F)) : Optional.<Vector4fc>empty()
+               () -> this.getString(), targetView, clearTarget ? OptionalInt.of(0) : OptionalInt.empty()
             );
 
             try {

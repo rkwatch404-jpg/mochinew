@@ -27,7 +27,7 @@ public interface HazardView {
       return 1.0;
    }
 
-   List computeList();
+   List<HazardVolume> computeList();
 
    double computeDoubleForBox2(AABB var1);
 }

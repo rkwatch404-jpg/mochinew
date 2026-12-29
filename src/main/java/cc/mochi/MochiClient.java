@@ -26,7 +26,6 @@ public final class MochiClient implements ClientModInitializer {
    public final ModuleManager moduleManager;
    public static final boolean shouldUseMouseEvent = System.getProperty("os.name").toLowerCase().contains("windows");
    public final ConfigManager configManager;
-   public final FontManager fontManager;
    public static MochiClient INSTANCE;
    public final MouseModuleHandler mouseModuleHandler;
    public final NotificationManager notificationManager;
@@ -40,18 +39,6 @@ public final class MochiClient implements ClientModInitializer {
       } catch (Throwable var7) {
       }
 
-      try {
-         try {
-            if (RenderBackendManager.getINSTANCE().checkCondition2()) {
-               HudBlurRenderer.updateState();
-               GlassPanelRenderer.updateState8();
-               CamouflageRenderer.updateState5();
-            }
-         } finally {
-            RenderBackendManager.getINSTANCE().updateState2();
-         }
-      } catch (Throwable var6) {
-      }
    }
 
    private static Path configDir() {
@@ -67,10 +54,6 @@ public final class MochiClient implements ClientModInitializer {
       cleanupRenderers();
    }
 
-   public FontManager getFontManager() {
-      return this.fontManager;
-   }
-
    public ModuleManager getModuleManager() {
       return this.moduleManager;
    }
@@ -82,7 +65,6 @@ public final class MochiClient implements ClientModInitializer {
       this.MochiEventBus = EventBus.threadSafe();
       this.MochiEventBus.registerLambdaFactory("cc.mochi", (method, objectValue) -> callback$new$0(method, objectValue));
       this.moduleManager = new ModuleManager();
-      this.fontManager = new FontManager();
       this.profileManager = new ProfileManager();
       this.configManager = new ConfigManager();
       this.mouseModuleHandler = new MouseModuleHandler();

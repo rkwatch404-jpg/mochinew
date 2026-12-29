@@ -2,7 +2,6 @@ package cc.mochi.mixin;
 
 import cc.mochi.ModuleLookup;
 import cc.mochi.PlayerStatusListener;
-import cc.mochi.RenderBackendManager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.network.protocol.game.ClientboundEntityEventPacket;
 import net.minecraft.network.protocol.game.ClientboundRespawnPacket;
@@ -27,6 +26,5 @@ public class ClientPlayNetworkHandlerMixin {
 
    @Inject(method = "Lnet/minecraft/client/multiplayer/ClientPacketListener;handleRespawn(Lnet/minecraft/network/protocol/game/ClientboundRespawnPacket;)V", at = @At("TAIL"))
    private void mochi$onPlayerRespawn(ClientboundRespawnPacket packet, CallbackInfo ci) {
-      RenderBackendManager.getINSTANCE().enableBooleanState();
    }
 }

@@ -59,7 +59,7 @@ jobs:
           mkdir -p build/diagnostics
           grep -E 'error:' build/diagnostics/build-full-log.txt > build/diagnostics/errors-full.txt || true
           grep -B1 -A3 'error:' build/diagnostics/build-full-log.txt > build/diagnostics/errors-context.txt || true
-          grep -oE '(net\.minecraft|com\.mojang)\.[a-zA-Z0-9_$]+' build/diagnostics/errors-full.txt | sort -u > build/diagnostics/classes-in-errors.txt || true
+          grep -oE '(net\.minecraft|com\.mojang)\.[a-zA-Z0-9_$.]+' build/diagnostics/errors-full.txt | sort -u > build/diagnostics/classes-in-errors.txt || true
           MC_JAR=$(find ~/.gradle/caches -type f -name '*.jar' | grep -E 'minecraft.*(client|merged|mapped|26\.2)' | head -n 1)
           {
             for c in net.minecraft.world.phys.Vec3 \
@@ -86,8 +86,8 @@ jobs:
                      net.minecraft.client.gui.components.ChatComponent \
                      net.minecraft.client.renderer.RenderType \
                      net.minecraft.world.level.block.state.properties.DripstoneThickness \
-                     com.mojang.blaze3d.vertex.VertexFormat \
-                     com.mojang.blaze3d.vertex.VertexFormat$Builder \
+                     'com.mojang.blaze3d.vertex.VertexFormat' \
+                     'com.mojang.blaze3d.vertex.VertexFormat$Builder' \
                      com.mojang.blaze3d.vertex.VertexFormatElement \
                      com.mojang.blaze3d.vertex.Tesselator \
                      com.mojang.blaze3d.vertex.MeshData \
@@ -100,11 +100,29 @@ jobs:
                      com.mojang.blaze3d.systems.CommandEncoder \
                      com.mojang.blaze3d.textures.GpuTexture \
                      com.mojang.blaze3d.pipeline.RenderSetupBuilder \
+                     com.mojang.blaze3d.buffers.GpuBufferSlice \
+                     com.mojang.blaze3d.platform.NativeImage \
+                     net.minecraft.world.level.ClipContext \
+                     net.minecraft.world.item.component.AttackRange \
                      $(cat build/diagnostics/classes-in-errors.txt 2>/dev/null); do
               echo "### $c"
               javap -cp "$MC_JAR" "$c" 2>/dev/null || echo "(javap failed for $c)"
             done
           } > build/diagnostics/javap-slices.txt || true
+          {
+            echo '### PRIVATE members (javap -p) of key classes'
+            for c in net.minecraft.client.gui.Gui \
+                     net.minecraft.client.Minecraft \
+                     net.minecraft.world.item.component.AttackRange \
+                     net.minecraft.world.level.ClipContext; do
+              echo "### $c"
+              javap -p -cp "$MC_JAR" "$c" 2>/dev/null || echo "(javap failed for $c)"
+            done
+          } > build/diagnostics/javap-private.txt || true
+          {
+            echo '### jar search: where did moved classes go?'
+            unzip -l "$MC_JAR" 2>/dev/null | grep -iE 'clipcontext|dripstone|textureformat|rendersetup|gpubufferslice|gltextureview|nativeimage' | awk '{print $4}' | head -60 || true
+          } > build/diagnostics/jar-search.txt || true
           {
             echo '### package listing (classes that actually exist in 26.2)'
             for pkg in com/mojang/blaze3d/textures com/mojang/blaze3d/vertex com/mojang/blaze3d/platform com/mojang/blaze3d/systems com/mojang/blaze3d/pipeline com/mojang/blaze3d/opengl net/minecraft/world/level/block/state/properties; do
