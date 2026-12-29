@@ -5,13 +5,13 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import org.joml.Matrix3x2fStack;
 
 final class DrawContextRenderBackend implements UiRenderBackend {
    private boolean scissorEnabled;
    private boolean closed;
-   private final GuiGraphicsExtractor drawContext;
+   private final GuiGraphics drawContext;
 
    @Override
    public void drawTextureFromResource(String string, float x, float y, float width, float height, Color color) {
@@ -87,7 +87,7 @@ final class DrawContextRenderBackend implements UiRenderBackend {
          matrices.pushMatrix();
          matrices.translate(x, y);
          matrices.scale(floatValue, floatValue);
-         this.drawContext.text(Minecraft.getInstance().font, Component.literal(text), 0, 0, color.getRGB(), false);
+         this.drawContext.drawString(Minecraft.getInstance().font, Component.literal(text), 0, 0, color.getRGB(), false);
          matrices.popMatrix();
       }
    }
@@ -247,7 +247,7 @@ final class DrawContextRenderBackend implements UiRenderBackend {
       this.fillRoundedRect(x, y, width, height, radius, color);
    }
 
-   public DrawContextRenderBackend(GuiGraphicsExtractor drawContext2, float floatValue, float floatValue2) {
+   public DrawContextRenderBackend(GuiGraphics drawContext2, float floatValue, float floatValue2) {
       this.drawContext = drawContext2;
       drawContext2.pose().pushMatrix();
       drawContext2.pose().scale(floatValue, floatValue2);

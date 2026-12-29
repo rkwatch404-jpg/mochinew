@@ -8,7 +8,7 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 
 public class ClickGuiScreen extends Screen implements ClientGuiScreen {
@@ -25,7 +25,7 @@ public class ClickGuiScreen extends Screen implements ClientGuiScreen {
       return clickGuiScreen.clickGuiRoot;
    }
 
-   public void render(GuiGraphicsExtractor drawContext, int mouseX, int mouseY, float tickDelta) {
+   public void render(GuiGraphics drawContext, int mouseX, int mouseY, float tickDelta) {
       long now = System.nanoTime();
       float delta = Math.min(0.1F, Math.max(1.0E-4F, (float)(now - this.timestampNanos) * 1.0E-9F));
       this.timestampNanos = now;
@@ -141,7 +141,7 @@ public class ClickGuiScreen extends Screen implements ClientGuiScreen {
       clickGuiTab = clickGuiTab2;
    }
 
-   public void renderBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
+   public void renderBackground(GuiGraphics context, int mouseX, int mouseY, float deltaTicks) {
    }
 
    public void removed() {

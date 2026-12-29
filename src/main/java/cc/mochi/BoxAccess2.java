@@ -1,56 +1,56 @@
 package cc.mochi;
 
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.core.Direction.Axis;
-import net.minecraft.core.Direction.AxisDirection;
+import net.minecraft.class_238;
+import net.minecraft.class_243;
+import net.minecraft.class_2350.class_2351;
+import net.minecraft.class_2350.class_2352;
 
 public class BoxAccess2 {
-   public static Axis getX6() {
-      return Axis.X;
+   public static class_2351 getX6() {
+      return class_2351.field_11048;
    }
 
-   public static double getMinZ(AABB box) {
-      return box.minZ;
+   public static double getMinZ(class_238 box) {
+      return box.field_1321;
    }
 
-   public static double getMinX(AABB box) {
-      return box.minX;
+   public static double getMinX(class_238 box) {
+      return box.field_1323;
    }
 
-   public static double getMaxZ(AABB box) {
-      return box.maxZ;
+   public static double getMaxZ(class_238 box) {
+      return box.field_1324;
    }
 
-   public static double getX(Vec3 vec3d) {
-      return vec3d.x;
+   public static double getX(class_243 vec3d) {
+      return vec3d.field_1352;
    }
 
-   public static AxisDirection getPOSITIVE() {
-      return AxisDirection.POSITIVE;
+   public static class_2352 getPOSITIVE() {
+      return class_2352.field_11056;
    }
 
-   public static double getZ(Vec3 vec3d) {
-      return vec3d.z;
+   public static double getZ(class_243 vec3d) {
+      return vec3d.field_1350;
    }
 
-   public static double getY(Vec3 vec3d) {
-      return vec3d.y;
+   public static double getY(class_243 vec3d) {
+      return vec3d.field_1351;
    }
 
-   public static double getMaxY(AABB box) {
-      return box.maxY;
+   public static double getMaxY(class_238 box) {
+      return box.field_1325;
    }
 
-   public static double getMinY(AABB box) {
-      return box.minY;
+   public static double getMinY(class_238 box) {
+      return box.field_1322;
    }
 
-   public static Axis getY5() {
-      return Axis.Y;
+   public static class_2351 getY5() {
+      return class_2351.field_11052;
    }
 
-   public static double getMaxX(AABB box) {
-      return box.maxX;
+   public static double getMaxX(class_238 box) {
+      return box.field_1320;
    }
 }

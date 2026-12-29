@@ -1,23 +1,23 @@
 package cc.mochi;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.class_2338;
+import net.minecraft.class_2350;
+import net.minecraft.class_243;
 
-public record ScaffoldPlacement(BlockPos cell, BlockPos support, Direction face, Vec3 point, float yaw, float pitch, boolean ready) {
+public record ScaffoldPlacement(class_2338 cell, class_2338 support, class_2350 face, class_243 point, float yaw, float pitch, boolean ready) {
    public float getPitch2() {
       return getPitch(this);
    }
 
-   public Vec3 getPoint2() {
+   public class_243 getPoint2() {
       return getPoint(this);
    }
 
-   public BlockPos getSupport2() {
+   public class_2338 getSupport2() {
       return getSupport(this);
    }
 
-   public static Vec3 getPoint(ScaffoldPlacement scaffoldPlacement) {
+   public static class_243 getPoint(ScaffoldPlacement scaffoldPlacement) {
       return scaffoldPlacement.point;
    }
 
@@ -29,15 +29,15 @@ public record ScaffoldPlacement(BlockPos cell, BlockPos support, Direction face,
       return scaffoldPlacement.ready;
    }
 
-   public Direction getFace() {
+   public class_2350 getFace() {
       return this.face;
    }
 
-   public BlockPos getCell2() {
+   public class_2338 getCell2() {
       return getCell(this);
    }
 
-   public static BlockPos getSupport(ScaffoldPlacement scaffoldPlacement) {
+   public static class_2338 getSupport(ScaffoldPlacement scaffoldPlacement) {
       return scaffoldPlacement.support;
    }
 
@@ -45,7 +45,7 @@ public record ScaffoldPlacement(BlockPos cell, BlockPos support, Direction face,
       return getReady(this);
    }
 
-   public static BlockPos getCell(ScaffoldPlacement scaffoldPlacement) {
+   public static class_2338 getCell(ScaffoldPlacement scaffoldPlacement) {
       return scaffoldPlacement.cell;
    }
 

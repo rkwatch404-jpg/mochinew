@@ -1,8 +1,8 @@
 package cc.mochi;
 
-import net.minecraft.world.entity.Entity;
+import net.minecraft.class_1297;
 
 @FunctionalInterface
 public interface EntityFlagProvider {
-   int flags(Entity var1);
+   int flags(class_1297 var1);
 }

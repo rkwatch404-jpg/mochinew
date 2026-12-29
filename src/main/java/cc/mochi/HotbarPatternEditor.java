@@ -1,7 +1,7 @@
 package cc.mochi;
 
 import java.awt.Color;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.class_1799;
 
 public final class HotbarPatternEditor {
    private static final Color color = new Color(255, 168, 72);
@@ -71,7 +71,7 @@ public final class HotbarPatternEditor {
       float y = floatValue2 + 2.5F + 15.0F * (checkCondition(string2) ? 2 : 1);
       float radius = Math.min(5.0F, floatValue5 * 0.24F);
       float floatValue10 = Math.max(1.5F, floatValue5 * 0.1F);
-      ItemStack[] itemStackArray = HotbarPatternCapture.computeItemStackArrayForHotbarPatternSetting(hotbarPatternSetting);
+      class_1799[] itemStackArray = HotbarPatternCapture.computeItemStackArrayForHotbarPatternSetting(hotbarPatternSetting);
       AnchorAvailability[] anchorAvailabilityArray = HotbarPatternCapture.computeAnchorAvailabilityArrayForHotbarPatternSetting(hotbarPatternSetting);
       Color color2 = ThemeSnapshot.computeColorForColor(themeSnapshot2.getAccent2());
 
@@ -102,8 +102,8 @@ public final class HotbarPatternEditor {
 
          uiContext.getUiRenderContext().fillRoundedRect(x, y, floatValue5, floatValue5, radius, UiContext.multiplyAlpha(color3, floatValue4));
          uiContext.getUiRenderContext().strokeRoundedRect(x, y, floatValue5, floatValue5, radius, 1.0F, UiContext.multiplyAlpha(hairline2, floatValue4));
-         ItemStack itemStack = itemStackArray != null && intValue < itemStackArray.length ? itemStackArray[intValue] : ItemStack.EMPTY;
-         if (booleanValue && floatValue4 > 0.95F && itemStack != null && !itemStack.isEmpty()) {
+         class_1799 itemStack = itemStackArray != null && intValue < itemStackArray.length ? itemStackArray[intValue] : class_1799.field_8037;
+         if (booleanValue && floatValue4 > 0.95F && itemStack != null && !itemStack.method_7960()) {
             uiContext.getUiRenderContext().drawItemStack(itemStack, x + floatValue10, y + floatValue10, floatValue5 - floatValue10 * 2.0F);
          } else {
             uiContext.drawCenteredText(

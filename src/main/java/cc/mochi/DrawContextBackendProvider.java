@@ -1,23 +1,23 @@
 package cc.mochi;
 
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.resources.Identifier;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.class_10799;
+import net.minecraft.class_2960;
+import net.minecraft.class_310;
+import net.minecraft.class_332;
 import org.joml.Matrix3x2fStack;
 
 public final class DrawContextBackendProvider implements RenderBackendProvider {
    @Override
-   public UiRenderBackend openUnscaled(GuiGraphicsExtractor drawContext, int intValue, int intValue2) {
+   public UiRenderBackend openUnscaled(class_332 drawContext, int intValue, int intValue2) {
       return new DrawContextRenderBackend(drawContext, 1.0F, 1.0F);
    }
 
    @Override
    public void drawTexture(
-      GuiGraphicsExtractor drawContext,
+      class_332 drawContext,
       int intValue,
       int intValue2,
-      Identifier identifier,
+      class_2960 identifier,
       float floatValue,
       float floatValue2,
       float floatValue3,
@@ -29,13 +29,13 @@ public final class DrawContextBackendProvider implements RenderBackendProvider {
       int intValue5,
       int intValue6
    ) {
-      int intValue7 = Math.max(1, Minecraft.getInstance().getWindow().getGuiScaledWidth());
-      int intValue8 = Math.max(1, Minecraft.getInstance().getWindow().getGuiScaledHeight());
-      Matrix3x2fStack matrices = drawContext.pose();
+      int intValue7 = Math.max(1, class_310.method_1551().method_22683().method_4486());
+      int intValue8 = Math.max(1, class_310.method_1551().method_22683().method_4502());
+      Matrix3x2fStack matrices = drawContext.method_51448();
       matrices.pushMatrix();
       matrices.scale((float)intValue7 / Math.max(1, intValue), (float)intValue8 / Math.max(1, intValue2));
-      drawContext.blit(
-         RenderPipelines.GUI_TEXTURED,
+      drawContext.method_25302(
+         class_10799.field_56883,
          identifier,
          Math.round(floatValue),
          Math.round(floatValue2),
@@ -65,9 +65,9 @@ public final class DrawContextBackendProvider implements RenderBackendProvider {
    }
 
    @Override
-   public UiRenderBackend openScaled(GuiGraphicsExtractor drawContext, int intValue, int intValue2) {
-      int intValue3 = Math.max(1, Minecraft.getInstance().getWindow().getGuiScaledWidth());
-      int intValue4 = Math.max(1, Minecraft.getInstance().getWindow().getGuiScaledHeight());
+   public UiRenderBackend openScaled(class_332 drawContext, int intValue, int intValue2) {
+      int intValue3 = Math.max(1, class_310.method_1551().method_22683().method_4486());
+      int intValue4 = Math.max(1, class_310.method_1551().method_22683().method_4502());
       return new DrawContextRenderBackend(drawContext, (float)intValue3 / Math.max(1, intValue), (float)intValue4 / Math.max(1, intValue2));
    }
 }

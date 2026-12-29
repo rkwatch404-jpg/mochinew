@@ -3,8 +3,8 @@ package cc.mochi;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Color;
 import java.nio.ByteBuffer;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.class_310;
+import net.minecraft.class_746;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL14;
 import org.lwjgl.opengl.GL20;
@@ -22,9 +22,9 @@ public final class CamouflageRenderer {
    private static boolean booleanState2;
 
    private static float computeFloat() {
-      Minecraft minecraftClient = Minecraft.getInstance();
-      return minecraftClient != null && minecraftClient.options != null
-         ? (float)Math.toRadians(((Integer)minecraftClient.options.fov().get()).intValue())
+      class_310 minecraftClient = class_310.method_1551();
+      return minecraftClient != null && minecraftClient.field_1690 != null
+         ? (float)Math.toRadians(((Integer)minecraftClient.field_1690.method_41808().method_41753()).intValue())
          : (float)Math.toRadians(70.0);
    }
 
@@ -117,8 +117,8 @@ public final class CamouflageRenderer {
    }
 
    private static float computeFloat2() {
-      LocalPlayer clientPlayerEntity = Minecraft.getInstance() == null ? null : Minecraft.getInstance().player;
-      return clientPlayerEntity != null ? (float)Math.toRadians(clientPlayerEntity.getXRot()) : 0.0F;
+      class_746 clientPlayerEntity = class_310.method_1551() == null ? null : class_310.method_1551().field_1724;
+      return clientPlayerEntity != null ? (float)Math.toRadians(clientPlayerEntity.method_36455()) : 0.0F;
    }
 
    private static void updateState3() {
@@ -136,13 +136,13 @@ public final class CamouflageRenderer {
    }
 
    private static int computeInt2() {
-      Minecraft minecraftClient = Minecraft.getInstance();
-      return minecraftClient != null && minecraftClient.getWindow() != null ? Math.max(1, minecraftClient.getWindow().getHeight()) : 1;
+      class_310 minecraftClient = class_310.method_1551();
+      return minecraftClient != null && minecraftClient.method_22683() != null ? Math.max(1, minecraftClient.method_22683().method_4506()) : 1;
    }
 
    private static float computeFloat3() {
-      LocalPlayer clientPlayerEntity = Minecraft.getInstance() == null ? null : Minecraft.getInstance().player;
-      return clientPlayerEntity != null ? (float)Math.toRadians(clientPlayerEntity.getYRot()) : 0.0F;
+      class_746 clientPlayerEntity = class_310.method_1551() == null ? null : class_310.method_1551().field_1724;
+      return clientPlayerEntity != null ? (float)Math.toRadians(clientPlayerEntity.method_36454()) : 0.0F;
    }
 
    private static void updateState4(String string) {
@@ -300,8 +300,8 @@ public final class CamouflageRenderer {
    }
 
    private static int computeInt3() {
-      Minecraft minecraftClient = Minecraft.getInstance();
-      return minecraftClient != null && minecraftClient.getWindow() != null ? Math.max(1, minecraftClient.getWindow().getWidth()) : 1;
+      class_310 minecraftClient = class_310.method_1551();
+      return minecraftClient != null && minecraftClient.method_22683() != null ? Math.max(1, minecraftClient.method_22683().method_4489()) : 1;
    }
 
    public static int getIntState3() {

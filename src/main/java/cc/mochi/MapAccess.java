@@ -29,7 +29,7 @@ final class MapAccess {
 
          BorrowedGlTexture borrowedGlTexture = new BorrowedGlTexture(intValue, intValue2, intValue3);
          TextureHandle textureHandle2 = new TextureHandle(
-            new BorrowedGlTextureView(borrowedGlTexture), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR), intValue2, intValue3, false, true
+            new BorrowedGlTextureView(borrowedGlTexture), RenderSystem.getSamplerCache().method_75294(FilterMode.LINEAR), intValue2, intValue3, false, true
          );
          textureHandleByLong.put(longValue, textureHandle2);
          return textureHandle2;

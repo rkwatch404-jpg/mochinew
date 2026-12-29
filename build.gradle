@@ -23,8 +23,8 @@ dependencies {
 
     // Bundled event bus jars from Mochi-Client-Mod-Fabric-1.21.11.jar (META-INF/jars/)
     // Extract norbit-1.2.0.jar and orbit-0.2.4.jar into libs/ before building
-    include implementation(files('libs/norbit-1.2.0.jar'))
-    include implementation(files('libs/orbit-0.2.4.jar'))
+    implementation files('libs/norbit-1.2.0.jar')
+    implementation files('libs/orbit-0.2.4.jar')
 }
 
 processResources {
