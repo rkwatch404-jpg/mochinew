@@ -1,10 +1,10 @@
 package cc.mochi;
 
-import net.minecraft.class_10185;
-import net.minecraft.class_744;
+import net.minecraft.world.entity.player.Input;
+import net.minecraft.client.player.ClientInput;
 
 public class InputAccess {
-   public static void setPlayerInput(class_744 input, class_10185 playerInput) {
-      input.field_54155 = playerInput;
+   public static void setPlayerInput(ClientInput input, Input playerInput) {
+      input.keyPresses = playerInput;
    }
 }

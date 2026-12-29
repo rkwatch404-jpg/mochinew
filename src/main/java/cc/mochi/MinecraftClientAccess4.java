@@ -1,49 +1,49 @@
 package cc.mochi;
 
-import net.minecraft.class_2246;
-import net.minecraft.class_2248;
-import net.minecraft.class_243;
-import net.minecraft.class_310;
-import net.minecraft.class_638;
-import net.minecraft.class_746;
-import net.minecraft.class_239.class_240;
-import net.minecraft.class_3959.class_242;
-import net.minecraft.class_3959.class_3960;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.phys.HitResult.Type;
+import net.minecraft.world.level.ClipContext.Fluid;
+import net.minecraft.world.level.ClipContext.Block;
 
 public class MinecraftClientAccess4 {
-   public static class_240 getBLOCK() {
-      return class_240.field_1332;
+   public static Type getBLOCK() {
+      return Type.BLOCK;
    }
 
-   public static class_638 getWorld(class_310 minecraftClient) {
-      return minecraftClient.field_1687;
+   public static ClientLevel getWorld(Minecraft minecraftClient) {
+      return minecraftClient.level;
    }
 
-   public static class_746 getPlayer(class_310 minecraftClient) {
-      return minecraftClient.field_1724;
+   public static LocalPlayer getPlayer(Minecraft minecraftClient) {
+      return minecraftClient.player;
    }
 
-   public static class_3960 getOUTLINE() {
-      return class_3960.field_17559;
+   public static Block getOUTLINE() {
+      return Block.OUTLINE;
    }
 
-   public static class_242 getSOURCE_ONLY() {
-      return class_242.field_1345;
+   public static Fluid getSOURCE_ONLY() {
+      return Fluid.SOURCE_ONLY;
    }
 
-   public static class_2248 getFIRE() {
-      return class_2246.field_10036;
+   public static Block getFIRE() {
+      return Blocks.FIRE;
    }
 
-   public static class_242 getNONE() {
-      return class_242.field_1348;
+   public static Fluid getNONE() {
+      return Fluid.NONE;
    }
 
-   public static double getX(class_243 vec3d) {
-      return vec3d.field_1352;
+   public static double getX(Vec3 vec3d) {
+      return vec3d.x;
    }
 
-   public static double getY(class_243 vec3d) {
-      return vec3d.field_1351;
+   public static double getY(Vec3 vec3d) {
+      return vec3d.y;
    }
 }

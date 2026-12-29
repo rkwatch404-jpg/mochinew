@@ -8,35 +8,35 @@ import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Predicate;
-import net.minecraft.class_1268;
-import net.minecraft.class_1297;
-import net.minecraft.class_1701;
-import net.minecraft.class_1747;
-import net.minecraft.class_1750;
-import net.minecraft.class_1799;
-import net.minecraft.class_1937;
-import net.minecraft.class_2246;
-import net.minecraft.class_2338;
-import net.minecraft.class_2350;
-import net.minecraft.class_238;
-import net.minecraft.class_243;
-import net.minecraft.class_2482;
-import net.minecraft.class_265;
-import net.minecraft.class_2680;
-import net.minecraft.class_2771;
-import net.minecraft.class_3481;
-import net.minecraft.class_3726;
-import net.minecraft.class_3922;
-import net.minecraft.class_3959;
-import net.minecraft.class_3965;
-import net.minecraft.class_5544;
-import net.minecraft.class_5545;
-import net.minecraft.class_746;
-import net.minecraft.class_2350.class_2351;
-import net.minecraft.class_2350.class_2352;
-import net.minecraft.class_239.class_240;
-import net.minecraft.class_3959.class_242;
-import net.minecraft.class_3959.class_3960;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.vehicle.minecart.MinecartTNT;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.SlabType;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.level.block.CandleBlock;
+import net.minecraft.world.level.block.CandleCakeBlock;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.Direction.Axis;
+import net.minecraft.core.Direction.AxisDirection;
+import net.minecraft.world.phys.HitResult.Type;
+import net.minecraft.world.level.ClipContext.Fluid;
+import net.minecraft.world.level.ClipContext.Block;
 
 public final class CartExplosionPlanner {
    private static final double[] doubleArray14;
@@ -47,19 +47,19 @@ public final class CartExplosionPlanner {
    private static final double[] doubleArray18;
    private static final double[] doubleArray19;
 
-   private static boolean testWorld(class_1937 world, class_746 clientPlayerEntity, class_243 vec3d, class_2338 blockPos, class_238 box) {
-      double blockInteractionRange = clientPlayerEntity.method_55754();
+   private static boolean testWorld(Level world, LocalPlayer clientPlayerEntity, Vec3 vec3d, BlockPos blockPos, AABB box) {
+      double blockInteractionRange = clientPlayerEntity.blockInteractionRange();
 
       for (double[] doubleArray : getDoubleArrayArray2()) {
-         double x = blockPos.method_10263();
+         double x = blockPos.setX();
          x += doubleArray[0];
-         double doubleValue = blockPos.method_10264() + 0.5;
-         double z = blockPos.method_10260();
-         class_243 vec3d2 = new class_243(x, doubleValue, z + doubleArray[1]);
-         if (!(vec3d.field_1351 <= CartGeometryAccess.getY(vec3d2) + 0.05) && !(vec3d.method_1025(vec3d2) > blockInteractionRange * blockInteractionRange)) {
+         double doubleValue = blockPos.getY() + 0.5;
+         double z = blockPos.getZ();
+         Vec3 vec3d2 = new Vec3(x, doubleValue, z + doubleArray[1]);
+         if (!(vec3d.y <= CartGeometryAccess.getY(vec3d2) + 0.05) && !(vec3d.length(vec3d2) > blockInteractionRange * blockInteractionRange)) {
             ThreadLocalRandom.current().nextInt(13);
-            class_3965 blockHitResult = world.method_17742(new class_3959(vec3d, vec3d2, class_3960.field_17559, class_242.field_1348, clientPlayerEntity));
-            if (blockHitResult.method_17783() == class_240.field_1333 && !testVec3d(vec3d, vec3d2, box)) {
+            BlockHitResult blockHitResult = world.lambda$isBlockInLine$0(new ClipContext(vec3d, vec3d2, Block.OUTLINE, Fluid.NONE, clientPlayerEntity));
+            if (blockHitResult.getType() == Type.MISS && !testVec3d(vec3d, vec3d2, box)) {
                return true;
             }
          }
@@ -68,19 +68,19 @@ public final class CartExplosionPlanner {
       return false;
    }
 
-   public static boolean testWorld2(class_1937 world, class_2338 blockPos) {
-      class_238 box = new class_238(blockPos);
-      Iterator iterator = world.method_8390(class_1701.class, box.method_1014(0.1), tntMinecartEntity -> tntMinecartEntity.method_5805()).iterator();
+   public static boolean testWorld2(Level world, BlockPos blockPos) {
+      AABB box = new AABB(blockPos);
+      Iterator iterator = world.hasNearbyAlivePlayer(MinecartTNT.class, box.getBottomCenter(0.1), tntMinecartEntity -> tntMinecartEntity.isAlive()).iterator();
 
       while (iterator.hasNext()) {
          ThreadLocalRandom.current().nextInt(12);
-         class_1701 tntMinecartEntity2 = (class_1701)iterator.next();
-         if (tntMinecartEntity2.method_5829().method_994(box)) {
-            double doubleValue = tntMinecartEntity2.method_18798().method_1027();
-            if (doubleValue < 1.0E-6 && Math.abs(tntMinecartEntity2.method_23317() - tntMinecartEntity2.field_6014) < 0.001) {
-               double doubleValue2 = Math.abs(tntMinecartEntity2.method_23318() - tntMinecartEntity2.field_6036);
+         MinecartTNT tntMinecartEntity2 = (MinecartTNT)iterator.next();
+         if (tntMinecartEntity2.getBoundingBox().getYsize(box)) {
+            double doubleValue = tntMinecartEntity2.getDeltaMovement().lengthSqr();
+            if (doubleValue < 1.0E-6 && Math.abs(tntMinecartEntity2.getX() - tntMinecartEntity2.xo) < 0.001) {
+               double doubleValue2 = Math.abs(tntMinecartEntity2.getY() - tntMinecartEntity2.yo);
                if (doubleValue2 < 0.001) {
-                  if (Math.abs(tntMinecartEntity2.method_23321() - tntMinecartEntity2.field_5969) < 0.001) {
+                  if (Math.abs(tntMinecartEntity2.getZ() - tntMinecartEntity2.zo) < 0.001) {
                      return true;
                   }
 
@@ -96,24 +96,24 @@ public final class CartExplosionPlanner {
    }
 
    public static ShotAngle computeShotAngleForWorld(
-      class_1937 world,
-      class_1297 entity,
-      class_243 vec3d,
-      class_2338 blockPos,
-      class_2338 blockPos2,
-      class_238 box,
+      Level world,
+      Entity entity,
+      Vec3 vec3d,
+      BlockPos blockPos,
+      BlockPos blockPos2,
+      AABB box,
       float floatValue,
       RotationStep rotationStep
    ) {
-      class_238 box2 = computeBoxForWorld(world, blockPos);
-      class_243 vec3d2 = new class_243(box2.method_1005().field_1352, CartGeometryAccess.getMinY(box2), box2.method_1005().field_1350);
+      AABB box2 = computeBoxForWorld(world, blockPos);
+      Vec3 vec3d2 = new Vec3(box2.getCenter().x, CartGeometryAccess.getMinY(box2), box2.getCenter().z);
       ShotAngle shotAngle = null;
-      class_243 vec3d42 = null;
+      Vec3 vec3d42 = null;
 
       for (double doubleValue : doubleArray16) {
          for (double doubleValue2 : doubleArray16) {
             for (double doubleValue3 : doubleArray17) {
-               class_243 vec3d4 = vec3d2.method_1031(doubleValue, doubleValue3, doubleValue2);
+               Vec3 vec3d4 = vec3d2.lambda$static$0(doubleValue, doubleValue3, doubleValue2);
                ShotAngle shotAngle2 = computeShotAngleForWorld2(world, entity, vec3d, vec3d4, blockPos, blockPos2, box, floatValue, rotationStep, shotAngle);
                if (shotAngle2 != null) {
                   shotAngle = shotAngle2;
@@ -132,7 +132,7 @@ public final class CartExplosionPlanner {
          return null;
       }
 
-      class_243 vec3d3 = vec3d42;
+      Vec3 vec3d3 = vec3d42;
 
       for (double doubleValue4 : doubleArray19) {
          for (double doubleValue5 : doubleArray19) {
@@ -142,7 +142,7 @@ public final class CartExplosionPlanner {
                      world,
                      entity,
                      vec3d,
-                     vec3d3.method_1031(doubleValue4, doubleValue6, doubleValue5),
+                     vec3d3.lambda$static$0(doubleValue4, doubleValue6, doubleValue5),
                      blockPos,
                      blockPos2,
                      box,
@@ -162,49 +162,49 @@ public final class CartExplosionPlanner {
       return margin >= 0.03 ? shotAngle : null;
    }
 
-   private static List computeListForBox(class_238 box, class_2350 direction, double doubleValue) {
+   private static List computeListForBox(AABB box, Direction direction, double doubleValue) {
       ArrayList arrayList = new ArrayList();
-      int intValue = direction.method_10171() == class_2352.field_11056 ? 1 : 0;
-      switch (CartAxisSwitchMap.intArray2[direction.method_10166().ordinal()]) {
+      int intValue = direction.lambda$static$1() == AxisDirection.POSITIVE ? 1 : 0;
+      switch (CartAxisSwitchMap.intArray2[direction.getAxis().ordinal()]) {
          case 1:
-            double doubleValue2 = intValue != 0 ? box.field_1325 : CartGeometryAccess.getMinY(box);
+            double doubleValue2 = intValue != 0 ? box.maxY : CartGeometryAccess.getMinY(box);
 
             for (double[] doubleArray : getDoubleArrayArray2()) {
-               double doubleValue3 = box.field_1323 + doubleArray[0] * box.method_17939();
+               double doubleValue3 = box.minX + doubleArray[0] * box.clip();
                double minZ = CartGeometryAccess.getMinZ(box);
-               arrayList.add(new class_243(doubleValue3, doubleValue2, minZ + doubleArray[1] * box.method_17941()));
+               arrayList.add(new Vec3(doubleValue3, doubleValue2, minZ + doubleArray[1] * box.distanceToSqr()));
             }
 
             return arrayList;
          case 2:
          case 3:
             double[] doubleArray2;
-            if (doubleValue - box.field_1322 >= box.method_17940() - 1.0E-6) {
+            if (doubleValue - box.minY >= box.getYsize() - 1.0E-6) {
                doubleArray2 = new double[]{0.5, 0.35, 0.65, 0.2, 0.8};
             } else {
                doubleArray2 = doubleArray18;
             }
 
             for (double doubleValue4 : doubleArray2) {
-               double doubleValue5 = CartGeometryAccess.getMinY(box) + doubleValue4 * box.method_17940();
+               double doubleValue5 = CartGeometryAccess.getMinY(box) + doubleValue4 * box.getYsize();
                if (!(doubleValue5 > doubleValue)) {
                   for (double doubleValue6 : getDoubleArray14()) {
-                     class_243 vec3d;
-                     if (direction.method_10166() == class_2351.field_11048) {
+                     Vec3 vec3d;
+                     if (direction.getAxis() == Axis.X) {
                         double doubleValue7;
                         if (intValue != 0) {
                            ThreadLocalRandom.current().nextInt(14);
-                           doubleValue7 = box.field_1320;
+                           doubleValue7 = box.maxX;
                         } else {
                            doubleValue7 = CartGeometryAccess.getMinX(box);
                         }
 
-                        vec3d = new class_243(doubleValue7, doubleValue5, CartGeometryAccess.getMinZ(box) + doubleValue6 * box.method_17941());
+                        vec3d = new Vec3(doubleValue7, doubleValue5, CartGeometryAccess.getMinZ(box) + doubleValue6 * box.distanceToSqr());
                      } else {
-                        vec3d = new class_243(
-                           CartGeometryAccess.getMinX(box) + doubleValue6 * box.method_17939(),
+                        vec3d = new Vec3(
+                           CartGeometryAccess.getMinX(box) + doubleValue6 * box.clip(),
                            doubleValue5,
-                           intValue != 0 ? CartGeometryAccess.getMaxZ(box) : box.field_1321
+                           intValue != 0 ? CartGeometryAccess.getMaxZ(box) : box.minZ
                         );
                      }
 
@@ -220,16 +220,16 @@ public final class CartExplosionPlanner {
       }
    }
 
-   private static boolean testVec3d(class_243 vec3d, class_243 vec3d2, class_238 box) {
-      return box.method_1006(vec3d) || box.method_992(vec3d, vec3d2).isPresent();
+   private static boolean testVec3d(Vec3 vec3d, Vec3 vec3d2, AABB box) {
+      return box.distanceToSqr(vec3d) || box.clip(vec3d, vec3d2).isPresent();
    }
 
    public static double[] getDoubleArray14() {
       return doubleArray14;
    }
 
-   private static double computeDoubleForBox(class_238 box) {
-      return Math.min(box.method_17939(), Math.min(box.method_17940(), box.method_17941())) / 2.0 - 1.0E-4;
+   private static double computeDoubleForBox(AABB box) {
+      return Math.min(box.clip(), Math.min(box.getYsize(), box.distanceToSqr())) / 2.0 - 1.0E-4;
    }
 
    public static double[][] getDoubleArrayArray2() {
@@ -237,37 +237,37 @@ public final class CartExplosionPlanner {
    }
 
    public static double computeDoubleForWorld(
-      class_1937 world, class_1297 entity, class_243 vec3d, float floatValue, float floatValue2, class_2338 blockPos, class_2338 blockPos2
+      Level world, Entity entity, Vec3 vec3d, float floatValue, float floatValue2, BlockPos blockPos, BlockPos blockPos2
    ) {
       return computeDoubleForWorld3(world, entity, vec3d, floatValue, floatValue2, blockPos, blockPos2, null, true, -1.0);
    }
 
-   public static boolean testWorld3(class_1937 world, class_2338 blockPos) {
-      class_2680 blockState = world.method_8320(blockPos);
-      return blockState.method_26204() instanceof class_2482 && blockState.method_11654(class_2482.field_11501) == class_2771.field_12681;
+   public static boolean testWorld3(Level world, BlockPos blockPos) {
+      BlockState blockState = world.getBlockState(blockPos);
+      return blockState.lambda$static$0() instanceof SlabBlock && blockState.trySetValue(SlabBlock.TYPE) == SlabType.BOTTOM;
    }
 
-   private static boolean equals(BlockPlacementPlan blockPlacementPlan, class_3965 blockHitResult) {
-      return blockPlacementPlan.getCell2().equals(blockHitResult.method_17777().method_10093(blockHitResult.method_17780()));
+   private static boolean equals(BlockPlacementPlan blockPlacementPlan, BlockHitResult blockHitResult) {
+      return blockPlacementPlan.getCell2().equals(blockHitResult.getBlockPos().lambda$static$0(blockHitResult.getDirection()));
    }
 
-   public static class_238 computeBoxForBlockPos(class_2338 blockPos) {
+   public static AABB computeBoxForBlockPos(BlockPos blockPos) {
       return ProjectileAimPlanner.computeBoxForBlockPos(blockPos);
    }
 
-   public static double computeDoubleForWorld2(class_1937 world, class_1297 entity, class_243 vec3d, class_238 box, class_238 box2) {
+   public static double computeDoubleForWorld2(Level world, Entity entity, Vec3 vec3d, AABB box, AABB box2) {
       List list = CartCoverPlanner.computeListForBox(box);
       List list2 = CartCoverPlanner.toList2(world, entity, vec3d, list);
       return box2 == null ? (double)list2.size() / list.size() : CartCoverPlanner.computeDoubleForList2(list2, list.size(), vec3d, box2);
    }
 
    public static CartExplosionPlan computeCartExplosionPlanForWorld(
-      class_1937 world,
-      class_746 clientPlayerEntity,
+      Level world,
+      LocalPlayer clientPlayerEntity,
       CartCollisionScene cartCollisionScene,
-      class_1799 itemStack,
-      class_243 vec3d,
-      class_243 vec3d2,
+      ItemStack itemStack,
+      Vec3 vec3d,
+      Vec3 vec3d2,
       float floatValue
    ) {
       if (itemStack == null) {
@@ -275,20 +275,20 @@ public final class CartExplosionPlanner {
          return placementShot == null ? null : new CartExplosionPlan(null, placementShot.getPlan(), placementShot.getShot());
       }
 
-      if (itemStack.method_7909() instanceof class_1747 var7 && var7.method_7711() instanceof class_2482) {
-         class_2680 blockState = (class_2680)var7.method_7711().method_9564().method_11657(CartGeometryAccess.getTYPE(), class_2771.field_12681);
-         class_243 vec3d3 = ProjectileAimPlanner.computeVec3dForBlockPos(cartCollisionScene.getRail2());
+      if (itemStack.lambda$static$0() instanceof BlockItem var7 && var7.getBlock() instanceof SlabBlock) {
+         BlockState blockState = (BlockState)var7.getBlock().withPropertiesOf().setValue(CartGeometryAccess.getTYPE(), SlabType.BOTTOM);
+         Vec3 vec3d3 = ProjectileAimPlanner.computeVec3dForBlockPos(cartCollisionScene.getRail2());
          ArrayList arrayList = new ArrayList();
 
-         for (class_2350 direction : CartGeometryAccess.getHORIZONTAL()) {
-            for (class_2338 blockPos : new class_2338[]{
-               cartCollisionScene.getRail2().method_10093(direction),
-               cartCollisionScene.getRail2().method_10093(direction).method_10093(direction.method_10170())
+         for (Direction direction : CartGeometryAccess.getHORIZONTAL()) {
+            for (BlockPos blockPos : new BlockPos[]{
+               cartCollisionScene.getRail2().lambda$static$0(direction),
+               cartCollisionScene.getRail2().lambda$static$0(direction).lambda$static$0(direction.getClockWise())
             }) {
                CartCollisionScene cartCollisionScene2;
                if (testWorld3(world, blockPos)) {
                   cartCollisionScene2 = new CartCollisionScene(
-                     cartCollisionScene.getRail2(), blockPos, world.method_8320(blockPos), cartCollisionScene.getCart2(), cartCollisionScene.getPlayerBoxes3()
+                     cartCollisionScene.getRail2(), blockPos, world.getBlockState(blockPos), cartCollisionScene.getCart2(), cartCollisionScene.getPlayerBoxes3()
                   );
                } else {
                   if (!testWorld5(world, cartCollisionScene, blockPos)
@@ -302,17 +302,17 @@ public final class CartExplosionPlanner {
                   );
                }
 
-               double x = blockPos.method_10263();
-               double y = blockPos.method_10264();
-               double z = blockPos.method_10260();
-               double doubleValue = blockPos.method_10263() + 1;
-               double y2 = blockPos.method_10264();
+               double x = blockPos.setX();
+               double y = blockPos.getY();
+               double z = blockPos.getZ();
+               double doubleValue = blockPos.setX() + 1;
+               double y2 = blockPos.getY();
                y2 += 0.5;
-               int z2 = blockPos.method_10260();
-               class_238 box = new class_238(x, y, z, doubleValue, y2, z2 + 1);
+               int z2 = blockPos.getZ();
+               AABB box = new AABB(x, y, z, doubleValue, y2, z2 + 1);
                double doubleValue2 = 0.0;
 
-               for (class_238 box2 : cartCollisionScene.getPlayerBoxes3()) {
+               for (AABB box2 : cartCollisionScene.getPlayerBoxes3()) {
                   doubleValue2 = Math.max(doubleValue2, computeDoubleForWorld2(world, clientPlayerEntity, vec3d3, box2, box));
                }
 
@@ -352,12 +352,12 @@ public final class CartExplosionPlanner {
    }
 
    public static BlockAim computeBlockAimForWorld(
-      class_1937 world, class_746 clientPlayerEntity, class_243 vec3d, class_2338 blockPos, class_1799 itemStack, float floatValue, List list
+      Level world, LocalPlayer clientPlayerEntity, Vec3 vec3d, BlockPos blockPos, ItemStack itemStack, float floatValue, List list
    ) {
-      if (itemStack.method_7909() instanceof class_1747 var7) {
+      if (itemStack.lambda$static$0() instanceof BlockItem var7) {
          ThreadLocalRandom.current().nextInt(11);
-         Predicate predicate = objectValue -> testWorld9(world, clientPlayerEntity, var7, itemStack, blockPos, (class_3965)objectValue);
-         class_2350[] directionArray = new class_2350[]{
+         Predicate predicate = objectValue -> testWorld9(world, clientPlayerEntity, var7, itemStack, blockPos, (BlockHitResult)objectValue);
+         Direction[] directionArray = new Direction[]{
             CartGeometryAccess.getUP(),
             CartGeometryAccess.getNORTH(),
             CartGeometryAccess.getSOUTH(),
@@ -365,10 +365,10 @@ public final class CartExplosionPlanner {
             CartGeometryAccess.getEAST()
          };
 
-         for (class_2350 direction : directionArray) {
-            class_2338 blockPos2 = blockPos.method_10093(direction.method_10153());
-            class_2680 blockState = world.method_8320(blockPos2);
-            if (!blockState.method_26215() && !blockState.method_45474() && !blockState.method_31709() && !CartCoverPlanner.testBlockState(blockState)) {
+         for (Direction direction : directionArray) {
+            BlockPos blockPos2 = blockPos.lambda$static$0(direction.lambda$static$0());
+            BlockState blockState = world.getBlockState(blockPos2);
+            if (!blockState.hasPostProcess() && !blockState.canBeReplaced() && !blockState.hasBlockEntity() && !CartCoverPlanner.testBlockState(blockState)) {
                BlockAim blockAim = computeBlockAimForWorld3(world, clientPlayerEntity, vec3d, blockPos2, direction, 0.45, floatValue, predicate, list);
                if (blockAim != null) {
                   ThreadLocalRandom.current().nextInt(10);
@@ -384,21 +384,21 @@ public final class CartExplosionPlanner {
    }
 
    public static double computeDoubleForWorld3(
-      class_1937 world,
-      class_1297 entity,
-      class_243 vec3d,
+      Level world,
+      Entity entity,
+      Vec3 vec3d,
       float floatValue,
       float floatValue2,
-      class_2338 blockPos,
-      class_2338 blockPos2,
-      class_238 box,
+      BlockPos blockPos,
+      BlockPos blockPos2,
+      AABB box,
       boolean booleanValue,
       double doubleValue
    ) {
-      class_238 box2 = computeBoxForWorld(world, blockPos);
+      AABB box2 = computeBoxForWorld(world, blockPos);
       double maxValue = Double.MAX_VALUE;
 
-      for (class_243 vec3d2 : computeList(floatValue, floatValue2, booleanValue)) {
+      for (Vec3 vec3d2 : computeList(floatValue, floatValue2, booleanValue)) {
          maxValue = Math.min(maxValue, computeDoubleForWorld4(world, entity, vec3d, vec3d2, box2, blockPos, blockPos2, box));
          if (maxValue < 0.0 || maxValue <= doubleValue) {
             return -1.0;
@@ -408,18 +408,18 @@ public final class CartExplosionPlanner {
       return maxValue;
    }
 
-   public static float[] computeFloatArrayForVec3d(class_243 vec3d, class_243 vec3d2, float floatValue) {
+   public static float[] computeFloatArrayForVec3d(Vec3 vec3d, Vec3 vec3d2, float floatValue) {
       ThreadLocalRandom.current().nextInt(17);
-      class_243 vec3d22 = vec3d2;
+      Vec3 vec3d22 = vec3d2;
       float[] floatArray = RotationMath.computeFloatArrayForVec3d(vec3d, vec3d2, floatValue);
 
       for (int intValue = 0; intValue < 3; intValue++) {
-         double doubleValue = computeDoubleForVec3d(vec3d, computeVec3d(floatArray[0], floatArray[1]).method_1021(3.15), vec3d2);
+         double doubleValue = computeDoubleForVec3d(vec3d, computeVec3d(floatArray[0], floatArray[1]).z(3.15), vec3d2);
          if (Math.abs(doubleValue) < 0.001) {
             break;
          }
 
-         vec3d22 = vec3d22.method_1031(0.0, doubleValue, 0.0);
+         vec3d22 = vec3d22.lambda$static$0(0.0, doubleValue, 0.0);
          floatArray = RotationMath.computeFloatArrayForVec3d(vec3d, vec3d22, floatValue);
       }
 
@@ -427,18 +427,18 @@ public final class CartExplosionPlanner {
    }
 
    public static boolean testWorld4(
-      class_1937 world, class_746 clientPlayerEntity, class_1747 blockItem, class_1799 itemStack, class_2338 blockPos, class_3965 blockHitResult
+      Level world, LocalPlayer clientPlayerEntity, BlockItem blockItem, ItemStack itemStack, BlockPos blockPos, BlockHitResult blockHitResult
    ) {
-      class_1750 itemPlacementContext = new class_1750(clientPlayerEntity, class_1268.field_5808, itemStack, blockHitResult);
-      if (itemPlacementContext.method_8037().equals(blockPos)) {
-         if (itemPlacementContext.method_7716()) {
+      BlockPlaceContext itemPlacementContext = new BlockPlaceContext(clientPlayerEntity, InteractionHand.MAIN_HAND, itemStack, blockHitResult);
+      if (itemPlacementContext.getClickedPos().equals(blockPos)) {
+         if (itemPlacementContext.canPlace()) {
             ThreadLocalRandom.current().nextInt(12);
             ThreadLocalRandom.current().nextInt(11);
-            class_2680 placementState = blockItem.method_7711().method_9605(itemPlacementContext);
+            BlockState placementState = blockItem.getBlock().lambda$dropFromBlockInteractLootTable$1(itemPlacementContext);
             if (placementState != null
-               && placementState.method_26204() instanceof class_2482
-               && placementState.method_11654(CartGeometryAccess.getTYPE()) == CartGeometryAccess.getBOTTOM()
-               && world.method_8628(placementState, blockPos, class_3726.method_16195(clientPlayerEntity))) {
+               && placementState.lambda$static$0() instanceof SlabBlock
+               && placementState.trySetValue(CartGeometryAccess.getTYPE()) == CartGeometryAccess.getBOTTOM()
+               && world.lambda$findSupportingBlock$3(placementState, blockPos, CollisionContext.getCollisionShape(clientPlayerEntity))) {
                return true;
             }
 
@@ -453,13 +453,13 @@ public final class CartExplosionPlanner {
       return false;
    }
 
-   static boolean testWorld5(class_1937 world, CartCollisionScene cartCollisionScene, class_2338 blockPos) {
-      if (world.method_22340(blockPos)) {
-         if (world.method_8621().method_11952(blockPos) && !cartCollisionScene.testBlockPos(blockPos)) {
+   static boolean testWorld5(Level world, CartCollisionScene cartCollisionScene, BlockPos blockPos) {
+      if (world.hasChunkAt(blockPos)) {
+         if (world.getWorldBorder().applyInitialSettings(blockPos) && !cartCollisionScene.testBlockPos(blockPos)) {
             ThreadLocalRandom.current().nextInt(11);
             if (!blockPos.equals(cartCollisionScene.getRail2())) {
-               class_2680 blockState = world.method_8320(blockPos);
-               if (blockState.method_45474() && blockState.method_26227().method_15769()) {
+               BlockState blockState = world.getBlockState(blockPos);
+               if (blockState.canBeReplaced() && blockState.getFluidState().getFlow()) {
                   return true;
                }
 
@@ -473,15 +473,15 @@ public final class CartExplosionPlanner {
       return false;
    }
 
-   private static boolean testWorld6(class_1937 world, class_1297 entity, class_243 vec3d, class_243 vec3d2, class_2338 blockPos) {
-      class_238 box = new class_238(vec3d, vec3d2);
-      class_238 box2 = box.method_1014(1.0);
+   private static boolean testWorld6(Level world, Entity entity, Vec3 vec3d, Vec3 vec3d2, BlockPos blockPos) {
+      AABB box = new AABB(vec3d, vec3d2);
+      AABB box2 = box.getBottomCenter(1.0);
 
-      for (class_1297 entity3 : world.method_8333(entity, box2, entity2 -> entity2.method_49108())) {
+      for (Entity entity3 : world.hasNearbyAlivePlayer(entity, box2, entity2 -> entity2.canBeHitByProjectile())) {
          if (testEntity(entity3, blockPos)) {
             ThreadLocalRandom.current().nextInt(10);
-         } else if (entity == null || !entity.method_5794(entity3)) {
-            if (entity3.method_5829().method_992(vec3d, vec3d2).isPresent() || entity3.method_5829().method_1006(vec3d)) {
+         } else if (entity == null || !entity.isPassengerOfSameVehicle(entity3)) {
+            if (entity3.getBoundingBox().clip(vec3d, vec3d2).isPresent() || entity3.getBoundingBox().distanceToSqr(vec3d)) {
                return true;
             }
 
@@ -492,8 +492,8 @@ public final class CartExplosionPlanner {
       return false;
    }
 
-   static boolean testBox(class_238 box, class_243 vec3d, class_243 vec3d2) {
-      if (!box.method_1006(vec3d) && !box.method_992(vec3d, vec3d2).isPresent() && !box.method_1006(vec3d2)) {
+   static boolean testBox(AABB box, Vec3 vec3d, Vec3 vec3d2) {
+      if (!box.distanceToSqr(vec3d) && !box.clip(vec3d, vec3d2).isPresent() && !box.distanceToSqr(vec3d2)) {
          ThreadLocalRandom.current().nextInt(4);
          return false;
       } else {
@@ -502,54 +502,54 @@ public final class CartExplosionPlanner {
    }
 
    static double computeDoubleForWorld4(
-      class_1937 world, class_1297 entity, class_243 vec3d, class_243 vec3d2, class_238 box, class_2338 blockPos, class_2338 blockPos2, class_238 box2
+      Level world, Entity entity, Vec3 vec3d, Vec3 vec3d2, AABB box, BlockPos blockPos, BlockPos blockPos2, AABB box2
    ) {
-      if (box.method_1006(vec3d)) {
+      if (box.distanceToSqr(vec3d)) {
          return -1.0;
       }
 
-      class_238 box3 = computeBoxForBlockPos2(blockPos2, 0.0);
+      AABB box3 = computeBoxForBlockPos2(blockPos2, 0.0);
       double doubleValue = computeDoubleForBox(box);
       double doubleValue2 = computeDoubleForBox(box3);
-      boolean raining = world.method_8419();
+      boolean raining = world.isRaining();
       double doubleValue3 = -1.0;
-      class_243 vec3d3 = vec3d;
+      Vec3 vec3d3 = vec3d;
       int intValue = 0;
 
       while (true) {
          ThreadLocalRandom.current().nextInt(5);
-         class_2338 blockPos3 = class_2338.method_49638(vec3d3);
-         if (world.method_22340(blockPos3) && !world.method_8316(blockPos3).method_15767(CartGeometryAccess.getWATER())) {
+         BlockPos blockPos3 = BlockPos.lambda$static$0(vec3d3);
+         if (world.hasChunkAt(blockPos3) && !world.getFluidState(blockPos3).entityInside(CartGeometryAccess.getWATER())) {
             if (raining && testWorld8(world, vec3d3)) {
                doubleValue3 = -1.0;
             }
 
-            class_243 vec3d4 = vec3d3.method_1019(vec3d2);
-            class_3965 collisionsIncludingWorldBorder = world.method_61717(
-               new class_3959(vec3d3, vec3d4, CartGeometryAccess.getCOLLIDER(), class_242.field_1348, entity)
+            Vec3 vec3d4 = vec3d3.reverse(vec3d2);
+            BlockHitResult collisionsIncludingWorldBorder = world.lambda$getBlockCollisionsFromContext$1(
+               new ClipContext(vec3d3, vec3d4, CartGeometryAccess.getCOLLIDER(), Fluid.NONE, entity)
             );
-            int intValue2 = collisionsIncludingWorldBorder.method_17783() == class_240.field_1332 ? 1 : 0;
-            class_243 vec3d5 = intValue2 != 0 ? collisionsIncludingWorldBorder.method_17784() : vec3d4;
+            int intValue2 = collisionsIncludingWorldBorder.getType() == Type.BLOCK ? 1 : 0;
+            Vec3 vec3d5 = intValue2 != 0 ? collisionsIncludingWorldBorder.getLocation() : vec3d4;
             if (box2 != null) {
-               if (box2.method_1006(vec3d3)) {
+               if (box2.distanceToSqr(vec3d3)) {
                   return -1.0;
                }
 
-               Optional optional = box2.method_992(vec3d3, vec3d4);
-               if (optional.isPresent() && vec3d3.method_1025((class_243)optional.get()) < vec3d3.method_1025(vec3d5)) {
-                  vec3d5 = (class_243)optional.get();
+               Optional optional = box2.clip(vec3d3, vec3d4);
+               if (optional.isPresent() && vec3d3.length((Vec3)optional.get()) < vec3d3.length(vec3d5)) {
+                  vec3d5 = (Vec3)optional.get();
                   intValue2 = 1;
                }
             }
 
-            Optional optional2 = box.method_992(vec3d3, vec3d5);
+            Optional optional2 = box.clip(vec3d3, vec3d5);
             if (optional2.isPresent()) {
-               if (testWorld6(world, entity, vec3d3, (class_243)optional2.get(), blockPos)) {
+               if (testWorld6(world, entity, vec3d3, (Vec3)optional2.get(), blockPos)) {
                   return -1.0;
                }
 
-               doubleValue3 = Math.max(doubleValue3, computeDoubleForBox2(box3, vec3d3, (class_243)optional2.get(), doubleValue2));
-               if (doubleValue3 < 0.0 || raining && testWorld8(world, (class_243)optional2.get())) {
+               doubleValue3 = Math.max(doubleValue3, computeDoubleForBox2(box3, vec3d3, (Vec3)optional2.get(), doubleValue2));
+               if (doubleValue3 < 0.0 || raining && testWorld8(world, (Vec3)optional2.get())) {
                   return -1.0;
                }
 
@@ -577,8 +577,8 @@ public final class CartExplosionPlanner {
       }
    }
 
-   private static boolean testClientPlayerEntity(class_746 clientPlayerEntity, class_243 vec3d, class_243 vec3d2, List list) {
-      for (class_238 box : list) {
+   private static boolean testClientPlayerEntity(LocalPlayer clientPlayerEntity, Vec3 vec3d, Vec3 vec3d2, List list) {
+      for (AABB box : list) {
          if (box != null) {
             if (testVec3d(vec3d, vec3d2, box)) {
                return true;
@@ -592,9 +592,9 @@ public final class CartExplosionPlanner {
    }
 
    static BlockPlacementPlan computeBlockPlacementPlanForWorld(
-      class_1937 world, class_746 clientPlayerEntity, CartCollisionScene cartCollisionScene, class_243 vec3d, class_2338 blockPos, float floatValue
+      Level world, LocalPlayer clientPlayerEntity, CartCollisionScene cartCollisionScene, Vec3 vec3d, BlockPos blockPos, float floatValue
    ) {
-      class_238 box = cartCollisionScene.computeBoxForWorld(world);
+      AABB box = cartCollisionScene.computeBoxForWorld(world);
       List list;
       if (box == null) {
          list = List.of(cartCollisionScene.getCart2());
@@ -604,8 +604,8 @@ public final class CartExplosionPlanner {
 
       List list2 = list;
 
-      for (class_2350 direction : class_2350.values()) {
-         class_2338 blockPos2 = blockPos.method_10093(direction.method_10153());
+      for (Direction direction : Direction.values()) {
+         BlockPos blockPos2 = blockPos.lambda$static$0(direction.lambda$static$0());
          if (box != null && blockPos2.equals(cartCollisionScene.getSlab72())) {
             if (direction == CartGeometryAccess.getUP() && testWorld(world, clientPlayerEntity, vec3d, blockPos2, cartCollisionScene.getCart2())) {
                return new BlockPlacementPlan(blockPos, blockPos2, direction, true);
@@ -620,38 +620,38 @@ public final class CartExplosionPlanner {
       return null;
    }
 
-   static class_238 computeBoxForBlockPos2(class_2338 blockPos, double doubleValue) {
+   static AABB computeBoxForBlockPos2(BlockPos blockPos, double doubleValue) {
       double doubleValue2 = 1.0E-5 + doubleValue;
-      double x = blockPos.method_10263();
+      double x = blockPos.setX();
       double doubleValue3 = x - 0.25 + doubleValue2;
-      double doubleValue4 = blockPos.method_10264() - 0.5 + doubleValue2;
-      double doubleValue5 = blockPos.method_10260() - 0.25 + doubleValue2;
-      double doubleValue6 = blockPos.method_10263() + 1 + 0.25 - doubleValue2;
-      int y = blockPos.method_10264();
-      return new class_238(doubleValue3, doubleValue4, doubleValue5, doubleValue6, y + 1 - doubleValue2, blockPos.method_10260() + 1 + 0.25 - doubleValue2);
+      double doubleValue4 = blockPos.getY() - 0.5 + doubleValue2;
+      double doubleValue5 = blockPos.getZ() - 0.25 + doubleValue2;
+      double doubleValue6 = blockPos.setX() + 1 + 0.25 - doubleValue2;
+      int y = blockPos.getY();
+      return new AABB(doubleValue3, doubleValue4, doubleValue5, doubleValue6, y + 1 - doubleValue2, blockPos.getZ() + 1 + 0.25 - doubleValue2);
    }
 
-   public static class_243 computeVec3dForVec3d(class_243 vec3d, double doubleValue) {
+   public static Vec3 computeVec3dForVec3d(Vec3 vec3d, double doubleValue) {
       double x = CartGeometryAccess.getX(vec3d);
-      double doubleValue2 = vec3d.field_1351 + doubleValue;
-      return new class_243(x, doubleValue2 - 0.1F, CartGeometryAccess.getZ(vec3d));
+      double doubleValue2 = vec3d.y + doubleValue;
+      return new Vec3(x, doubleValue2 - 0.1F, CartGeometryAccess.getZ(vec3d));
    }
 
-   public static boolean testWorld7(class_1937 world, CartCollisionScene cartCollisionScene, class_2338 blockPos) {
-      if (world.method_22340(blockPos)) {
-         if (world.method_8621().method_11952(blockPos) && world.method_8320(blockPos).method_26215()) {
-            class_2338 blockPos2 = blockPos.method_10074();
-            class_2680 blockState = cartCollisionScene.computeBlockStateForWorld(world, blockPos2);
-            if (blockState.method_26164(class_3481.field_23119)) {
+   public static boolean testWorld7(Level world, CartCollisionScene cartCollisionScene, BlockPos blockPos) {
+      if (world.hasChunkAt(blockPos)) {
+         if (world.getWorldBorder().applyInitialSettings(blockPos) && world.getBlockState(blockPos).hasPostProcess()) {
+            BlockPos blockPos2 = blockPos.subtract();
+            BlockState blockState = cartCollisionScene.computeBlockStateForWorld(world, blockPos2);
+            if (blockState.lambda$static$1(BlockTags.SOUL_FIRE_BASE_BLOCKS)) {
                return true;
             }
 
-            if (blockState.method_26206(world, blockPos2, class_2350.field_11036)) {
+            if (blockState.isFaceSturdy(world, blockPos2, Direction.UP)) {
                return true;
             }
 
-            for (class_2350 direction : class_2350.values()) {
-               if (testBlockState(cartCollisionScene.computeBlockStateForWorld(world, blockPos.method_10093(direction)))) {
+            for (Direction direction : Direction.values()) {
+               if (testBlockState(cartCollisionScene.computeBlockStateForWorld(world, blockPos.lambda$static$0(direction)))) {
                   return true;
                }
 
@@ -668,9 +668,9 @@ public final class CartExplosionPlanner {
    }
 
    public static BlockAim computeBlockAimForWorld2(
-      class_1937 world, class_746 clientPlayerEntity, class_243 vec3d, BlockPlacementPlan blockPlacementPlan, float floatValue, List list
+      Level world, LocalPlayer clientPlayerEntity, Vec3 vec3d, BlockPlacementPlan blockPlacementPlan, float floatValue, List list
    ) {
-      if (!testBlockState2(world.method_8320(blockPlacementPlan.getSupport2()))) {
+      if (!testBlockState2(world.getBlockState(blockPlacementPlan.getSupport2()))) {
          return null;
       }
 
@@ -683,19 +683,19 @@ public final class CartExplosionPlanner {
          blockPlacementPlan.getFace(),
          1.0,
          floatValue,
-         objectValue -> equals(blockPlacementPlan, (class_3965)objectValue),
+         objectValue -> equals(blockPlacementPlan, (BlockHitResult)objectValue),
          list
       );
    }
 
-   public static boolean testBlockState(class_2680 blockState) {
-      return ((FireBlockAccessor)class_2246.field_10036).mochi$isFlammable(blockState);
+   public static boolean testBlockState(BlockState blockState) {
+      return ((FireBlockAccessor)Blocks.FIRE).mochi$isFlammable(blockState);
    }
 
-   private static boolean testWorld8(class_1937 world, class_243 vec3d) {
-      if (!world.method_8520(class_2338.method_49638(vec3d))) {
+   private static boolean testWorld8(Level world, Vec3 vec3d) {
+      if (!world.isRainingAt(BlockPos.lambda$static$0(vec3d))) {
          ThreadLocalRandom.current().nextInt(17);
-         if (!world.method_8520(class_2338.method_49637(vec3d.field_1352, vec3d.field_1351 + 0.5, CartGeometryAccess.getZ(vec3d)))) {
+         if (!world.isRainingAt(BlockPos.lambda$static$0(vec3d.x, vec3d.y + 0.5, CartGeometryAccess.getZ(vec3d)))) {
             return false;
          }
       }
@@ -703,17 +703,17 @@ public final class CartExplosionPlanner {
       return true;
    }
 
-   public static boolean testBlockState2(class_2680 blockState) {
-      if (!blockState.method_26215()) {
+   public static boolean testBlockState2(BlockState blockState) {
+      if (!blockState.hasPostProcess()) {
          ThreadLocalRandom.current().nextInt(7);
-         if (!blockState.method_31709()
+         if (!blockState.hasBlockEntity()
             && !CartCoverPlanner.testBlockState(blockState)
-            && !blockState.method_27852(CartGeometryAccess.getTNT())
-            && !blockState.method_26164(CartGeometryAccess.getFIRE())) {
-            if (!class_3922.method_30035(blockState)) {
-               if (!class_5544.method_31630(blockState)) {
+            && !blockState.lambda$static$1(CartGeometryAccess.getTNT())
+            && !blockState.lambda$static$1(CartGeometryAccess.getFIRE())) {
+            if (!CampfireBlock.canLight(blockState)) {
+               if (!CandleBlock.canLight(blockState)) {
                   ThreadLocalRandom.current().nextInt(8);
-                  if (!class_5545.method_31635(blockState)) {
+                  if (!CandleCakeBlock.canLight(blockState)) {
                      return true;
                   }
                }
@@ -726,17 +726,17 @@ public final class CartExplosionPlanner {
       return false;
    }
 
-   static double computeDoubleForVec3d(class_243 vec3d, class_243 vec3d2, class_243 vec3d3) {
-      double doubleValue = Math.hypot(CartGeometryAccess.getX(vec3d3) - CartGeometryAccess.getX(vec3d), vec3d3.field_1350 - CartGeometryAccess.getZ(vec3d));
-      class_243 vec3d4 = vec3d;
+   static double computeDoubleForVec3d(Vec3 vec3d, Vec3 vec3d2, Vec3 vec3d3) {
+      double doubleValue = Math.hypot(CartGeometryAccess.getX(vec3d3) - CartGeometryAccess.getX(vec3d), vec3d3.z - CartGeometryAccess.getZ(vec3d));
+      Vec3 vec3d4 = vec3d;
 
       for (int intValue = 0; intValue < 12; intValue++) {
-         class_243 vec3d5 = vec3d4.method_1019(vec3d2);
-         double doubleValue2 = Math.hypot(vec3d4.field_1352 - vec3d.field_1352, vec3d4.field_1350 - vec3d.field_1350);
-         double doubleValue3 = Math.hypot(CartGeometryAccess.getX(vec3d5) - CartGeometryAccess.getX(vec3d), CartGeometryAccess.getZ(vec3d5) - vec3d.field_1350);
+         Vec3 vec3d5 = vec3d4.reverse(vec3d2);
+         double doubleValue2 = Math.hypot(vec3d4.x - vec3d.x, vec3d4.z - vec3d.z);
+         double doubleValue3 = Math.hypot(CartGeometryAccess.getX(vec3d5) - CartGeometryAccess.getX(vec3d), CartGeometryAccess.getZ(vec3d5) - vec3d.z);
          if (doubleValue3 >= doubleValue) {
             double doubleValue4 = doubleValue3 - doubleValue2 < 1.0E-9 ? 0.0 : (doubleValue - doubleValue2) / (doubleValue3 - doubleValue2);
-            return CartGeometryAccess.getY(vec3d3) - (vec3d4.field_1351 + (vec3d5.field_1351 - vec3d4.field_1351) * doubleValue4);
+            return CartGeometryAccess.getY(vec3d3) - (vec3d4.y + (vec3d5.y - vec3d4.y) * doubleValue4);
          }
 
          vec3d4 = vec3d5;
@@ -748,36 +748,36 @@ public final class CartExplosionPlanner {
    }
 
    static BlockAim computeBlockAimForWorld3(
-      class_1937 world,
-      class_746 clientPlayerEntity,
-      class_243 vec3d,
-      class_2338 blockPos,
-      class_2350 direction,
+      Level world,
+      LocalPlayer clientPlayerEntity,
+      Vec3 vec3d,
+      BlockPos blockPos,
+      Direction direction,
       double doubleValue,
       float floatValue,
       Predicate predicate,
       List list
    ) {
-      class_2680 blockState = world.method_8320(blockPos);
-      class_265 outlineShape = blockState.method_26218(world, blockPos);
-      if (outlineShape.method_1110()) {
+      BlockState blockState = world.getBlockState(blockPos);
+      VoxelShape outlineShape = blockState.getShape(world, blockPos);
+      if (outlineShape.isEmpty()) {
          return null;
       }
 
-      class_238 box = outlineShape.method_1107().method_996(blockPos);
-      double blockInteractionRange = clientPlayerEntity.method_55754();
+      AABB box = outlineShape.lambda$optimize$0().ofSize(blockPos);
+      double blockInteractionRange = clientPlayerEntity.blockInteractionRange();
 
-      for (class_243 vec3d2 : computeListForBox(box, direction, blockPos.method_10264() + doubleValue)) {
-         if (!(vec3d.method_1025(vec3d2) > blockInteractionRange * blockInteractionRange)) {
+      for (Vec3 vec3d2 : computeListForBox(box, direction, blockPos.getY() + doubleValue)) {
+         if (!(vec3d.length(vec3d2) > blockInteractionRange * blockInteractionRange)) {
             float[] floatArray = RotationMath.computeFloatArrayForVec3d(vec3d, vec3d2, floatValue);
-            class_3965 blockHitResult = ProjectileAimPlanner.computeBlockHitResultForWorld(
+            BlockHitResult blockHitResult = ProjectileAimPlanner.computeBlockHitResultForWorld(
                world, clientPlayerEntity, vec3d, floatArray[0], floatArray[1], blockInteractionRange
             );
             if (blockHitResult != null
-               && blockHitResult.method_17777().equals(blockPos)
-               && blockHitResult.method_17780() == direction
+               && blockHitResult.getBlockPos().equals(blockPos)
+               && blockHitResult.getDirection() == direction
                && predicate.test(blockHitResult)
-               && !testClientPlayerEntity(clientPlayerEntity, vec3d, blockHitResult.method_17784(), list)) {
+               && !testClientPlayerEntity(clientPlayerEntity, vec3d, blockHitResult.getLocation(), list)) {
                return new BlockAim(vec3d2, floatArray[0], floatArray[1], blockHitResult);
             }
          }
@@ -787,9 +787,9 @@ public final class CartExplosionPlanner {
    }
 
    static List computeList(float floatValue, float floatValue2, boolean booleanValue) {
-      class_243 vec3d = computeVec3d(floatValue, floatValue2).method_1029();
+      Vec3 vec3d = computeVec3d(floatValue, floatValue2).multiply();
       ArrayList arrayList = new ArrayList(booleanValue ? 15 : 1);
-      arrayList.add(vec3d.method_1021(3.15));
+      arrayList.add(vec3d.z(3.15));
       if (!booleanValue) {
          return arrayList;
       }
@@ -816,7 +816,7 @@ public final class CartExplosionPlanner {
                doubleValue4 = 0.0;
             }
 
-            arrayList.add(vec3d.method_1031(doubleValue2, doubleValue3, doubleValue4).method_1021(3.15));
+            arrayList.add(vec3d.lambda$static$0(doubleValue2, doubleValue3, doubleValue4).z(3.15));
             byteValue = (byte)(byteValue + 2);
          } while (byteValue <= 1);
       } while (++intValue < 3);
@@ -839,8 +839,8 @@ public final class CartExplosionPlanner {
             doubleValue7 = 0.0172275;
          }
 
-         class_243 vec3d2 = vec3d.method_1031(doubleValue5, doubleValue6, doubleValue7);
-         arrayList.add(vec3d2.method_1021(3.15));
+         Vec3 vec3d2 = vec3d.lambda$static$0(doubleValue5, doubleValue6, doubleValue7);
+         arrayList.add(vec3d2.z(3.15));
       } while (++intValue < 8);
 
       return arrayList;
@@ -851,10 +851,10 @@ public final class CartExplosionPlanner {
    }
 
    static PlacementShot computePlacementShotForWorld(
-      class_1937 world, class_746 clientPlayerEntity, CartCollisionScene cartCollisionScene, class_243 vec3d, class_243 vec3d2, float floatValue
+      Level world, LocalPlayer clientPlayerEntity, CartCollisionScene cartCollisionScene, Vec3 vec3d, Vec3 vec3d2, float floatValue
    ) {
       ArrayList arrayList = new ArrayList();
-      class_243 vec3d3 = class_243.method_24953(cartCollisionScene.getRail2());
+      Vec3 vec3d3 = Vec3.lambda$static$0(cartCollisionScene.getRail2());
       int intValue = -1;
 
       do {
@@ -864,14 +864,14 @@ public final class CartExplosionPlanner {
             int intValue3 = -1;
 
             do {
-               class_2338 blockPos = cartCollisionScene.getRail2().method_10069(intValue, intValue2, intValue3);
+               BlockPos blockPos = cartCollisionScene.getRail2().lambda$static$2(intValue, intValue2, intValue3);
                if (!blockPos.equals(cartCollisionScene.getRail2())) {
                   ThreadLocalRandom.current().nextInt(10);
-                  if (!blockPos.equals(cartCollisionScene.getRail2().method_10074())
+                  if (!blockPos.equals(cartCollisionScene.getRail2().subtract())
                      && !blockPos.equals(cartCollisionScene.getSlab72())
                      && !cartCollisionScene.testBlockPos(blockPos)
                      && testWorld7(world, cartCollisionScene, blockPos)
-                     && testBox(computeBoxForBlockPos2(blockPos, -0.6), vec3d, cartCollisionScene.getCart2().method_1005())) {
+                     && testBox(computeBoxForBlockPos2(blockPos, -0.6), vec3d, cartCollisionScene.getCart2().getCenter())) {
                      BlockPlacementPlan blockPlacementPlan = computeBlockPlacementPlanForWorld(
                         world, clientPlayerEntity, cartCollisionScene, vec3d2, blockPos, floatValue
                      );
@@ -889,7 +889,7 @@ public final class CartExplosionPlanner {
                         if (shotAngle != null) {
                            ThreadLocalRandom.current().nextInt(14);
                            arrayList.add(
-                              new PlacementShot(blockPlacementPlan, shotAngle, computeDoubleForVec3d2(vec3d, vec3d3, class_243.method_24953(blockPos)))
+                              new PlacementShot(blockPlacementPlan, shotAngle, computeDoubleForVec3d2(vec3d, vec3d3, Vec3.lambda$static$0(blockPos)))
                            );
                         }
                      }
@@ -907,37 +907,37 @@ public final class CartExplosionPlanner {
          .orElse(null);
    }
 
-   static double computeDoubleForVec3d2(class_243 vec3d, class_243 vec3d2, class_243 vec3d3) {
-      class_243 vec3d4 = vec3d2.method_1020(vec3d);
-      double doubleValue = vec3d4.method_1027();
+   static double computeDoubleForVec3d2(Vec3 vec3d, Vec3 vec3d2, Vec3 vec3d3) {
+      Vec3 vec3d4 = vec3d2.multiply(vec3d);
+      double doubleValue = vec3d4.lengthSqr();
       double doubleValue2;
       if (doubleValue < 1.0E-9) {
          doubleValue2 = 0.0;
       } else {
          doubleValue2 = 0.0;
-         doubleValue2 = Math.max(0.0, Math.min(1.0, vec3d3.method_1020(vec3d).method_1026(vec3d4) / doubleValue));
+         doubleValue2 = Math.max(0.0, Math.min(1.0, vec3d3.multiply(vec3d).lambda$static$0(vec3d4) / doubleValue));
       }
 
       double doubleValue22 = doubleValue2;
-      return vec3d3.method_1022(vec3d.method_1019(vec3d4.method_1021(doubleValue22)));
+      return vec3d3.horizontal(vec3d.reverse(vec3d4.z(doubleValue22)));
    }
 
    private static boolean testWorld9(
-      class_1937 world, class_746 clientPlayerEntity, class_1747 blockItem, class_1799 itemStack, class_2338 blockPos, class_3965 blockHitResult
+      Level world, LocalPlayer clientPlayerEntity, BlockItem blockItem, ItemStack itemStack, BlockPos blockPos, BlockHitResult blockHitResult
    ) {
       return testWorld4(world, clientPlayerEntity, blockItem, itemStack, blockPos, blockHitResult);
    }
 
-   public static class_243 computeVec3d(float floatValue, float floatValue2) {
+   public static Vec3 computeVec3d(float floatValue, float floatValue2) {
       return BlockInteractUtils.computeVec3d(floatValue2, floatValue);
    }
 
-   public static boolean testBlockState3(class_2680 blockState) {
+   public static boolean testBlockState3(BlockState blockState) {
       return CartCoverPlanner.testBlockState(blockState);
    }
 
    public static CartExplosionPlan computeCartExplosionPlanForWorld2(
-      class_1937 world, class_746 clientPlayerEntity, CartCollisionScene cartCollisionScene, class_243 vec3d, class_243 vec3d2, float floatValue
+      Level world, LocalPlayer clientPlayerEntity, CartCollisionScene cartCollisionScene, Vec3 vec3d, Vec3 vec3d2, float floatValue
    ) {
       PlacementShot placementShot = computePlacementShotForWorld(world, clientPlayerEntity, cartCollisionScene, vec3d, vec3d2, floatValue);
       CartExplosionPlan cartExplosionPlan;
@@ -955,15 +955,15 @@ public final class CartExplosionPlanner {
    private CartExplosionPlanner() {
    }
 
-   public static class_238 computeBoxForWorld(class_1937 world, class_2338 blockPos) {
-      class_238 box = new class_238(blockPos);
-      Iterator iterator = world.method_8390(class_1701.class, box.method_1014(0.1), tntMinecartEntity -> tntMinecartEntity.method_5805()).iterator();
+   public static AABB computeBoxForWorld(Level world, BlockPos blockPos) {
+      AABB box = new AABB(blockPos);
+      Iterator iterator = world.hasNearbyAlivePlayer(MinecartTNT.class, box.getBottomCenter(0.1), tntMinecartEntity -> tntMinecartEntity.isAlive()).iterator();
 
       while (iterator.hasNext()) {
          ThreadLocalRandom.current().nextInt(5);
-         class_1701 tntMinecartEntity2 = (class_1701)iterator.next();
-         if (tntMinecartEntity2.method_5829().method_994(box)) {
-            return tntMinecartEntity2.method_5829();
+         MinecartTNT tntMinecartEntity2 = (MinecartTNT)iterator.next();
+         if (tntMinecartEntity2.getBoundingBox().getYsize(box)) {
+            return tntMinecartEntity2.getBoundingBox();
          }
 
          ThreadLocalRandom.current().nextInt(11);
@@ -973,13 +973,13 @@ public final class CartExplosionPlanner {
    }
 
    private static ShotAngle computeShotAngleForWorld2(
-      class_1937 world,
-      class_1297 entity,
-      class_243 vec3d,
-      class_243 vec3d2,
-      class_2338 blockPos,
-      class_2338 blockPos2,
-      class_238 box,
+      Level world,
+      Entity entity,
+      Vec3 vec3d,
+      Vec3 vec3d2,
+      BlockPos blockPos,
+      BlockPos blockPos2,
+      AABB box,
       float floatValue,
       RotationStep rotationStep,
       ShotAngle shotAngle
@@ -1013,13 +1013,13 @@ public final class CartExplosionPlanner {
       return shotAngle2;
    }
 
-   static double computeDoubleForBox2(class_238 box, class_243 vec3d, class_243 vec3d2, double doubleValue) {
+   static double computeDoubleForBox2(AABB box, Vec3 vec3d, Vec3 vec3d2, double doubleValue) {
       if (!testBox(box, vec3d, vec3d2)) {
          ThreadLocalRandom.current().nextInt(6);
          return -1.0;
       }
 
-      if (testBox(box.method_1011(doubleValue), vec3d, vec3d2)) {
+      if (testBox(box.getMinPosition(doubleValue), vec3d, vec3d2)) {
          return doubleValue;
       }
 
@@ -1030,7 +1030,7 @@ public final class CartExplosionPlanner {
       do {
          double doubleValue4 = doubleValue52 + doubleValue3;
          double doubleValue5 = doubleValue4 / 2.0;
-         if (testBox(box.method_1011(doubleValue5), vec3d, vec3d2)) {
+         if (testBox(box.getMinPosition(doubleValue5), vec3d, vec3d2)) {
             doubleValue52 = doubleValue5;
          } else {
             doubleValue3 = doubleValue5;
@@ -1040,8 +1040,8 @@ public final class CartExplosionPlanner {
       return doubleValue52;
    }
 
-   private static boolean testEntity(class_1297 entity, class_2338 blockPos) {
-      if (entity instanceof class_1701 && entity.method_5829().method_994(new class_238(blockPos))) {
+   private static boolean testEntity(Entity entity, BlockPos blockPos) {
+      if (entity instanceof MinecartTNT && entity.getBoundingBox().getYsize(new AABB(blockPos))) {
          ThreadLocalRandom.current().nextInt(11);
          return true;
       } else {

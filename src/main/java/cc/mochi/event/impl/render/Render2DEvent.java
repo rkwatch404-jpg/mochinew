@@ -1,14 +1,14 @@
 package cc.mochi.event.impl.render;
 
 import cc.mochi.event.types.Event;
-import net.minecraft.class_332;
+import net.minecraft.client.gui.GuiGraphics;
 
 public class Render2DEvent implements Event {
    private int width;
    private int height;
-   private class_332 context;
+   private GuiGraphics context;
 
-   public class_332 getContext() {
+   public GuiGraphics getContext() {
       return this.context;
    }
 
@@ -16,7 +16,7 @@ public class Render2DEvent implements Event {
       this.height = height2;
    }
 
-   public void setContext(class_332 context2) {
+   public void setContext(GuiGraphics context2) {
       this.context = context2;
    }
 
@@ -28,7 +28,7 @@ public class Render2DEvent implements Event {
       return this.height;
    }
 
-   public Render2DEvent(class_332 context2, int width2, int height2) {
+   public Render2DEvent(GuiGraphics context2, int width2, int height2) {
       this.context = context2;
       this.width = width2;
       this.height = height2;

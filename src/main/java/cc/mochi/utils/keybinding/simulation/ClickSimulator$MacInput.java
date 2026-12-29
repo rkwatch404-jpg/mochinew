@@ -3,8 +3,8 @@ package cc.mochi.utils.keybinding.simulation;
 import com.sun.jna.Pointer;
 import java.util.HashMap;
 import java.util.Map;
-import net.minecraft.class_3675.class_306;
-import net.minecraft.class_3675.class_307;
+import com.mojang.blaze3d.platform.InputConstants.Key;
+import com.mojang.blaze3d.platform.InputConstants.Type;
 
 final class ClickSimulator$MacInput implements ClickSimulator$NativeInput {
    private static final int EVENT_RIGHT_DOWN = 3;
@@ -21,7 +21,7 @@ final class ClickSimulator$MacInput implements ClickSimulator$NativeInput {
    }
 
    @Override
-   public void keyTap(class_306 key) {
+   public void keyTap(Key key) {
       Short objectValue = macCode(key);
       if (objectValue != null) {
          postKey(objectValue, true);
@@ -30,7 +30,7 @@ final class ClickSimulator$MacInput implements ClickSimulator$NativeInput {
    }
 
    @Override
-   public void keyUp(class_306 key) {
+   public void keyUp(Key key) {
       Short objectValue = macCode(key);
       if (objectValue != null) {
          postKey(objectValue, false);
@@ -67,15 +67,15 @@ final class ClickSimulator$MacInput implements ClickSimulator$NativeInput {
    }
 
    @Override
-   public void keyDown(class_306 key) {
+   public void keyDown(Key key) {
       Short objectValue = macCode(key);
       if (objectValue != null) {
          postKey(objectValue, true);
       }
    }
 
-   private static Short macCode(class_306 key) {
-      return key.method_1442() != class_307.field_1668 ? null : MAC_MAP.get(key.method_1444());
+   private static Short macCode(Key key) {
+      return key.lambda$new$0() != Type.KEYSYM ? null : MAC_MAP.get(key.getValue());
    }
 
    private static void postKey(short shortValue, boolean booleanValue) {

@@ -5,8 +5,8 @@ import com.sun.jna.platform.win32.WinDef.DWORD;
 import com.sun.jna.platform.win32.WinUser.INPUT;
 import java.util.HashMap;
 import java.util.Map;
-import net.minecraft.class_3675.class_306;
-import net.minecraft.class_3675.class_307;
+import com.mojang.blaze3d.platform.InputConstants.Key;
+import com.mojang.blaze3d.platform.InputConstants.Type;
 
 final class ClickSimulator$WindowsInput implements ClickSimulator$NativeInput {
    private final ClickSimulator$WindowsInput$KeyInputState keyDown;
@@ -77,12 +77,12 @@ final class ClickSimulator$WindowsInput implements ClickSimulator$NativeInput {
       return (INPUT[])new INPUT().toArray(intValue);
    }
 
-   private static int vk(class_306 key) {
-      if (key.method_1442() != class_307.field_1668) {
+   private static int vk(Key key) {
+      if (key.lambda$new$0() != Type.KEYSYM) {
          return 0;
       }
 
-      int code = key.method_1444();
+      int code = key.getValue();
       if (code >= 48 && code <= 57) {
          return code;
       }
@@ -109,7 +109,7 @@ final class ClickSimulator$WindowsInput implements ClickSimulator$NativeInput {
    }
 
    @Override
-   public void keyUp(class_306 key) {
+   public void keyUp(Key key) {
       int intValue = vk(key);
       if (intValue != 0) {
          this.keyUp.arm(intValue, true);
@@ -129,7 +129,7 @@ final class ClickSimulator$WindowsInput implements ClickSimulator$NativeInput {
    }
 
    @Override
-   public void keyDown(class_306 key) {
+   public void keyDown(Key key) {
       int intValue = vk(key);
       if (intValue != 0) {
          this.keyDown.arm(intValue, false);
@@ -140,7 +140,7 @@ final class ClickSimulator$WindowsInput implements ClickSimulator$NativeInput {
    }
 
    @Override
-   public void keyTap(class_306 key) {
+   public void keyTap(Key key) {
       int intValue = vk(key);
       if (intValue != 0) {
          this.keyDown.arm(intValue, false);

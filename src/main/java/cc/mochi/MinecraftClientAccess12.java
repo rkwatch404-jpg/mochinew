@@ -1,32 +1,32 @@
 package cc.mochi;
 
-import net.minecraft.class_304;
-import net.minecraft.class_310;
-import net.minecraft.class_315;
-import net.minecraft.class_746;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Options;
+import net.minecraft.client.player.LocalPlayer;
 
 public class MinecraftClientAccess12 {
-   public static class_315 getOptions(class_310 minecraftClient) {
-      return minecraftClient.field_1690;
+   public static Options getOptions(Minecraft minecraftClient) {
+      return minecraftClient.options;
    }
 
-   public static class_304 getForwardKey(class_315 gameOptions) {
-      return gameOptions.field_1894;
+   public static KeyMapping getForwardKey(Options gameOptions) {
+      return gameOptions.keyUp;
    }
 
-   public static class_304 getLeftKey(class_315 gameOptions) {
-      return gameOptions.field_1913;
+   public static KeyMapping getLeftKey(Options gameOptions) {
+      return gameOptions.keyLeft;
    }
 
-   public static class_304 getSprintKey(class_315 gameOptions) {
-      return gameOptions.field_1867;
+   public static KeyMapping getSprintKey(Options gameOptions) {
+      return gameOptions.keySprint;
    }
 
-   public static class_746 getPlayer(class_310 minecraftClient) {
-      return minecraftClient.field_1724;
+   public static LocalPlayer getPlayer(Minecraft minecraftClient) {
+      return minecraftClient.player;
    }
 
-   public static class_304 getRightKey(class_315 gameOptions) {
-      return gameOptions.field_1849;
+   public static KeyMapping getRightKey(Options gameOptions) {
+      return gameOptions.keyRight;
    }
 }

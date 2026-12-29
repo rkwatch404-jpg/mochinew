@@ -1,7 +1,7 @@
 package cc.mochi.utils.platform;
 
 import cc.mochi.MochiClient;
-import net.minecraft.class_310;
+import net.minecraft.client.Minecraft;
 import org.lwjgl.glfw.GLFW;
 
 public final class ClipboardUtil {
@@ -11,8 +11,8 @@ public final class ClipboardUtil {
    }
 
    private static long windowHandle() {
-      class_310 mc = MochiClient.mc;
-      return mc != null && mc.method_22683() != null ? mc.method_22683().method_4490() : 0L;
+      Minecraft mc = MochiClient.mc;
+      return mc != null && mc.getWindow() != null ? mc.getWindow().handle() : 0L;
    }
 
    private ClipboardUtil() {

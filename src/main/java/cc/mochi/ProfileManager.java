@@ -127,8 +127,8 @@ public final class ProfileManager {
 
    public ProfileManager() {
       File file2;
-      if (MochiClient.mc != null && MochiClient.mc.field_1697 != null) {
-         File runDirectory = MochiClient.mc.field_1697;
+      if (MochiClient.mc != null && MochiClient.mc.gameDirectory != null) {
+         File runDirectory = MochiClient.mc.gameDirectory;
          String string = ClientText.CLIENT_NAME.toString();
          String separator = File.separator;
          String string2 = string;

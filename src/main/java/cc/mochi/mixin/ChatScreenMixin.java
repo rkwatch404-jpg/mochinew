@@ -2,13 +2,13 @@ package cc.mochi.mixin;
 
 import cc.mochi.MochiClient;
 import cc.mochi.event.impl.chat.ChatEvent;
-import net.minecraft.class_408;
+import net.minecraft.client.gui.screens.ChatScreen;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(class_408.class)
+@Mixin(ChatScreen.class)
 public class ChatScreenMixin {
    @Inject(method = "sendMessage", at = @At("HEAD"), cancellable = true)
    private void onSendMessage(String chatText, boolean addToHistory, CallbackInfo ci) {

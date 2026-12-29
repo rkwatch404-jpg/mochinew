@@ -6,10 +6,10 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentLinkedDeque;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.atomic.AtomicBoolean;
-import net.minecraft.class_243;
-import net.minecraft.class_2547;
-import net.minecraft.class_2596;
-import net.minecraft.class_2684;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.network.PacketListener;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientboundMoveEntityPacket;
 import org.slf4j.Logger;
 import org.slf4j.helpers.NOPLogger;
 
@@ -48,7 +48,7 @@ public final class IncomingPacketQueue {
       return incomingPacketQueue.owners;
    }
 
-   public class_243 computeVec3d(int intValue) {
+   public Vec3 computeVec3d(int intValue) {
       if (intValue < 0) {
          return Vec3dAccess4.getZERO();
       }
@@ -65,7 +65,7 @@ public final class IncomingPacketQueue {
          }
       }
 
-      return new class_243(doubleValue, doubleValue2, doubleValue3);
+      return new Vec3(doubleValue, doubleValue2, doubleValue3);
    }
 
    public static long getQueuedAtMillis(QueuedIncomingPacket queuedIncomingPacket) {
@@ -201,7 +201,7 @@ public final class IncomingPacketQueue {
       return queuedIncomingPacket.z;
    }
 
-   public boolean testPacketListener(class_2547 listener, class_2596 packet) {
+   public boolean testPacketListener(PacketListener listener, Packet packet) {
       if (listener != null && packet != null) {
          this.updateState4();
          int delay = getQueuedCount(this);
@@ -209,11 +209,11 @@ public final class IncomingPacketQueue {
          double deltaX = 0.0;
          double deltaY = 0.0;
          double deltaZ = 0.0;
-         if (packet instanceof class_2684 movement && movement.method_22826()) {
+         if (packet instanceof ClientboundMoveEntityPacket movement && movement.hasPosition()) {
             entityId = ((EntityS2CPacketAccessor)movement).getEntityId();
-            deltaX = movement.method_36150() / 4096.0;
-            deltaY = movement.method_36151() / 4096.0;
-            deltaZ = movement.method_36152() / 4096.0;
+            deltaX = movement.getXa() / 4096.0;
+            deltaY = movement.getYa() / 4096.0;
+            deltaZ = movement.getZa() / 4096.0;
          }
 
          synchronized (this.lock) {
@@ -236,8 +236,8 @@ public final class IncomingPacketQueue {
       }
    }
 
-   private static void apply(class_2547 packetListener, class_2596 packet) {
-      packet.method_65081(packetListener);
+   private static void apply(PacketListener packetListener, Packet packet) {
+      packet.codec(packetListener);
    }
 
    public static long getExpiresAtMillis(PacketDelayLease packetDelayLease) {

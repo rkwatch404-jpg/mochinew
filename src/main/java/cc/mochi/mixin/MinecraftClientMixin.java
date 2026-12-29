@@ -24,15 +24,15 @@ import cc.mochi.event.impl.player.TickEndEvent;
 import cc.mochi.event.impl.player.TickEvent;
 import cc.mochi.event.impl.world.WorldChangeEvent;
 import java.util.Optional;
-import net.minecraft.class_1657;
-import net.minecraft.class_239;
-import net.minecraft.class_310;
-import net.minecraft.class_3966;
-import net.minecraft.class_636;
-import net.minecraft.class_638;
-import net.minecraft.class_746;
-import net.minecraft.class_239.class_240;
-import net.minecraft.class_9779.class_9781;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.client.multiplayer.MultiPlayerGameMode;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.phys.HitResult.Type;
+import net.minecraft.client.DeltaTracker.Timer;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -41,31 +41,31 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(class_310.class)
+@Mixin(Minecraft.class)
 public class MinecraftClientMixin implements MinecraftAccess {
    private float preAttackPitch;
-   private class_239 preBreakingCrosshairTarget;
+   private HitResult preBreakingCrosshairTarget;
    private float preItemUseYaw;
    private boolean reroutedAttack;
    @Shadow
-   public class_636 field_1761;
+   public MultiPlayerGameMode gameMode;
    private boolean reroutedBreaking;
-   private class_239 preAttackCrosshairTarget = null;
+   private HitResult preAttackCrosshairTarget = null;
    private float preItemUsePitch;
    @Shadow
-   public class_239 field_1765;
+   public HitResult hitResult;
    private float preBreakingYaw;
    private boolean reroutedItemUse;
    @Shadow
-   public class_746 field_1724;
+   public LocalPlayer player;
    @Shadow
-   public class_638 field_1687;
-   private class_239 preItemUseCrosshairTarget;
+   public ClientLevel level;
+   private HitResult preItemUseCrosshairTarget;
    private float preAttackYaw;
    private float preBreakingPitch;
    @Shadow
    @Final
-   private class_9781 field_52750;
+   private Timer deltaTracker;
 
    @Inject(method = "run", at = @At("HEAD"))
    public void runInject(CallbackInfo ci) {
@@ -88,17 +88,17 @@ public class MinecraftClientMixin implements MinecraftAccess {
          }
 
          try {
-            if (this.shouldRerouteSilentClicks() && this.field_1724 != null) {
-               this.preBreakingCrosshairTarget = this.field_1765;
-               this.preBreakingYaw = this.field_1724.method_36454();
-               this.preBreakingPitch = this.field_1724.method_36455();
+            if (this.shouldRerouteSilentClicks() && this.player != null) {
+               this.preBreakingCrosshairTarget = this.hitResult;
+               this.preBreakingYaw = this.player.getYRot();
+               this.preBreakingPitch = this.player.getXRot();
                float reroutedYaw = this.getReroutedYaw();
                float reroutedPitch = this.getReroutedPitch();
-               this.field_1724.method_36456(reroutedYaw);
-               this.field_1724.method_36457(reroutedPitch);
-               class_239 reroutedCrosshairTarget = this.getReroutedCrosshairTarget();
+               this.player.setYRot(reroutedYaw);
+               this.player.setXRot(reroutedPitch);
+               HitResult reroutedCrosshairTarget = this.getReroutedCrosshairTarget();
                if (reroutedCrosshairTarget != null) {
-                  this.field_1765 = reroutedCrosshairTarget;
+                  this.hitResult = reroutedCrosshairTarget;
                }
 
                this.reroutedBreaking = true;
@@ -114,10 +114,10 @@ public class MinecraftClientMixin implements MinecraftAccess {
    private void onTick(CallbackInfo ci) {
       ActionSchedulers.updateState3();
       if (MochiClient.INSTANCE != null && MochiClient.mc != null) {
-         HeldItemOverride.updateStateForMinecraftClient((class_310)this);
+         HeldItemOverride.updateStateForMinecraftClient((Minecraft)this);
          IncomingPacketQueue.getINSTANCE().updateState6();
          OutgoingPacketQueue.getINSTANCE2().updateState2();
-         if (this.field_1687 != null) {
+         if (this.level != null) {
             MochiClient.INSTANCE.getMochiEventBus().post(new TickEvent());
          }
 
@@ -126,7 +126,7 @@ public class MinecraftClientMixin implements MinecraftAccess {
 
    @Inject(method = "tick", at = @At("TAIL"))
    private void onTickEnd(CallbackInfo ci) {
-      if (MochiClient.INSTANCE != null && MochiClient.mc != null && this.field_1687 != null) {
+      if (MochiClient.INSTANCE != null && MochiClient.mc != null && this.level != null) {
          MochiClient.INSTANCE.getMochiEventBus().post(new TickEndEvent());
       }
    }
@@ -134,12 +134,12 @@ public class MinecraftClientMixin implements MinecraftAccess {
    @Inject(method = "doItemUse", at = @At("RETURN"))
    public final void doItemUseReturnInject(CallbackInfo ci) {
       if (this.reroutedItemUse) {
-         if (this.field_1724 != null) {
-            this.field_1724.method_36456(this.preItemUseYaw);
-            this.field_1724.method_36457(this.preItemUsePitch);
+         if (this.player != null) {
+            this.player.setYRot(this.preItemUseYaw);
+            this.player.setXRot(this.preItemUsePitch);
          }
 
-         this.field_1765 = this.preItemUseCrosshairTarget;
+         this.hitResult = this.preItemUseCrosshairTarget;
          this.reroutedItemUse = false;
       }
    }
@@ -157,7 +157,7 @@ public class MinecraftClientMixin implements MinecraftAccess {
    }
 
    private boolean shouldRerouteSilentClicks() {
-      return RotationManager.checkCondition4() && this.field_1724 != null;
+      return RotationManager.checkCondition4() && this.player != null;
    }
 
    @Inject(method = "onDisconnected", at = @At("HEAD"))
@@ -174,12 +174,12 @@ public class MinecraftClientMixin implements MinecraftAccess {
    @Inject(method = "handleBlockBreaking", at = @At("RETURN"))
    public void handleBlockBreakingReturnInject(boolean breaking, CallbackInfo ci) {
       if (this.reroutedBreaking) {
-         if (this.field_1724 != null) {
-            this.field_1724.method_36456(this.preBreakingYaw);
-            this.field_1724.method_36457(this.preBreakingPitch);
+         if (this.player != null) {
+            this.player.setYRot(this.preBreakingYaw);
+            this.player.setXRot(this.preBreakingPitch);
          }
 
-         this.field_1765 = this.preBreakingCrosshairTarget;
+         this.hitResult = this.preBreakingCrosshairTarget;
          this.reroutedBreaking = false;
       }
    }
@@ -189,24 +189,24 @@ public class MinecraftClientMixin implements MinecraftAccess {
       if (SpearReachModule.checkCondition(true)) {
          cir.setReturnValue(false);
       } else if (InventorySynchronization.checkCondition3()
-         && this.field_1765 instanceof class_3966 var2
-         && var2.method_17782() instanceof class_1657 var3
+         && this.hitResult instanceof EntityHitResult var2
+         && var2.getEntity() instanceof Player var3
          && FriendManager.testPlayerEntity(var3)) {
          InventorySynchronization.checkCondition2();
          cir.setReturnValue(false);
       } else {
          try {
-            if (this.shouldRerouteSilentClicks() && this.field_1724 != null) {
-               this.preAttackCrosshairTarget = this.field_1765;
-               this.preAttackYaw = this.field_1724.method_36454();
-               this.preAttackPitch = this.field_1724.method_36455();
+            if (this.shouldRerouteSilentClicks() && this.player != null) {
+               this.preAttackCrosshairTarget = this.hitResult;
+               this.preAttackYaw = this.player.getYRot();
+               this.preAttackPitch = this.player.getXRot();
                float reroutedYaw = this.getReroutedYaw();
                float reroutedPitch = this.getReroutedPitch();
-               this.field_1724.method_36456(reroutedYaw);
-               this.field_1724.method_36457(reroutedPitch);
-               class_239 reroutedCrosshairTarget = this.getReroutedCrosshairTarget();
+               this.player.setYRot(reroutedYaw);
+               this.player.setXRot(reroutedPitch);
+               HitResult reroutedCrosshairTarget = this.getReroutedCrosshairTarget();
                if (reroutedCrosshairTarget != null) {
-                  this.field_1765 = reroutedCrosshairTarget;
+                  this.hitResult = reroutedCrosshairTarget;
                }
 
                this.reroutedAttack = true;
@@ -232,12 +232,12 @@ public class MinecraftClientMixin implements MinecraftAccess {
    @Inject(method = "doAttack", at = @At("RETURN"))
    public final void doAttackReturnInject(CallbackInfoReturnable<Boolean> cir) {
       if (this.reroutedAttack) {
-         if (this.field_1724 != null) {
-            this.field_1724.method_36456(this.preAttackYaw);
-            this.field_1724.method_36457(this.preAttackPitch);
+         if (this.player != null) {
+            this.player.setYRot(this.preAttackYaw);
+            this.player.setXRot(this.preAttackPitch);
          }
 
-         this.field_1765 = this.preAttackCrosshairTarget;
+         this.hitResult = this.preAttackCrosshairTarget;
          this.reroutedAttack = false;
       }
    }
@@ -248,17 +248,17 @@ public class MinecraftClientMixin implements MinecraftAccess {
          ci.cancel();
       } else {
          try {
-            if (this.shouldRerouteSilentClicks() && this.field_1724 != null) {
-               this.preItemUseCrosshairTarget = this.field_1765;
-               this.preItemUseYaw = this.field_1724.method_36454();
-               this.preItemUsePitch = this.field_1724.method_36455();
+            if (this.shouldRerouteSilentClicks() && this.player != null) {
+               this.preItemUseCrosshairTarget = this.hitResult;
+               this.preItemUseYaw = this.player.getYRot();
+               this.preItemUsePitch = this.player.getXRot();
                float reroutedYaw = this.getReroutedYaw();
                float reroutedPitch = this.getReroutedPitch();
-               this.field_1724.method_36456(reroutedYaw);
-               this.field_1724.method_36457(reroutedPitch);
-               class_239 reroutedCrosshairTarget = this.getReroutedCrosshairTarget();
+               this.player.setYRot(reroutedYaw);
+               this.player.setXRot(reroutedPitch);
+               HitResult reroutedCrosshairTarget = this.getReroutedCrosshairTarget();
                if (reroutedCrosshairTarget != null) {
-                  this.field_1765 = reroutedCrosshairTarget;
+                  this.hitResult = reroutedCrosshairTarget;
                }
 
                this.reroutedItemUse = true;
@@ -277,8 +277,8 @@ public class MinecraftClientMixin implements MinecraftAccess {
    }
 
    @Inject(method = "setWorld", at = @At("HEAD"))
-   public void onWorldChangeInject(class_638 newWorld, boolean isNewWorld, CallbackInfo ci) {
-      if (this.field_1687 != newWorld) {
+   public void onWorldChangeInject(ClientLevel newWorld, boolean isNewWorld, CallbackInfo ci) {
+      if (this.level != newWorld) {
          IncomingPacketQueue.getINSTANCE().updateState5();
          OutgoingPacketQueue.getINSTANCE2().updateState5();
          HeldItemOverride.updateState();
@@ -291,7 +291,7 @@ public class MinecraftClientMixin implements MinecraftAccess {
       }
    }
 
-   private class_239 getReroutedCrosshairTarget() {
+   private HitResult getReroutedCrosshairTarget() {
       Optional optional = MochiClient.INSTANCE.getModuleManager().findFirst(AutoMaceModule.class);
       return optional.isPresent() && ((AutoMaceModule)optional.get()).isEnabled() && ((AutoMaceModule)optional.get()).checkCondition10()
          ? BlockInteractUtils.computeHitResult(RotationManager.computeFloat2(), RotationManager.computeFloat7(), 4.5)

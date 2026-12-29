@@ -2,14 +2,14 @@ package cc.mochi;
 
 import java.util.Random;
 import java.util.function.Supplier;
-import net.minecraft.class_1297;
-import net.minecraft.class_243;
-import net.minecraft.class_310;
-import net.minecraft.class_3532;
-import net.minecraft.class_746;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.Mth;
+import net.minecraft.client.player.LocalPlayer;
 
 public class RotationManager {
-   private static final class_310 minecraftClient = class_310.method_1551();
+   private static final Minecraft minecraftClient = Minecraft.getInstance();
    private static float floatState;
    private static int intState;
    private static final Random random = new Random();
@@ -37,18 +37,18 @@ public class RotationManager {
    private static float floatState9;
    private static boolean booleanState5;
    private static long currentTick223 = Long.MIN_VALUE;
-   private static class_746 clientPlayerEntity;
+   private static LocalPlayer clientPlayerEntity;
    private static float yaw4;
    private static final float[] floatArray2 = new float[2];
    private static Object object;
    private static boolean booleanState6;
    private static Object object2;
    private static boolean booleanState7;
-   private static Supplier<class_243> supplier;
+   private static Supplier<Vec3> supplier;
    private static float floatState10;
    private static int age2 = Integer.MIN_VALUE;
    private static float floatState11;
-   private static class_746 clientPlayerEntity2;
+   private static LocalPlayer clientPlayerEntity2;
    private static long longState2;
    private static long longState3;
    private static float floatState12;
@@ -89,36 +89,36 @@ public class RotationManager {
       if (timestampMillis2 > 0L) {
          double doubleValue2 = timestampMillis22 - timestampMillis2;
          doubleValue = doubleValue2 / 16.666666666666668;
-         doubleValue = class_3532.method_15350(doubleValue, 0.05, 3.0);
+         doubleValue = Mth.lambda$static$0(doubleValue, 0.05, 3.0);
       }
 
       timestampMillis2 = timestampMillis22;
       return doubleValue;
    }
 
-   public static void updateStateForClientPlayerEntity(class_746 clientPlayerEntity3, double doubleValue, double doubleValue2) {
-      if (checkCondition4() && clientPlayerEntity3 == minecraftClient.field_1724 && clientPlayerEntity3 == clientPlayerEntity2) {
-         float yaw = clientPlayerEntity3.method_36454();
-         float pitch = clientPlayerEntity3.method_36455();
-         float lastYaw = clientPlayerEntity3.field_5982;
-         float lastPitch = clientPlayerEntity3.field_6004;
-         clientPlayerEntity3.method_36456(yaw3);
-         clientPlayerEntity3.method_36457(pitch2);
-         clientPlayerEntity3.method_5872(doubleValue, doubleValue2);
-         yaw3 = clientPlayerEntity3.method_36454();
-         pitch2 = clientPlayerEntity3.method_36455();
-         clientPlayerEntity3.method_36456(yaw);
-         clientPlayerEntity3.method_36457(pitch);
-         clientPlayerEntity3.field_5982 = lastYaw;
-         clientPlayerEntity3.field_6004 = lastPitch;
+   public static void updateStateForClientPlayerEntity(LocalPlayer clientPlayerEntity3, double doubleValue, double doubleValue2) {
+      if (checkCondition4() && clientPlayerEntity3 == minecraftClient.player && clientPlayerEntity3 == clientPlayerEntity2) {
+         float yaw = clientPlayerEntity3.getYRot();
+         float pitch = clientPlayerEntity3.getXRot();
+         float lastYaw = clientPlayerEntity3.yRotO;
+         float lastPitch = clientPlayerEntity3.xRotO;
+         clientPlayerEntity3.setYRot(yaw3);
+         clientPlayerEntity3.setXRot(pitch2);
+         clientPlayerEntity3.lambda$load$2(doubleValue, doubleValue2);
+         yaw3 = clientPlayerEntity3.getYRot();
+         pitch2 = clientPlayerEntity3.getXRot();
+         clientPlayerEntity3.setYRot(yaw);
+         clientPlayerEntity3.setXRot(pitch);
+         clientPlayerEntity3.yRotO = lastYaw;
+         clientPlayerEntity3.xRotO = lastPitch;
       } else {
-         clientPlayerEntity3.method_5872(doubleValue, doubleValue2);
+         clientPlayerEntity3.lambda$load$2(doubleValue, doubleValue2);
       }
    }
 
    public static boolean checkCondition2(Object objectValue) {
-      if (booleanState && !booleanState7 && object == objectValue && supplier != null && minecraftClient.field_1724 != null) {
-         class_243 vec3d;
+      if (booleanState && !booleanState7 && object == objectValue && supplier != null && minecraftClient.player != null) {
+         Vec3 vec3d;
          try {
             vec3d = supplier.get();
          } catch (RuntimeException failure) {
@@ -133,9 +133,9 @@ public class RotationManager {
          yaw2 = floatArray[0];
          pitch3 = floatArray[1];
          humanizedAimController.updateState3(false);
-         minecraftClient.field_1724.method_36456(yaw2);
+         minecraftClient.player.setYRot(yaw2);
          if (!booleanState6) {
-            minecraftClient.field_1724.method_36457(pitch3);
+            minecraftClient.player.setXRot(pitch3);
          }
 
          if (!booleanState8) {
@@ -152,30 +152,30 @@ public class RotationManager {
    }
 
    public static void updateStateForActionPriority(Object object4, ActionPriority actionPriority2, Supplier supplier2, RotationProfile rotationProfile) {
-      if (minecraftClient.field_1724 != null && (!booleanState || object == object4 || actionPriority2.ordinal() > actionPriority.ordinal())) {
+      if (minecraftClient.player != null && (!booleanState || object == object4 || actionPriority2.ordinal() > actionPriority.ordinal())) {
          long timestampMillis22 = System.currentTimeMillis();
          if (!booleanState || booleanState7 || object != object4) {
             boolean booleanValue = booleanState && object != null && object != object4;
             boolean booleanValue2 = booleanState7 && object == object4;
             boolean booleanValue3 = booleanValue || !booleanValue2 && object2 != object4;
-            boolean booleanValue4 = booleanState && booleanState8 && minecraftClient.field_1724 != null;
+            boolean booleanValue4 = booleanState && booleanState8 && minecraftClient.player != null;
             booleanState = true;
             booleanState7 = false;
             object = object4;
             actionPriority = actionPriority2;
-            clientPlayerEntity2 = minecraftClient.field_1724;
-            float lastYaw = minecraftClient.field_1724.method_36454();
-            float lastPitch = minecraftClient.field_1724.method_36455();
+            clientPlayerEntity2 = minecraftClient.player;
+            float lastYaw = minecraftClient.player.getYRot();
+            float lastPitch = minecraftClient.player.getXRot();
             if (!booleanValue4) {
                yaw3 = lastYaw;
                pitch2 = lastPitch;
             } else if (!rotationProfile.isSilentAim()) {
                lastYaw = yaw3;
                lastPitch = pitch2;
-               minecraftClient.field_1724.method_36456(lastYaw);
-               minecraftClient.field_1724.field_5982 = lastYaw;
-               minecraftClient.field_1724.method_36457(lastPitch);
-               minecraftClient.field_1724.field_6004 = lastPitch;
+               minecraftClient.player.setYRot(lastYaw);
+               minecraftClient.player.yRotO = lastYaw;
+               minecraftClient.player.setXRot(lastPitch);
+               minecraftClient.player.xRotO = lastPitch;
             }
 
             yaw2 = lastYaw;
@@ -198,39 +198,39 @@ public class RotationManager {
       }
    }
 
-   public static float[] computeFloatArrayForVec3d(class_243 vec3d, float floatValue) {
-      if (minecraftClient.field_1724 == null) {
+   public static float[] computeFloatArrayForVec3d(Vec3 vec3d, float floatValue) {
+      if (minecraftClient.player == null) {
          return new float[]{0.0F, 0.0F};
       }
 
-      class_243 eyePos = minecraftClient.field_1724.method_33571();
+      Vec3 eyePos = minecraftClient.player.getEyePosition();
       return RotationMath.computeFloatArrayForVec3d(eyePos, vec3d, floatValue);
    }
 
    public static float computeFloat() {
-      return booleanState ? pitch2 : (minecraftClient.field_1724 != null ? minecraftClient.field_1724.method_36455() : 0.0F);
+      return booleanState ? pitch2 : (minecraftClient.player != null ? minecraftClient.player.getXRot() : 0.0F);
    }
 
    public static float computeFloat2() {
-      return booleanState ? yaw2 : (minecraftClient.field_1724 != null ? minecraftClient.field_1724.method_36454() : 0.0F);
+      return booleanState ? yaw2 : (minecraftClient.player != null ? minecraftClient.player.getYRot() : 0.0F);
    }
 
    private static void updateState4() {
       booleanState2 = false;
-      if (booleanState8 && minecraftClient.field_1724 != null && minecraftClient.field_1724 == clientPlayerEntity2) {
-         float yaw = minecraftClient.field_1724.method_36454();
+      if (booleanState8 && minecraftClient.player != null && minecraftClient.player == clientPlayerEntity2) {
+         float yaw = minecraftClient.player.getYRot();
          float lastYaw = yaw3 + 360.0F * Math.round((yaw - yaw3) / 360.0F);
-         minecraftClient.field_1724.method_36456(lastYaw);
-         minecraftClient.field_1724.field_5982 = lastYaw;
+         minecraftClient.player.setYRot(lastYaw);
+         minecraftClient.player.yRotO = lastYaw;
          if (!booleanState6) {
-            minecraftClient.field_1724.method_36457(pitch2);
-            minecraftClient.field_1724.field_6004 = pitch2;
+            minecraftClient.player.setXRot(pitch2);
+            minecraftClient.player.xRotO = pitch2;
          }
       }
 
-      if (booleanState6 && booleanState3 && minecraftClient.field_1724 != null && minecraftClient.field_1724 == clientPlayerEntity2) {
-         minecraftClient.field_1724.method_36457(RotationMath.clamp(minecraftClient.field_1724.method_36455() - floatState));
-         minecraftClient.field_1724.field_6004 = minecraftClient.field_1724.method_36455();
+      if (booleanState6 && booleanState3 && minecraftClient.player != null && minecraftClient.player == clientPlayerEntity2) {
+         minecraftClient.player.setXRot(RotationMath.clamp(minecraftClient.player.getXRot() - floatState));
+         minecraftClient.player.xRotO = minecraftClient.player.getXRot();
       }
 
       booleanState = false;
@@ -257,7 +257,7 @@ public class RotationManager {
 
    public static boolean checkCondition3(float floatValue) {
       if (booleanState && supplier != null && !booleanState7) {
-         class_243 vec3d = supplier.get();
+         Vec3 vec3d = supplier.get();
          if (vec3d == null) {
             return false;
          }
@@ -280,33 +280,33 @@ public class RotationManager {
       }
    }
 
-   public static class_243 computeVec3d(Object objectValue) {
-      return booleanState && object == objectValue && minecraftClient.field_1724 != null
-         ? minecraftClient.field_1724.method_33571().method_1019(RotationMath.computeVec3d(yaw2, pitch3).method_1021(100.0))
+   public static Vec3 computeVec3d(Object objectValue) {
+      return booleanState && object == objectValue && minecraftClient.player != null
+         ? minecraftClient.player.getEyePosition().reverse(RotationMath.computeVec3d(yaw2, pitch3).z(100.0))
          : null;
    }
 
-   public static boolean testEntity(class_1297 entity) {
-      return booleanState && booleanState8 && minecraftClient.field_1724 != null && entity == minecraftClient.field_1724 && entity == clientPlayerEntity2;
+   public static boolean testEntity(Entity entity) {
+      return booleanState && booleanState8 && minecraftClient.player != null && entity == minecraftClient.player && entity == clientPlayerEntity2;
    }
 
    private static float computeFloat4() {
       double doubleValue = (double)(System.currentTimeMillis() - timestampMillis) / longState3;
-      double doubleValue2 = class_3532.method_15350(doubleValue, 0.0, 1.0);
+      double doubleValue2 = Mth.lambda$static$0(doubleValue, 0.0, 1.0);
       double doubleValue3 = doubleValue2 * doubleValue2 * doubleValue2 * (doubleValue2 * (doubleValue2 * 6.0 - 15.0) + 10.0);
       return (float)(1.0 - doubleValue3);
    }
 
-   public static void updateStateForClientPlayerEntity2(class_746 clientPlayerEntity3) {
+   public static void updateStateForClientPlayerEntity2(LocalPlayer clientPlayerEntity3) {
       if (booleanState2) {
          booleanState2 = false;
          if (booleanState
-            && clientPlayerEntity3 == minecraftClient.field_1724
+            && clientPlayerEntity3 == minecraftClient.player
             && clientPlayerEntity3 == clientPlayerEntity2
             && currentTick222 == ActionSchedulers.getCurrentTick22()) {
-            clientPlayerEntity3.field_5982 = floatState14;
+            clientPlayerEntity3.yRotO = floatState14;
             if (!booleanState6) {
-               clientPlayerEntity3.field_6004 = floatState7;
+               clientPlayerEntity3.xRotO = floatState7;
             }
          }
       }
@@ -318,31 +318,31 @@ public class RotationManager {
          : 0.0F;
    }
 
-   public static float[] computeFloatArrayForEntity(class_1297 entity, float floatValue) {
-      class_746 player = minecraftClient.field_1724;
-      if (player != null && entity == player && !player.method_5765() && player == clientPlayerEntity2 && currentTick223 == ActionSchedulers.getCurrentTick22()
+   public static float[] computeFloatArrayForEntity(Entity entity, float floatValue) {
+      LocalPlayer player = minecraftClient.player;
+      if (player != null && entity == player && !player.isPassenger() && player == clientPlayerEntity2 && currentTick223 == ActionSchedulers.getCurrentTick22()
          )
        {
-         float floatValue2 = class_3532.method_15363(floatValue, 0.0F, 1.0F);
-         floatArray2[0] = computeFloat3(floatState2, floatState13, floatState8, floatState6, floatValue2) + (player.method_36454() - floatState13);
+         float floatValue2 = Mth.lambda$static$0(floatValue, 0.0F, 1.0F);
+         floatArray2[0] = computeFloat3(floatState2, floatState13, floatState8, floatState6, floatValue2) + (player.getYRot() - floatState13);
          floatArray2[1] = booleanState6
-            ? player.method_61414(floatValue)
-            : RotationMath.clamp(computeFloat3(floatState12, floatState15, floatState10, floatState9, floatValue2) + (player.method_36455() - floatState15));
+            ? player.setDeltaMovement(floatValue)
+            : RotationMath.clamp(computeFloat3(floatState12, floatState15, floatState10, floatState9, floatValue2) + (player.getXRot() - floatState15));
          return floatArray2;
       } else {
          return null;
       }
    }
 
-   public static float computeFloatForEntity(class_1297 entity, float floatValue) {
-      class_746 player = minecraftClient.field_1724;
-      if (player == null || entity != player || player.method_5765()) {
+   public static float computeFloatForEntity(Entity entity, float floatValue) {
+      LocalPlayer player = minecraftClient.player;
+      if (player == null || entity != player || player.isPassenger()) {
          return Float.NaN;
       } else if (testClientPlayerEntity(player)) {
-         return player.method_36454() + floatState4 * computeFloat4();
+         return player.getYRot() + floatState4 * computeFloat4();
       } else {
          return testClientPlayerEntity2(player)
-            ? class_3532.method_16439(floatValue, floatState14, floatState5) + (player.method_36454() - floatState5)
+            ? Mth.lerp(floatValue, floatState14, floatState5) + (player.getYRot() - floatState5)
             : Float.NaN;
       }
    }
@@ -360,11 +360,11 @@ public class RotationManager {
    }
 
    public static float computeFloat6() {
-      return booleanState ? yaw3 : (minecraftClient.field_1724 != null ? minecraftClient.field_1724.method_36454() : 0.0F);
+      return booleanState ? yaw3 : (minecraftClient.player != null ? minecraftClient.player.getYRot() : 0.0F);
    }
 
    private static int computeInt(float floatValue) {
-      int intValue = class_3532.method_15340((int)(0.35F / floatValue), 1, 2);
+      int intValue = Mth.lambda$static$0((int)(0.35F / floatValue), 1, 2);
       int intValue2 = random.nextBoolean() ? 1 : -1;
       if (intState >= intValue) {
          intValue2 = -1;
@@ -372,20 +372,20 @@ public class RotationManager {
          intValue2 = 1;
       }
 
-      return class_3532.method_15340(intState + intValue2, -intValue, intValue);
+      return Mth.lambda$static$0(intState + intValue2, -intValue, intValue);
    }
 
    private static void updateState6(float floatValue, float floatValue2) {
-      if (minecraftClient.field_1724 != null) {
+      if (minecraftClient.player != null) {
          if (!booleanState3) {
             floatState = 0.0F;
             intState = 0;
-            age2 = minecraftClient.field_1724.field_6012;
+            age2 = minecraftClient.player.tickCount;
             booleanState3 = true;
          }
 
-         float floatValue3 = minecraftClient.field_1724.method_36455() - floatState;
-         int age = minecraftClient.field_1724.field_6012;
+         float floatValue3 = minecraftClient.player.getXRot() - floatState;
+         int age = minecraftClient.player.tickCount;
          boolean booleanValue = floatValue > 0.0F && Math.abs(floatValue2) >= 0.35F && Math.abs(floatValue3) < 88.0F;
          if (booleanValue) {
             if (age != age2) {
@@ -398,12 +398,12 @@ public class RotationManager {
          }
 
          float floatValue4 = floatValue3 + intState * floatValue;
-         minecraftClient.field_1724.method_36457(RotationMath.clamp(floatValue4));
-         floatState = minecraftClient.field_1724.method_36455() - floatValue3;
+         minecraftClient.player.setXRot(RotationMath.clamp(floatValue4));
+         floatState = minecraftClient.player.getXRot() - floatValue3;
       }
    }
 
-   private static void updateStateForVec3d(class_243 vec3d, class_243 vec3d2, float floatValue) {
+   private static void updateStateForVec3d(Vec3 vec3d, Vec3 vec3d2, float floatValue) {
       long currentTick22 = ActionSchedulers.getCurrentTick22();
       float floatValue2 = floatState5 - floatState14;
       float floatValue3 = floatState11 - floatState7;
@@ -425,7 +425,7 @@ public class RotationManager {
       currentTick223 = currentTick22;
    }
 
-   private static boolean testClientPlayerEntity(class_746 clientPlayerEntity3) {
+   private static boolean testClientPlayerEntity(LocalPlayer clientPlayerEntity3) {
       if (longState3 <= 0L) {
          return false;
       }
@@ -439,15 +439,15 @@ public class RotationManager {
       return false;
    }
 
-   public static float computeFloatForEntity2(class_1297 entity, float floatValue) {
-      class_746 player = minecraftClient.field_1724;
-      if (player == null || entity != player || player.method_5765()) {
+   public static float computeFloatForEntity2(Entity entity, float floatValue) {
+      LocalPlayer player = minecraftClient.player;
+      if (player == null || entity != player || player.isPassenger()) {
          return Float.NaN;
       } else if (testClientPlayerEntity(player)) {
-         return RotationMath.clamp(player.method_36455() + floatState3 * computeFloat4());
+         return RotationMath.clamp(player.getXRot() + floatState3 * computeFloat4());
       } else {
          return testClientPlayerEntity2(player)
-            ? RotationMath.clamp(class_3532.method_16439(floatValue, floatState7, floatState11) + (player.method_36455() - floatState11))
+            ? RotationMath.clamp(Mth.lerp(floatValue, floatState7, floatState11) + (player.getXRot() - floatState11))
             : Float.NaN;
       }
    }
@@ -459,16 +459,16 @@ public class RotationManager {
    }
 
    public static float computeFloat7() {
-      return booleanState ? pitch3 : (minecraftClient.field_1724 != null ? minecraftClient.field_1724.method_36455() : 0.0F);
+      return booleanState ? pitch3 : (minecraftClient.player != null ? minecraftClient.player.getXRot() : 0.0F);
    }
 
-   private static boolean testClientPlayerEntity2(class_746 clientPlayerEntity3) {
+   private static boolean testClientPlayerEntity2(LocalPlayer clientPlayerEntity3) {
       return booleanState && !booleanState8 && clientPlayerEntity3 == clientPlayerEntity2 && currentTick222 == ActionSchedulers.getCurrentTick22();
    }
 
    private static void updateState8(boolean booleanValue, float floatValue, float floatValue2) {
-      if (booleanState && minecraftClient.field_1724 != null) {
-         if (minecraftClient.field_1724 != clientPlayerEntity2) {
+      if (booleanState && minecraftClient.player != null) {
+         if (minecraftClient.player != clientPlayerEntity2) {
             updateState4();
          } else {
             long timestampMillis3 = System.currentTimeMillis();
@@ -478,8 +478,8 @@ public class RotationManager {
             }
 
             if (!booleanState8) {
-               yaw3 = minecraftClient.field_1724.method_36454();
-               pitch2 = minecraftClient.field_1724.method_36455();
+               yaw3 = minecraftClient.player.getYRot();
+               pitch2 = minecraftClient.player.getXRot();
             }
 
             boolean booleanValue2 = supplier != null && !booleanState7;
@@ -491,14 +491,14 @@ public class RotationManager {
                booleanState4 = true;
             }
 
-            float floatValue3 = class_3532.method_15393(minecraftClient.field_1724.method_36454() - yaw4);
-            float floatValue4 = minecraftClient.field_1724.method_36455() - pitch4;
+            float floatValue3 = Mth.lengthSquared(minecraftClient.player.getYRot() - yaw4);
+            float floatValue4 = minecraftClient.player.getXRot() - pitch4;
             yaw2 += floatValue3;
             if (!booleanState6) {
                pitch3 = RotationMath.clamp(pitch3 + floatValue4);
             }
 
-            class_243 vec3d = null;
+            Vec3 vec3d = null;
             if (booleanValue2) {
                vec3d = supplier.get();
                if (vec3d == null) {
@@ -510,8 +510,8 @@ public class RotationManager {
             }
 
             if (!booleanState7 || !(Math.abs(RotationMath.wrapDegrees(yaw2, yaw3)) < 0.5F) || !booleanState6 && !(Math.abs(pitch2 - pitch3) < 0.5F)) {
-               class_243 eyePos = minecraftClient.field_1724.method_33571();
-               float floatValue5 = RotationMath.computeFloat2((Double)minecraftClient.field_1690.method_42495().method_41753());
+               Vec3 eyePos = minecraftClient.player.getEyePosition();
+               float floatValue5 = RotationMath.computeFloat2((Double)minecraftClient.options.lambda$new$50().lambda$createBoolean$1());
                if (booleanValue && !booleanState7) {
                   floatState14 = yaw2;
                   floatState7 = pitch3;
@@ -524,9 +524,9 @@ public class RotationManager {
                   : humanizedAimController.computeDoubleArrayForVec3d2(
                      yaw2,
                      pitch3,
-                     eyePos.field_1352,
-                     eyePos.field_1351,
-                     eyePos.field_1350,
+                     eyePos.x,
+                     eyePos.y,
+                     eyePos.z,
                      vec3d,
                      yaw3,
                      pitch2,
@@ -548,7 +548,7 @@ public class RotationManager {
                   }
 
                   if (longState2 > 0L && !booleanState8) {
-                     clientPlayerEntity = minecraftClient.field_1724;
+                     clientPlayerEntity = minecraftClient.player;
                      floatState4 = floatState14 - floatState5;
                      floatState3 = floatState7 - floatState11;
                      timestampMillis = timestampMillis3;
@@ -558,9 +558,9 @@ public class RotationManager {
                   longState2 = 0L;
                }
 
-               minecraftClient.field_1724.method_36456(yaw2);
+               minecraftClient.player.setYRot(yaw2);
                if (!booleanState6) {
-                  minecraftClient.field_1724.method_36457(pitch3);
+                  minecraftClient.player.setXRot(pitch3);
                } else {
                   updateState6(floatValue5, (float)doubleArray[0]);
                }

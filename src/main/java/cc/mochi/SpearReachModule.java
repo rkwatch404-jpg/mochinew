@@ -1,9 +1,9 @@
 package cc.mochi;
 
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.class_310;
-import net.minecraft.class_3966;
-import net.minecraft.class_746;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.client.player.LocalPlayer;
 
 public final class SpearReachModule extends Module {
    private final ChoiceSetting swapModeSetting;
@@ -37,16 +37,16 @@ public final class SpearReachModule extends Module {
          && !spearReachModule2.isWorldUnavailable()
          && !AttackActions.getBooleanState2()
          && !HeldItemOverride.checkCondition()) {
-         class_746 player = mc.field_1724;
-         if (mc.field_1755 == null) {
+         LocalPlayer player = mc.player;
+         if (mc.screen == null) {
             ThreadLocalRandom.current().nextInt(16);
-            if (mc.field_1761 != null
+            if (mc.gameMode != null
                && getAttackCooldown(mc) <= 0
-               && player.method_5805()
-               && !player.method_7325()
-               && !player.method_5765()
-               && !player.method_6115()) {
-               if (mc.field_1765 instanceof class_3966 var3 && var3.method_17782().method_5829().method_49271(player.method_33571()) <= 9.0) {
+               && player.isAlive()
+               && !player.isSpectator()
+               && !player.isPassenger()
+               && !player.isUsingItem()) {
+               if (mc.hitResult instanceof EntityHitResult var3 && var3.getEntity().getBoundingBox().hasNaN(player.getEyePosition()) <= 9.0) {
                   return false;
                }
 
@@ -72,8 +72,8 @@ public final class SpearReachModule extends Module {
       }
    }
 
-   public static int getAttackCooldown(class_310 minecraftClient) {
-      return minecraftClient.field_1771;
+   public static int getAttackCooldown(Minecraft minecraftClient) {
+      return minecraftClient.missTime;
    }
 
    public static BooleanSetting getPlayersOnlySetting(SpearReachModule spearReachModule2) {

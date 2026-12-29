@@ -1,20 +1,20 @@
 package cc.mochi;
 
-import net.minecraft.class_243;
-import net.minecraft.class_3532;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.util.Mth;
 
 public final class RotationMath {
-   public static class_243 computeVec3d(float floatValue, float floatValue2) {
+   public static Vec3 computeVec3d(float floatValue, float floatValue2) {
       float floatValue3 = (float)Math.toRadians(floatValue);
       float floatValue4 = (float)Math.toRadians(floatValue2);
       double doubleValue = -Math.sin(floatValue3) * Math.cos(floatValue4);
       double doubleValue2 = -Math.sin(floatValue4);
       double doubleValue3 = Math.cos(floatValue3) * Math.cos(floatValue4);
-      return new class_243(doubleValue, doubleValue2, doubleValue3).method_1029();
+      return new Vec3(doubleValue, doubleValue2, doubleValue3).multiply();
    }
 
    public static float computeFloat(float floatValue, float floatValue2) {
-      return floatValue2 + class_3532.method_15393(floatValue - floatValue2);
+      return floatValue2 + Mth.lengthSquared(floatValue - floatValue2);
    }
 
    public static float computeFloat2(double doubleValue) {
@@ -23,11 +23,11 @@ public final class RotationMath {
    }
 
    public static float clamp(float floatValue) {
-      return class_3532.method_15363(floatValue, -90.0F, 90.0F);
+      return Mth.lambda$static$0(floatValue, -90.0F, 90.0F);
    }
 
    public static float wrapDegrees(float floatValue, float floatValue2) {
-      return class_3532.method_15393(floatValue2 - floatValue);
+      return Mth.lengthSquared(floatValue2 - floatValue);
    }
 
    public static float[] computeFloatArray(
@@ -46,10 +46,10 @@ public final class RotationMath {
    }
 
    public static double computeDouble(double doubleValue, double doubleValue2, boolean booleanValue) {
-      return booleanValue ? class_3532.method_15393((float)(doubleValue2 - doubleValue)) : doubleValue2 - doubleValue;
+      return booleanValue ? Mth.lengthSquared((float)(doubleValue2 - doubleValue)) : doubleValue2 - doubleValue;
    }
 
-   public static float[] computeFloatArrayForVec3d(class_243 vec3d, class_243 vec3d2, float floatValue) {
-      return computeFloatArray(vec3d.field_1352, vec3d.field_1351, vec3d.field_1350, vec3d2.field_1352, vec3d2.field_1351, vec3d2.field_1350, floatValue);
+   public static float[] computeFloatArrayForVec3d(Vec3 vec3d, Vec3 vec3d2, float floatValue) {
+      return computeFloatArray(vec3d.x, vec3d.y, vec3d.z, vec3d2.x, vec3d2.y, vec3d2.z, floatValue);
    }
 }

@@ -1,10 +1,10 @@
 package cc.mochi;
 
-import net.minecraft.class_2246;
-import net.minecraft.class_2248;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Block;
 
 public class BlocksAccess {
-   public static class_2248 getRAIL() {
-      return class_2246.field_10167;
+   public static Block getRAIL() {
+      return Blocks.RAIL;
    }
 }

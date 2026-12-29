@@ -1,36 +1,36 @@
 package cc.mochi;
 
-import net.minecraft.class_2246;
-import net.minecraft.class_2248;
-import net.minecraft.class_310;
-import net.minecraft.class_3486;
-import net.minecraft.class_3611;
-import net.minecraft.class_638;
-import net.minecraft.class_6862;
-import net.minecraft.class_746;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.client.Minecraft;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.tags.TagKey;
+import net.minecraft.client.player.LocalPlayer;
 
 public class MinecraftClientAccess34 {
-   public static class_746 getPlayer(class_310 minecraftClient) {
-      return minecraftClient.field_1724;
+   public static LocalPlayer getPlayer(Minecraft minecraftClient) {
+      return minecraftClient.player;
    }
 
    public static ObstacleKind getFLUID() {
       return ObstacleKind.FLUID;
    }
 
-   public static class_638 getWorld(class_310 minecraftClient) {
-      return minecraftClient.field_1687;
+   public static ClientLevel getWorld(Minecraft minecraftClient) {
+      return minecraftClient.level;
    }
 
-   public static class_2248 getCOBWEB() {
-      return class_2246.field_10343;
+   public static Block getCOBWEB() {
+      return Blocks.COBWEB;
    }
 
    public static ObstacleKind getCOBWEB2() {
       return ObstacleKind.COBWEB;
    }
 
-   public static class_6862<class_3611> getLAVA() {
-      return class_3486.field_15518;
+   public static TagKey<Fluid> getLAVA() {
+      return FluidTags.LAVA;
    }
 }

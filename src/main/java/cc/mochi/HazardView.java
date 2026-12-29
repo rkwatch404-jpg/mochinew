@@ -1,33 +1,33 @@
 package cc.mochi;
 
 import java.util.List;
-import net.minecraft.class_238;
-import net.minecraft.class_243;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 public interface HazardView {
-   default boolean testBox(class_238 box) {
+   default boolean testBox(AABB box) {
       return true;
    }
 
-   class_243 computeVec3dForBox(class_238 var1, class_243 var2);
+   Vec3 computeVec3dForBox(AABB var1, Vec3 var2);
 
    default double computeDoubleForHazardKind(HazardKind hazardKind) {
       return KnockbackSimulator.computeDoubleForHazardKind(hazardKind, "Balanced");
    }
 
-   default boolean testBox2(class_238 box) {
+   default boolean testBox2(AABB box) {
       return true;
    }
 
-   boolean testBox3(class_238 var1);
+   boolean testBox3(AABB var1);
 
-   boolean testBox4(class_238 var1, class_243 var2);
+   boolean testBox4(AABB var1, Vec3 var2);
 
-   default double computeDoubleForBox(class_238 box) {
+   default double computeDoubleForBox(AABB box) {
       return 1.0;
    }
 
    List computeList();
 
-   double computeDoubleForBox2(class_238 var1);
+   double computeDoubleForBox2(AABB var1);
 }

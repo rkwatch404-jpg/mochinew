@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.class_304;
+import net.minecraft.client.KeyMapping;
 
 public final class HotbarSelectionManager implements MinecraftAccess {
    private static final Set<Object> objectSet = Collections.newSetFromMap(new IdentityHashMap<>());
@@ -58,10 +58,10 @@ public final class HotbarSelectionManager implements MinecraftAccess {
       int intValue = 0;
 
       do {
-         class_304 keyBinding = computeKeyBinding(intValue);
+         KeyMapping keyBinding = computeKeyBinding(intValue);
          if (keyBinding != null) {
             ThreadLocalRandom.current().nextInt(15);
-            if (keyBinding.method_1434()) {
+            if (keyBinding.isDown()) {
                return true;
             }
          }
@@ -83,10 +83,10 @@ public final class HotbarSelectionManager implements MinecraftAccess {
       }
    }
 
-   private static boolean testKeyBinding(class_304 keyBinding) {
+   private static boolean testKeyBinding(KeyMapping keyBinding) {
       if (keyBinding instanceof KeyBindingAccessor keyBinding2 && keyBinding2.getBoundKey() != null) {
          ThreadLocalRandom.current().nextInt(7);
-         return KeybindUtils.checkCondition2(keyBinding2.getBoundKey().method_1444());
+         return KeybindUtils.checkCondition2(keyBinding2.getBoundKey().getValue());
       } else {
          return false;
       }
@@ -136,7 +136,7 @@ public final class HotbarSelectionManager implements MinecraftAccess {
       if (mc != null) {
          ThreadLocalRandom.current().nextInt(15);
          if (MinecraftClientAccess12.getPlayer(mc) != null && MinecraftClientAccess12.getOptions(mc) != null) {
-            if (mc.field_1724.method_5624()) {
+            if (mc.player.isSprinting()) {
                return false;
             }
 
@@ -156,7 +156,7 @@ public final class HotbarSelectionManager implements MinecraftAccess {
          booleanState = true;
 
          for (int intValue = 0; intValue < booleanArray.length; intValue++) {
-            booleanArray[intValue] = computeKeyBinding(intValue) != null && computeKeyBinding(intValue).method_1434();
+            booleanArray[intValue] = computeKeyBinding(intValue) != null && computeKeyBinding(intValue).isDown();
          }
       }
 
@@ -169,7 +169,7 @@ public final class HotbarSelectionManager implements MinecraftAccess {
    }
 
    private static int computeInt() {
-      return mc != null && MinecraftClientAccess12.getPlayer(mc) != null ? mc.field_1724.field_6012 : -1;
+      return mc != null && MinecraftClientAccess12.getPlayer(mc) != null ? mc.player.tickCount : -1;
    }
 
    public static boolean getBooleanState2() {
@@ -181,9 +181,9 @@ public final class HotbarSelectionManager implements MinecraftAccess {
    }
 
    private static void updateState5(int intValue, boolean booleanValue) {
-      class_304 keyBinding = computeKeyBinding(intValue);
+      KeyMapping keyBinding = computeKeyBinding(intValue);
       if (keyBinding != null) {
-         keyBinding.method_23481(booleanValue);
+         keyBinding.lambda$set$1(booleanValue);
       }
    }
 
@@ -200,10 +200,10 @@ public final class HotbarSelectionManager implements MinecraftAccess {
 
          for (int intValue = 0; intValue < booleanArray.length; intValue++) {
             if (getBooleanArray()[intValue]) {
-               class_304 keyBinding = computeKeyBinding(intValue);
+               KeyMapping keyBinding = computeKeyBinding(intValue);
                booleanArray[intValue] = false;
                if (keyBinding != null && testKeyBinding(keyBinding)) {
-                  keyBinding.method_23481(true);
+                  keyBinding.lambda$set$1(true);
                }
             }
          }
@@ -222,15 +222,15 @@ public final class HotbarSelectionManager implements MinecraftAccess {
       return byteValue != 0;
    }
 
-   private static class_304 computeKeyBinding(int intValue) {
-      if (mc != null && mc.field_1690 != null) {
-         class_304 keyBinding;
+   private static KeyMapping computeKeyBinding(int intValue) {
+      if (mc != null && mc.options != null) {
+         KeyMapping keyBinding;
          switch (intValue) {
             case 0:
                keyBinding = MinecraftClientAccess12.getForwardKey(MinecraftClientAccess12.getOptions(mc));
                break;
             case 1:
-               keyBinding = MinecraftClientAccess12.getOptions(mc).field_1881;
+               keyBinding = MinecraftClientAccess12.getOptions(mc).keyDown;
                byte byteValue = 11;
                ThreadLocalRandom.current().nextInt(10);
                break;
@@ -241,10 +241,10 @@ public final class HotbarSelectionManager implements MinecraftAccess {
                keyBinding = MinecraftClientAccess12.getRightKey(MinecraftClientAccess12.getOptions(mc));
                break;
             case 4:
-               keyBinding = mc.field_1690.field_1903;
+               keyBinding = mc.options.keyJump;
                break;
             case 5:
-               keyBinding = MinecraftClientAccess12.getSprintKey(mc.field_1690);
+               keyBinding = MinecraftClientAccess12.getSprintKey(mc.options);
                break;
             default:
                keyBinding = null;

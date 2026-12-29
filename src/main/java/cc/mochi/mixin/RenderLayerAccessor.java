@@ -1,14 +1,14 @@
 package cc.mochi.mixin;
 
-import net.minecraft.class_12247;
-import net.minecraft.class_1921;
+import net.minecraft.client.renderer.rendertype.RenderSetup;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-@Mixin(class_1921.class)
+@Mixin(RenderType.class)
 public interface RenderLayerAccessor {
    @Accessor("renderSetup")
-   class_12247 mochi$getRenderSetup();
+   RenderSetup mochi$getRenderSetup();
 
    @Accessor("name")
    String mochi$getName();

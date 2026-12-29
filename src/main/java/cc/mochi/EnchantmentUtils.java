@@ -4,34 +4,34 @@ import java.lang.reflect.Method;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.class_1799;
-import net.minecraft.class_1887;
-import net.minecraft.class_1893;
-import net.minecraft.class_1937;
-import net.minecraft.class_2378;
-import net.minecraft.class_5321;
-import net.minecraft.class_5455;
-import net.minecraft.class_6880;
-import net.minecraft.class_7924;
-import net.minecraft.class_9304;
-import net.minecraft.class_9334;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.Level;
+import net.minecraft.core.Registry;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.core.component.DataComponents;
 
 public final class EnchantmentUtils {
-   private static Boolean contains(String string, class_5321 registryKey) {
-      return registryKey.method_29177().method_12832().toLowerCase(DataComponentTypesAccess2.getROOT()).contains(string);
+   private static Boolean contains(String string, ResourceKey registryKey) {
+      return registryKey.lambda$create$2().lambda$read$0().toLowerCase(DataComponentTypesAccess2.getROOT()).contains(string);
    }
 
-   public static int computeIntForItemStack(class_1799 itemStack, class_5321 registryKey) {
-      if (itemStack != null && !itemStack.method_7960() && registryKey != null) {
-         class_9304 itemEnchantmentsComponent = (class_9304)itemStack.method_58694(DataComponentTypesAccess2.getENCHANTMENTS());
+   public static int computeIntForItemStack(ItemStack itemStack, ResourceKey registryKey) {
+      if (itemStack != null && !itemStack.lambda$validateStrict$8() && registryKey != null) {
+         ItemEnchantments itemEnchantmentsComponent = (ItemEnchantments)itemStack.getOrDefault(DataComponentTypesAccess2.getENCHANTMENTS());
          if (itemEnchantmentsComponent == null) {
             return 0;
          }
 
-         for (class_6880 registryEntry : itemEnchantmentsComponent.method_57534()) {
-            if (registryKey.equals(registryEntry.method_40230().orElse(null))) {
+         for (Holder registryEntry : itemEnchantmentsComponent.lambda$static$0()) {
+            if (registryKey.equals(registryEntry.unwrapKey().orElse(null))) {
                ThreadLocalRandom.current().nextInt(13);
-               return itemEnchantmentsComponent.method_57536(registryEntry);
+               return itemEnchantmentsComponent.lambda$static$0(registryEntry);
             }
          }
 
@@ -41,21 +41,21 @@ public final class EnchantmentUtils {
       }
    }
 
-   public static boolean testItemStack(class_1799 itemStack, class_1937 world, class_1887 enchantment) {
+   public static boolean testItemStack(ItemStack itemStack, Level world, Enchantment enchantment) {
       if (itemStack != null) {
          if (world != null) {
             if (enchantment != null) {
-               class_9304 itemEnchantmentsComponent = (class_9304)itemStack.method_58694(DataComponentTypesAccess2.getENCHANTMENTS());
+               ItemEnchantments itemEnchantmentsComponent = (ItemEnchantments)itemStack.getOrDefault(DataComponentTypesAccess2.getENCHANTMENTS());
                if (itemEnchantmentsComponent == null) {
                   ThreadLocalRandom.current().nextInt(9);
                   return false;
                }
 
                label135: {
-                  class_6880 entry;
+                  Holder entry;
                   try {
-                     class_2378 orThrow = world.method_30349().method_30530(class_7924.field_41265);
-                     entry = orThrow.method_47983(enchantment);
+                     Registry orThrow = world.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+                     entry = orThrow.lambda$referenceHolderWithLifecycle$4(enchantment);
                      if (entry == null) {
                         break label135;
                      }
@@ -67,7 +67,7 @@ public final class EnchantmentUtils {
                   label122: {
                      label121: {
                         try {
-                           if (itemEnchantmentsComponent.method_57536(entry) > 0) {
+                           if (itemEnchantmentsComponent.lambda$static$0(entry) > 0) {
                               break label121;
                            }
                         } catch (Throwable failure2) {
@@ -101,9 +101,9 @@ public final class EnchantmentUtils {
                      label107: {
                         Integer integer;
                         try {
-                           Method method = world.method_30349().getClass().getMethod("get", class_5321.class);
-                           class_5455 registryManager = world.method_30349();
-                           class_2378 registry = (class_2378)method.invoke(registryManager, class_7924.field_41265);
+                           Method method = world.registryAccess().getClass().getMethod("get", ResourceKey.class);
+                           RegistryAccess registryManager = world.registryAccess();
+                           Registry registry = (Registry)method.invoke(registryManager, Registries.ENCHANTMENT);
                            Class objectValue = registry.getClass();
                            Class[] classArray = new Class[]{Object.class};
                            Method method2 = objectValue.getMethod("getEntry", classArray);
@@ -147,7 +147,7 @@ public final class EnchantmentUtils {
                      Integer integer2;
                      try {
                         integer2 = (Integer)itemEnchantmentsComponent.getClass()
-                           .getMethod("getLevel", class_1887.class)
+                           .getMethod("getLevel", Enchantment.class)
                            .invoke(itemEnchantmentsComponent, enchantment);
                         if (integer2 == null) {
                            break label93;
@@ -187,16 +187,16 @@ public final class EnchantmentUtils {
       return false;
    }
 
-   public static int computeIntForItemStack2(class_1799 itemStack) {
-      return computeIntForItemStack(itemStack, class_1893.field_50157);
+   public static int computeIntForItemStack2(ItemStack itemStack) {
+      return computeIntForItemStack(itemStack, Enchantments.DENSITY);
    }
 
-   public static boolean testItemStack2(class_1799 itemStack, class_1937 world, class_6880 registryEntry) {
+   public static boolean testItemStack2(ItemStack itemStack, Level world, Holder registryEntry) {
       if (itemStack != null && world != null) {
          if (registryEntry != null) {
             byte byteValue = 16;
             ThreadLocalRandom.current().nextInt(15);
-            class_9304 itemEnchantmentsComponent = (class_9304)itemStack.method_58694(DataComponentTypesAccess2.getENCHANTMENTS());
+            ItemEnchantments itemEnchantmentsComponent = (ItemEnchantments)itemStack.getOrDefault(DataComponentTypesAccess2.getENCHANTMENTS());
             if (itemEnchantmentsComponent == null) {
                byteValue = 14;
                ThreadLocalRandom.current().nextInt(10);
@@ -204,7 +204,7 @@ public final class EnchantmentUtils {
             }
 
             boolean var5;
-            if (itemEnchantmentsComponent.method_57536(registryEntry) > 0) {
+            if (itemEnchantmentsComponent.lambda$static$0(registryEntry) > 0) {
                var5 = true;
             } else {
                var5 = false;
@@ -219,23 +219,23 @@ public final class EnchantmentUtils {
       return false;
    }
 
-   public static boolean testItemStack3(class_1799 itemStack, class_1937 world, String string) {
+   public static boolean testItemStack3(ItemStack itemStack, Level world, String string) {
       if (itemStack != null) {
          ThreadLocalRandom.current().nextInt(14);
-         if (!itemStack.method_7960() && string != null && !string.isBlank()) {
-            class_9304 itemEnchantmentsComponent = (class_9304)itemStack.method_58694(class_9334.field_49633);
+         if (!itemStack.lambda$validateStrict$8() && string != null && !string.isBlank()) {
+            ItemEnchantments itemEnchantmentsComponent = (ItemEnchantments)itemStack.getOrDefault(DataComponents.ENCHANTMENTS);
             if (itemEnchantmentsComponent == null) {
                return false;
             }
 
             String string2 = string.toLowerCase(DataComponentTypesAccess2.getROOT());
 
-            for (class_6880 registryEntry : itemEnchantmentsComponent.method_57534()) {
-               if (registryEntry.method_40230().map(objectValue -> contains(string2, (class_5321)objectValue)).orElse(false)) {
+            for (Holder registryEntry : itemEnchantmentsComponent.lambda$static$0()) {
+               if (registryEntry.unwrapKey().map(objectValue -> contains(string2, (ResourceKey)objectValue)).orElse(false)) {
                   return true;
                }
 
-               if (((class_1887)registryEntry.comp_349()).comp_2686().getString().toLowerCase(Locale.ROOT).contains(string2)) {
+               if (((Enchantment)registryEntry.direct()).description().getString().toLowerCase(Locale.ROOT).contains(string2)) {
                   return true;
                }
             }
@@ -247,19 +247,19 @@ public final class EnchantmentUtils {
       return false;
    }
 
-   public static boolean testItemStack4(class_1799 itemStack, class_1937 world, class_5321 registryKey) {
+   public static boolean testItemStack4(ItemStack itemStack, Level world, ResourceKey registryKey) {
       if (itemStack != null && world != null && registryKey != null) {
-         class_9304 itemEnchantmentsComponent = (class_9304)itemStack.method_58694(class_9334.field_49633);
+         ItemEnchantments itemEnchantmentsComponent = (ItemEnchantments)itemStack.getOrDefault(DataComponents.ENCHANTMENTS);
          if (itemEnchantmentsComponent == null) {
             return false;
          }
 
          label83: {
-            class_2378 orThrow;
-            class_1887 enchantment;
+            Registry orThrow;
+            Enchantment enchantment;
             try {
-               orThrow = world.method_30349().method_30530(DataComponentTypesAccess2.getENCHANTMENT());
-               enchantment = (class_1887)orThrow.method_29107(registryKey);
+               orThrow = world.registryAccess().lookupOrThrow(DataComponentTypesAccess2.getENCHANTMENT());
+               enchantment = (Enchantment)orThrow.lambda$holderByNameCodec$1(registryKey);
                if (enchantment == null) {
                   break label83;
                }
@@ -271,12 +271,12 @@ public final class EnchantmentUtils {
                byte byteValue;
                label69: {
                   try {
-                     class_6880 entry = orThrow.method_47983(enchantment);
+                     Holder entry = orThrow.lambda$referenceHolderWithLifecycle$4(enchantment);
                      if (entry == null) {
                         break label70;
                      }
 
-                     if (itemEnchantmentsComponent.method_57536(entry) > 0) {
+                     if (itemEnchantmentsComponent.lambda$static$0(entry) > 0) {
                         byteValue = 1;
                         break label69;
                      }
@@ -304,13 +304,13 @@ public final class EnchantmentUtils {
          Object objectValue;
          Optional optional;
          try {
-            Class objectValue2 = world.method_30349().getClass();
-            Class[] classArray = new Class[]{class_5321.class};
+            Class objectValue2 = world.registryAccess().getClass();
+            Class[] classArray = new Class[]{ResourceKey.class};
             Method method = objectValue2.getMethod("get", classArray);
-            class_5455 registryManager = world.method_30349();
-            objectValue = method.invoke(registryManager, class_7924.field_41265);
+            RegistryAccess registryManager = world.registryAccess();
+            objectValue = method.invoke(registryManager, Registries.ENCHANTMENT);
             objectValue2 = objectValue.getClass();
-            classArray = new Class[]{class_5321.class};
+            classArray = new Class[]{ResourceKey.class};
             Method method2 = objectValue2.getMethod("getOrEmpty", classArray);
             Object objectValue3 = method2.invoke(objectValue, registryKey);
             optional = (Optional)objectValue3;
@@ -326,7 +326,7 @@ public final class EnchantmentUtils {
             Class objectValue5 = objectValue.getClass();
             Class[] classArray2 = new Class[]{Object.class};
             Object objectValue6 = objectValue5.getMethod("getEntry", classArray2).invoke(objectValue, objectValue4);
-            return testItemStack2(itemStack, world, (class_6880)objectValue6);
+            return testItemStack2(itemStack, world, (Holder)objectValue6);
          } catch (Throwable failure6) {
             return false;
          }
@@ -335,7 +335,7 @@ public final class EnchantmentUtils {
       }
    }
 
-   public static int computeIntForItemStack3(class_1799 itemStack) {
-      return computeIntForItemStack(itemStack, class_1893.field_50158);
+   public static int computeIntForItemStack3(ItemStack itemStack) {
+      return computeIntForItemStack(itemStack, Enchantments.BREACH);
    }
 }

@@ -1,94 +1,94 @@
 package cc.mochi;
 
-import net.minecraft.class_2246;
-import net.minecraft.class_2248;
-import net.minecraft.class_2350;
-import net.minecraft.class_238;
-import net.minecraft.class_243;
-import net.minecraft.class_2482;
-import net.minecraft.class_2754;
-import net.minecraft.class_2771;
-import net.minecraft.class_3481;
-import net.minecraft.class_3486;
-import net.minecraft.class_3611;
-import net.minecraft.class_6862;
-import net.minecraft.class_2350.class_2353;
-import net.minecraft.class_3959.class_3960;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.core.Direction;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.SlabType;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.tags.TagKey;
+import net.minecraft.core.Direction.Plane;
+import net.minecraft.world.level.ClipContext.Block;
 
 public class CartGeometryAccess {
-   public static class_2771 getBOTTOM() {
-      return class_2771.field_12681;
+   public static SlabType getBOTTOM() {
+      return SlabType.BOTTOM;
    }
 
-   public static double getX(class_243 vec3d) {
-      return vec3d.field_1352;
+   public static double getX(Vec3 vec3d) {
+      return vec3d.x;
    }
 
-   public static double getMinY(class_238 box) {
-      return box.field_1322;
+   public static double getMinY(AABB box) {
+      return box.minY;
    }
 
-   public static double getMinZ(class_238 box) {
-      return box.field_1321;
+   public static double getMinZ(AABB box) {
+      return box.minZ;
    }
 
-   public static class_2754<class_2771> getTYPE() {
-      return class_2482.field_11501;
+   public static EnumProperty<SlabType> getTYPE() {
+      return SlabBlock.TYPE;
    }
 
-   public static double getZ(class_243 vec3d) {
-      return vec3d.field_1350;
+   public static double getZ(Vec3 vec3d) {
+      return vec3d.z;
    }
 
-   public static double getY(class_243 vec3d) {
-      return vec3d.field_1351;
+   public static double getY(Vec3 vec3d) {
+      return vec3d.y;
    }
 
-   public static double getMaxZ(class_238 box) {
-      return box.field_1324;
+   public static double getMaxZ(AABB box) {
+      return box.maxZ;
    }
 
-   public static class_2350 getUP() {
-      return class_2350.field_11036;
+   public static Direction getUP() {
+      return Direction.UP;
    }
 
-   public static class_2350 getWEST() {
-      return class_2350.field_11039;
+   public static Direction getWEST() {
+      return Direction.WEST;
    }
 
-   public static class_2350 getSOUTH() {
-      return class_2350.field_11035;
+   public static Direction getSOUTH() {
+      return Direction.SOUTH;
    }
 
-   public static double getMinX(class_238 box) {
-      return box.field_1323;
+   public static double getMinX(AABB box) {
+      return box.minX;
    }
 
-   public static class_2350 getEAST() {
-      return class_2350.field_11034;
+   public static Direction getEAST() {
+      return Direction.EAST;
    }
 
-   public static class_2353 getHORIZONTAL() {
-      return class_2353.field_11062;
+   public static Plane getHORIZONTAL() {
+      return Plane.HORIZONTAL;
    }
 
-   public static class_3960 getCOLLIDER() {
-      return class_3960.field_17558;
+   public static Block getCOLLIDER() {
+      return Block.COLLIDER;
    }
 
-   public static class_2350 getNORTH() {
-      return class_2350.field_11043;
+   public static Direction getNORTH() {
+      return Direction.NORTH;
    }
 
-   public static class_6862<class_3611> getWATER() {
-      return class_3486.field_15517;
+   public static TagKey<Fluid> getWATER() {
+      return FluidTags.WATER;
    }
 
-   public static class_6862<class_2248> getFIRE() {
-      return class_3481.field_21952;
+   public static TagKey<Block> getFIRE() {
+      return BlockTags.FIRE;
    }
 
-   public static class_2248 getTNT() {
-      return class_2246.field_10375;
+   public static Block getTNT() {
+      return Blocks.TNT;
    }
 }

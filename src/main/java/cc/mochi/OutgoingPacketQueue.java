@@ -5,10 +5,10 @@ import java.util.ArrayDeque;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.class_2535;
-import net.minecraft.class_2596;
-import net.minecraft.class_310;
-import net.minecraft.class_634;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientPacketListener;
 
 public final class OutgoingPacketQueue {
    private static final int MAX_QUEUED_PACKETS = 4096;
@@ -19,14 +19,14 @@ public final class OutgoingPacketQueue {
    private final Map<Object, Long> ownerDeadlines;
    public static final long MAX_HOLD_MILLIS = 1000L;
    private final Object lock = new Object();
-   private volatile class_2535 connection;
+   private volatile Connection connection;
 
    public static ArrayDeque<OutgoingPacket> getQueuedPackets(OutgoingPacketQueue outgoingPacketQueue) {
       return outgoingPacketQueue.queuedPackets;
    }
 
-   boolean testClientConnection(Object owner, class_2535 connection, long duration) {
-      if (owner != null && duration > 0L && connection != null && connection.method_10758()) {
+   boolean testClientConnection(Object owner, Connection connection, long duration) {
+      if (owner != null && duration > 0L && connection != null && connection.isConnected()) {
          synchronized (this.lock) {
             if (this.connection != null && this.connection != connection) {
                this.updateState5();
@@ -68,7 +68,7 @@ public final class OutgoingPacketQueue {
       outgoingPacketQueue.holdStartedAt = holdStartedAt2;
    }
 
-   public void updateStateForClientConnection(class_2535 connection) {
+   public void updateStateForClientConnection(Connection connection) {
       if (this.connection != null && connection == this.connection) {
          synchronized (this.lock) {
             if (connection == this.connection) {
@@ -79,13 +79,13 @@ public final class OutgoingPacketQueue {
    }
 
    public boolean checkCondition(Object objectValue, long longValue) {
-      class_634 networkHandler = class_310.method_1551().method_1562();
-      class_2535 connection2;
+      ClientPacketListener networkHandler = Minecraft.getInstance().getConnection();
+      Connection connection2;
       if (networkHandler == null) {
          ThreadLocalRandom.current().nextInt(5);
          connection2 = null;
       } else {
-         connection2 = networkHandler.method_48296();
+         connection2 = networkHandler.getConnection();
       }
 
       return this.testClientConnection(objectValue, connection2, longValue);
@@ -117,11 +117,11 @@ public final class OutgoingPacketQueue {
       outgoingPacketQueue.workerThread = workerThread2;
    }
 
-   public static class_2535 getConnection(OutgoingPacketQueue outgoingPacketQueue) {
+   public static Connection getConnection(OutgoingPacketQueue outgoingPacketQueue) {
       return outgoingPacketQueue.connection;
    }
 
-   public boolean testClientConnection2(class_2535 connection, class_2596 packet, ChannelFutureListener listener, boolean flush) {
+   public boolean testClientConnection2(Connection connection, Packet packet, ChannelFutureListener listener, boolean flush) {
       if (this.connection != null && connection == this.connection && packet != null) {
          synchronized (this.lock) {
             if (connection != this.connection || this.workerThread == Thread.currentThread()) {
@@ -143,7 +143,7 @@ public final class OutgoingPacketQueue {
       return INSTANCE;
    }
 
-   public static class_2596<?> packet(OutgoingPacket outgoingPacket) {
+   public static Packet<?> packet(OutgoingPacket outgoingPacket) {
       return outgoingPacket.packet();
    }
 
@@ -154,22 +154,22 @@ public final class OutgoingPacketQueue {
    }
 
    private void updateState() {
-      class_2535 connection = this.connection;
+      Connection connection = this.connection;
       this.connection = null;
       if (!this.queuedPackets.isEmpty()) {
          this.workerThread = Thread.currentThread();
 
          try {
-            if (connection != null && connection.method_10758()) {
+            if (connection != null && connection.isConnected()) {
                OutgoingPacket queued;
                while ((queued = this.queuedPackets.pollFirst()) != null) {
                   try {
-                     connection.method_52906(packet(queued), queued.listener(), false);
+                     connection.lambda$static$2(packet(queued), queued.listener(), false);
                   } catch (RuntimeException var7) {
                   }
                }
 
-               connection.method_52915();
+               connection.lambda$static$2();
                return;
             }
          } finally {
@@ -189,7 +189,7 @@ public final class OutgoingPacketQueue {
       }
    }
 
-   public static void setConnection(OutgoingPacketQueue outgoingPacketQueue, class_2535 connection2) {
+   public static void setConnection(OutgoingPacketQueue outgoingPacketQueue, Connection connection2) {
       outgoingPacketQueue.connection = connection2;
    }
 

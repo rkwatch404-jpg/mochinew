@@ -1,7 +1,7 @@
 package cc.mochi;
 
-import net.minecraft.class_1297;
+import net.minecraft.world.entity.Entity;
 
 public interface AttackTargetBlocker {
-   boolean shouldBlockAttackTarget(class_1297 var1);
+   boolean shouldBlockAttackTarget(Entity var1);
 }

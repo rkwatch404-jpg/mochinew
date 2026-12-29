@@ -4,8 +4,8 @@ import cc.mochi.ActionSchedulers;
 import cc.mochi.MochiClient;
 import cc.mochi.RotationManager;
 import cc.mochi.event.impl.player.MovementSendEvent;
-import net.minecraft.class_243;
-import net.minecraft.class_746;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.client.player.LocalPlayer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -13,48 +13,48 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(class_746.class)
+@Mixin(LocalPlayer.class)
 public class ClientPlayerMovementMixin {
    @Unique
    private double mochi$lastEyeHeight = Double.NaN;
    @Shadow
-   private double field_3940;
+   private double yLast;
    @Shadow
-   private float field_3941;
+   private float yRotLast;
    @Shadow
-   private double field_3926;
+   private double xLast;
    @Shadow
-   private double field_3924;
+   private double zLast;
    @Shadow
-   private float field_3925;
+   private float xRotLast;
 
    @Inject(method = "tick", at = @At("HEAD"))
    private void restoreRotationStepOrigin(CallbackInfo ci) {
       ActionSchedulers.finishTick2();
-      RotationManager.updateStateForClientPlayerEntity2((class_746)this);
+      RotationManager.updateStateForClientPlayerEntity2((LocalPlayer)this);
    }
 
    @Inject(method = "sendMovementPackets", at = @At("HEAD"))
    private void beforeMovementSend(CallbackInfo ci) {
       if (MochiClient.INSTANCE != null) {
-         class_243 vec3d = Double.isFinite(this.mochi$lastEyeHeight)
-            ? new class_243(this.field_3926, this.field_3940 + this.mochi$lastEyeHeight, this.field_3924)
+         Vec3 vec3d = Double.isFinite(this.mochi$lastEyeHeight)
+            ? new Vec3(this.xLast, this.yLast + this.mochi$lastEyeHeight, this.zLast)
             : null;
-         MochiClient.INSTANCE.getMochiEventBus().post(new MovementSendEvent.Before(this.field_3941, this.field_3925, vec3d));
+         MochiClient.INSTANCE.getMochiEventBus().post(new MovementSendEvent.Before(this.yRotLast, this.xRotLast, vec3d));
          ActionSchedulers.finishTick();
       }
    }
 
    @Inject(method = "sendMovementPackets", at = @At("RETURN"))
    private void afterMovementSend(CallbackInfo ci) {
-      class_746 clientPlayerEntity = (class_746)this;
-      this.mochi$lastEyeHeight = clientPlayerEntity.method_23320() - clientPlayerEntity.method_23318();
+      LocalPlayer clientPlayerEntity = (LocalPlayer)this;
+      this.mochi$lastEyeHeight = clientPlayerEntity.getEyeY() - clientPlayerEntity.getY();
       if (MochiClient.INSTANCE != null) {
          MochiClient.INSTANCE
             .getMochiEventBus()
             .post(
                new MovementSendEvent.After(
-                  this.field_3941, this.field_3925, new class_243(this.field_3926, this.field_3940 + this.mochi$lastEyeHeight, this.field_3924)
+                  this.yRotLast, this.xRotLast, new Vec3(this.xLast, this.yLast + this.mochi$lastEyeHeight, this.zLast)
                )
             );
       }

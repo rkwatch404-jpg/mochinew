@@ -1,10 +1,10 @@
 package cc.mochi.mixin;
 
-import net.minecraft.class_1665;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
-@Mixin(class_1665.class)
+@Mixin(AbstractArrow.class)
 public interface PersistentProjectileAccessor {
    @Invoker("isInGround")
    boolean mochi$isInGround();

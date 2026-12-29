@@ -1,11 +1,11 @@
 package cc.mochi;
 
-import net.minecraft.class_1792;
-import net.minecraft.class_7922;
-import net.minecraft.class_7923;
+import net.minecraft.world.item.Item;
+import net.minecraft.core.DefaultedRegistry;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 public class RegistriesAccess {
-   public static class_7922<class_1792> getITEM() {
-      return class_7923.field_41178;
+   public static DefaultedRegistry<Item> getITEM() {
+      return BuiltInRegistries.ITEM;
    }
 }

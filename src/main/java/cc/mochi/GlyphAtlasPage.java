@@ -6,7 +6,7 @@ import com.mojang.blaze3d.textures.FilterMode;
 import com.mojang.blaze3d.textures.GpuTexture;
 import com.mojang.blaze3d.textures.GpuTextureView;
 import com.mojang.blaze3d.textures.TextureFormat;
-import net.minecraft.class_12137;
+import com.mojang.blaze3d.textures.GpuSampler;
 
 final class GlyphAtlasPage {
    private int intState;
@@ -21,7 +21,7 @@ final class GlyphAtlasPage {
       this.gpuTextureView = RenderSystem.getDevice().createTextureView(this.gpuTexture);
       CommandEncoder commandEncoder = RenderSystem.getDevice().createCommandEncoder();
       commandEncoder.clearColorTexture(this.gpuTexture, 0);
-      class_12137 gpuSampler = RenderSystem.getSamplerCache().method_75294(FilterMode.LINEAR);
+      GpuSampler gpuSampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
       this.textureHandle = new TextureHandle(this.gpuTextureView, gpuSampler, 2048, 2048, true, false);
    }
 

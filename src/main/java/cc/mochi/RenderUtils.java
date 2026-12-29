@@ -1,22 +1,22 @@
 package cc.mochi;
 
-import com.mojang.blaze3d.vertex.VertexFormat.class_5596;
+import com.mojang.blaze3d.vertex.VertexFormat.Mode;
 import java.awt.Color;
-import net.minecraft.class_238;
-import net.minecraft.class_243;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_327;
-import net.minecraft.class_332;
-import net.minecraft.class_4587;
-import net.minecraft.class_9801;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.Tesselator;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.MeshData;
 import org.joml.Matrix4f;
 
 public final class RenderUtils {
    public static boolean booleanState = true;
 
-   private static void updateStateForDrawContext(class_332 drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6) {
+   private static void updateStateForDrawContext(GuiGraphics drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6) {
       float intValue32 = intValue3;
 
       for (int intValue7 = 0; intValue7 < intValue3; intValue7++) {
@@ -53,17 +53,17 @@ public final class RenderUtils {
                int intValue12 = intValue11 >> 24 & 0xFF;
                int intValue13 = (int)(intValue12 * floatValue4);
                int intValue14 = intValue13 << 24 | intValue11 & 16777215;
-               drawContext.method_25294(intValue9, intValue22, intValue9 + 1, intValue22 + 1, intValue14);
+               drawContext.lambda$renderItem$2(intValue9, intValue22, intValue9 + 1, intValue22 + 1, intValue14);
             }
          }
       }
    }
 
-   public static void updateStateForDrawContext2(class_332 drawContext, int intValue, int intValue2, int intValue3, int intValue4) {
+   public static void updateStateForDrawContext2(GuiGraphics drawContext, int intValue, int intValue2, int intValue3, int intValue4) {
       for (int intValue5 = -intValue3; intValue5 <= intValue3; intValue5++) {
          for (int intValue6 = -intValue3; intValue6 <= intValue3; intValue6++) {
             if (intValue6 * intValue6 + intValue5 * intValue5 <= intValue3 * intValue3) {
-               drawContext.method_25294(intValue + intValue6, intValue2 + intValue5, intValue + intValue6 + 1, intValue2 + intValue5 + 1, intValue4);
+               drawContext.lambda$renderItem$2(intValue + intValue6, intValue2 + intValue5, intValue + intValue6 + 1, intValue2 + intValue5 + 1, intValue4);
             }
          }
       }
@@ -73,51 +73,51 @@ public final class RenderUtils {
       booleanState = false;
    }
 
-   public static void updateStateForMatrixStack(class_4587 matrixStack, class_238 box, Color color) {
-      Matrix4f positionMatrix = matrixStack.method_23760().method_23761();
-      class_287 bufferBuilder = class_289.method_1348().method_60827(class_5596.field_29344, class_290.field_1576);
+   public static void updateStateForMatrixStack(PoseStack matrixStack, AABB box, Color color) {
+      Matrix4f positionMatrix = matrixStack.last().mulPose();
+      BufferBuilder bufferBuilder = Tesselator.getInstance().begin(Mode.QUAD_STRIP, DefaultVertexFormat.POSITION_COLOR);
       float floatValue = color.getRed() / 255.0F;
       float floatValue2 = color.getGreen() / 255.0F;
       float floatValue3 = color.getBlue() / 255.0F;
       float floatValue4 = color.getAlpha() / 255.0F;
-      float minX = (float)box.field_1323;
-      float minY = (float)box.field_1322;
-      float minZ = (float)box.field_1321;
-      float maxX = (float)box.field_1320;
-      float maxY = (float)box.field_1325;
-      float maxZ = (float)box.field_1324;
-      bufferBuilder.method_22918(positionMatrix, minX, minY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, minY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, minY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, minY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, minY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, minX, minY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, minX, minY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, minX, minY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, minX, maxY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, maxY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, maxY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, maxY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, maxY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, minX, maxY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, minX, maxY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, minX, maxY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, minX, minY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, minX, maxY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, minY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, maxY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, minY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, maxY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, minX, minY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, minX, maxY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      class_9801 builtBuffer = bufferBuilder.method_60800();
+      float minX = (float)box.minX;
+      float minY = (float)box.minY;
+      float minZ = (float)box.minZ;
+      float maxX = (float)box.maxX;
+      float maxY = (float)box.maxY;
+      float maxZ = (float)box.maxZ;
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, minY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, minY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, minY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, minY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, minY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, minY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, minY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, minY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, maxY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, maxY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, maxY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, maxY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, maxY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, maxY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, maxY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, maxY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, minY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, maxY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, minY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, maxY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, minY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, maxY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, minY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, maxY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      MeshData builtBuffer = bufferBuilder.normalIntValue();
       if (builtBuffer != null) {
          builtBuffer.close();
       }
    }
 
    public static void updateStateForDrawContext3(
-      class_332 drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6, int intValue7
+      GuiGraphics drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6, int intValue7
    ) {
       for (int intValue8 = 1; intValue8 <= intValue7; intValue8++) {
          int intValue9 = (int)((intValue6 >> 24 & 0xFF) * (1.0F - (float)intValue8 / intValue7) * 0.3F);
@@ -128,7 +128,7 @@ public final class RenderUtils {
       }
    }
 
-   private static void updateStateForDrawContext4(class_332 drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5) {
+   private static void updateStateForDrawContext4(GuiGraphics drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5) {
       float intValue32 = intValue3;
 
       for (float floatValue2 = 0.0F; floatValue2 < intValue3; floatValue2 += 0.5F) {
@@ -160,36 +160,36 @@ public final class RenderUtils {
                   int intValue8 = intValue4 >> 24 & 0xFF;
                   int intValue9 = (int)(intValue8 * floatValue5);
                   int intValue10 = intValue9 << 24 | intValue4 & 16777215;
-                  drawContext.method_25294(intValue6, intValue22, intValue6 + 1, intValue22 + 1, intValue10);
+                  drawContext.lambda$renderItem$2(intValue6, intValue22, intValue6 + 1, intValue22 + 1, intValue10);
                }
             }
          }
       }
    }
 
-   public static void updateStateForMatrixStack2(class_4587 matrixStack, class_243 vec3d, class_243 vec3d2, Color color) {
-      Matrix4f positionMatrix = matrixStack.method_23760().method_23761();
-      class_287 bufferBuilder = class_289.method_1348().method_60827(class_5596.field_29344, class_290.field_1576);
+   public static void updateStateForMatrixStack2(PoseStack matrixStack, Vec3 vec3d, Vec3 vec3d2, Color color) {
+      Matrix4f positionMatrix = matrixStack.last().mulPose();
+      BufferBuilder bufferBuilder = Tesselator.getInstance().begin(Mode.QUAD_STRIP, DefaultVertexFormat.POSITION_COLOR);
       float floatValue = color.getRed() / 255.0F;
       float floatValue2 = color.getGreen() / 255.0F;
       float floatValue3 = color.getBlue() / 255.0F;
       float floatValue4 = color.getAlpha() / 255.0F;
-      bufferBuilder.method_22918(positionMatrix, (float)vec3d.field_1352, (float)vec3d.field_1351, (float)vec3d.field_1350)
-         .method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, (float)vec3d2.field_1352, (float)vec3d2.field_1351, (float)vec3d2.field_1350)
-         .method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      class_9801 builtBuffer = bufferBuilder.method_60800();
+      bufferBuilder.addVertexWith2DPose(positionMatrix, (float)vec3d.x, (float)vec3d.y, (float)vec3d.z)
+         .addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, (float)vec3d2.x, (float)vec3d2.y, (float)vec3d2.z)
+         .addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      MeshData builtBuffer = bufferBuilder.normalIntValue();
       if (builtBuffer != null) {
          builtBuffer.close();
       }
    }
 
    public static void updateStateForDrawContext5(
-      class_332 drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6, int intValue7
+      GuiGraphics drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6, int intValue7
    ) {
-      drawContext.method_25296(intValue + intValue5, intValue2, intValue + intValue3 - intValue5, intValue2 + intValue4, intValue6, intValue7);
-      drawContext.method_25296(intValue, intValue2 + intValue5, intValue + intValue5, intValue2 + intValue4 - intValue5, intValue6, intValue7);
-      drawContext.method_25296(
+      drawContext.lambda$renderItem$2(intValue + intValue5, intValue2, intValue + intValue3 - intValue5, intValue2 + intValue4, intValue6, intValue7);
+      drawContext.lambda$renderItem$2(intValue, intValue2 + intValue5, intValue + intValue5, intValue2 + intValue4 - intValue5, intValue6, intValue7);
+      drawContext.lambda$renderItem$2(
          intValue + intValue3 - intValue5, intValue2 + intValue5, intValue + intValue3, intValue2 + intValue4 - intValue5, intValue6, intValue7
       );
       updateStateForDrawContext(drawContext, intValue + intValue5, intValue2 + intValue5, intValue5, intValue6, intValue7, 0);
@@ -198,7 +198,7 @@ public final class RenderUtils {
       updateStateForDrawContext(drawContext, intValue + intValue3 - intValue5, intValue2 + intValue4 - intValue5, intValue5, intValue6, intValue7, 3);
    }
 
-   private static void updateStateForDrawContext6(class_332 drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5) {
+   private static void updateStateForDrawContext6(GuiGraphics drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5) {
       float intValue32 = intValue3;
 
       for (int intValue6 = 0; intValue6 < intValue3; intValue6++) {
@@ -233,23 +233,23 @@ public final class RenderUtils {
                int intValue10 = intValue4 >> 24 & 0xFF;
                int intValue11 = (int)(intValue10 * floatValue3);
                int intValue12 = intValue11 << 24 | intValue4 & 16777215;
-               drawContext.method_25294(intValue8, intValue22, intValue8 + 1, intValue22 + 1, intValue12);
+               drawContext.lambda$renderItem$2(intValue8, intValue22, intValue8 + 1, intValue22 + 1, intValue12);
             }
          }
       }
    }
 
-   public static void updateStateForDrawContext7(class_332 drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5) {
-      drawContext.method_25294(intValue, intValue2, intValue + intValue3, intValue2 + intValue4, intValue5);
+   public static void updateStateForDrawContext7(GuiGraphics drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5) {
+      drawContext.lambda$renderItem$2(intValue, intValue2, intValue + intValue3, intValue2 + intValue4, intValue5);
       int intValue6 = intValue5 & 16777215 | (intValue5 >> 24 & 0xFF) / 2 << 24;
-      drawContext.method_25294(intValue - 1, intValue2, intValue, intValue2 + intValue4, intValue6);
-      drawContext.method_25294(intValue + intValue3, intValue2, intValue + intValue3 + 1, intValue2 + intValue4, intValue6);
-      drawContext.method_25294(intValue, intValue2 - 1, intValue + intValue3, intValue2, intValue6);
-      drawContext.method_25294(intValue, intValue2 + intValue4, intValue + intValue3, intValue2 + intValue4 + 1, intValue6);
+      drawContext.lambda$renderItem$2(intValue - 1, intValue2, intValue, intValue2 + intValue4, intValue6);
+      drawContext.lambda$renderItem$2(intValue + intValue3, intValue2, intValue + intValue3 + 1, intValue2 + intValue4, intValue6);
+      drawContext.lambda$renderItem$2(intValue, intValue2 - 1, intValue + intValue3, intValue2, intValue6);
+      drawContext.lambda$renderItem$2(intValue, intValue2 + intValue4, intValue + intValue3, intValue2 + intValue4 + 1, intValue6);
    }
 
    public static void updateStateForMatrixStack3(
-      class_4587 matrixStack, AwtFontRenderer awtFontRenderer, String string, int intValue, int intValue2, int intValue3, float floatValue
+      PoseStack matrixStack, AwtFontRenderer awtFontRenderer, String string, int intValue, int intValue2, int intValue3, float floatValue
    ) {
       Color color = new Color(intValue3, true);
 
@@ -288,63 +288,63 @@ public final class RenderUtils {
       throw new UnsupportedOperationException("This is a utility class and cannot be instantiated");
    }
 
-   public static void updateStateForMatrixStack4(class_4587 matrixStack, class_238 box, Color color) {
-      Matrix4f positionMatrix = matrixStack.method_23760().method_23761();
-      class_287 bufferBuilder = class_289.method_1348().method_60827(class_5596.field_27379, class_290.field_1576);
+   public static void updateStateForMatrixStack4(PoseStack matrixStack, AABB box, Color color) {
+      Matrix4f positionMatrix = matrixStack.last().mulPose();
+      BufferBuilder bufferBuilder = Tesselator.getInstance().begin(Mode.TRIANGLES, DefaultVertexFormat.POSITION_COLOR);
       float floatValue = color.getRed() / 255.0F;
       float floatValue2 = color.getGreen() / 255.0F;
       float floatValue3 = color.getBlue() / 255.0F;
       float floatValue4 = color.getAlpha() / 255.0F;
-      float minX = (float)box.field_1323;
-      float minY = (float)box.field_1322;
-      float minZ = (float)box.field_1321;
-      float maxX = (float)box.field_1320;
-      float maxY = (float)box.field_1325;
-      float maxZ = (float)box.field_1324;
-      bufferBuilder.method_22918(positionMatrix, minX, minY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, minY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, maxY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, minX, minY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, maxY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, minX, maxY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, minY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, minY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, maxY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, minY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, maxY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, maxY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, minY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, minX, minY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, minX, maxY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, minY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, minX, maxY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, maxY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, minX, minY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, minX, minY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, minX, maxY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, minX, minY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, minX, maxY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, minX, maxY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, minX, maxY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, maxY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, maxY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, minX, maxY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, maxY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, minX, maxY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, minX, minY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, minX, minY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, minY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, minX, minY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, minY, maxZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      bufferBuilder.method_22918(positionMatrix, maxX, minY, minZ).method_22915(floatValue, floatValue2, floatValue3, floatValue4);
-      class_9801 builtBuffer = bufferBuilder.method_60800();
+      float minX = (float)box.minX;
+      float minY = (float)box.minY;
+      float minZ = (float)box.minZ;
+      float maxX = (float)box.maxX;
+      float maxY = (float)box.maxY;
+      float maxZ = (float)box.maxZ;
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, minY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, minY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, maxY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, minY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, maxY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, maxY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, minY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, minY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, maxY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, minY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, maxY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, maxY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, minY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, minY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, maxY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, minY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, maxY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, maxY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, minY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, minY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, maxY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, minY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, maxY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, maxY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, maxY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, maxY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, maxY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, maxY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, maxY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, maxY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, minY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, minY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, minY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, minX, minY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, minY, maxZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      bufferBuilder.addVertexWith2DPose(positionMatrix, maxX, minY, minZ).addVertexWith2DPose(floatValue, floatValue2, floatValue3, floatValue4);
+      MeshData builtBuffer = bufferBuilder.normalIntValue();
       if (builtBuffer != null) {
          builtBuffer.close();
       }
    }
 
    public static void updateStateForDrawContext8(
-      class_332 drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, float floatValue
+      GuiGraphics drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, float floatValue
    ) {
       Color color = new Color(intValue5, true);
 
@@ -370,12 +370,12 @@ public final class RenderUtils {
          }
 
          int rgb = new Color(color.getRed(), color.getGreen(), color.getBlue(), alpha).getRGB();
-         drawContext.method_25294(intValue - byteValue, intValue2 - byteValue, intValue3 + byteValue, intValue4 + byteValue, rgb);
+         drawContext.lambda$renderItem$2(intValue - byteValue, intValue2 - byteValue, intValue3 + byteValue, intValue4 + byteValue, rgb);
       }
    }
 
    public static void updateStateForDrawContext9(
-      class_332 drawContext, class_327 textRenderer, String string, int intValue, int intValue2, int intValue3, float floatValue
+      GuiGraphics drawContext, Font textRenderer, String string, int intValue, int intValue2, int intValue3, float floatValue
    ) {
       Color color = new Color(intValue3, true);
 
@@ -406,16 +406,16 @@ public final class RenderUtils {
          }
 
          int rgb = new Color(color.getRed(), color.getGreen(), color.getBlue(), alpha).getRGB();
-         drawContext.method_51433(textRenderer, string, intValue + byteValue, intValue2 + byteValue2, rgb, false);
+         drawContext.lambda$renderItem$2(textRenderer, string, intValue + byteValue, intValue2 + byteValue2, rgb, false);
       }
    }
 
    public static void updateStateForDrawContext10(
-      class_332 drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6
+      GuiGraphics drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6
    ) {
-      drawContext.method_25294(intValue + intValue5, intValue2, intValue + intValue3 - intValue5, intValue2 + intValue4, intValue6);
-      drawContext.method_25294(intValue, intValue2 + intValue5, intValue + intValue5, intValue2 + intValue4 - intValue5, intValue6);
-      drawContext.method_25294(intValue + intValue3 - intValue5, intValue2 + intValue5, intValue + intValue3, intValue2 + intValue4 - intValue5, intValue6);
+      drawContext.lambda$renderItem$2(intValue + intValue5, intValue2, intValue + intValue3 - intValue5, intValue2 + intValue4, intValue6);
+      drawContext.lambda$renderItem$2(intValue, intValue2 + intValue5, intValue + intValue5, intValue2 + intValue4 - intValue5, intValue6);
+      drawContext.lambda$renderItem$2(intValue + intValue3 - intValue5, intValue2 + intValue5, intValue + intValue3, intValue2 + intValue4 - intValue5, intValue6);
       updateStateForDrawContext4(drawContext, intValue + intValue5, intValue2 + intValue5, intValue5, intValue6, 0);
       updateStateForDrawContext4(drawContext, intValue + intValue3 - intValue5, intValue2 + intValue5, intValue5, intValue6, 1);
       updateStateForDrawContext4(drawContext, intValue + intValue5, intValue2 + intValue4 - intValue5, intValue5, intValue6, 2);
@@ -452,18 +452,18 @@ public final class RenderUtils {
    }
 
    public static void updateStateForDrawContext11(
-      class_332 drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6
+      GuiGraphics drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6
    ) {
-      drawContext.method_25294(intValue + intValue5, intValue2, intValue + intValue3 - intValue5, intValue2 + intValue4, intValue6);
-      drawContext.method_25294(intValue, intValue2 + intValue5, intValue + intValue5, intValue2 + intValue4 - intValue5, intValue6);
-      drawContext.method_25294(intValue + intValue3 - intValue5, intValue2 + intValue5, intValue + intValue3, intValue2 + intValue4 - intValue5, intValue6);
+      drawContext.lambda$renderItem$2(intValue + intValue5, intValue2, intValue + intValue3 - intValue5, intValue2 + intValue4, intValue6);
+      drawContext.lambda$renderItem$2(intValue, intValue2 + intValue5, intValue + intValue5, intValue2 + intValue4 - intValue5, intValue6);
+      drawContext.lambda$renderItem$2(intValue + intValue3 - intValue5, intValue2 + intValue5, intValue + intValue3, intValue2 + intValue4 - intValue5, intValue6);
       updateStateForDrawContext6(drawContext, intValue + intValue5, intValue2 + intValue5, intValue5, intValue6, 0);
       updateStateForDrawContext6(drawContext, intValue + intValue3 - intValue5, intValue2 + intValue5, intValue5, intValue6, 1);
       updateStateForDrawContext6(drawContext, intValue + intValue5, intValue2 + intValue4 - intValue5, intValue5, intValue6, 2);
       updateStateForDrawContext6(drawContext, intValue + intValue3 - intValue5, intValue2 + intValue4 - intValue5, intValue5, intValue6, 3);
    }
 
-   public static void fillGradient(class_332 drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6) {
-      drawContext.method_25296(intValue, intValue2, intValue + intValue3, intValue2 + intValue4, intValue5, intValue6);
+   public static void fillGradient(GuiGraphics drawContext, int intValue, int intValue2, int intValue3, int intValue4, int intValue5, int intValue6) {
+      drawContext.lambda$renderItem$2(intValue, intValue2, intValue + intValue3, intValue2 + intValue4, intValue5, intValue6);
    }
 }

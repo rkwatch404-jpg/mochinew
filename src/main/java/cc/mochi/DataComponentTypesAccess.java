@@ -1,21 +1,21 @@
 package cc.mochi;
 
-import net.minecraft.class_12392;
-import net.minecraft.class_9331;
-import net.minecraft.class_9334;
-import net.minecraft.class_239.class_240;
-import net.minecraft.class_3959.class_3960;
+import net.minecraft.world.item.component.AttackRange;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.phys.HitResult.Type;
+import net.minecraft.world.level.ClipContext.Block;
 
 public class DataComponentTypesAccess {
-   public static class_9331<class_12392> getATTACK_RANGE() {
-      return class_9334.field_64680;
+   public static DataComponentType<AttackRange> getATTACK_RANGE() {
+      return DataComponents.ATTACK_RANGE;
    }
 
-   public static class_240 getMISS() {
-      return class_240.field_1333;
+   public static Type getMISS() {
+      return Type.MISS;
    }
 
-   public static class_3960 getCOLLIDER() {
-      return class_3960.field_17558;
+   public static Block getCOLLIDER() {
+      return Block.COLLIDER;
    }
 }

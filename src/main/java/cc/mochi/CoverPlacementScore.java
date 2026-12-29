@@ -1,11 +1,11 @@
 package cc.mochi;
 
 import java.util.List;
-import net.minecraft.class_1799;
-import net.minecraft.class_2338;
-import net.minecraft.class_238;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.AABB;
 
-public record CoverPlacementScore(class_2338 cell, class_1799 stack, List<class_238> collision, double after, double score, double distance) {
+public record CoverPlacementScore(BlockPos cell, ItemStack stack, List<AABB> collision, double after, double score, double distance) {
    public static double getAfter(CoverPlacementScore coverPlacementScore) {
       return coverPlacementScore.after;
    }
@@ -14,7 +14,7 @@ public record CoverPlacementScore(class_2338 cell, class_1799 stack, List<class_
       return getAfter(this);
    }
 
-   public class_2338 getCell() {
+   public BlockPos getCell() {
       return this.cell;
    }
 
@@ -30,7 +30,7 @@ public record CoverPlacementScore(class_2338 cell, class_1799 stack, List<class_
       return this.collision;
    }
 
-   public class_1799 getStack() {
+   public ItemStack getStack() {
       return this.stack;
    }
 }

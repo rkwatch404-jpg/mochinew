@@ -4,9 +4,9 @@ import cc.mochi.ClickGuiModule;
 import cc.mochi.MochiClient;
 import cc.mochi.Module;
 import cc.mochi.event.impl.input.KeyInputEvent;
-import net.minecraft.class_11908;
-import net.minecraft.class_309;
-import net.minecraft.class_310;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.KeyboardHandler;
+import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -15,22 +15,22 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(class_309.class)
+@Mixin(KeyboardHandler.class)
 public class KeyboardMixin {
    @Unique
    private static final boolean FORCE_GUI = Boolean.getBoolean("mochi.dev.forceGui");
    @Shadow
    @Final
-   private class_310 field_1678;
+   private Minecraft minecraft;
 
    private static Boolean callback$onPress$0(int key, ClickGuiModule module) {
       return module.getKeyCode() == key;
    }
 
    @Inject(method = "onKey", at = @At("HEAD"))
-   private void onPress(long window, int action, class_11908 keyInput, CallbackInfo ci) {
-      if (window == this.field_1678.method_22683().method_4490() && this.field_1678.field_1755 == null) {
-         int intValue = keyInput.comp_4795();
+   private void onPress(long window, int action, KeyEvent keyInput, CallbackInfo ci) {
+      if (window == this.minecraft.getWindow().handle() && this.minecraft.screen == null) {
+         int intValue = keyInput.key();
          if (intValue == -1 || intValue == 0) {
             return;
          }

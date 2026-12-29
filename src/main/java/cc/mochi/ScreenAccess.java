@@ -1,13 +1,13 @@
 package cc.mochi;
 
-import net.minecraft.class_437;
+import net.minecraft.client.gui.screens.Screen;
 
 public class ScreenAccess {
-   public static int getWidth(class_437 screen) {
-      return screen.field_22789;
+   public static int getWidth(Screen screen) {
+      return screen.width;
    }
 
-   public static int getHeight(class_437 screen) {
-      return screen.field_22790;
+   public static int getHeight(Screen screen) {
+      return screen.height;
    }
 }

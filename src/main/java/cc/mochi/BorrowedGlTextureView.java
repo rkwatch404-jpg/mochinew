@@ -1,14 +1,14 @@
 package cc.mochi;
 
-import net.minecraft.class_10868;
-import net.minecraft.class_11391;
+import com.mojang.blaze3d.opengl.GlTexture;
+import com.mojang.blaze3d.opengl.GlTextureView;
 
-final class BorrowedGlTextureView extends class_11391 {
-   public BorrowedGlTextureView(class_10868 glTexture) {
+final class BorrowedGlTextureView extends GlTextureView {
+   public BorrowedGlTextureView(GlTexture glTexture) {
       super(glTexture, 0, 1);
    }
 
-   public class_10868 method_71638() {
-      return super.method_71638();
+   public GlTexture texture() {
+      return super.texture();
    }
 }

@@ -5,17 +5,17 @@ import cc.mochi.event.impl.player.TickEvent;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.class_1297;
-import net.minecraft.class_1657;
-import net.minecraft.class_1743;
-import net.minecraft.class_1799;
-import net.minecraft.class_238;
-import net.minecraft.class_239;
-import net.minecraft.class_243;
-import net.minecraft.class_310;
-import net.minecraft.class_3532;
-import net.minecraft.class_3966;
-import net.minecraft.class_239.class_240;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult.Type;
 
 public class AutoStunModule extends Module implements AttackInputBlocker, PlayerStatusListener, AttackTargetBlocker {
    private StunState stunState;
@@ -30,7 +30,7 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
    private final ChoiceSetting modeSetting;
    private final BooleanSetting onlyWeaponSetting;
    private final DoubleSetting stunChanceSetting = new DoubleSetting("Stun Chance (%)", 0.0, 100.0, 100.0, 1.0);
-   private class_1657 playerEntity;
+   private Player playerEntity;
    private int intState2;
    private long longState2;
    private final BooleanSetting swapBackSetting;
@@ -91,8 +91,8 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
          if (!this.checkCondition3()) {
             this.updateState10(true);
          } else {
-            EntityBoundsAccess.getPlayer(mc).method_31548().method_61496(this.intState2);
-            if (mc.field_1771 <= 0) {
+            EntityBoundsAccess.getPlayer(mc).getInventory().addResource(this.intState2);
+            if (mc.missTime <= 0) {
                if (!this.checkCondition()) {
                   if (getAttackCooldown(mc) <= 0) {
                      this.updateState10(true);
@@ -157,9 +157,9 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
          return false;
       }
 
-      if (mc.field_1724 != null) {
+      if (mc.player != null) {
          ThreadLocalRandom.current().nextInt(15);
-         if (!mc.field_1724.method_6115() && mc.field_1765 != null && mc.field_1765.method_17783() == class_240.field_1331) {
+         if (!mc.player.isUsingItem() && mc.hitResult != null && mc.hitResult.getType() == Type.ENTITY) {
             return AttackActions.testMinecraftClient(mc, "combat.attack.autoshieldbreak");
          }
       }
@@ -183,18 +183,18 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
       return autoStunModule.longState4;
    }
 
-   private boolean testPlayerEntity(class_1657 playerEntity2) {
+   private boolean testPlayerEntity(Player playerEntity2) {
       if (playerEntity2 != null) {
-         if (playerEntity2.method_6047().method_31574(EntityBoundsAccess.getSHIELD())) {
+         if (playerEntity2.getMainHandItem().lambda$static$2(EntityBoundsAccess.getSHIELD())) {
             return true;
          }
 
          ThreadLocalRandom.current().nextInt(3);
-         if (playerEntity2.method_6079().method_31574(EntityBoundsAccess.getSHIELD())) {
+         if (playerEntity2.getOffhandItem().lambda$static$2(EntityBoundsAccess.getSHIELD())) {
             return true;
          }
 
-         if (playerEntity2.method_6115() && playerEntity2.method_6039()) {
+         if (playerEntity2.isUsingItem() && playerEntity2.isBlocking()) {
             return true;
          }
       }
@@ -202,8 +202,8 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
       return false;
    }
 
-   private boolean testPlayerEntity2(class_1657 playerEntity2) {
-      if (playerEntity2 != null && playerEntity2.method_6039()) {
+   private boolean testPlayerEntity2(Player playerEntity2) {
+      if (playerEntity2 != null && playerEntity2.isBlocking()) {
          ThreadLocalRandom.current().nextInt(17);
          return true;
       } else {
@@ -212,7 +212,7 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
    }
 
    private boolean checkCondition2() {
-      return mc.field_1724.method_6047().method_7909() instanceof class_1743;
+      return mc.player.getMainHandItem().lambda$static$0() instanceof AxeItem;
    }
 
    public static void setIntState(AutoStunModule autoStunModule, int intState4) {
@@ -252,11 +252,11 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
    private void updateState4() {
       booleanState = false;
       long longState43 = System.currentTimeMillis();
-      class_1657 playerEntity2 = this.computePlayerEntity();
+      Player playerEntity2 = this.computePlayerEntity();
       if (!this.testPlayerEntity5(playerEntity2)) {
          ThreadLocalRandom.current().nextInt(3);
          setLongState4(this, -1L);
-      } else if (!mc.field_1724.method_6115()) {
+      } else if (!mc.player.isUsingItem()) {
          if ((!this.onlyWeaponSetting.isOn() || this.checkCondition6()) && (this.contains() || this.checkCondition2())) {
             int intState22 = this.computeInt();
             if (intState22 >= 0) {
@@ -278,8 +278,8 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
                      longState42 = longState43 - getLongState4(this);
                      long longValue2 = -8381349490041325767L;
                      if (longState42 / 50L >= getIntState3(this)) {
-                        setIntState(this, mc.field_1724.method_31548().method_67532());
-                        setUUID(this, playerEntity2.method_5667());
+                        setIntState(this, mc.player.getInventory().createInventoryUpdatePacket());
+                        setUUID(this, playerEntity2.getUUID());
                         this.intState2 = intState22;
                         this.booleanState2 = getIntState(this) != intState22;
                         if (this.booleanState2) {
@@ -343,16 +343,16 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
 
    private void updateState5() {
       if (System.currentTimeMillis() >= getLongState2(this)) {
-         class_1657 playerEntity2 = this.computePlayerEntity();
-         if (!EntityBoundsAccess.getPlayer(mc).method_6115() && playerEntity2 != null && getUUID(this) != null) {
-            if (getUUID(this).equals(playerEntity2.method_5667())) {
-               if (playerEntity2.method_5805()
+         Player playerEntity2 = this.computePlayerEntity();
+         if (!EntityBoundsAccess.getPlayer(mc).isUsingItem() && playerEntity2 != null && getUUID(this) != null) {
+            if (getUUID(this).equals(playerEntity2.getUUID())) {
+               if (playerEntity2.isAlive()
                   && this.testPlayerEntity3(playerEntity2)
                   && this.testPlayerEntity(playerEntity2)
                   && this.testPlayerEntity2(playerEntity2)
                   && this.testPlayerEntity8(playerEntity2)
                   && this.testPlayerEntity4(playerEntity2)) {
-                  EntityBoundsAccess.getPlayer(mc).method_31548().method_61496(getIntState2(this));
+                  EntityBoundsAccess.getPlayer(mc).getInventory().addResource(getIntState2(this));
                   if (!this.checkCondition()) {
                      this.updateState10(true);
                      return;
@@ -382,15 +382,15 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
       return longValue;
    }
 
-   private boolean testPlayerEntity3(class_1657 playerEntity2) {
-      class_243 eyePos = mc.field_1724.method_33571();
-      class_238 boundingBox = playerEntity2.method_5829();
-      double doubleValue = class_3532.method_15350(EntityBoundsAccess.getX(eyePos), EntityBoundsAccess.getMinX(boundingBox), boundingBox.field_1320);
-      double doubleValue2 = class_3532.method_15350(EntityBoundsAccess.getY(eyePos), EntityBoundsAccess.getMinY(boundingBox), boundingBox.field_1325);
-      double doubleValue3 = class_3532.method_15350(eyePos.field_1350, EntityBoundsAccess.getMinZ(boundingBox), boundingBox.field_1324);
+   private boolean testPlayerEntity3(Player playerEntity2) {
+      Vec3 eyePos = mc.player.getEyePosition();
+      AABB boundingBox = playerEntity2.getBoundingBox();
+      double doubleValue = Mth.lambda$static$0(EntityBoundsAccess.getX(eyePos), EntityBoundsAccess.getMinX(boundingBox), boundingBox.maxX);
+      double doubleValue2 = Mth.lambda$static$0(EntityBoundsAccess.getY(eyePos), EntityBoundsAccess.getMinY(boundingBox), boundingBox.maxY);
+      double doubleValue3 = Mth.lambda$static$0(eyePos.z, EntityBoundsAccess.getMinZ(boundingBox), boundingBox.maxZ);
       double doubleValue4 = EntityBoundsAccess.getX(eyePos) - doubleValue;
       double doubleValue5 = EntityBoundsAccess.getY(eyePos) - doubleValue2;
-      double doubleValue6 = eyePos.field_1350 - doubleValue3;
+      double doubleValue6 = eyePos.z - doubleValue3;
       return doubleValue4 * doubleValue4 + doubleValue5 * doubleValue5 + doubleValue6 * doubleValue6 <= 8.41;
    }
 
@@ -399,12 +399,12 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
    }
 
    private boolean checkCondition3() {
-      if (this.playerEntity != null && getPlayerEntity(this).method_5805()) {
-         class_239 crosshairTarget = EntityBoundsAccess.getCrosshairTarget(mc);
-         if (crosshairTarget instanceof class_3966) {
+      if (this.playerEntity != null && getPlayerEntity(this).isAlive()) {
+         HitResult crosshairTarget = EntityBoundsAccess.getCrosshairTarget(mc);
+         if (crosshairTarget instanceof EntityHitResult) {
             ThreadLocalRandom.current().nextInt(14);
-            class_3966 crosshairTarget2 = (class_3966)crosshairTarget;
-            if (crosshairTarget2.method_17782() == getPlayerEntity(this)) {
+            EntityHitResult crosshairTarget2 = (EntityHitResult)crosshairTarget;
+            if (crosshairTarget2.getEntity() == getPlayerEntity(this)) {
                return true;
             }
          }
@@ -413,8 +413,8 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
       return false;
    }
 
-   public static int getAttackCooldown(class_310 minecraftClient) {
-      return minecraftClient.field_1771;
+   public static int getAttackCooldown(Minecraft minecraftClient) {
+      return minecraftClient.missTime;
    }
 
    @Override
@@ -426,7 +426,7 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
    }
 
    private boolean checkCondition4() {
-      if (EntityBoundsAccess.getPlayer(mc) != null && EntityBoundsAccess.getWorld(mc) != null && mc.field_1755 == null) {
+      if (EntityBoundsAccess.getPlayer(mc) != null && EntityBoundsAccess.getWorld(mc) != null && mc.screen == null) {
          ThreadLocalRandom.current().nextInt(5);
          return true;
       } else {
@@ -438,18 +438,18 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
       return false;
    }
 
-   private boolean testPlayerEntity4(class_1657 playerEntity2) {
-      if (mc.field_1765 instanceof class_3966 var2 && var2.method_17782() == playerEntity2) {
-         double doubleValue = class_3532.method_15350(0.15, 0.0, 1.0);
+   private boolean testPlayerEntity4(Player playerEntity2) {
+      if (mc.hitResult instanceof EntityHitResult var2 && var2.getEntity() == playerEntity2) {
+         double doubleValue = Mth.lambda$static$0(0.15, 0.0, 1.0);
          if (doubleValue <= 0.0) {
             ThreadLocalRandom.current().nextInt(13);
             return true;
          } else {
             ThreadLocalRandom.current().nextInt(12);
-            class_243 pos = var2.method_17784();
-            class_238 boundingBox = playerEntity2.method_5829();
-            double doubleValue2 = Math.min(pos.field_1352 - boundingBox.field_1323, boundingBox.field_1320 - EntityBoundsAccess.getX(pos))
-               / Math.max(0.001, boundingBox.method_17939() / 2.0);
+            Vec3 pos = var2.getLocation();
+            AABB boundingBox = playerEntity2.getBoundingBox();
+            double doubleValue2 = Math.min(pos.x - boundingBox.minX, boundingBox.maxX - EntityBoundsAccess.getX(pos))
+               / Math.max(0.001, boundingBox.clip() / 2.0);
             return doubleValue2 >= doubleValue;
          }
       } else {
@@ -506,13 +506,13 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
       return autoStunModule.intState;
    }
 
-   public static class_1657 getPlayerEntity(AutoStunModule autoStunModule) {
+   public static Player getPlayerEntity(AutoStunModule autoStunModule) {
       return autoStunModule.playerEntity;
    }
 
-   private boolean testPlayerEntity5(class_1657 playerEntity2) {
+   private boolean testPlayerEntity5(Player playerEntity2) {
       if (playerEntity2 != null
-         && playerEntity2.method_5805()
+         && playerEntity2.isAlive()
          && !FriendManager.testPlayerEntity(playerEntity2)
          && this.testPlayerEntity(playerEntity2)
          && this.testPlayerEntity2(playerEntity2)
@@ -531,19 +531,19 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
 
    private void updateState8() {
       if (System.currentTimeMillis() >= getLongState5(this)) {
-         class_1657 playerEntity2 = this.computePlayerEntity();
+         Player playerEntity2 = this.computePlayerEntity();
          if (playerEntity2 != null
             && this.uUID != null
-            && getUUID(this).equals(playerEntity2.method_5667())
-            && playerEntity2.method_5805()
+            && getUUID(this).equals(playerEntity2.getUUID())
+            && playerEntity2.isAlive()
             && this.testPlayerEntity3(playerEntity2)
             && this.testPlayerEntity4(playerEntity2)) {
-            if (mc.field_1771 > 0) {
+            if (mc.missTime > 0) {
                return;
             }
 
             if (!this.checkCondition()) {
-               if (mc.field_1771 > 0) {
+               if (mc.missTime > 0) {
                   return;
                }
 
@@ -586,9 +586,9 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
       this.longState3 = longState32;
    }
 
-   private boolean testPlayerEntity6(class_1657 playerEntity2) {
-      if (!playerEntity2.method_5667().equals(this.uUID2)) {
-         this.uUID2 = playerEntity2.method_5667();
+   private boolean testPlayerEntity6(Player playerEntity2) {
+      if (!playerEntity2.getUUID().equals(this.uUID2)) {
+         this.uUID2 = playerEntity2.getUUID();
          byte byteValue;
          if (ThreadLocalRandom.current().nextDouble() * 100.0 < this.breakChanceSetting.getValue()) {
             byteValue = 1;
@@ -680,15 +680,15 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
    }
 
    @Override
-   public boolean shouldBlockAttackTarget(class_1297 entity) {
-      return this.testPlayerEntity7(entity instanceof class_1657 var2 ? var2 : null);
+   public boolean shouldBlockAttackTarget(Entity entity) {
+      return this.testPlayerEntity7(entity instanceof Player var2 ? var2 : null);
    }
 
-   private class_1657 computePlayerEntity() {
-      if (mc.field_1765 instanceof class_3966 crosshairTarget2) {
-         class_1297 entity = crosshairTarget2.method_17782();
-         if (entity instanceof class_1657) {
-            return (class_1657)entity;
+   private Player computePlayerEntity() {
+      if (mc.hitResult instanceof EntityHitResult crosshairTarget2) {
+         Entity entity = crosshairTarget2.getEntity();
+         if (entity instanceof Player) {
+            return (Player)entity;
          }
       }
 
@@ -697,7 +697,7 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
 
    private int computeInt() {
       for (int intValue = 0; intValue < 9; intValue++) {
-         if (EntityBoundsAccess.getPlayer(mc).method_31548().method_5438(intValue).method_7909() instanceof class_1743) {
+         if (EntityBoundsAccess.getPlayer(mc).getInventory().lambda$hasAnyOf$0(intValue).lambda$static$0() instanceof AxeItem) {
             return intValue;
          }
       }
@@ -709,7 +709,7 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
       return StunState.WAITING_SWAP_BACK;
    }
 
-   private boolean testPlayerEntity7(class_1657 playerEntity2) {
+   private boolean testPlayerEntity7(Player playerEntity2) {
       if (CombatActionCoordinator.checkCondition()) {
          return false;
       }
@@ -717,13 +717,13 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
       if (this.isEnabled() && this.equals()) {
          if (this.stunState == StunState.IDLE) {
             if (this.testPlayerEntity9(playerEntity2)
-               && !EntityBoundsAccess.getPlayer(mc).method_6115()
+               && !EntityBoundsAccess.getPlayer(mc).isUsingItem()
                && (!getOnlyWeaponSetting(this).isOn() || this.checkCondition6())
                && (this.contains() || this.checkCondition2())) {
                int intState22 = this.computeInt();
                if (intState22 >= 0 && this.testPlayerEntity6(playerEntity2)) {
-                  setIntState(this, mc.field_1724.method_31548().method_67532());
-                  setUUID(this, playerEntity2.method_5667());
+                  setIntState(this, mc.player.getInventory().createInventoryUpdatePacket());
+                  setUUID(this, playerEntity2.getUUID());
                   this.playerEntity = playerEntity2;
                   this.intState2 = intState22;
                   setBooleanState2(this, getIntState(this) != intState22);
@@ -756,8 +756,8 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
          return true;
       }
 
-      class_1657 playerEntity2 = this.computePlayerEntity();
-      if (this.testPlayerEntity5(playerEntity2) && this.computeInt() >= 0 && !mc.field_1724.method_6115()) {
+      Player playerEntity2 = this.computePlayerEntity();
+      if (this.testPlayerEntity5(playerEntity2) && this.computeInt() >= 0 && !mc.player.isUsingItem()) {
          if (!this.onlyWeaponSetting.isOn()) {
             return true;
          }
@@ -777,10 +777,10 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
    }
 
    private void updateState12() {
-      if (mc.field_1724 != null) {
+      if (mc.player != null) {
          ThreadLocalRandom.current().nextInt(7);
          if (this.intState >= 0 && getIntState(this) < 9) {
-            EntityBoundsAccess.getPlayer(mc).method_31548().method_61496(getIntState(this));
+            EntityBoundsAccess.getPlayer(mc).getInventory().addResource(getIntState(this));
             ThreadLocalRandom.current().nextInt(6);
          }
       }
@@ -793,19 +793,19 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
    }
 
    private boolean contains() {
-      return EntityBoundsAccess.getPlayer(mc).method_6047().method_7909().toString().toLowerCase().contains("sword");
+      return EntityBoundsAccess.getPlayer(mc).getMainHandItem().lambda$static$0().toString().toLowerCase().contains("sword");
    }
 
    @Override
-   public void onPlayerStatus(class_1657 playerEntity2) {
-      if (this.isEnabled() && playerEntity2 != null && this.uUID != null && this.uUID.equals(playerEntity2.method_5667())) {
+   public void onPlayerStatus(Player playerEntity2) {
+      if (this.isEnabled() && playerEntity2 != null && this.uUID != null && this.uUID.equals(playerEntity2.getUUID())) {
          this.updateState9();
       }
    }
 
-   private boolean testPlayerEntity8(class_1657 playerEntity2) {
-      double doubleValue = EntityBoundsAccess.getPlayer(mc).method_23317() - playerEntity2.method_23317();
-      double doubleValue2 = mc.field_1724.method_23321() - playerEntity2.method_23321();
+   private boolean testPlayerEntity8(Player playerEntity2) {
+      double doubleValue = EntityBoundsAccess.getPlayer(mc).getX() - playerEntity2.getX();
+      double doubleValue2 = mc.player.getZ() - playerEntity2.getZ();
       double doubleValue3 = Math.sqrt(doubleValue * doubleValue + doubleValue2 * doubleValue2);
       if (doubleValue3 < 1.0E-4) {
          return true;
@@ -813,7 +813,7 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
 
       byte byteValue = 9;
       ThreadLocalRandom.current().nextInt(4);
-      float floatValue = (float)Math.toRadians(playerEntity2.method_36454());
+      float floatValue = (float)Math.toRadians(playerEntity2.getYRot());
       double doubleValue4 = -Math.sin(floatValue) * doubleValue / doubleValue3 + Math.cos(floatValue) * doubleValue2 / doubleValue3;
       boolean var12;
       if (doubleValue4 > 0.0) {
@@ -825,13 +825,13 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
       return var12;
    }
 
-   public static void setPlayerEntity(AutoStunModule autoStunModule, class_1657 playerEntity2) {
+   public static void setPlayerEntity(AutoStunModule autoStunModule, Player playerEntity2) {
       autoStunModule.playerEntity = playerEntity2;
    }
 
    private boolean checkCondition6() {
-      class_1799 mainHandStack = mc.field_1724.method_6047();
-      return mainHandStack.method_7909() instanceof class_1743 || mainHandStack.method_7909().toString().toLowerCase().contains("sword");
+      ItemStack mainHandStack = mc.player.getMainHandItem();
+      return mainHandStack.lambda$static$0() instanceof AxeItem || mainHandStack.lambda$static$0().toString().toLowerCase().contains("sword");
    }
 
    private boolean equals() {
@@ -842,9 +842,9 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
       return autoStunModule.booleanState3;
    }
 
-   private boolean testPlayerEntity9(class_1657 playerEntity2) {
+   private boolean testPlayerEntity9(Player playerEntity2) {
       return playerEntity2 != null
-         && playerEntity2.method_5805()
+         && playerEntity2.isAlive()
          && !FriendManager.testPlayerEntity(playerEntity2)
          && this.testPlayerEntity(playerEntity2)
          && this.testPlayerEntity2(playerEntity2);
@@ -852,8 +852,8 @@ public class AutoStunModule extends Module implements AttackInputBlocker, Player
 
    private void updateState13() {
       if (this.uUID2 != null && EntityBoundsAccess.getWorld(mc) != null) {
-         for (class_1657 playerEntity2 : mc.field_1687.method_18456()) {
-            if (this.uUID2.equals(playerEntity2.method_5667())) {
+         for (Player playerEntity2 : mc.level.players()) {
+            if (this.uUID2.equals(playerEntity2.getUUID())) {
                if (!this.testPlayerEntity2(playerEntity2)) {
                   this.updateState11();
                }

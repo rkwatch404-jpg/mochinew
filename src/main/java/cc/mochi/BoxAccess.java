@@ -1,90 +1,90 @@
 package cc.mochi;
 
-import net.minecraft.class_1267;
-import net.minecraft.class_1291;
-import net.minecraft.class_1294;
-import net.minecraft.class_1304;
-import net.minecraft.class_2246;
-import net.minecraft.class_2248;
-import net.minecraft.class_2350;
-import net.minecraft.class_238;
-import net.minecraft.class_243;
-import net.minecraft.class_2754;
-import net.minecraft.class_5689;
-import net.minecraft.class_5691;
-import net.minecraft.class_6880;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.core.Direction;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.PointedDripstoneBlock;
+import net.minecraft.world.level.block.state.properties.DripstoneThickness;
+import net.minecraft.core.Holder;
 
 public class BoxAccess {
-   public static double getMaxZ(class_238 box) {
-      return box.field_1324;
+   public static double getMaxZ(AABB box) {
+      return box.maxZ;
    }
 
-   public static class_1267 getPEACEFUL() {
-      return class_1267.field_5801;
+   public static Difficulty getPEACEFUL() {
+      return Difficulty.PEACEFUL;
    }
 
-   public static class_2248 getFIRE() {
-      return class_2246.field_10036;
+   public static Block getFIRE() {
+      return Blocks.FIRE;
    }
 
-   public static double getMinX(class_238 box) {
-      return box.field_1323;
+   public static double getMinX(AABB box) {
+      return box.minX;
    }
 
-   public static class_2248 getPOWDER_SNOW() {
-      return class_2246.field_27879;
+   public static Block getPOWDER_SNOW() {
+      return Blocks.POWDER_SNOW;
    }
 
-   public static class_2248 getSOUL_FIRE() {
-      return class_2246.field_22089;
+   public static Block getSOUL_FIRE() {
+      return Blocks.SOUL_FIRE;
    }
 
-   public static class_1304 getFEET() {
-      return class_1304.field_6166;
+   public static EquipmentSlot getFEET() {
+      return EquipmentSlot.FEET;
    }
 
-   public static double getMinZ(class_238 box) {
-      return box.field_1321;
+   public static double getMinZ(AABB box) {
+      return box.minZ;
    }
 
-   public static double getMaxX(class_238 box) {
-      return box.field_1320;
+   public static double getMaxX(AABB box) {
+      return box.maxX;
    }
 
    public static HazardKind getSOUL_FIRE2() {
       return HazardKind.SOUL_FIRE;
    }
 
-   public static double getMinY(class_238 box) {
-      return box.field_1322;
+   public static double getMinY(AABB box) {
+      return box.minY;
    }
 
-   public static class_2248 getCOBWEB() {
-      return class_2246.field_10343;
+   public static Block getCOBWEB() {
+      return Blocks.COBWEB;
    }
 
-   public static class_6880<class_1291> getWITHER() {
-      return class_1294.field_5920;
+   public static Holder<MobEffect> getWITHER() {
+      return MobEffects.WITHER;
    }
 
    public static HazardKind getCACTUS2() {
       return HazardKind.CACTUS;
    }
 
-   public static class_2248 getSOUL_CAMPFIRE() {
-      return class_2246.field_23860;
+   public static Block getSOUL_CAMPFIRE() {
+      return Blocks.SOUL_CAMPFIRE;
    }
 
-   public static double getMaxY(class_238 box) {
-      return box.field_1325;
+   public static double getMaxY(AABB box) {
+      return box.maxY;
    }
 
    public static HazardKind getWITHER_ROSE() {
       return HazardKind.WITHER_ROSE;
    }
 
-   public static class_2248 getLADDER() {
-      return class_2246.field_9983;
+   public static Block getLADDER() {
+      return Blocks.LADDER;
    }
 
    public static HazardKind getLAVA() {
@@ -95,20 +95,20 @@ public class BoxAccess {
       return HazardKind.COBWEB;
    }
 
-   public static class_2248 getCACTUS() {
-      return class_2246.field_10029;
+   public static Block getCACTUS() {
+      return Blocks.CACTUS;
    }
 
-   public static class_2248 getSWEET_BERRY_BUSH() {
-      return class_2246.field_16999;
+   public static Block getSWEET_BERRY_BUSH() {
+      return Blocks.SWEET_BERRY_BUSH;
    }
 
-   public static class_2754<class_5691> getTHICKNESS() {
-      return class_5689.field_28051;
+   public static EnumProperty<DripstoneThickness> getTHICKNESS() {
+      return PointedDripstoneBlock.THICKNESS;
    }
 
-   public static class_5691 getTIP() {
-      return class_5691.field_28065;
+   public static DripstoneThickness getTIP() {
+      return DripstoneThickness.TIP;
    }
 
    public static HazardKind getCAMPFIRE() {
@@ -119,12 +119,12 @@ public class BoxAccess {
       return HazardKind.POWDER_SNOW;
    }
 
-   public static class_243 getZERO() {
-      return class_243.field_1353;
+   public static Vec3 getZERO() {
+      return Vec3.ZERO;
    }
 
-   public static class_2754<class_2350> getVERTICAL_DIRECTION() {
-      return class_5689.field_28050;
+   public static EnumProperty<Direction> getVERTICAL_DIRECTION() {
+      return PointedDripstoneBlock.TIP_DIRECTION;
    }
 
    public static HazardKind getFIRE2() {

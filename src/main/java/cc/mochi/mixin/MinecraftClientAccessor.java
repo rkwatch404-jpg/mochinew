@@ -1,13 +1,13 @@
 package cc.mochi.mixin;
 
-import net.minecraft.class_239;
-import net.minecraft.class_310;
-import net.minecraft.class_312;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.MouseHandler;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
-@Mixin(class_310.class)
+@Mixin(Minecraft.class)
 public interface MinecraftClientAccessor {
    @Invoker("doItemUse")
    void invokeDoItemUse();
@@ -19,8 +19,8 @@ public interface MinecraftClientAccessor {
    boolean invokeDoAttack();
 
    @Accessor("crosshairTarget")
-   void setCrosshairTarget(class_239 var1);
+   void setCrosshairTarget(HitResult var1);
 
    @Accessor("mouse")
-   class_312 getMouse();
+   MouseHandler getMouse();
 }

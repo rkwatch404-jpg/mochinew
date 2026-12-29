@@ -2,11 +2,11 @@ package cc.mochi.mixin;
 
 import com.mojang.blaze3d.textures.GpuTexture;
 import com.mojang.blaze3d.textures.GpuTextureView;
-import net.minecraft.class_276;
+import com.mojang.blaze3d.pipeline.RenderTarget;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-@Mixin(class_276.class)
+@Mixin(RenderTarget.class)
 public interface FramebufferAccessor {
    @Accessor("colorAttachment")
    void mochi$setColorAttachment(GpuTexture var1);

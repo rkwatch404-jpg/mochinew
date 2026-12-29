@@ -1,7 +1,7 @@
 package cc.mochi;
 
-import net.minecraft.class_310;
-import net.minecraft.class_3532;
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.Mth;
 import org.lwjgl.glfw.GLFW;
 
 public class HudLayout {
@@ -25,9 +25,9 @@ public class HudLayout {
    private HudVerticalAlignment hudVerticalAlignment;
 
    public void updateDragging() {
-      class_310 minecraftClient = class_310.method_1551();
-      if (minecraftClient.field_1729 != null && minecraftClient.method_22683() != null) {
-         if (minecraftClient.field_1755 == null) {
+      Minecraft minecraftClient = Minecraft.getInstance();
+      if (minecraftClient.mouseHandler != null && minecraftClient.getWindow() != null) {
+         if (minecraftClient.screen == null) {
             this.dragging = false;
          } else {
             boolean pressed;
@@ -38,9 +38,9 @@ public class HudLayout {
                pointerX = this.hudPointerProvider.getPointerX();
                pointerY = this.hudPointerProvider.getPointerY();
             } else {
-               pressed = GLFW.glfwGetMouseButton(minecraftClient.method_22683().method_4490(), 0) == 1;
-               pointerX = (float)(minecraftClient.field_1729.method_1603() * UiViewport.getWidth() / minecraftClient.method_22683().method_4480());
-               pointerY = (float)(minecraftClient.field_1729.method_1604() * UiViewport.getHeight() / minecraftClient.method_22683().method_4507());
+               pressed = GLFW.glfwGetMouseButton(minecraftClient.getWindow().handle(), 0) == 1;
+               pointerX = (float)(minecraftClient.mouseHandler.lambda$fillMousePositionDetails$0() * UiViewport.getWidth() / minecraftClient.getWindow().getScreenWidth());
+               pointerY = (float)(minecraftClient.mouseHandler.lambda$setup$2() * UiViewport.getHeight() / minecraftClient.getWindow().getScreenHeight());
             }
 
             if (pressed) {
@@ -182,8 +182,8 @@ public class HudLayout {
       float floatValue2 = Math.max(1.0F, UiViewport.getHeight());
       float floatValue3 = Math.max(0.0F, floatValue - this.width);
       float floatValue4 = Math.max(0.0F, floatValue2 - this.height);
-      float x2 = class_3532.method_15363(this.x, 0.0F, floatValue3);
-      float y2 = class_3532.method_15363(this.y, 0.0F, floatValue4);
+      float x2 = Mth.lambda$static$0(this.x, 0.0F, floatValue3);
+      float y2 = Mth.lambda$static$0(this.y, 0.0F, floatValue4);
       if (x2 != this.x || y2 != this.y) {
          this.x = x2;
          this.y = y2;

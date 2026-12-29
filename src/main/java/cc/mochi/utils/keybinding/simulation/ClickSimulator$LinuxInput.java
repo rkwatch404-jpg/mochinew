@@ -7,8 +7,8 @@ import com.sun.jna.platform.unix.X11.KeySym;
 import com.sun.jna.platform.unix.X11.XTest;
 import java.util.HashMap;
 import java.util.Map;
-import net.minecraft.class_3675.class_306;
-import net.minecraft.class_3675.class_307;
+import com.mojang.blaze3d.platform.InputConstants.Key;
+import com.mojang.blaze3d.platform.InputConstants.Type;
 
 final class ClickSimulator$LinuxInput implements ClickSimulator$NativeInput {
    private final Object lock = new Object();
@@ -16,12 +16,12 @@ final class ClickSimulator$LinuxInput implements ClickSimulator$NativeInput {
    private final Display display;
    private static final Map<Integer, Long> XK_MAP = new HashMap<>();
 
-   private int keycode(class_306 key) {
-      if (key.method_1442() != class_307.field_1668) {
+   private int keycode(Key key) {
+      if (key.lambda$new$0() != Type.KEYSYM) {
          return 0;
       }
 
-      long longValue = keysym(key.method_1444());
+      long longValue = keysym(key.getValue());
       if (longValue == 0L) {
          return 0;
       }
@@ -62,7 +62,7 @@ final class ClickSimulator$LinuxInput implements ClickSimulator$NativeInput {
    }
 
    @Override
-   public void keyUp(class_306 key) {
+   public void keyUp(Key key) {
       int intValue = this.keycode(key);
       if (intValue != 0) {
          synchronized (this.lock) {
@@ -95,7 +95,7 @@ final class ClickSimulator$LinuxInput implements ClickSimulator$NativeInput {
    }
 
    @Override
-   public void keyDown(class_306 key) {
+   public void keyDown(Key key) {
       int intValue = this.keycode(key);
       if (intValue != 0) {
          synchronized (this.lock) {
@@ -117,7 +117,7 @@ final class ClickSimulator$LinuxInput implements ClickSimulator$NativeInput {
    }
 
    @Override
-   public void keyTap(class_306 key) {
+   public void keyTap(Key key) {
       int intValue = this.keycode(key);
       if (intValue != 0) {
          synchronized (this.lock) {

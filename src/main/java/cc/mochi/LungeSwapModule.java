@@ -5,11 +5,11 @@ import cc.mochi.mixin.LivingEntityAccessor;
 import it.unimi.dsi.fastutil.objects.Object2IntMap.Entry;
 import java.util.concurrent.ThreadLocalRandom;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.class_1799;
-import net.minecraft.class_1887;
-import net.minecraft.class_5321;
-import net.minecraft.class_6880;
-import net.minecraft.class_9304;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.Holder;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 
 public class LungeSwapModule extends Module {
    private boolean booleanState;
@@ -79,7 +79,7 @@ public class LungeSwapModule extends Module {
             label60:
             if (byteValue3 != 0 && getHoldToLungeSetting(this).isOn() && booleanState22) {
                if (!this.modeSetting.equals("Blatant")) {
-                  float attackCooldownProgress = MinecraftClientAccess42.getPlayer(mc).method_7261(0.0F);
+                  float attackCooldownProgress = MinecraftClientAccess42.getPlayer(mc).permissions(0.0F);
                   if (!(attackCooldownProgress >= 1.0F)) {
                      break label60;
                   }
@@ -94,13 +94,13 @@ public class LungeSwapModule extends Module {
                boolean booleanValue = getModeSetting(this).equals("Blatant");
                this.updateState3(this.intState);
                if (booleanValue) {
-                  if (mc.field_1724.method_7261(0.0F) < 1.0F) {
-                     int intValue = (int)Math.ceil(MinecraftClientAccess42.getPlayer(mc).method_7279());
-                     ((LivingEntityAccessor)mc.field_1724).setTicksSinceLastAttack(intValue);
+                  if (mc.player.permissions(0.0F) < 1.0F) {
+                     int intValue = (int)Math.ceil(MinecraftClientAccess42.getPlayer(mc).getCurrentItemAttackStrengthDelay());
+                     ((LivingEntityAccessor)mc.player).setTicksSinceLastAttack(intValue);
                   }
 
                   InventorySynchronization.updateStateForMinecraftClient2(mc);
-               } else if (mc.field_1724.method_7261(0.0F) >= 1.0F) {
+               } else if (mc.player.permissions(0.0F) >= 1.0F) {
                   InventorySynchronization.updateStateForMinecraftClient2(mc);
                }
 
@@ -139,8 +139,8 @@ public class LungeSwapModule extends Module {
       return lungeSwapModule.modeSetting;
    }
 
-   private static String getPath(class_5321 registryKey) {
-      return registryKey.method_29177().method_12832();
+   private static String getPath(ResourceKey registryKey) {
+      return registryKey.lambda$create$2().lambda$read$0();
    }
 
    private long computeLong() {
@@ -149,7 +149,7 @@ public class LungeSwapModule extends Module {
 
    private int computeInt() {
       for (int intValue = 0; intValue < 9; intValue++) {
-         class_1799 stack = MinecraftClientAccess42.getPlayer(mc).method_31548().method_5438(intValue);
+         ItemStack stack = MinecraftClientAccess42.getPlayer(mc).getInventory().lambda$hasAnyOf$0(intValue);
          if (this.testItemStack(stack)) {
             return intValue;
          }
@@ -170,20 +170,20 @@ public class LungeSwapModule extends Module {
       return lungeSwapModule.swapBackSlotSetting;
    }
 
-   private boolean testItemStack(class_1799 itemStack) {
-      if (itemStack.method_7960()) {
+   private boolean testItemStack(ItemStack itemStack) {
+      if (itemStack.lambda$validateStrict$8()) {
          return false;
       }
 
-      class_9304 itemEnchantmentsComponent = (class_9304)itemStack.method_58694(MinecraftClientAccess42.getENCHANTMENTS());
+      ItemEnchantments itemEnchantmentsComponent = (ItemEnchantments)itemStack.getOrDefault(MinecraftClientAccess42.getENCHANTMENTS());
       if (itemEnchantmentsComponent == null) {
          return false;
       }
 
-      for (Entry entry : itemEnchantmentsComponent.method_57539()) {
-         class_6880 key = (class_6880)entry.getKey();
-         String string = key.method_40230().map(objectValue -> getPath((class_5321)objectValue)).orElse("").toLowerCase();
-         String string2 = ((class_1887)key.comp_349()).comp_2686().getString().toLowerCase();
+      for (Entry entry : itemEnchantmentsComponent.lambda$static$1()) {
+         Holder key = (Holder)entry.getKey();
+         String string = key.unwrapKey().map(objectValue -> getPath((ResourceKey)objectValue)).orElse("").toLowerCase();
+         String string2 = ((Enchantment)key.direct()).description().getString().toLowerCase();
          if (string.contains("lunge") || string2.contains("lunge")) {
             return true;
          }
@@ -197,10 +197,10 @@ public class LungeSwapModule extends Module {
    }
 
    private void updateState() {
-      if (!this.modeSetting.equals("Legit") || !(MinecraftClientAccess42.getPlayer(mc).method_7261(0.0F) < 1.0F)) {
+      if (!this.modeSetting.equals("Legit") || !(MinecraftClientAccess42.getPlayer(mc).permissions(0.0F) < 1.0F)) {
          int intState2 = this.computeInt();
          if (intState2 != -1) {
-            this.selectedSlot = MinecraftClientAccess42.getPlayer(mc).method_31548().method_67532();
+            this.selectedSlot = MinecraftClientAccess42.getPlayer(mc).getInventory().createInventoryUpdatePacket();
             this.intState = intState2;
             setBooleanState3(this, true);
          }

@@ -1,6 +1,6 @@
 package cc.mochi;
 
-import net.minecraft.class_2583;
+import net.minecraft.network.chat.Style;
 
 public class MessageSeverityAccess {
    public static MessageSeverity getINFO() {
@@ -15,7 +15,7 @@ public class MessageSeverityAccess {
       return ClientText.CLIENT_NAME;
    }
 
-   public static class_2583 getEMPTY() {
-      return class_2583.field_24360;
+   public static Style getEMPTY() {
+      return Style.EMPTY;
    }
 }

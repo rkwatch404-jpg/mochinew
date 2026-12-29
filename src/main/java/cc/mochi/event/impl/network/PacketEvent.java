@@ -2,17 +2,17 @@ package cc.mochi.event.impl.network;
 
 import cc.mochi.event.types.CancellableEvent;
 import cc.mochi.event.types.TransferOrder;
-import net.minecraft.class_2596;
+import net.minecraft.network.protocol.Packet;
 
 public class PacketEvent extends CancellableEvent {
-   private class_2596 packet;
+   private Packet packet;
    private final TransferOrder order;
 
-   public class_2596 getPacket() {
+   public Packet getPacket() {
       return this.packet;
    }
 
-   public PacketEvent(class_2596 packet2, TransferOrder order2) {
+   public PacketEvent(Packet packet2, TransferOrder order2) {
       this.packet = packet2;
       this.order = order2;
    }
@@ -21,7 +21,7 @@ public class PacketEvent extends CancellableEvent {
       return this.order;
    }
 
-   public void setPacket(class_2596 packet2) {
+   public void setPacket(Packet packet2) {
       this.packet = packet2;
    }
 }

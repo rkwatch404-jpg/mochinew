@@ -1,12 +1,12 @@
 package cc.mochi.mixin;
 
-import net.minecraft.class_2358;
-import net.minecraft.class_2680;
+import net.minecraft.world.level.block.FireBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
-@Mixin(class_2358.class)
+@Mixin(FireBlock.class)
 public interface FireBlockAccessor {
    @Invoker("isFlammable")
-   boolean mochi$isFlammable(class_2680 var1);
+   boolean mochi$isFlammable(BlockState var1);
 }

@@ -1,0 +1,63 @@
+name: Build Mochi 26.2
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Check Gradle & versions
+        run: |
+          cat gradle.properties
+          echo "---"
+          gradle --version
+
+      - name: Remap Intermediary -> Mojang (1.21.11 baseline) + dump diagnostics
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/remap_intermediary.py --verify
+          mkdir -p build/diagnostics
+          find ~/.gradle/caches -maxdepth 6 -type f -name '*.jar' | grep -E 'minecraft|loom|mojmap|remapped' > build/diagnostics/loom-jars.txt || true
+          cp ~/.cache/mochi-mappings/1.21.11.tiny ~/.cache/mochi-mappings/client-1.21.11.txt build/diagnostics/ 2>/dev/null || true
+          echo "--- mapping diagnostics ---"
+          wc -l build/diagnostics/loom-jars.txt || true
+
+      - name: Upload mapping diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mochi-mapping-diagnostics
+          path: build/diagnostics/**
+
+      - name: Find 26.2 GUI & ClickType classes
+        run: |
+          find ~/.gradle/caches -maxdepth 6 -type f -name '*.jar' | grep -E 'minecraft|loom|mojmap|remapped' || true
+          for j in $(find ~/.gradle/caches -type f -name '*.jar' | grep -E 'minecraft.*(client|merged|mapped|26\.2)' | head -n 5); do
+            echo "=== $j ==="
+            jar tf "$j" | grep -iE 'Graphics|Extractor|ContainerInput|ClickType' | grep -v '\$' | head -n 40 || true
+            javap -cp "$j" net.minecraft.client.gui.screens.Screen 2>/dev/null | grep -E 'render\(' || true
+            javap -cp "$j" net.minecraft.client.multiplayer.MultiPlayerGameMode 2>/dev/null | grep -iE 'click|input|slot' | head -n 20 || true
+          done
+
+      - name: Build mod
+        run: gradle build --console=plain
+
+      - name: Upload JAR artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mochi-build-artifacts
+          path: |
+            build/libs/*.jar
+            build/reports/**
