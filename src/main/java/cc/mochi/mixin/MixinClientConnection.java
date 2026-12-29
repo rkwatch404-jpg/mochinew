@@ -8,7 +8,7 @@ import cc.mochi.event.impl.network.PacketEvent;
 import cc.mochi.event.types.TransferOrder;
 import io.netty.channel.ChannelFutureListener;
 import io.netty.channel.ChannelHandlerContext;
-import n;
+import net.minecraft.network.Connection;
 import net.minecraft.network.PacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.ProtocolInfo;

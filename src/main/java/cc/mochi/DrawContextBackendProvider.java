@@ -3,18 +3,18 @@ package cc.mochi;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.joml.Matrix3x2fStack;
 
 public final class DrawContextBackendProvider implements RenderBackendProvider {
    @Override
-   public UiRenderBackend openUnscaled(GuiGraphics drawContext, int intValue, int intValue2) {
+   public UiRenderBackend openUnscaled(GuiGraphicsExtractor drawContext, int intValue, int intValue2) {
       return new DrawContextRenderBackend(drawContext, 1.0F, 1.0F);
    }
 
    @Override
    public void drawTexture(
-      GuiGraphics drawContext,
+      GuiGraphicsExtractor drawContext,
       int intValue,
       int intValue2,
       Identifier identifier,
@@ -65,7 +65,7 @@ public final class DrawContextBackendProvider implements RenderBackendProvider {
    }
 
    @Override
-   public UiRenderBackend openScaled(GuiGraphics drawContext, int intValue, int intValue2) {
+   public UiRenderBackend openScaled(GuiGraphicsExtractor drawContext, int intValue, int intValue2) {
       int intValue3 = Math.max(1, Minecraft.getInstance().getWindow().getGuiScaledWidth());
       int intValue4 = Math.max(1, Minecraft.getInstance().getWindow().getGuiScaledHeight());
       return new DrawContextRenderBackend(drawContext, (float)intValue3 / Math.max(1, intValue), (float)intValue4 / Math.max(1, intValue2));

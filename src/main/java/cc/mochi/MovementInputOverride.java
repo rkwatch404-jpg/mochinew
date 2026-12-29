@@ -2,7 +2,7 @@ package cc.mochi;
 
 import cc.mochi.mixin.InputAccessor;
 import java.util.concurrent.ThreadLocalRandom;
-import n;
+import net.minecraft.world.entity.player.Input;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.util.Mth;
 import net.minecraft.client.player.ClientInput;

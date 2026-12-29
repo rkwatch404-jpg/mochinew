@@ -6,7 +6,7 @@ import java.util.Objects;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Predicate;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
@@ -333,7 +333,7 @@ public final class InventoryUtils implements MinecraftAccess {
    }
 
    private static void updateState4(int intValue, int intValue2) {
-      updateStateForSlotActionType(intValue, intValue2, ClickType.SWAP);
+      updateStateForSlotActionType(intValue, intValue2, ContainerInput.SWAP);
    }
 
    public static void updateState5(int intValue) {
@@ -375,10 +375,10 @@ public final class InventoryUtils implements MinecraftAccess {
       }
    }
 
-   private static void updateStateForSlotActionType(int intValue, int intValue2, ClickType slotActionType) {
+   private static void updateStateForSlotActionType(int intValue, int intValue2, ContainerInput slotActionType) {
       if (mc.player != null && MinecraftClientAccess39.getInteractionManager(mc) != null && intValue >= 0) {
          MinecraftClientAccess39.getInteractionManager(mc)
-            .handleInventoryMouseClick(
+            .handleContainerInput(
                MinecraftClientAccess39.getSyncId(MinecraftClientAccess39.getPlayer(mc).containerMenu),
                intValue,
                intValue2,
