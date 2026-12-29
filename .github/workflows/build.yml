@@ -45,8 +45,10 @@ jobs:
           mkdir -p build/diagnostics
           set +e
           gradle build --console=plain > build/diagnostics/build-full-log.txt 2>&1
-          echo "gradle exit=$?" >> build/diagnostics/build-full-log.txt
+          STATUS=$?
+          echo "gradle exit=$STATUS" >> build/diagnostics/build-full-log.txt
           tail -n 40 build/diagnostics/build-full-log.txt
+          exit $STATUS
 
       - name: Extract full error list + javap slices
         if: always()
