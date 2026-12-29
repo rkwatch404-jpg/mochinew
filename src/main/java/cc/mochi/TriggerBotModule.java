@@ -960,16 +960,14 @@ public class TriggerBotModule extends Module {
          if (livingEntity != null) {
             int intValue;
             if (this.checkCondition4() && this.checkCondition()) {
-               intValue = 21;
                ThreadLocalRandom.current().nextInt(17);
                intValue = 1;
             } else {
-               intValue = 22;
                ThreadLocalRandom.current().nextInt(17);
                intValue = 0;
             }
 
-            setBooleanState(this, (boolean)intValue);
+            setBooleanState(this, intValue != 0);
             KeyMapping useKey2 = MinecraftClientAccess17.getUseKey(MinecraftClientAccess17.getOptions(mc));
             intValue = 1697428678;
             useKey2.setDown(false);
@@ -1023,7 +1021,6 @@ public class TriggerBotModule extends Module {
             ThreadLocalRandom.current().nextInt(3);
             if (this.checkCondition5() && MinecraftClientAccess17.getPlayer(mc).getDeltaMovement().y >= -1.0E-4) {
                setIntState2(this, this.intState2 + 1);
-               int var7 = true;
                return true;
             }
          }

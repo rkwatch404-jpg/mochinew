@@ -14,7 +14,6 @@ import cc.mochi.MochiClient;
 import cc.mochi.ModuleLookup;
 import cc.mochi.OutgoingPacketQueue;
 import cc.mochi.ProfileManager;
-import cc.mochi.RenderBackendManager;
 import cc.mochi.RotationManager;
 import cc.mochi.SpearReachModule;
 import cc.mochi.event.impl.network.DisconnectEvent;
@@ -283,7 +282,6 @@ public class MinecraftClientMixin implements MinecraftAccess {
          OutgoingPacketQueue.getINSTANCE2().updateState5();
          HeldItemOverride.updateState();
          RotationManager.updateState5();
-         RenderBackendManager.getINSTANCE().enableBooleanState();
       }
 
       if (MochiClient.INSTANCE != null && MochiClient.mc != null) {

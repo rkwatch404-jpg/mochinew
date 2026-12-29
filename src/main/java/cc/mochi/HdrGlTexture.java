@@ -2,9 +2,9 @@ package cc.mochi;
 
 import com.mojang.blaze3d.opengl.GlStateManager;
 import com.mojang.blaze3d.textures.TextureFormat;
-import com.mojang.blaze3d.opengl.GlTexture;
+import net.minecraft.class_10868;
 
-final class HdrGlTexture extends GlTexture {
+final class HdrGlTexture extends class_10868 {
    private HdrGlTexture(String string, int intValue, int intValue2, int intValue3) {
       super(15, string, TextureFormat.RGBA8, intValue, intValue2, 1, 1, intValue3);
    }

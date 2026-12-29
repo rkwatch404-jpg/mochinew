@@ -2,8 +2,8 @@ package cc.mochi;
 
 import java.util.Objects;
 import java.util.function.Supplier;
-import net.minecraft.resources.Identifier;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.class_2960;
+import net.minecraft.class_332;
 import org.slf4j.Logger;
 import org.slf4j.helpers.NOPLogger;
 
@@ -38,7 +38,7 @@ public final class RenderBackendManager {
       }
    }
 
-   private UiRenderBackend computeUiRenderBackendForDrawContext(GuiGraphicsExtractor drawContext, int intValue, int intValue2, boolean booleanValue) {
+   private UiRenderBackend computeUiRenderBackendForDrawContext(class_332 drawContext, int intValue, int intValue2, boolean booleanValue) {
       this.updateState();
       RenderBackendProvider renderBackendProvider2 = this.computeRenderBackendProvider2();
 
@@ -83,7 +83,7 @@ public final class RenderBackendManager {
       return this.booleanState3;
    }
 
-   public UiRenderBackend computeUiRenderBackendForDrawContext2(GuiGraphicsExtractor drawContext, int intValue, int intValue2) {
+   public UiRenderBackend computeUiRenderBackendForDrawContext2(class_332 drawContext, int intValue, int intValue2) {
       return this.computeUiRenderBackendForDrawContext(drawContext, intValue, intValue2, true);
    }
 
@@ -163,7 +163,7 @@ public final class RenderBackendManager {
       return this.computeRenderBackendProvider2().isFallback();
    }
 
-   public UiRenderBackend computeUiRenderBackendForDrawContext3(GuiGraphicsExtractor drawContext, int intValue, int intValue2) {
+   public UiRenderBackend computeUiRenderBackendForDrawContext3(class_332 drawContext, int intValue, int intValue2) {
       return this.computeUiRenderBackendForDrawContext(drawContext, intValue, intValue2, false);
    }
 
@@ -177,10 +177,10 @@ public final class RenderBackendManager {
    }
 
    public void updateStateForDrawContext(
-      GuiGraphicsExtractor drawContext,
+      class_332 drawContext,
       int intValue,
       int intValue2,
-      Identifier identifier,
+      class_2960 identifier,
       float floatValue,
       float floatValue2,
       float floatValue3,

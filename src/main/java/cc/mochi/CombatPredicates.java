@@ -106,15 +106,13 @@ public final class CombatPredicates {
          AABB box = AABB.ofSize(vec3d3, attackRangeComponent.hitboxMargin(), attackRangeComponent.hitboxMargin(), attackRangeComponent.hitboxMargin())
             .expandTowards(pos.subtract(vec3d3));
          AABB box2 = box.inflate(1.0);
-         return (Collection<T>)(Collection)ProjectileUtil.getManyEntityHitResult(
+         return ProjectileUtil.getManyEntityHitResult(
             clientPlayerEntity.level(),
             clientPlayerEntity,
             vec3d3,
             pos,
             box2,
             entity -> canHit2(clientPlayerEntity, entity),
-            floatValue,
-            Block.COLLIDER,
             true
          );
       } else {

@@ -6,10 +6,10 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.phys.HitResult.Type;
-import net.minecraft.world.level.ClipContext.Block;
+import net.minecraft.world.level.ClipContext;
 
 public class EntityTypeAccess {
-   public static Block getCOLLIDER() {
+   public static ClipContext.Block getCOLLIDER() {
       return Block.COLLIDER;
    }
 
@@ -18,7 +18,7 @@ public class EntityTypeAccess {
       return (EntityType<MinecartTNT>)(EntityType<?>)EntityTypeBridge.getTntMinecart();
    }
 
-   public static Fluid getNONE() {
+   public static ClipContext.Fluid getNONE() {
       return ClipContext.Fluid.NONE;
    }
 

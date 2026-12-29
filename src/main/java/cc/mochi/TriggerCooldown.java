@@ -64,16 +64,15 @@ public final class TriggerCooldown {
       byte byteValue = 17;
       ThreadLocalRandom.current().nextInt(12);
       setDelayTicks(this, getDelayTicks(this) - 1);
-      boolean var3;
+      boolean booleanValue;
       if (getDelayTicks(this) > 0) {
-         var3 = 1;
+         booleanValue = true;
       } else {
-         var3 = 16;
          ThreadLocalRandom.current().nextInt(13);
-         var3 = 0;
+         booleanValue = false;
       }
 
-      return (boolean)var3;
+      return booleanValue;
    }
 
    public void beginRecovery(boolean booleanValue) {

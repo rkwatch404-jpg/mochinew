@@ -32,8 +32,23 @@ SRC = REPO / 'src' / 'main' / 'java' / 'cc' / 'mochi'
 LOG = []
 
 
+def is_excluded(path):
+    p = pathlib.Path(path)
+    try:
+        rel = p.relative_to(REPO / 'src' / 'main' / 'java').as_posix()
+    except ValueError:
+        return False
+    bg = (REPO / 'build.gradle').read_text(encoding='utf-8')
+    if not hasattr(is_excluded, '_cache'):
+        is_excluded._cache = set(re.findall(r"'(cc/mochi/[^']+\.java)'", bg))
+    return rel in is_excluded._cache
+
+
 def edit(path, *repl, optional=False):
     p = pathlib.Path(path)
+    if is_excluded(p):
+        LOG.append(f'SKIP-EXCLUDED {p.name} (file not compiled)')
+        return
     s = p.read_text(encoding='utf-8')
     for old, new in repl:
         n = s.count(old)
@@ -419,6 +434,9 @@ public final class EntityTypeBridge {
     #    target-type generic calls: `for (BlockPos b : <T>m())` infers T=Object).
     #    Sites taken from CI run 30 errors-full.txt.
     def edit_nth(path, old, new, nth=0, optional=False):
+        if is_excluded(path):
+            LOG.append(f'SKIP-EXCLUDED {path.name} (file not compiled)')
+            return
         t = path.read_text(encoding='utf-8')
         idx = -1
         start = 0
@@ -438,6 +456,9 @@ public final class EntityTypeBridge {
         LOG.append(f'{path.name}: nth({nth}) applied')
 
     def add_import(path, imp):
+        if is_excluded(path):
+            LOG.append(f'SKIP-EXCLUDED {path.name} (file not compiled)')
+            return
         t = path.read_text(encoding='utf-8')
         if f'import {imp};' in t:
             return
@@ -566,6 +587,150 @@ public final class EntityTypeBridge {
     edit(SRC / 'CartGeometryAccess.java', ('return Block.COLLIDER;', 'return ClipContext.Block.COLLIDER;'))
     edit(SRC / 'EntityTypeAccess.java', ('import net.minecraft.world.level.ClipContext.Fluid;\n', ''))
     edit(SRC / 'EntityTypeAccess.java', ('return Fluid.NONE;', 'return ClipContext.Fluid.NONE;'))
+
+    # 10. run-31 fixes: core-module leftovers
+    # --- MochiClient render-glue reduction: the 4-module mod has no HUD/GUI, so the
+    #     render-backend lifecycle and font manager are dead weight here ---
+    edit(SRC / 'MochiClient.java',
+        ('''      try {
+         try {
+            if (RenderBackendManager.getINSTANCE().checkCondition2()) {
+               HudBlurRenderer.updateState();
+               GlassPanelRenderer.updateState8();
+               CamouflageRenderer.updateState5();
+            }
+         } finally {
+            RenderBackendManager.getINSTANCE().updateState2();
+         }
+      } catch (Throwable var6) {
+      }
+   }''',
+         '''   }'''))
+    edit(SRC / 'MochiClient.java', ('   public final FontManager fontManager;\n', ''))
+    edit(SRC / 'MochiClient.java', ('''   public FontManager getFontManager() {
+      return this.fontManager;
+   }
+
+''', ''))
+    edit(SRC / 'MochiClient.java', ('      this.fontManager = new FontManager();\n', ''))
+    # --- HazardView interface: typed like its implementations ---
+    edit(SRC / 'HazardView.java', ('   List computeList();', '   List<HazardVolume> computeList();'))
+    # --- tableswitch junk from Vineflower (int stored into boolean slots) ---
+    edit(SRC / 'TriggerCooldown.java',
+        ('''      boolean var3;
+      if (getDelayTicks(this) > 0) {
+         var3 = 1;
+      } else {
+         var3 = 16;
+         ThreadLocalRandom.current().nextInt(13);
+         var3 = 0;
+      }
+
+      return (boolean)var3;''',
+         '''      boolean booleanValue;
+      if (getDelayTicks(this) > 0) {
+         booleanValue = true;
+      } else {
+         ThreadLocalRandom.current().nextInt(13);
+         booleanValue = false;
+      }
+
+      return booleanValue;'''))
+    edit(SRC / 'TriggerBotModule.java',
+        ('''            int intValue;
+            if (this.checkCondition4() && this.checkCondition()) {
+               intValue = 21;
+               ThreadLocalRandom.current().nextInt(17);
+               intValue = 1;
+            } else {
+               intValue = 22;
+               ThreadLocalRandom.current().nextInt(17);
+               intValue = 0;
+            }
+
+            setBooleanState(this, (boolean)intValue);''',
+         '''            int intValue;
+            if (this.checkCondition4() && this.checkCondition()) {
+               ThreadLocalRandom.current().nextInt(17);
+               intValue = 1;
+            } else {
+               ThreadLocalRandom.current().nextInt(17);
+               intValue = 0;
+            }
+
+            setBooleanState(this, intValue != 0);'''))
+    edit(SRC / 'TriggerBotModule.java', ('               int var7 = true;\n               return true;', '               return true;'))
+    # --- CartExplosionPlanner: typed param ---
+    edit(SRC / 'CartExplosionPlanner.java',
+        ('   private static boolean testClientPlayerEntity(LocalPlayer clientPlayerEntity, Vec3 vec3d, Vec3 vec3d2, List list) {',
+         '   private static boolean testClientPlayerEntity(LocalPlayer clientPlayerEntity, Vec3 vec3d, Vec3 vec3d2, List<AABB> list) {'))
+    # --- ProjectileUtil.getManyEntityHitResult: 26.2 dropped margin+shape params ---
+    edit(SRC / 'CombatPredicates.java',
+        ('''         return (Collection<T>)(Collection)ProjectileUtil.getManyEntityHitResult(
+            clientPlayerEntity.level(),
+            clientPlayerEntity,
+            vec3d3,
+            pos,
+            box2,
+            entity -> canHit2(clientPlayerEntity, entity),
+            floatValue,
+            Block.COLLIDER,
+            true
+         );''',
+         '''         return ProjectileUtil.getManyEntityHitResult(
+            clientPlayerEntity.level(),
+            clientPlayerEntity,
+            vec3d3,
+            pos,
+            box2,
+            entity -> canHit2(clientPlayerEntity, entity),
+            true
+         );'''))
+    # --- BlockPos.getCenter() removed in 26.2 -> Vec3.atCenterOf (javap-verified) ---
+    edit(SRC / 'ProjectileAimPlanner.java',
+        ('double doubleValue = vec3d.distanceToSqr(blockPos.getCenter());',
+         'double doubleValue = vec3d.distanceToSqr(Vec3.atCenterOf(blockPos));'))
+    edit(SRC / 'CartCoverPlanner.java',
+        ('exposedBox2.getCenter().distanceToSqr(blockPos2.getCenter())',
+         'exposedBox2.getCenter().distanceToSqr(Vec3.atCenterOf(blockPos2))'))
+    # --- ClipContext accessors: my earlier qualification broke return types;
+    #     correct shape = plain ClipContext import + explicitly typed accessors ---
+    edit(SRC / 'MinecraftClientAccess4.java',
+        ('import net.minecraft.world.level.ClipContext.Fluid;\n', 'import net.minecraft.world.level.ClipContext;\n'))
+    edit(SRC / 'MinecraftClientAccess4.java',
+        ('   public static Block getOUTLINE() {', '   public static ClipContext.Block getOUTLINE() {'))
+    edit(SRC / 'EntityTypeAccess.java',
+        ('import net.minecraft.world.level.ClipContext.Block;\n', 'import net.minecraft.world.level.ClipContext;\n'))
+    edit(SRC / 'EntityTypeAccess.java',
+        ('   public static Block getCOLLIDER() {', '   public static ClipContext.Block getCOLLIDER() {'))
+    edit(SRC / 'EntityTypeAccess.java',
+        ('''   public static Fluid getNONE() {
+      return ClipContext.Fluid.NONE;
+   }''',
+         '''   public static ClipContext.Fluid getNONE() {
+      return ClipContext.Fluid.NONE;
+   }'''))
+    edit(SRC / 'CartGeometryAccess.java',
+        ('import net.minecraft.world.level.material.Fluid;\n', 'import net.minecraft.world.level.material.Fluid;\nimport net.minecraft.world.level.ClipContext;\n'))
+    edit(SRC / 'CartGeometryAccess.java',
+        ('   public static Block getCOLLIDER() {', '   public static ClipContext.Block getCOLLIDER() {'))
+
+    # --- cut RenderBackendManager (HUD render lifecycle) from kept mixins:
+    #     the 4-module mod has no HUD renderers to refresh ---
+    edit(SRC / 'mixin' / 'MinecraftClientMixin.java',
+        ('''         RotationManager.updateState5();
+         RenderBackendManager.getINSTANCE().enableBooleanState();
+      }''',
+         '''         RotationManager.updateState5();
+      }'''))
+    edit(SRC / 'mixin' / 'ClientPlayNetworkHandlerMixin.java',
+        ('''   private void mochi$onPlayerRespawn(ClientboundRespawnPacket packet, CallbackInfo ci) {
+      RenderBackendManager.getINSTANCE().enableBooleanState();
+   }''',
+         '''   private void mochi$onPlayerRespawn(ClientboundRespawnPacket packet, CallbackInfo ci) {
+   }'''))
+    edit(SRC / 'mixin' / 'MinecraftClientMixin.java', ('import cc.mochi.RenderBackendManager;\n', ''))
+    edit(SRC / 'mixin' / 'ClientPlayNetworkHandlerMixin.java', ('import cc.mochi.RenderBackendManager;\n', ''))
 
     # un-exclude files created/rewritten by this script that consumers reference:
     # ScreenAccess.java was swept into mochiMinimalExcludes by the closure pass
