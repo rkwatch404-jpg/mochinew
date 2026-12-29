@@ -1,23 +1,23 @@
 package cc.mochi;
 
 import java.util.List;
-import net.minecraft.class_238;
-import net.minecraft.class_2680;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.level.block.state.BlockState;
 
-public record BlockCollisionData(class_2680 state, List<class_238> collisions) {
+public record BlockCollisionData(BlockState state, List<AABB> collisions) {
    public List getCollisions2() {
       return getCollisions(this);
    }
 
-   public class_2680 getState2() {
+   public BlockState getState2() {
       return getState(this);
    }
 
-   public static class_2680 getState(BlockCollisionData blockCollisionData) {
+   public static BlockState getState(BlockCollisionData blockCollisionData) {
       return blockCollisionData.state;
    }
 
-   public static List<class_238> getCollisions(BlockCollisionData blockCollisionData) {
+   public static List<AABB> getCollisions(BlockCollisionData blockCollisionData) {
       return blockCollisionData.collisions;
    }
 }

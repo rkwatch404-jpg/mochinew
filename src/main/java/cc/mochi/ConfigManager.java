@@ -249,9 +249,9 @@ public final class ConfigManager {
       this.gson2 = new GsonBuilder().setPrettyPrinting().create();
       this.gson = new Gson();
       File file2;
-      if (MochiClient.mc != null && MochiClient.mc.field_1697 != null) {
+      if (MochiClient.mc != null && MochiClient.mc.gameDirectory != null) {
          String separator = File.separator;
-         file2 = new File(MochiClient.mc.field_1697, "config" + separator + "mochi");
+         file2 = new File(MochiClient.mc.gameDirectory, "config" + separator + "mochi");
       } else {
          String separator2 = File.separator;
          file2 = new File("config" + separator2 + "mochi");

@@ -1,39 +1,39 @@
 package cc.mochi;
 
 import cc.mochi.event.types.TransferOrder;
-import net.minecraft.class_1268;
-import net.minecraft.class_1792;
-import net.minecraft.class_1802;
-import net.minecraft.class_1934;
-import net.minecraft.class_2350;
-import net.minecraft.class_238;
-import net.minecraft.class_304;
-import net.minecraft.class_310;
-import net.minecraft.class_315;
-import net.minecraft.class_437;
-import net.minecraft.class_636;
-import net.minecraft.class_638;
-import net.minecraft.class_746;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.core.Direction;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Options;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.multiplayer.MultiPlayerGameMode;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.LocalPlayer;
 
 public class MinecraftClientAccess44 {
-   public static class_746 getPlayer(class_310 minecraftClient) {
-      return minecraftClient.field_1724;
+   public static LocalPlayer getPlayer(Minecraft minecraftClient) {
+      return minecraftClient.player;
    }
 
-   public static class_638 getWorld(class_310 minecraftClient) {
-      return minecraftClient.field_1687;
+   public static ClientLevel getWorld(Minecraft minecraftClient) {
+      return minecraftClient.level;
    }
 
-   public static class_1268 getMAIN_HAND() {
-      return class_1268.field_5808;
+   public static InteractionHand getMAIN_HAND() {
+      return InteractionHand.MAIN_HAND;
    }
 
-   public static class_1792 getTNT_MINECART() {
-      return class_1802.field_8069;
+   public static Item getTNT_MINECART() {
+      return Items.TNT_MINECART;
    }
 
-   public static class_304 getUseKey(class_315 gameOptions) {
-      return gameOptions.field_1904;
+   public static KeyMapping getUseKey(Options gameOptions) {
+      return gameOptions.keyUse;
    }
 
    public static InstaCartState getTAKEBACK() {
@@ -44,44 +44,44 @@ public class MinecraftClientAccess44 {
       return TransferOrder.RECEIVE;
    }
 
-   public static class_315 getOptions(class_310 minecraftClient) {
-      return minecraftClient.field_1690;
+   public static Options getOptions(Minecraft minecraftClient) {
+      return minecraftClient.options;
    }
 
-   public static class_1934 getSPECTATOR() {
-      return class_1934.field_9219;
+   public static GameType getSPECTATOR() {
+      return GameType.SPECTATOR;
    }
 
-   public static class_2350 getUP() {
-      return class_2350.field_11036;
+   public static Direction getUP() {
+      return Direction.UP;
    }
 
    public static MochiClient getINSTANCE() {
       return MochiClient.INSTANCE;
    }
 
-   public static double getMinY(class_238 box) {
-      return box.field_1322;
+   public static double getMinY(AABB box) {
+      return box.minY;
    }
 
-   public static double getMinZ(class_238 box) {
-      return box.field_1321;
+   public static double getMinZ(AABB box) {
+      return box.minZ;
    }
 
-   public static class_437 getCurrentScreen(class_310 minecraftClient) {
-      return minecraftClient.field_1755;
+   public static Screen getCurrentScreen(Minecraft minecraftClient) {
+      return minecraftClient.screen;
    }
 
-   public static double getMinX(class_238 box) {
-      return box.field_1323;
+   public static double getMinX(AABB box) {
+      return box.minX;
    }
 
    public static InstaCartState getRAIL() {
       return InstaCartState.RAIL;
    }
 
-   public static class_636 getInteractionManager(class_310 minecraftClient) {
-      return minecraftClient.field_1761;
+   public static MultiPlayerGameMode getInteractionManager(Minecraft minecraftClient) {
+      return minecraftClient.gameMode;
    }
 
    public static InstaCartState getHOLD() {

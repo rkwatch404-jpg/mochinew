@@ -4,12 +4,12 @@ import cc.mochi.mixin.KeyBindingAccessor;
 import cc.mochi.mixin.MinecraftClientAccessor;
 import cc.mochi.utils.keybinding.simulation.SimulatedClicks;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.class_310;
+import net.minecraft.client.Minecraft;
 
 public final class InventorySynchronization {
    private static volatile long longState = 0L;
 
-   public static void updateStateForMinecraftClient(class_310 minecraftClient) {
+   public static void updateStateForMinecraftClient(Minecraft minecraftClient) {
       updateStateForMinecraftClient3(minecraftClient, false);
    }
 
@@ -17,7 +17,7 @@ public final class InventorySynchronization {
       return false;
    }
 
-   public static void updateStateForMinecraftClient2(class_310 minecraftClient) {
+   public static void updateStateForMinecraftClient2(Minecraft minecraftClient) {
       updateStateForMinecraftClient8(minecraftClient, false);
    }
 
@@ -34,14 +34,14 @@ public final class InventorySynchronization {
       return false;
    }
 
-   public static void updateStateForMinecraftClient3(class_310 minecraftClient, boolean booleanValue) {
+   public static void updateStateForMinecraftClient3(Minecraft minecraftClient, boolean booleanValue) {
       if (minecraftClient != null) {
          ThreadLocalRandom.current().nextInt(11);
-         if (minecraftClient.field_1690 != null) {
+         if (minecraftClient.options != null) {
             setLongState2();
             if (!booleanValue && !checkCondition5()) {
                ThreadLocalRandom.current().nextInt(16);
-               if (MinecraftClientAccess10.getOptions(minecraftClient).field_1886 instanceof KeyBindingAccessor attackKey2) {
+               if (MinecraftClientAccess10.getOptions(minecraftClient).keyAttack instanceof KeyBindingAccessor attackKey2) {
                   attackKey2.setTimesPressed(attackKey2.getTimesPressed() + 1);
                }
 
@@ -54,11 +54,11 @@ public final class InventorySynchronization {
       }
    }
 
-   public static void updateStateForMinecraftClient4(class_310 minecraftClient) {
+   public static void updateStateForMinecraftClient4(Minecraft minecraftClient) {
       updateStateForMinecraftClient6(minecraftClient, false);
    }
 
-   public static void updateStateForMinecraftClient5(class_310 minecraftClient) {
+   public static void updateStateForMinecraftClient5(Minecraft minecraftClient) {
       updateStateForMinecraftClient7(minecraftClient, false);
    }
 
@@ -82,7 +82,7 @@ public final class InventorySynchronization {
       setLongState(System.currentTimeMillis());
    }
 
-   public static void updateStateForMinecraftClient6(class_310 minecraftClient, boolean booleanValue) {
+   public static void updateStateForMinecraftClient6(Minecraft minecraftClient, boolean booleanValue) {
       if (minecraftClient != null) {
          if (!booleanValue) {
             if (!checkCondition()) {
@@ -97,8 +97,8 @@ public final class InventorySynchronization {
       }
    }
 
-   public static void updateStateForMinecraftClient7(class_310 minecraftClient, boolean booleanValue) {
-      if (minecraftClient != null && minecraftClient.field_1690 != null) {
+   public static void updateStateForMinecraftClient7(Minecraft minecraftClient, boolean booleanValue) {
+      if (minecraftClient != null && minecraftClient.options != null) {
          if (!booleanValue) {
             if (!checkCondition()) {
                ThreadLocalRandom.current().nextInt(10);
@@ -118,7 +118,7 @@ public final class InventorySynchronization {
       }
    }
 
-   public static void updateStateForMinecraftClient8(class_310 minecraftClient, boolean booleanValue) {
+   public static void updateStateForMinecraftClient8(Minecraft minecraftClient, boolean booleanValue) {
       if (minecraftClient != null) {
          setLongState2();
          if (!booleanValue && !checkCondition5()) {

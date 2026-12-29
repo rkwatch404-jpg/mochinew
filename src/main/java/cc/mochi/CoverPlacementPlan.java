@@ -1,23 +1,23 @@
 package cc.mochi;
 
 import java.util.List;
-import net.minecraft.class_1792;
-import net.minecraft.class_2338;
-import net.minecraft.class_2350;
-import net.minecraft.class_238;
-import net.minecraft.class_243;
-import net.minecraft.class_2680;
+import net.minecraft.world.item.Item;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.block.state.BlockState;
 
 public record CoverPlacementPlan(
-   class_2338 cell,
-   class_2338 support,
-   class_2350 face,
-   class_243 aimPoint,
+   BlockPos cell,
+   BlockPos support,
+   Direction face,
+   Vec3 aimPoint,
    float yaw,
    float pitch,
-   class_1792 item,
-   class_2680 state,
-   List<class_238> collision,
+   Item item,
+   BlockState state,
+   List<AABB> collision,
    double exposureBefore,
    double exposureAfter
 ) {
@@ -25,11 +25,11 @@ public record CoverPlacementPlan(
       collision = List.copyOf(collision);
    }
 
-   public class_2338 getCell() {
+   public BlockPos getCell() {
       return this.cell;
    }
 
-   public class_2350 getFace() {
+   public Direction getFace() {
       return this.face;
    }
 
@@ -45,11 +45,11 @@ public record CoverPlacementPlan(
       return getPitch(this);
    }
 
-   public static List<class_238> getCollision(CoverPlacementPlan coverPlacementPlan) {
+   public static List<AABB> getCollision(CoverPlacementPlan coverPlacementPlan) {
       return coverPlacementPlan.collision;
    }
 
-   public static class_1792 getItem(CoverPlacementPlan coverPlacementPlan) {
+   public static Item getItem(CoverPlacementPlan coverPlacementPlan) {
       return coverPlacementPlan.item;
    }
 
@@ -61,11 +61,11 @@ public record CoverPlacementPlan(
       return getYaw(this);
    }
 
-   public class_1792 getItem2() {
+   public Item getItem2() {
       return getItem(this);
    }
 
-   public class_2338 getSupport2() {
+   public BlockPos getSupport2() {
       return getSupport(this);
    }
 
@@ -73,7 +73,7 @@ public record CoverPlacementPlan(
       return getExposureAfter(this);
    }
 
-   public static class_243 getAimPoint(CoverPlacementPlan coverPlacementPlan) {
+   public static Vec3 getAimPoint(CoverPlacementPlan coverPlacementPlan) {
       return coverPlacementPlan.aimPoint;
    }
 
@@ -85,15 +85,15 @@ public record CoverPlacementPlan(
       return coverPlacementPlan.pitch;
    }
 
-   public static class_2338 getSupport(CoverPlacementPlan coverPlacementPlan) {
+   public static BlockPos getSupport(CoverPlacementPlan coverPlacementPlan) {
       return coverPlacementPlan.support;
    }
 
-   public class_2680 getState() {
+   public BlockState getState() {
       return this.state;
    }
 
-   public class_243 getAimPoint2() {
+   public Vec3 getAimPoint2() {
       return getAimPoint(this);
    }
 }

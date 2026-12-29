@@ -1,14 +1,14 @@
 package cc.mochi;
 
 import cc.mochi.mixin.KeyBindingAccessor;
-import net.minecraft.class_304;
-import net.minecraft.class_3675.class_306;
+import net.minecraft.client.KeyMapping;
+import com.mojang.blaze3d.platform.InputConstants.Key;
 import org.apache.commons.lang3.StringUtils;
 import org.lwjgl.glfw.GLFW;
 
 public final class KeybindUtils implements MinecraftAccess {
    private static int age;
-   private static class_304 keyBinding;
+   private static KeyMapping keyBinding;
 
    public static int computeInt(int intValue) {
       return -100 - Math.max(0, intValue);
@@ -108,7 +108,7 @@ public final class KeybindUtils implements MinecraftAccess {
    }
 
    public static boolean checkCondition(int intValue) {
-      return mc != null && mc.field_1755 == null ? checkCondition2(intValue) : false;
+      return mc != null && mc.screen == null ? checkCondition2(intValue) : false;
    }
 
    public static boolean checkCondition2(int intValue) {
@@ -117,26 +117,26 @@ public final class KeybindUtils implements MinecraftAccess {
             return false;
          } else if (intValue <= -100) {
             int intValue2 = -100 - intValue;
-            return intValue2 >= 0 && intValue2 <= 8 ? GLFW.glfwGetMouseButton(mc.method_22683().method_4490(), intValue2) == 1 : false;
+            return intValue2 >= 0 && intValue2 <= 8 ? GLFW.glfwGetMouseButton(mc.getWindow().handle(), intValue2) == 1 : false;
          } else if (intValue < -1) {
             int intValue3 = -(intValue + 1);
-            return intValue3 >= 0 && intValue3 <= 8 ? GLFW.glfwGetMouseButton(mc.method_22683().method_4490(), intValue3) == 1 : false;
+            return intValue3 >= 0 && intValue3 <= 8 ? GLFW.glfwGetMouseButton(mc.getWindow().handle(), intValue3) == 1 : false;
          } else {
             return intValue > 0 && intValue <= 7
-               ? GLFW.glfwGetMouseButton(mc.method_22683().method_4490(), intValue) == 1
-               : GLFW.glfwGetKey(mc.method_22683().method_4490(), intValue) == 1;
+               ? GLFW.glfwGetMouseButton(mc.getWindow().handle(), intValue) == 1
+               : GLFW.glfwGetKey(mc.getWindow().handle(), intValue) == 1;
          }
       } catch (Exception failure) {
          return false;
       }
    }
 
-   private static boolean testKeyBinding(class_304 keyBinding2) {
+   private static boolean testKeyBinding(KeyMapping keyBinding2) {
       if (!(keyBinding2 instanceof KeyBindingAccessor var1)) {
          return false;
       } else {
-         class_306 boundKey = var1.getBoundKey();
-         return boundKey != null && checkCondition2(boundKey.method_1444());
+         Key boundKey = var1.getBoundKey();
+         return boundKey != null && checkCondition2(boundKey.getValue());
       }
    }
 
@@ -145,18 +145,18 @@ public final class KeybindUtils implements MinecraftAccess {
    }
 
    public static void updateState() {
-      class_304 keyBinding2 = keyBinding;
+      KeyMapping keyBinding2 = keyBinding;
       keyBinding = null;
       if (keyBinding2 != null && !testKeyBinding(keyBinding2)) {
-         keyBinding2.method_23481(false);
+         keyBinding2.lambda$set$1(false);
       }
    }
 
-   public static void updateStateForKeyBinding(class_304 keyBinding2) {
-      if (keyBinding2 != null && mc != null && mc.field_1724 != null) {
-         keyBinding2.method_23481(true);
+   public static void updateStateForKeyBinding(KeyMapping keyBinding2) {
+      if (keyBinding2 != null && mc != null && mc.player != null) {
+         keyBinding2.lambda$set$1(true);
          keyBinding = keyBinding2;
-         age = mc.field_1724.field_6012;
+         age = mc.player.tickCount;
       }
    }
 
@@ -170,11 +170,11 @@ public final class KeybindUtils implements MinecraftAccess {
    }
 
    public static void updateState2() {
-      class_304 keyBinding2 = keyBinding;
-      if (keyBinding2 != null && (mc == null || mc.field_1724 == null || mc.field_1724.field_6012 != age)) {
+      KeyMapping keyBinding2 = keyBinding;
+      if (keyBinding2 != null && (mc == null || mc.player == null || mc.player.tickCount != age)) {
          keyBinding = null;
          if (!testKeyBinding(keyBinding2)) {
-            keyBinding2.method_23481(false);
+            keyBinding2.lambda$set$1(false);
          }
       }
    }

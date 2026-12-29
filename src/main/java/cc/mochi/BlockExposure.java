@@ -1,9 +1,9 @@
 package cc.mochi;
 
-import net.minecraft.class_2338;
+import net.minecraft.core.BlockPos;
 
-public record BlockExposure(class_2338 cell, double exposure) {
-   public static class_2338 getCell(BlockExposure blockExposure) {
+public record BlockExposure(BlockPos cell, double exposure) {
+   public static BlockPos getCell(BlockExposure blockExposure) {
       return blockExposure.cell;
    }
 
@@ -11,7 +11,7 @@ public record BlockExposure(class_2338 cell, double exposure) {
       return this.exposure;
    }
 
-   public class_2338 getCell2() {
+   public BlockPos getCell2() {
       return getCell(this);
    }
 }

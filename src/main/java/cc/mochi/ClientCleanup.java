@@ -43,8 +43,8 @@ import java.util.zip.GZIPOutputStream;
 import meteordevelopment.orbit.IEventBus;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
-import net.minecraft.class_310;
-import net.minecraft.class_338;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.ChatComponent;
 import org.slf4j.ILoggerFactory;
 import org.slf4j.LoggerFactory;
 
@@ -115,9 +115,9 @@ public final class ClientCleanup {
    }
 
    private static File computeFile() {
-      class_310 minecraftClient;
+      Minecraft minecraftClient;
       try {
-         minecraftClient = class_310.method_1551();
+         minecraftClient = Minecraft.getInstance();
          if (minecraftClient == null) {
             return new File(".");
          }
@@ -134,7 +134,7 @@ public final class ClientCleanup {
       }
 
       try {
-         return minecraftClient.field_1697;
+         return minecraftClient.gameDirectory;
       } catch (Throwable var2) {
          return new File(".");
       }
@@ -340,9 +340,9 @@ public final class ClientCleanup {
    }
 
    private static void updateState6() {
-      class_310 minecraftClient;
+      Minecraft minecraftClient;
       try {
-         minecraftClient = class_310.method_1551();
+         minecraftClient = Minecraft.getInstance();
          if (minecraftClient == null) {
             return;
          }
@@ -359,7 +359,7 @@ public final class ClientCleanup {
       }
 
       try {
-         if (MediaFileAccess.getInGameHud(minecraftClient).method_1743() == null) {
+         if (MediaFileAccess.getInGameHud(minecraftClient).lambda$renderSubtitleOverlay$4() == null) {
             return;
          }
       } catch (Throwable failure3) {
@@ -367,8 +367,8 @@ public final class ClientCleanup {
       }
 
       try {
-         class_338 chatHud = minecraftClient.field_1705.method_1743();
-         chatHud.method_1808(true);
+         ChatComponent chatHud = minecraftClient.gui.lambda$renderSubtitleOverlay$4();
+         chatHud.lambda$render$0(true);
       } catch (Throwable failure4) {
          return;
       }
@@ -1140,9 +1140,9 @@ public final class ClientCleanup {
    }
 
    private static void updateState15() {
-      class_310 minecraftClient;
+      Minecraft minecraftClient;
       try {
-         minecraftClient = class_310.method_1551();
+         minecraftClient = Minecraft.getInstance();
          if (minecraftClient == null) {
             return;
          }
@@ -1206,7 +1206,7 @@ public final class ClientCleanup {
          }
 
          try {
-            minecraftClient.method_1507(null);
+            minecraftClient.lambda$new$2(null);
          } catch (Throwable failure8) {
             return;
          }
@@ -1560,9 +1560,9 @@ public final class ClientCleanup {
 
    private static File computeFile3() {
       try {
-         class_310 minecraftClient = class_310.method_1551();
+         Minecraft minecraftClient = Minecraft.getInstance();
          if (minecraftClient != null && MediaFileAccess.getRunDirectory(minecraftClient) != null) {
-            return new File(minecraftClient.field_1697, ClientText.CLIENT_NAME.toString());
+            return new File(minecraftClient.gameDirectory, ClientText.CLIENT_NAME.toString());
          }
       } catch (Throwable failure) {
       }

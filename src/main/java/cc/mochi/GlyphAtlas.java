@@ -4,7 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.class_1011.class_1012;
+import com.mojang.blaze3d.platform.NativeImage.Format;
 
 final class GlyphAtlas {
    private final List<GlyphAtlasPage> glyphAtlasPageList = new ArrayList<>();
@@ -25,7 +25,7 @@ final class GlyphAtlas {
       int intValue4 = intArray[1];
       RenderSystem.getDevice()
          .createCommandEncoder()
-         .writeToTexture(glyphAtlasPage.gpuTexture, byteBuffer, class_1012.field_4998, 0, 0, intValue3, intValue4, intValue, intValue2);
+         .writeToTexture(glyphAtlasPage.gpuTexture, byteBuffer, Format.LUMINANCE, 0, 0, intValue3, intValue4, intValue, intValue2);
       return new TextureRegion(
          glyphAtlasPage.textureHandle,
          intValue3 * 4.8828125E-4F,

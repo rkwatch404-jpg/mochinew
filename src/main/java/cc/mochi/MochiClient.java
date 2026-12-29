@@ -13,13 +13,13 @@ import meteordevelopment.orbit.IEventBus;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.ClientStopping;
-import net.minecraft.class_310;
+import net.minecraft.client.Minecraft;
 import org.slf4j.Logger;
 import org.slf4j.helpers.NOPLogger;
 
 public final class MochiClient implements ClientModInitializer {
    private final Logger logger = NOPLogger.NOP_LOGGER;
-   public static class_310 mc;
+   public static Minecraft mc;
    public static final String CLIENT_VERSION = "v1.0";
    public final IEventBus MochiEventBus;
    public final ProfileManager profileManager;
@@ -55,7 +55,7 @@ public final class MochiClient implements ClientModInitializer {
    }
 
    private static Path configDir() {
-      Path path = mc != null && mc.field_1697 != null ? mc.field_1697.toPath() : Path.of(".");
+      Path path = mc != null && mc.gameDirectory != null ? mc.gameDirectory.toPath() : Path.of(".");
       return path.resolve("config").resolve("mochi");
    }
 
@@ -63,7 +63,7 @@ public final class MochiClient implements ClientModInitializer {
       return this.profileManager;
    }
 
-   private static void callback$onInitializeClient$2(class_310 minecraftClient) {
+   private static void callback$onInitializeClient$2(Minecraft minecraftClient) {
       cleanupRenderers();
    }
 
@@ -77,7 +77,7 @@ public final class MochiClient implements ClientModInitializer {
 
    public MochiClient() {
       INSTANCE = this;
-      mc = class_310.method_1551();
+      mc = Minecraft.getInstance();
       PlatformService.platform();
       this.MochiEventBus = EventBus.threadSafe();
       this.MochiEventBus.registerLambdaFactory("cc.mochi", (method, objectValue) -> callback$new$0(method, objectValue));

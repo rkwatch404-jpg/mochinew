@@ -1,9 +1,9 @@
 package cc.mochi;
 
-import net.minecraft.class_2338;
-import net.minecraft.class_2350;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 
-public record BlockPlacementPlan(class_2338 cell, class_2338 support, class_2350 face, boolean plannedSupport) {
+public record BlockPlacementPlan(BlockPos cell, BlockPos support, Direction face, boolean plannedSupport) {
    public boolean getPlannedSupport2() {
       return getPlannedSupport(this);
    }
@@ -12,23 +12,23 @@ public record BlockPlacementPlan(class_2338 cell, class_2338 support, class_2350
       return blockPlacementPlan.plannedSupport;
    }
 
-   public static class_2338 getSupport(BlockPlacementPlan blockPlacementPlan) {
+   public static BlockPos getSupport(BlockPlacementPlan blockPlacementPlan) {
       return blockPlacementPlan.support;
    }
 
-   public class_2350 getFace() {
+   public Direction getFace() {
       return this.face;
    }
 
-   public static class_2338 getCell(BlockPlacementPlan blockPlacementPlan) {
+   public static BlockPos getCell(BlockPlacementPlan blockPlacementPlan) {
       return blockPlacementPlan.cell;
    }
 
-   public class_2338 getSupport2() {
+   public BlockPos getSupport2() {
       return getSupport(this);
    }
 
-   public class_2338 getCell2() {
+   public BlockPos getCell2() {
       return getCell(this);
    }
 }

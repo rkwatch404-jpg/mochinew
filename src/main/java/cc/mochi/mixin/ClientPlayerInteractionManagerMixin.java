@@ -8,14 +8,14 @@ import cc.mochi.MochiClient;
 import cc.mochi.ModuleLookup;
 import cc.mochi.event.impl.player.AttackEvent;
 import cc.mochi.event.impl.player.BowReleaseEvent;
-import net.minecraft.class_12125;
-import net.minecraft.class_1268;
-import net.minecraft.class_1269;
-import net.minecraft.class_1297;
-import net.minecraft.class_1657;
-import net.minecraft.class_3965;
-import net.minecraft.class_636;
-import net.minecraft.class_746;
+import net.minecraft.world.item.component.PiercingWeapon;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.client.multiplayer.MultiPlayerGameMode;
+import net.minecraft.client.player.LocalPlayer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.gen.Accessor;
@@ -26,18 +26,18 @@ import org.spongepowered.asm.mixin.injection.At.Shift;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(class_636.class)
+@Mixin(MultiPlayerGameMode.class)
 public class ClientPlayerInteractionManagerMixin {
    @Inject(
       method = "attackWithPiercingWeapon",
       at = @At(value = "INVOKE", target = "Lnet/minecraft/client/network/ClientPlayerInteractionManager;syncSelectedSlot()V", shift = Shift.AFTER)
    )
-   private void observePiercingAttack(class_12125 weapon, CallbackInfo ci) {
+   private void observePiercingAttack(PiercingWeapon weapon, CallbackInfo ci) {
       CombatTickBudget.updateState2();
    }
 
    @Inject(method = "interactBlock", at = @At("HEAD"))
-   private void onInteractBlock(class_746 player, class_1268 hand, class_3965 hitResult, CallbackInfoReturnable<class_1269> cir) {
+   private void onInteractBlock(LocalPlayer player, InteractionHand hand, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
       CombatTickBudget.setBooleanState322();
    }
 
@@ -45,7 +45,7 @@ public class ClientPlayerInteractionManagerMixin {
       method = "attackEntity",
       at = @At(value = "INVOKE", target = "Lnet/minecraft/client/network/ClientPlayerInteractionManager;syncSelectedSlot()V", shift = Shift.AFTER)
    )
-   private void attackEntityInject(class_1657 player, class_1297 target, CallbackInfo callbackInfo) {
+   private void attackEntityInject(Player player, Entity target, CallbackInfo callbackInfo) {
       CombatTickBudget.updateState2();
       HeldItemOverride.updateStateForPlayerEntity(player, target);
       MochiClient.INSTANCE.getMochiEventBus().post(new AttackEvent(target));
@@ -54,13 +54,13 @@ public class ClientPlayerInteractionManagerMixin {
    }
 
    @Inject(method = "stopUsingItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/PlayerEntity;stopUsingItem()V"))
-   private void observeBowRelease(class_1657 player, CallbackInfo ci) {
+   private void observeBowRelease(Player player, CallbackInfo ci) {
       if (MochiClient.INSTANCE != null) {
          MochiClient.INSTANCE.getMochiEventBus().post(new BowReleaseEvent(player));
       }
    }
 
-   @Mixin(class_636.class)
+   @Mixin(MultiPlayerGameMode.class)
    public interface ClientPlayerInteractionManagerAccessor {
       @Mutable
       @Accessor("blockBreakingCooldown")

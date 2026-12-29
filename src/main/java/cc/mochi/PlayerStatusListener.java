@@ -1,7 +1,7 @@
 package cc.mochi;
 
-import net.minecraft.class_1657;
+import net.minecraft.world.entity.player.Player;
 
 public interface PlayerStatusListener {
-   void onPlayerStatus(class_1657 var1);
+   void onPlayerStatus(Player var1);
 }

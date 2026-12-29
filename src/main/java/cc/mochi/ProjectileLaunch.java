@@ -3,9 +3,9 @@ package cc.mochi;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.class_243;
+import net.minecraft.world.phys.Vec3;
 
-public record ProjectileLaunch(class_243 origin, class_243 direction, double speed, class_243 inherited, class_243 exactVelocity) {
+public record ProjectileLaunch(Vec3 origin, Vec3 direction, double speed, Vec3 inherited, Vec3 exactVelocity) {
    public List computeList() {
       if (this.checkCondition()) {
          return List.of(getExactVelocity(this));
@@ -36,9 +36,9 @@ public record ProjectileLaunch(class_243 origin, class_243 direction, double spe
                doubleValue3 = 0.0;
             }
 
-            class_243 vec3d = new class_243(doubleValue2, doubleValue3, intValue == 2 ? doubleValue : 0.0);
-            class_243 vec3d2 = vec3d;
-            arrayList.add(this.direction.method_1019(vec3d2).method_1021(getSpeed(this)).method_1019(this.inherited));
+            Vec3 vec3d = new Vec3(doubleValue2, doubleValue3, intValue == 2 ? doubleValue : 0.0);
+            Vec3 vec3d2 = vec3d;
+            arrayList.add(this.direction.reverse(vec3d2).z(getSpeed(this)).reverse(this.inherited));
             byteValue = (byte)(byteValue + 2);
          } while (byteValue <= 1);
       }
@@ -54,35 +54,35 @@ public record ProjectileLaunch(class_243 origin, class_243 direction, double spe
       return this.speed;
    }
 
-   public class_243 getExactVelocity22() {
+   public Vec3 getExactVelocity22() {
       return getExactVelocity(this);
    }
 
-   public static class_243 getExactVelocity(ProjectileLaunch projectileLaunch) {
+   public static Vec3 getExactVelocity(ProjectileLaunch projectileLaunch) {
       return projectileLaunch.exactVelocity;
    }
 
-   public class_243 computeVec3d() {
-      return this.checkCondition() ? this.exactVelocity : this.direction.method_1021(getSpeed(this)).method_1019(getInherited(this));
+   public Vec3 computeVec3d() {
+      return this.checkCondition() ? this.exactVelocity : this.direction.z(getSpeed(this)).reverse(getInherited(this));
    }
 
    public boolean checkCondition() {
       return this.exactVelocity != null;
    }
 
-   public class_243 getDirection() {
+   public Vec3 getDirection() {
       return this.direction;
    }
 
-   public class_243 getOrigin() {
+   public Vec3 getOrigin() {
       return this.origin;
    }
 
-   public class_243 getInherited22() {
+   public Vec3 getInherited22() {
       return getInherited(this);
    }
 
-   public static class_243 getInherited(ProjectileLaunch projectileLaunch) {
+   public static Vec3 getInherited(ProjectileLaunch projectileLaunch) {
       return projectileLaunch.inherited;
    }
 }

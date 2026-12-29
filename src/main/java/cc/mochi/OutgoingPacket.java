@@ -1,10 +1,10 @@
 package cc.mochi;
 
 import io.netty.channel.ChannelFutureListener;
-import net.minecraft.class_2596;
+import net.minecraft.network.protocol.Packet;
 
-public record OutgoingPacket(class_2596<?> packet, ChannelFutureListener listener) {
-   public static class_2596<?> getPacket(OutgoingPacket outgoingPacket) {
+public record OutgoingPacket(Packet<?> packet, ChannelFutureListener listener) {
+   public static Packet<?> getPacket(OutgoingPacket outgoingPacket) {
       return outgoingPacket.packet;
    }
 
@@ -16,7 +16,7 @@ public record OutgoingPacket(class_2596<?> packet, ChannelFutureListener listene
       return outgoingPacket.listener;
    }
 
-   public class_2596 getPacket2() {
+   public Packet getPacket2() {
       return getPacket(this);
    }
 }

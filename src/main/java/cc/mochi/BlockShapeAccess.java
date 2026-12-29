@@ -1,99 +1,99 @@
 package cc.mochi;
 
-import net.minecraft.class_1792;
-import net.minecraft.class_2246;
-import net.minecraft.class_2248;
-import net.minecraft.class_2350;
-import net.minecraft.class_238;
-import net.minecraft.class_243;
-import net.minecraft.class_2771;
-import net.minecraft.class_3481;
-import net.minecraft.class_3489;
-import net.minecraft.class_6862;
-import net.minecraft.class_239.class_240;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.core.Direction;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.block.state.properties.SlabType;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.phys.HitResult.Type;
 
 public class BlockShapeAccess {
-   public static double getMinZ(class_238 box) {
-      return box.field_1321;
+   public static double getMinZ(AABB box) {
+      return box.minZ;
    }
 
-   public static double getMinY(class_238 box) {
-      return box.field_1322;
+   public static double getMinY(AABB box) {
+      return box.minY;
    }
 
-   public static class_2248 getCRAFTING_TABLE() {
-      return class_2246.field_9980;
+   public static Block getCRAFTING_TABLE() {
+      return Blocks.CRAFTING_TABLE;
    }
 
-   public static class_2771 getBOTTOM() {
-      return class_2771.field_12681;
+   public static SlabType getBOTTOM() {
+      return SlabType.BOTTOM;
    }
 
-   public static class_240 getBLOCK() {
-      return class_240.field_1332;
+   public static Type getBLOCK() {
+      return Type.BLOCK;
    }
 
-   public static double getZ(class_243 vec3d) {
-      return vec3d.field_1350;
+   public static double getZ(Vec3 vec3d) {
+      return vec3d.z;
    }
 
-   public static class_6862<class_2248> getTRAPDOORS() {
-      return class_3481.field_15487;
+   public static TagKey<Block> getTRAPDOORS() {
+      return BlockTags.TRAPDOORS;
    }
 
-   public static class_6862<class_1792> getWOODEN_SLABS() {
-      return class_3489.field_15534;
+   public static TagKey<Item> getWOODEN_SLABS() {
+      return ItemTags.WOODEN_SLABS;
    }
 
-   public static class_2771 getTOP() {
-      return class_2771.field_12679;
+   public static SlabType getTOP() {
+      return SlabType.TOP;
    }
 
-   public static class_6862<class_2248> getRAILS() {
-      return class_3481.field_15463;
+   public static TagKey<Block> getRAILS() {
+      return BlockTags.RAILS;
    }
 
-   public static double getX(class_243 vec3d) {
-      return vec3d.field_1352;
+   public static double getX(Vec3 vec3d) {
+      return vec3d.x;
    }
 
-   public static class_6862<class_2248> getFENCE_GATES() {
-      return class_3481.field_25147;
+   public static TagKey<Block> getFENCE_GATES() {
+      return BlockTags.FENCE_GATES;
    }
 
-   public static class_2248 getDAMAGED_ANVIL() {
-      return class_2246.field_10414;
+   public static Block getDAMAGED_ANVIL() {
+      return Blocks.DAMAGED_ANVIL;
    }
 
-   public static class_6862<class_2248> getDOORS() {
-      return class_3481.field_15495;
+   public static TagKey<Block> getDOORS() {
+      return BlockTags.DOORS;
    }
 
-   public static class_2350 getDOWN() {
-      return class_2350.field_11033;
+   public static Direction getDOWN() {
+      return Direction.DOWN;
    }
 
-   public static class_2248 getSMITHING_TABLE() {
-      return class_2246.field_16329;
+   public static Block getSMITHING_TABLE() {
+      return Blocks.SMITHING_TABLE;
    }
 
-   public static class_240 getMISS() {
-      return class_240.field_1333;
+   public static Type getMISS() {
+      return Type.MISS;
    }
 
-   public static class_2350 getUP() {
-      return class_2350.field_11036;
+   public static Direction getUP() {
+      return Direction.UP;
    }
 
-   public static class_2248 getRESPAWN_ANCHOR() {
-      return class_2246.field_23152;
+   public static Block getRESPAWN_ANCHOR() {
+      return Blocks.RESPAWN_ANCHOR;
    }
 
-   public static class_2248 getSTONECUTTER() {
-      return class_2246.field_16335;
+   public static Block getSTONECUTTER() {
+      return Blocks.STONECUTTER;
    }
 
-   public static double getMinX(class_238 box) {
-      return box.field_1323;
+   public static double getMinX(AABB box) {
+      return box.minX;
    }
 }

@@ -1,13 +1,13 @@
 package cc.mochi;
 
-import net.minecraft.class_238;
+import net.minecraft.world.phys.AABB;
 
-public record HazardVolume(HazardKind danger, class_238 box, double value) {
+public record HazardVolume(HazardKind danger, AABB box, double value) {
    public double getValue() {
       return this.value;
    }
 
-   public class_238 getBox2() {
+   public AABB getBox2() {
       return getBox(this);
    }
 
@@ -19,7 +19,7 @@ public record HazardVolume(HazardKind danger, class_238 box, double value) {
       return hazardVolume.danger;
    }
 
-   public static class_238 getBox(HazardVolume hazardVolume) {
+   public static AABB getBox(HazardVolume hazardVolume) {
       return hazardVolume.box;
    }
 }

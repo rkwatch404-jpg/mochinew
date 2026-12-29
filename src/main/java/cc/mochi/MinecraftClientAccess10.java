@@ -1,15 +1,15 @@
 package cc.mochi;
 
-import net.minecraft.class_304;
-import net.minecraft.class_310;
-import net.minecraft.class_315;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Options;
 
 public class MinecraftClientAccess10 {
-   public static class_304 getUseKey(class_315 gameOptions) {
-      return gameOptions.field_1904;
+   public static KeyMapping getUseKey(Options gameOptions) {
+      return gameOptions.keyUse;
    }
 
-   public static class_315 getOptions(class_310 minecraftClient) {
-      return minecraftClient.field_1690;
+   public static Options getOptions(Minecraft minecraftClient) {
+      return minecraftClient.options;
    }
 }

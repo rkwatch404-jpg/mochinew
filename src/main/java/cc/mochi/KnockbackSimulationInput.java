@@ -1,12 +1,12 @@
 package cc.mochi;
 
-import net.minecraft.class_238;
-import net.minecraft.class_243;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 public record KnockbackSimulationInput(
-   class_238 box,
-   class_243 velocity,
-   class_243 attacker,
+   AABB box,
+   Vec3 velocity,
+   Vec3 attacker,
    boolean grounded,
    double resistance,
    double bonus,
@@ -20,7 +20,7 @@ public record KnockbackSimulationInput(
       return this.grounded;
    }
 
-   public static class_238 getBox(KnockbackSimulationInput knockbackSimulationInput) {
+   public static AABB getBox(KnockbackSimulationInput knockbackSimulationInput) {
       return knockbackSimulationInput.box;
    }
 
@@ -40,7 +40,7 @@ public record KnockbackSimulationInput(
       return this.gravity;
    }
 
-   KnockbackSimulationInput createKnockbackSimulationInput(class_243 vec3d) {
+   KnockbackSimulationInput createKnockbackSimulationInput(Vec3 vec3d) {
       return new KnockbackSimulationInput(
          this.box,
          vec3d,
@@ -60,11 +60,11 @@ public record KnockbackSimulationInput(
       return knockbackSimulationInput.fallsHurt;
    }
 
-   public class_243 getVelocity() {
+   public Vec3 getVelocity() {
       return this.velocity;
    }
 
-   public static class_243 getAttacker(KnockbackSimulationInput knockbackSimulationInput) {
+   public static Vec3 getAttacker(KnockbackSimulationInput knockbackSimulationInput) {
       return knockbackSimulationInput.attacker;
    }
 
@@ -72,7 +72,7 @@ public record KnockbackSimulationInput(
       return knockbackSimulationInput.leadTicks;
    }
 
-   public class_238 getBox2() {
+   public AABB getBox2() {
       return getBox(this);
    }
 
@@ -92,7 +92,7 @@ public record KnockbackSimulationInput(
       return getResistance(this);
    }
 
-   public class_243 getAttacker2() {
+   public Vec3 getAttacker2() {
       return getAttacker(this);
    }
 

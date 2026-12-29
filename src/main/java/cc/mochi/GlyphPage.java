@@ -11,8 +11,8 @@ import java.awt.geom.AffineTransform;
 import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
-import net.minecraft.class_2960;
-import net.minecraft.class_310;
+import net.minecraft.resources.Identifier;
+import net.minecraft.client.Minecraft;
 
 class GlyphPage {
    boolean booleanState;
@@ -23,7 +23,7 @@ class GlyphPage {
    int height;
    final char charState2;
    final Font[] fontArray;
-   final class_2960 identifier;
+   final Identifier identifier;
 
    public void updateState() {
       if (!this.booleanState) {
@@ -87,7 +87,7 @@ class GlyphPage {
    }
 
    public void updateState2() {
-      class_310.method_1551().method_1531().method_4615(this.identifier);
+      Minecraft.getInstance().getTextureManager().release(this.identifier);
       this.char2ObjectArrayMap.clear();
       this.width = -1;
       this.height = -1;
@@ -108,7 +108,7 @@ class GlyphPage {
       return charValue >= this.charState2 && charValue < this.charState;
    }
 
-   public GlyphPage(char charState22, char charState3, Font[] fontArray2, class_2960 identifier2, int intState2) {
+   public GlyphPage(char charState22, char charState3, Font[] fontArray2, Identifier identifier2, int intState2) {
       this.booleanState = false;
       this.charState2 = charState22;
       this.charState = charState3;

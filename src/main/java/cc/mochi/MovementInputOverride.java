@@ -2,10 +2,10 @@ package cc.mochi;
 
 import cc.mochi.mixin.InputAccessor;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.class_10185;
-import net.minecraft.class_241;
-import net.minecraft.class_3532;
-import net.minecraft.class_744;
+import net.minecraft.world.entity.player.Input;
+import net.minecraft.world.phys.Vec2;
+import net.minecraft.util.Mth;
+import net.minecraft.client.player.ClientInput;
 
 public final class MovementInputOverride {
    private static Boolean booleanValue;
@@ -158,21 +158,21 @@ public final class MovementInputOverride {
       booleanValue4 = booleanValue42;
    }
 
-   public static void updateStateForInput(class_744 input, float floatState3) {
+   public static void updateStateForInput(ClientInput input, float floatState3) {
       if (object != null) {
-         class_10185 playerInput = input.field_54155;
-         int byteValue2 = playerInput.comp_3159() ? 1 : 0;
-         int byteValue3 = playerInput.comp_3160() ? 1 : 0;
-         int intValue3 = playerInput.comp_3161() ? 1 : 0;
-         int byteValue4 = playerInput.comp_3162() ? 1 : 0;
-         class_241 movementInput = input.method_3128();
+         Input playerInput = input.keyPresses;
+         int byteValue2 = playerInput.forward() ? 1 : 0;
+         int byteValue3 = playerInput.backward() ? 1 : 0;
+         int intValue3 = playerInput.left() ? 1 : 0;
+         int byteValue4 = playerInput.right() ? 1 : 0;
+         Vec2 movementInput = input.getMoveVector();
          if (getBooleanValue4() != null) {
             byteValue2 = booleanValue4 ? 1 : 0;
             if (byteValue2 != 0) {
                byteValue3 = 0;
             }
 
-            movementInput = new class_241(computeInt(intValue3 != 0, byteValue4 != 0), computeInt(byteValue2 != 0, byteValue3 != 0)).method_35581();
+            movementInput = new Vec2(computeInt(intValue3 != 0, byteValue4 != 0), computeInt(byteValue2 != 0, byteValue3 != 0)).lambda$static$1();
          }
 
          label145:
@@ -216,20 +216,20 @@ public final class MovementInputOverride {
 
             byteValue4 = byteValue;
             float floatValue2 = intArray[1];
-            movementInput = new class_241(floatValue2, intArray[0]).method_35581();
+            movementInput = new Vec2(floatValue2, intArray[0]).lambda$static$1();
          }
 
          setFloatState(floatState3);
          InputAccess.setPlayerInput(
             input,
-            new class_10185(
+            new Input(
                byteValue2 != 0,
                byteValue3 != 0,
                intValue3 != 0,
                byteValue4 != 0,
-               getBooleanValue() != null ? getBooleanValue() : playerInput.comp_3163(),
-               getBooleanValue3() != null ? getBooleanValue3() : playerInput.comp_3164(),
-               booleanValue2 != null ? booleanValue2 : playerInput.comp_3165()
+               getBooleanValue() != null ? getBooleanValue() : playerInput.jump(),
+               getBooleanValue3() != null ? getBooleanValue3() : playerInput.shift(),
+               booleanValue2 != null ? booleanValue2 : playerInput.sprint()
             )
          );
          ((InputAccessor)input).setMovementVector(movementInput);
@@ -237,7 +237,7 @@ public final class MovementInputOverride {
    }
 
    public static int[] computeIntArray(float floatValue, int intValue, int intValue2, float floatValue2) {
-      double doubleValue = Math.atan2(intValue2, intValue) + Math.toRadians(class_3532.method_15393(floatValue2 - floatValue));
+      double doubleValue = Math.atan2(intValue2, intValue) + Math.toRadians(Mth.lengthSquared(floatValue2 - floatValue));
       int intValue3 = intValue;
       int intValue4 = intValue2;
       double maxValue = Double.MAX_VALUE;

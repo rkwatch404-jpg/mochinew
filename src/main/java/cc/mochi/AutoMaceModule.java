@@ -11,26 +11,26 @@ import cc.mochi.mixin.KeyBindingAccessor;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Supplier;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.class_1297;
-import net.minecraft.class_1657;
-import net.minecraft.class_1743;
-import net.minecraft.class_1799;
-import net.minecraft.class_1819;
-import net.minecraft.class_2246;
-import net.minecraft.class_2338;
-import net.minecraft.class_238;
-import net.minecraft.class_239;
-import net.minecraft.class_243;
-import net.minecraft.class_2680;
-import net.minecraft.class_3486;
-import net.minecraft.class_3489;
-import net.minecraft.class_3532;
-import net.minecraft.class_3966;
-import net.minecraft.class_5321;
-import net.minecraft.class_6880;
-import net.minecraft.class_9304;
-import net.minecraft.class_9362;
-import net.minecraft.class_2338.class_2339;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ShieldItem;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.Holder;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.world.item.MaceItem;
+import net.minecraft.core.BlockPos.MutableBlockPos;
 
 public class AutoMaceModule extends Module implements AttackInputBlocker {
    private int intState;
@@ -50,7 +50,7 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
    private final DoubleSetting aimSpeedSetting;
    private double doubleState;
    private boolean booleanState3;
-   private class_1657 playerEntity;
+   private Player playerEntity;
    private final DoubleSetting aimRangeSetting = new DoubleSetting("Aim Range", 1.0, 10.0, 5.0, 0.1);
    private final ChoiceSetting aimModeSetting;
    private final BooleanSetting weaponOnlySetting;
@@ -74,7 +74,7 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
    private int intState7;
    private final ChoiceSetting shieldBreakSetting;
    private final ChoiceSetting stopAimSetting;
-   private class_1657 playerEntity2;
+   private Player playerEntity2;
    private boolean booleanState8;
    private final DoubleSetting initialHitDelaySetting;
    private final DoubleSetting maceFOVSetting;
@@ -84,29 +84,29 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
    private int intState9;
    private int selectedSlot2;
 
-   private class_1657 computePlayerEntity() {
-      if (mc.field_1687 != null && MinecraftClientAccess38.getPlayer(mc) != null) {
+   private Player computePlayerEntity() {
+      if (mc.level != null && MinecraftClientAccess38.getPlayer(mc) != null) {
          if (getBooleanSetting(this).isOn()) {
             CombatTargetTracker combatTargetTracker2 = getCombatTargetTracker(this);
-            if (combatTargetTracker2.computeLivingEntityForLivingEntity3(null, true) instanceof class_1657 livingEntity2) {
+            if (combatTargetTracker2.computeLivingEntityForLivingEntity3(null, true) instanceof Player livingEntity2) {
                if (FriendManager.testPlayerEntity(livingEntity2)) {
                   return null;
                }
 
-               return MinecraftClientAccess38.getPlayer(mc).method_5739(livingEntity2) <= this.computeDouble2() ? livingEntity2 : null;
+               return MinecraftClientAccess38.getPlayer(mc).getY(livingEntity2) <= this.computeDouble2() ? livingEntity2 : null;
             }
          }
 
-         class_1657 playerEntity52 = null;
+         Player playerEntity52 = null;
          double maxValue = Double.MAX_VALUE;
          double doubleValue = this.computeDouble2();
 
-         for (class_1657 playerEntity5 : MinecraftClientAccess38.getWorld(mc).method_18456()) {
+         for (Player playerEntity5 : MinecraftClientAccess38.getWorld(mc).players()) {
             double doubleValue2;
             if (playerEntity5 != MinecraftClientAccess38.getPlayer(mc)
                && !FriendManager.testPlayerEntity(playerEntity5)
-               && playerEntity5.method_5805()
-               && !((doubleValue2 = mc.field_1724.method_5858(playerEntity5)) > doubleValue * doubleValue)) {
+               && playerEntity5.isAlive()
+               && !((doubleValue2 = mc.player.getZ(playerEntity5)) > doubleValue * doubleValue)) {
                double value = getMaceFOVSetting(this).getValue();
                if (this.testEntity3(playerEntity5, value / 2.0) && doubleValue2 < maxValue) {
                   maxValue = doubleValue2;
@@ -117,7 +117,7 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
 
          if (this.booleanSetting.isOn()
             && playerEntity52 != null
-            && getCombatTargetTracker(this).computeLivingEntityForLivingEntity3(playerEntity52, true) instanceof class_1657 var17
+            && getCombatTargetTracker(this).computeLivingEntityForLivingEntity3(playerEntity52, true) instanceof Player var17
             && !FriendManager.testPlayerEntity(var17)) {
             playerEntity52 = var17;
          }
@@ -132,21 +132,21 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
       return autoMaceModule.booleanState4;
    }
 
-   private int computeIntForItemStack(class_1799 itemStack, String string) {
-      if (itemStack.method_7960()) {
+   private int computeIntForItemStack(ItemStack itemStack, String string) {
+      if (itemStack.lambda$validateStrict$8()) {
          return 0;
       }
 
-      class_9304 itemEnchantmentsComponent = (class_9304)itemStack.method_58694(MinecraftClientAccess38.getENCHANTMENTS());
+      ItemEnchantments itemEnchantmentsComponent = (ItemEnchantments)itemStack.getOrDefault(MinecraftClientAccess38.getENCHANTMENTS());
       if (itemEnchantmentsComponent == null) {
          return 0;
       }
 
-      for (class_6880 registryEntry : itemEnchantmentsComponent.method_57534()) {
-         if (registryEntry.method_40230().isPresent()) {
-            if (((class_5321)registryEntry.method_40230().get()).method_29177().method_12832().contains(string)) {
+      for (Holder registryEntry : itemEnchantmentsComponent.lambda$static$0()) {
+         if (registryEntry.unwrapKey().isPresent()) {
+            if (((ResourceKey)registryEntry.unwrapKey().get()).lambda$create$2().lambda$read$0().contains(string)) {
                ThreadLocalRandom.current().nextInt(17);
-               return itemEnchantmentsComponent.method_57536(registryEntry);
+               return itemEnchantmentsComponent.lambda$static$0(registryEntry);
             }
          } else {
             ThreadLocalRandom.current().nextInt(4);
@@ -158,17 +158,17 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
 
    private boolean checkCondition() {
       if (MinecraftClientAccess38.getPlayer(mc) != null && MinecraftClientAccess38.getWorld(mc) != null) {
-         class_238 boundingBox = mc.field_1724.method_5829();
-         class_2338 blockPos = class_2338.method_49637(boundingBox.field_1323, boundingBox.field_1322, MinecraftClientAccess38.getMinZ(boundingBox));
-         class_2338 blockPos2 = class_2338.method_49637(boundingBox.field_1320, MinecraftClientAccess38.getMaxY(boundingBox), boundingBox.field_1324);
-         class_2339 mutable = new class_2339();
+         AABB boundingBox = mc.player.getBoundingBox();
+         BlockPos blockPos = BlockPos.lambda$static$0(boundingBox.minX, boundingBox.minY, MinecraftClientAccess38.getMinZ(boundingBox));
+         BlockPos blockPos2 = BlockPos.lambda$static$0(boundingBox.maxX, MinecraftClientAccess38.getMaxY(boundingBox), boundingBox.maxZ);
+         MutableBlockPos mutable = new MutableBlockPos();
 
-         for (int x = blockPos.method_10263(); x <= blockPos2.method_10263(); x++) {
-            for (int y = blockPos.method_10264(); y <= blockPos2.method_10264(); y++) {
-               for (int z = blockPos.method_10260(); z <= blockPos2.method_10260(); z++) {
-                  mutable.method_10103(x, y, z);
-                  class_2680 blockState = MinecraftClientAccess38.getWorld(mc).method_8320(mutable);
-                  if (blockState.method_26227().method_15767(class_3486.field_15517) || blockState.method_26204() == class_2246.field_10343) {
+         for (int x = blockPos.setX(); x <= blockPos2.setX(); x++) {
+            for (int y = blockPos.getY(); y <= blockPos2.getY(); y++) {
+               for (int z = blockPos.getZ(); z <= blockPos2.getZ(); z++) {
+                  mutable.cross(x, y, z);
+                  BlockState blockState = MinecraftClientAccess38.getWorld(mc).getBlockState(mutable);
+                  if (blockState.getFluidState().entityInside(FluidTags.WATER) || blockState.lambda$static$0() == Blocks.COBWEB) {
                      return true;
                   }
 
@@ -197,24 +197,24 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
       return autoMaceModule.cooldownMsSetting;
    }
 
-   private boolean testPlayerEntity(class_1657 playerEntity3) {
+   private boolean testPlayerEntity(Player playerEntity3) {
       if (MinecraftClientAccess38.getPlayer(mc) != null && playerEntity3 != null) {
-         if (!MinecraftClientAccess38.getPlayer(mc).method_6057(playerEntity3)) {
+         if (!MinecraftClientAccess38.getPlayer(mc).internalSetAbsorptionAmount(playerEntity3)) {
             return false;
          }
 
-         class_243 eyePos = mc.field_1724.method_33571();
-         class_243 center = playerEntity3.method_5829().method_1005();
+         Vec3 eyePos = mc.player.getEyePosition();
+         Vec3 center = playerEntity3.getBoundingBox().getCenter();
          double doubleValue = MinecraftClientAccess38.getX(center) - MinecraftClientAccess38.getX(eyePos);
-         double doubleValue2 = MinecraftClientAccess38.getZ(center) - eyePos.field_1350;
+         double doubleValue2 = MinecraftClientAccess38.getZ(center) - eyePos.z;
          if (doubleValue * doubleValue + doubleValue2 * doubleValue2 <= 1.0E-6) {
             return true;
          }
 
          float floatValue = (float)Math.toDegrees(Math.atan2(doubleValue2, doubleValue)) - 90.0F;
-         float floatValue2 = Math.abs(class_3532.method_15393(mc.field_1724.method_36454() - floatValue));
-         double doubleValue3 = ((Integer)MinecraftClientAccess38.getOptions(mc).method_41808().method_41753()).intValue();
-         double doubleValue4 = class_3532.method_15350(doubleValue3, 30.0, 170.0);
+         float floatValue2 = Math.abs(Mth.lengthSquared(mc.player.getYRot() - floatValue));
+         double doubleValue3 = ((Integer)MinecraftClientAccess38.getOptions(mc).fov().lambda$createBoolean$1()).intValue();
+         double doubleValue4 = Mth.lambda$static$0(doubleValue3, 30.0, 170.0);
          return floatValue2 <= doubleValue4 * 0.5;
       } else {
          return false;
@@ -222,12 +222,12 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
    }
 
    private boolean checkCondition2() {
-      if (mc.field_1724 == null) {
+      if (mc.player == null) {
          return false;
       }
 
       ThreadLocalRandom.current().nextInt(5);
-      return mc.field_1724.field_6017 > 1.5 && !MinecraftClientAccess38.getPlayer(mc).method_6128();
+      return mc.player.fallDistance > 1.5 && !MinecraftClientAccess38.getPlayer(mc).isFallFlying();
    }
 
    public static void setIntState3(AutoMaceModule autoMaceModule, int intState32) {
@@ -238,15 +238,15 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
       return autoMaceModule.intState6;
    }
 
-   public static class_1657 getPlayerEntity(AutoMaceModule autoMaceModule) {
+   public static Player getPlayerEntity(AutoMaceModule autoMaceModule) {
       return autoMaceModule.playerEntity;
    }
 
-   public static class_1657 getPlayerEntity2(AutoMaceModule autoMaceModule) {
+   public static Player getPlayerEntity2(AutoMaceModule autoMaceModule) {
       return autoMaceModule.playerEntity2;
    }
 
-   private void updateStateForVec3d(class_243 vec3d, ActionPriority actionPriority) {
+   private void updateStateForVec3d(Vec3 vec3d, ActionPriority actionPriority) {
       this.updateStateForVec3d2(vec3d, actionPriority, this.checkCondition5());
    }
 
@@ -266,7 +266,7 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
             if (booleanValue) {
                MinecraftClientAccess38.getINSTANCE().getMochiEventBus().post(new MaceHitEvent());
                setIntState3(this, 0);
-               setDoubleState(this, mc.field_1724.method_23318());
+               setDoubleState(this, mc.player.getY());
                setIntState7(this, 8);
                this.timestampMillis = System.currentTimeMillis();
                this.updateState15();
@@ -321,7 +321,7 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
             this.booleanState2 = false;
          } else if (this.checkCondition7()) {
             if (this.checkCondition10()) {
-               if (mc.field_1765 == null || !(MinecraftClientAccess38.getCrosshairTarget(mc) instanceof class_3966)) {
+               if (mc.hitResult == null || !(MinecraftClientAccess38.getCrosshairTarget(mc) instanceof EntityHitResult)) {
                   MinecraftClientAccess38.setCrosshairTarget(
                      mc, BlockInteractUtils.computeHitResult(RotationManager.computeFloat2(), RotationManager.computeFloat7(), 4.5)
                   );
@@ -346,8 +346,8 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
       }
    }
 
-   private class_243 computeVec3d() {
-      class_243 vec3d;
+   private Vec3 computeVec3d() {
+      Vec3 vec3d;
       if (this.playerEntity != null) {
          vec3d = this.computeVec3dForEntity2(getPlayerEntity(this));
          ThreadLocalRandom.current().nextInt(11);
@@ -369,9 +369,9 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
    private void updateState4(int intState52, boolean booleanValue) {
       if (!booleanValue && this.equals2()) {
          if (getPlayerEntity(this) != null
-            && getPlayerEntity(this).method_5805()
+            && getPlayerEntity(this).isAlive()
             && !FriendManager.testPlayerEntity(getPlayerEntity(this))
-            && !(mc.field_1724.method_5858(getPlayerEntity(this)) > this.computeDouble2() * this.computeDouble2())
+            && !(mc.player.getZ(getPlayerEntity(this)) > this.computeDouble2() * this.computeDouble2())
             && this.testPlayerEntity2(getPlayerEntity(this))) {
             label45:
             if (intState52 != -1) {
@@ -387,7 +387,7 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
                setIntState(this, intState52);
                this.intState5 = intState52;
                if (this.checkCondition3()) {
-                  class_243 vec3d = this.computeVec3dForEntity(this.playerEntity);
+                  Vec3 vec3d = this.computeVec3dForEntity(this.playerEntity);
                   this.updateStateForVec3d2(vec3d, ActionPriority.HIGH, true);
                }
 
@@ -421,10 +421,10 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
       setIntState7(this, getIntState7(this) - 1);
       double doubleValue = this.computeDouble2();
       if (getPlayerEntity(this) != null
-         && getPlayerEntity(this).method_5805()
-         && mc.field_1724.method_5739(this.playerEntity) <= doubleValue
+         && getPlayerEntity(this).isAlive()
+         && mc.player.getY(this.playerEntity) <= doubleValue
          && this.checkCondition3()) {
-         class_243 vec3d = this.computeVec3dForEntity(getPlayerEntity(this));
+         Vec3 vec3d = this.computeVec3dForEntity(getPlayerEntity(this));
          this.updateStateForVec3d(vec3d, ActionPriority.HIGH);
       }
 
@@ -447,7 +447,7 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
    }
 
    private void updateState6() {
-      if (MinecraftClientAccess38.getPlayer(mc) != null && mc.field_1687 != null) {
+      if (MinecraftClientAccess38.getPlayer(mc) != null && mc.level != null) {
          if (!this.checkCondition12()) {
             RotationManager.updateState9(this);
          }
@@ -456,13 +456,13 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
             if (this.checkCondition()) {
                this.updateState12();
             } else {
-               boolean onGround = mc.field_1724.method_24828();
+               boolean onGround = mc.player.onGround();
                this.doubleState = onGround
-                  ? MinecraftClientAccess38.getPlayer(mc).method_23318()
-                  : Math.max(this.doubleState, MinecraftClientAccess38.getPlayer(mc).method_23318());
+                  ? MinecraftClientAccess38.getPlayer(mc).getY()
+                  : Math.max(this.doubleState, MinecraftClientAccess38.getPlayer(mc).getY());
                setBooleanState8(this, onGround);
                int intState52 = this.computeInt5();
-               boolean booleanValue = mc.field_1724.method_6047().method_7909() instanceof class_9362;
+               boolean booleanValue = mc.player.getMainHandItem().lambda$static$0() instanceof MaceItem;
                int intValue2 = !booleanValue && intState52 == -1 ? 0 : 1;
                if (intValue2 == 0) {
                   this.updateState12();
@@ -480,9 +480,9 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
                      this.updateState13();
                   } else if (!(System.currentTimeMillis() - getTimestampMillis(this) < getCooldownMsSetting(this).getValue())) {
                      if (getPlayerEntity(this) == null
-                        || !getPlayerEntity(this).method_5805()
+                        || !getPlayerEntity(this).isAlive()
                         || FriendManager.testPlayerEntity(getPlayerEntity(this))
-                        || MinecraftClientAccess38.getPlayer(mc).method_5858(getPlayerEntity(this)) > this.computeDouble2() * this.computeDouble2()) {
+                        || MinecraftClientAccess38.getPlayer(mc).getZ(getPlayerEntity(this)) > this.computeDouble2() * this.computeDouble2()) {
                         setPlayerEntity(this, this.computePlayerEntity());
                         getAttackRangeTimer(this).reset();
                      }
@@ -503,7 +503,7 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
                            byte byteValue;
                            label113: {
                               if (!onGround) {
-                                 double y = MinecraftClientAccess38.getY(mc.field_1724.method_18798());
+                                 double y = MinecraftClientAccess38.getY(mc.player.getDeltaMovement());
                                  if (y < -1.0E-4) {
                                     byteValue = 1;
                                     break label113;
@@ -516,7 +516,7 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
                            byte byteValue2 = byteValue;
                            int intValue3 = byteValue2 != 0
                                  && this.checkCondition2()
-                                 && MinecraftClientAccess38.getPlayer(mc).field_6017 >= getMinFallDistSetting(this).getValue()
+                                 && MinecraftClientAccess38.getPlayer(mc).fallDistance >= getMinFallDistSetting(this).getValue()
                               ? 1
                               : 0;
                            if (intValue3 == 0 && getMinFallDistSetting(this).getValue() > 0.1) {
@@ -555,8 +555,8 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
 
    private void updateState7() {
       double doubleValue = this.computeDouble2();
-      if (this.playerEntity != null && this.playerEntity.method_5805() && !(mc.field_1724.method_5739(this.playerEntity) > doubleValue)) {
-         class_243 vec3d = this.computeVec3dForEntity(getPlayerEntity(this));
+      if (this.playerEntity != null && this.playerEntity.isAlive() && !(mc.player.getY(this.playerEntity) > doubleValue)) {
+         Vec3 vec3d = this.computeVec3dForEntity(getPlayerEntity(this));
          if (this.checkCondition3()) {
             this.updateStateForVec3d(vec3d, ActionPriority.HIGH);
          }
@@ -567,7 +567,7 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
             if (selectedSlot22 != -1) {
                selectedSlot22 = getSelectedSlot2(this);
                if (selectedSlot22 == -1) {
-                  this.selectedSlot2 = mc.field_1724.method_31548().method_67532();
+                  this.selectedSlot2 = mc.player.getInventory().createInventoryUpdatePacket();
                }
 
                setBooleanState2(this, true);
@@ -583,20 +583,20 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
       autoMaceModule.longState2 = longState22;
    }
 
-   private boolean testEntity(class_1297 entity, double doubleValue) {
-      if (mc.field_1724 != null) {
+   private boolean testEntity(Entity entity, double doubleValue) {
+      if (mc.player != null) {
          if (entity != null) {
-            class_243 eyePos = MinecraftClientAccess38.getPlayer(mc).method_33571();
-            class_238 boundingBox = entity.method_5829();
-            double doubleValue2 = class_3532.method_15350(
+            Vec3 eyePos = MinecraftClientAccess38.getPlayer(mc).getEyePosition();
+            AABB boundingBox = entity.getBoundingBox();
+            double doubleValue2 = Mth.lambda$static$0(
                MinecraftClientAccess38.getX(eyePos), MinecraftClientAccess38.getMinX(boundingBox), MinecraftClientAccess38.getMaxX(boundingBox)
             );
-            double doubleValue3 = class_3532.method_15350(
-               MinecraftClientAccess38.getY(eyePos), MinecraftClientAccess38.getMinY(boundingBox), boundingBox.field_1325
+            double doubleValue3 = Mth.lambda$static$0(
+               MinecraftClientAccess38.getY(eyePos), MinecraftClientAccess38.getMinY(boundingBox), boundingBox.maxY
             );
-            double doubleValue4 = class_3532.method_15350(eyePos.field_1350, boundingBox.field_1321, MinecraftClientAccess38.getMaxZ(boundingBox));
+            double doubleValue4 = Mth.lambda$static$0(eyePos.z, boundingBox.minZ, MinecraftClientAccess38.getMaxZ(boundingBox));
             double doubleValue5 = Math.max(0.0, doubleValue);
-            return eyePos.method_1028(doubleValue2, doubleValue3, doubleValue4) <= doubleValue5 * doubleValue5;
+            return eyePos.z(doubleValue2, doubleValue3, doubleValue4) <= doubleValue5 * doubleValue5;
          }
 
          ThreadLocalRandom.current().nextInt(12);
@@ -609,7 +609,7 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
       return autoMaceModule.booleanSetting;
    }
 
-   private void updateStateForVec3d2(class_243 vec3d, ActionPriority actionPriority, boolean booleanValue) {
+   private void updateStateForVec3d2(Vec3 vec3d, ActionPriority actionPriority, boolean booleanValue) {
       if (MinecraftClientAccess38.getPlayer(mc) != null) {
          if (!this.checkCondition8()) {
             RotationManager.updateState(this);
@@ -644,13 +644,13 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
       return autoMaceModule.booleanState6;
    }
 
-   private boolean testPlayerEntity2(class_1657 playerEntity3) {
+   private boolean testPlayerEntity2(Player playerEntity3) {
       if (playerEntity3 != null) {
-         if (playerEntity3.method_6047().method_7909() instanceof class_1819) {
+         if (playerEntity3.getMainHandItem().lambda$static$0() instanceof ShieldItem) {
             return true;
          }
 
-         if (playerEntity3.method_6079().method_7909() instanceof class_1819) {
+         if (playerEntity3.getOffhandItem().lambda$static$0() instanceof ShieldItem) {
             return true;
          }
 
@@ -706,8 +706,8 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
       int intValue2 = 0;
 
       do {
-         class_1799 stack = MinecraftClientAccess38.getPlayer(mc).method_31548().method_5438(intValue2);
-         if (stack.method_31573(class_3489.field_42612)) {
+         ItemStack stack = MinecraftClientAccess38.getPlayer(mc).getInventory().lambda$hasAnyOf$0(intValue2);
+         if (stack.lambda$static$2(ItemTags.AXES)) {
             ThreadLocalRandom.current().nextInt(4);
             return intValue2;
          }
@@ -744,17 +744,17 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
    }
 
    private boolean checkCondition6() {
-      if (mc.field_1724 == null) {
+      if (mc.player == null) {
          ThreadLocalRandom.current().nextInt(6);
          return false;
       }
 
-      class_1799 mainHandStack = MinecraftClientAccess38.getPlayer(mc).method_6047();
-      if (!(mainHandStack.method_7909() instanceof class_9362)) {
+      ItemStack mainHandStack = MinecraftClientAccess38.getPlayer(mc).getMainHandItem();
+      if (!(mainHandStack.lambda$static$0() instanceof MaceItem)) {
          ThreadLocalRandom.current().nextInt(15);
-         if (!mainHandStack.method_31573(MinecraftClientAccess38.getSPEARS())
-            && !mainHandStack.method_31573(class_3489.field_42612)
-            && !mainHandStack.method_31573(MinecraftClientAccess38.getSWORDS())) {
+         if (!mainHandStack.lambda$static$2(MinecraftClientAccess38.getSPEARS())
+            && !mainHandStack.lambda$static$2(ItemTags.AXES)
+            && !mainHandStack.lambda$static$2(MinecraftClientAccess38.getSWORDS())) {
             return false;
          }
       }
@@ -766,13 +766,13 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
       return this.checkCondition10() ? 4.5 : 3.0;
    }
 
-   private class_243 computeVec3dForEntity(class_1297 entity) {
+   private Vec3 computeVec3dForEntity(Entity entity) {
       if (entity != null) {
-         if (mc.field_1724 != null) {
-            class_238 boundingBox = entity.method_5829();
-            class_243 center = boundingBox.method_1005();
-            double doubleValue = boundingBox.field_1322 + entity.method_17682() * 0.65;
-            return new class_243(center.field_1352, doubleValue, MinecraftClientAccess38.getZ(center));
+         if (mc.player != null) {
+            AABB boundingBox = entity.getBoundingBox();
+            Vec3 center = boundingBox.getCenter();
+            double doubleValue = boundingBox.minY + entity.getBbHeight() * 0.65;
+            return new Vec3(center.x, doubleValue, MinecraftClientAccess38.getZ(center));
          }
       } else {
          ThreadLocalRandom.current().nextInt(3);
@@ -813,13 +813,13 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
 
    private void updateState10() {
       double doubleValue = this.computeDouble2();
-      if (mc.field_1724.method_5739(this.playerEntity) > doubleValue) {
+      if (mc.player.getY(this.playerEntity) > doubleValue) {
          this.updateState12();
          this.playerEntity = null;
          setIntState3(this, 0);
          setIntState5(this, -1);
       } else {
-         class_243 vec3d = this.computeVec3dForEntity(this.playerEntity);
+         Vec3 vec3d = this.computeVec3dForEntity(this.playerEntity);
          if (this.checkCondition3()) {
             this.updateStateForVec3d(vec3d, ActionPriority.HIGH);
          }
@@ -836,9 +836,9 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
 
             if (booleanValue) {
                int intState53 = this.computeInt5();
-               if (intState53 != -1 && !mc.field_1724.method_24828()) {
+               if (intState53 != -1 && !mc.player.onGround()) {
                   if (getSelectedSlot2(this) == -1) {
-                     this.selectedSlot2 = MinecraftClientAccess38.getPlayer(mc).method_31548().method_67532();
+                     this.selectedSlot2 = MinecraftClientAccess38.getPlayer(mc).getInventory().createInventoryUpdatePacket();
                      this.rateAccumulator.reset();
                   }
 
@@ -852,7 +852,7 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
                return;
             }
 
-            if (getAxeOnlySetting(this).isOn() && !(MinecraftClientAccess38.getPlayer(mc).method_6047().method_7909() instanceof class_1743)) {
+            if (getAxeOnlySetting(this).isOn() && !(MinecraftClientAccess38.getPlayer(mc).getMainHandItem().lambda$static$0() instanceof AxeItem)) {
                return;
             }
 
@@ -860,7 +860,7 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
             int intState52 = this.computeInt();
             if (intState10 != -1 && intState52 != -1) {
                if (getSelectedSlot2(this) == -1) {
-                  setSelectedSlot2(this, mc.field_1724.method_31548().method_67532());
+                  setSelectedSlot2(this, mc.player.getInventory().createInventoryUpdatePacket());
                }
 
                if (getIntState22(this) < 0) {
@@ -880,15 +880,15 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
       }
    }
 
-   private boolean testEntity2(class_1297 entity) {
-      class_239 crosshairTarget = mc.field_1765;
-      return crosshairTarget instanceof class_3966 && ((class_3966)crosshairTarget).method_17782() == entity;
+   private boolean testEntity2(Entity entity) {
+      HitResult crosshairTarget = mc.hitResult;
+      return crosshairTarget instanceof EntityHitResult && ((EntityHitResult)crosshairTarget).getEntity() == entity;
    }
 
    private int computeInt3() {
       for (int intValue = 0; intValue < 9; intValue++) {
          ThreadLocalRandom.current().nextInt(15);
-         if (mc.field_1724.method_31548().method_5438(intValue).method_7909() instanceof class_1743) {
+         if (mc.player.getInventory().lambda$hasAnyOf$0(intValue).lambda$static$0() instanceof AxeItem) {
             return intValue;
          }
       }
@@ -922,11 +922,11 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
       autoMaceModule.booleanState6 = booleanState62;
    }
 
-   private boolean testEntity3(class_1297 entity, double doubleValue) {
-      class_243 eyePos = MinecraftClientAccess38.getPlayer(mc).method_33571();
-      class_243 center = entity.method_5829().method_1005();
-      double doubleValue2 = MinecraftClientAccess38.getX(center) - eyePos.field_1352;
-      double doubleValue3 = center.field_1350 - MinecraftClientAccess38.getZ(eyePos);
+   private boolean testEntity3(Entity entity, double doubleValue) {
+      Vec3 eyePos = MinecraftClientAccess38.getPlayer(mc).getEyePosition();
+      Vec3 center = entity.getBoundingBox().getCenter();
+      double doubleValue2 = MinecraftClientAccess38.getX(center) - eyePos.x;
+      double doubleValue3 = center.z - MinecraftClientAccess38.getZ(eyePos);
       double doubleValue4 = doubleValue2 * doubleValue2 + doubleValue3 * doubleValue3;
       if (doubleValue4 <= 1.0E-6) {
          return true;
@@ -934,7 +934,7 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
 
       float floatValue = (float)Math.toDegrees(Math.atan2(doubleValue3, doubleValue2)) - 90.0F;
       byte byteValue;
-      if (Math.abs(class_3532.method_15393(MinecraftClientAccess38.getPlayer(mc).method_36454() - floatValue)) <= doubleValue) {
+      if (Math.abs(Mth.lengthSquared(MinecraftClientAccess38.getPlayer(mc).getYRot() - floatValue)) <= doubleValue) {
          byteValue = 1;
       } else {
          ThreadLocalRandom.current().nextInt(13);
@@ -952,9 +952,9 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
       return autoMaceModule.minFallDistSetting;
    }
 
-   private boolean testEntity4(class_1297 entity, double doubleValue) {
-      if (mc.field_1724 != null && entity != null) {
-         if (MinecraftClientAccess38.getPlayer(mc).method_5739(entity) > doubleValue) {
+   private boolean testEntity4(Entity entity, double doubleValue) {
+      if (mc.player != null && entity != null) {
+         if (MinecraftClientAccess38.getPlayer(mc).getY(entity) > doubleValue) {
             return false;
          } else {
             String selected = this.stopAimSetting.getSelected();
@@ -970,7 +970,7 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
    }
 
    private int computeInt4(boolean booleanValue) {
-      double doubleValue = Math.max(Math.max(0.0, getDoubleState(this) - mc.field_1724.method_23318()), MinecraftClientAccess38.getPlayer(mc).field_6017);
+      double doubleValue = Math.max(Math.max(0.0, getDoubleState(this) - mc.player.getY()), MinecraftClientAccess38.getPlayer(mc).fallDistance);
       int intValue;
       if (doubleValue >= this.densityHeightSetting.getValue()) {
          intValue = 10;
@@ -987,8 +987,8 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
       int intValue92 = -1;
 
       for (int intValue5 = 0; intValue5 < 9; intValue5++) {
-         class_1799 stack = MinecraftClientAccess38.getPlayer(mc).method_31548().method_5438(intValue5);
-         if (stack.method_7909() instanceof class_9362) {
+         ItemStack stack = MinecraftClientAccess38.getPlayer(mc).getInventory().lambda$hasAnyOf$0(intValue5);
+         if (stack.lambda$static$0() instanceof MaceItem) {
             int intValue6 = this.computeIntForItemStack2(stack);
             int intValue7 = this.computeIntForItemStack(stack, "breach");
             if (booleanValue || intValue7 <= 0) {
@@ -1039,7 +1039,7 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
    }
 
    private void updateState11() {
-      if (mc.field_1724 == null) {
+      if (mc.player == null) {
          setBooleanState6(this, false);
       } else {
          setIntState6(this, this.intState6 - 1);
@@ -1051,7 +1051,7 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
 
          if (this.intState6 <= 0) {
             if (this.intState4 != -1) {
-               MinecraftClientAccess38.getPlayer(mc).method_31548().method_61496(this.intState4);
+               MinecraftClientAccess38.getPlayer(mc).getInventory().addResource(this.intState4);
             }
 
             setBooleanState6(this, false);
@@ -1069,7 +1069,7 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
       this.updateState14();
    }
 
-   public static void setPlayerEntity2(AutoMaceModule autoMaceModule, class_1657 playerEntity22) {
+   public static void setPlayerEntity2(AutoMaceModule autoMaceModule, Player playerEntity22) {
       autoMaceModule.playerEntity2 = playerEntity22;
    }
 
@@ -1077,7 +1077,7 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
       autoMaceModule.intState2 = intState22;
    }
 
-   public static void setPlayerEntity(AutoMaceModule autoMaceModule, class_1657 playerEntity3) {
+   public static void setPlayerEntity(AutoMaceModule autoMaceModule, Player playerEntity3) {
       autoMaceModule.playerEntity = playerEntity3;
    }
 
@@ -1088,7 +1088,7 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
             if (MinecraftClientAccess38.getPlayer(mc) != null && getIntState9(this) >= 0 && getIntState9(this) < 9) {
                byteValue = 13;
                ThreadLocalRandom.current().nextInt(9);
-               if (MinecraftClientAccess38.getPlayer(mc).method_31548().method_67532() == getIntState9(this)) {
+               if (MinecraftClientAccess38.getPlayer(mc).getInventory().createInventoryUpdatePacket() == getIntState9(this)) {
                   byteValue = 1;
                   break label23;
                }
@@ -1132,13 +1132,13 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
             }
 
             double doubleValue = this.computeDouble();
-            if (MinecraftClientAccess38.getPlayer(mc).method_6057(this.playerEntity) && this.testEntity(this.playerEntity, doubleValue)) {
-               class_239 crosshairTarget2 = MinecraftClientAccess38.getCrosshairTarget(mc);
-               if (this.checkCondition10() && (crosshairTarget2 == null || !(crosshairTarget2 instanceof class_3966))) {
+            if (MinecraftClientAccess38.getPlayer(mc).internalSetAbsorptionAmount(this.playerEntity) && this.testEntity(this.playerEntity, doubleValue)) {
+               HitResult crosshairTarget2 = MinecraftClientAccess38.getCrosshairTarget(mc);
+               if (this.checkCondition10() && (crosshairTarget2 == null || !(crosshairTarget2 instanceof EntityHitResult))) {
                   crosshairTarget2 = BlockInteractUtils.computeHitResult(RotationManager.computeFloat2(), RotationManager.computeFloat7(), doubleValue);
                }
 
-               if (crosshairTarget2 instanceof class_3966 && ((class_3966)crosshairTarget2).method_17782() == this.playerEntity) {
+               if (crosshairTarget2 instanceof EntityHitResult && ((EntityHitResult)crosshairTarget2).getEntity() == this.playerEntity) {
                   return true;
                }
 
@@ -1161,9 +1161,9 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
    private void updateState13() {
       double doubleValue = this.computeDouble2();
       if (getPlayerEntity(this) != null
-         && this.playerEntity.method_5805()
-         && !(MinecraftClientAccess38.getPlayer(mc).method_5739(this.playerEntity) > doubleValue)) {
-         class_243 vec3d = this.computeVec3dForEntity(this.playerEntity);
+         && this.playerEntity.isAlive()
+         && !(MinecraftClientAccess38.getPlayer(mc).getY(this.playerEntity) > doubleValue)) {
+         Vec3 vec3d = this.computeVec3dForEntity(this.playerEntity);
          if (this.checkCondition3()) {
             this.updateStateForVec3d2(vec3d, ActionPriority.HIGHEST, true);
          }
@@ -1209,10 +1209,10 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
       return autoMaceModule.intState2;
    }
 
-   private boolean testPlayerEntity3(class_1657 playerEntity3) {
-      if (playerEntity3 != null && playerEntity3.method_6115()) {
+   private boolean testPlayerEntity3(Player playerEntity3) {
+      if (playerEntity3 != null && playerEntity3.isUsingItem()) {
          ThreadLocalRandom.current().nextInt(6);
-         if (playerEntity3.method_6030().method_7909() instanceof class_1819) {
+         if (playerEntity3.getUseItem().lambda$static$0() instanceof ShieldItem) {
             return true;
          }
       }
@@ -1224,57 +1224,57 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
       autoMaceModule.intState8 = intState82;
    }
 
-   private class_243 computeVec3dForEntity2(class_1297 entity) {
+   private Vec3 computeVec3dForEntity2(Entity entity) {
       if (entity == null) {
          ThreadLocalRandom.current().nextInt(17);
          return MinecraftClientAccess38.getZERO();
       }
 
       if (getStopAimSetting(this).getSelected().equals("Exact Center")) {
-         return entity.method_5829().method_1005();
+         return entity.getBoundingBox().getCenter();
       }
 
-      class_238 boundingBox = entity.method_5829();
-      class_243 center = boundingBox.method_1005();
-      class_243 eyePos = mc.field_1724.method_33571();
-      double doubleValue = Math.max(boundingBox.method_17939() * 0.5, 0.001);
-      double doubleValue2 = boundingBox.method_17940();
+      AABB boundingBox = entity.getBoundingBox();
+      Vec3 center = boundingBox.getCenter();
+      Vec3 eyePos = mc.player.getEyePosition();
+      double doubleValue = Math.max(boundingBox.clip() * 0.5, 0.001);
+      double doubleValue2 = boundingBox.getYsize();
       doubleValue2 *= 0.5;
       double doubleValue3 = Math.max(doubleValue2, 0.001);
-      doubleValue2 = boundingBox.method_17941();
+      doubleValue2 = boundingBox.distanceToSqr();
       double doubleValue4 = Math.max(doubleValue2 * 0.5, 0.001);
-      double doubleValue5 = MinecraftClientAccess38.getX(eyePos) - center.field_1352;
+      double doubleValue5 = MinecraftClientAccess38.getX(eyePos) - center.x;
       if (this.equals3()) {
          doubleValue2 = 0.0;
       } else {
-         doubleValue2 = MinecraftClientAccess38.getY(eyePos) - center.field_1351;
+         doubleValue2 = MinecraftClientAccess38.getY(eyePos) - center.y;
       }
 
       double doubleValue22 = doubleValue2;
-      double doubleValue7 = eyePos.field_1350 - MinecraftClientAccess38.getZ(center);
+      double doubleValue7 = eyePos.z - MinecraftClientAccess38.getZ(center);
       double doubleValue8 = Math.max(
          Math.abs(doubleValue5) / doubleValue, Math.max(Math.abs(doubleValue22) / doubleValue3, Math.abs(doubleValue7) / doubleValue4)
       );
       return doubleValue8 < 0.001
          ? this.computeVec3dForEntity(entity)
-         : new class_243(
+         : new Vec3(
             MinecraftClientAccess38.getX(center) + doubleValue5 / doubleValue8 * 1.0,
-            center.field_1351 + doubleValue22 / doubleValue8 * 1.0,
+            center.y + doubleValue22 / doubleValue8 * 1.0,
             MinecraftClientAccess38.getZ(center) + doubleValue7 / doubleValue8 * 1.0
          );
    }
 
-   private boolean testEntity5(class_1297 entity) {
-      if (mc.field_1724 != null) {
+   private boolean testEntity5(Entity entity) {
+      if (mc.player != null) {
          if (entity != null) {
-            class_243 center = entity.method_5829().method_1005();
+            Vec3 center = entity.getBoundingBox().getCenter();
             float[] floatArray = RotationManager.computeFloatArrayForVec3d(center, RotationManager.computeFloat2());
-            float floatValue = Math.abs(class_3532.method_15393(RotationManager.computeFloat2() - floatArray[0]));
+            float floatValue = Math.abs(Mth.lengthSquared(RotationManager.computeFloat2() - floatArray[0]));
             if (this.equals3()) {
                return floatValue <= 1.0F;
             }
 
-            float floatValue2 = Math.abs(class_3532.method_15393(RotationManager.computeFloat7() - floatArray[1]));
+            float floatValue2 = Math.abs(Mth.lengthSquared(RotationManager.computeFloat7() - floatArray[1]));
             if (floatValue <= 1.0F && floatValue2 <= 1.0F) {
                return true;
             }
@@ -1447,7 +1447,7 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
             if (this.selectedSlot2 >= 0) {
                if (getSelectedSlot2(this) < 9) {
                   ThreadLocalRandom.current().nextInt(7);
-                  MinecraftClientAccess38.getPlayer(mc).method_31548().method_61496(getSelectedSlot2(this));
+                  MinecraftClientAccess38.getPlayer(mc).getInventory().addResource(getSelectedSlot2(this));
                } else {
                   ThreadLocalRandom.current().nextInt(11);
                }
@@ -1467,21 +1467,21 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
    public boolean checkCondition10() {
       if (MinecraftClientAccess38.getPlayer(mc) != null && !this.checkCondition5() && !this.testPlayerEntity3(getPlayerEntity(this))) {
          return this.selectedSlot2 >= 0 && getSelectedSlot2(this) < 9
-            ? MinecraftClientAccess38.getPlayer(mc).method_31548().method_5438(this.selectedSlot2).method_31573(MinecraftClientAccess38.getSPEARS())
-            : mc.field_1724.method_6047().method_31573(class_3489.field_63257);
+            ? MinecraftClientAccess38.getPlayer(mc).getInventory().lambda$hasAnyOf$0(this.selectedSlot2).lambda$static$2(MinecraftClientAccess38.getSPEARS())
+            : mc.player.getMainHandItem().lambda$static$2(ItemTags.SPEARS);
       } else {
          return false;
       }
    }
 
    private boolean checkCondition11() {
-      return MinecraftClientAccess38.getPlayer(mc) != null && mc.field_1724.method_6128();
+      return MinecraftClientAccess38.getPlayer(mc) != null && mc.player.isFallFlying();
    }
 
    private void updateState16() {
       if (this.booleanState7) {
-         if (mc.field_1724 != null) {
-            if (!mc.field_1724.method_24828() && this.playerEntity != null && this.playerEntity.method_5805() && this.testPlayerEntity2(getPlayerEntity(this))) {
+         if (mc.player != null) {
+            if (!mc.player.onGround() && this.playerEntity != null && this.playerEntity.isAlive() && this.testPlayerEntity2(getPlayerEntity(this))) {
                if (!this.checkCondition14()) {
                   return;
                }
@@ -1524,14 +1524,14 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
    }
 
    private void updateState17(int intValue) {
-      if (mc.field_1724 != null) {
+      if (mc.player != null) {
          if (intValue != -1) {
             if (getBooleanState6(this)) {
                return;
             }
 
-            setIntState42(this, MinecraftClientAccess38.getPlayer(mc).method_31548().method_67532());
-            MinecraftClientAccess38.getPlayer(mc).method_31548().method_61496(intValue);
+            setIntState42(this, MinecraftClientAccess38.getPlayer(mc).getInventory().createInventoryUpdatePacket());
+            MinecraftClientAccess38.getPlayer(mc).getInventory().addResource(intValue);
             this.booleanState6 = true;
             setIntState6(this, 3);
             return;
@@ -1549,12 +1549,12 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
    private boolean checkCondition13() {
       if (MinecraftClientAccess38.getPlayer(mc) != null) {
          ThreadLocalRandom.current().nextInt(6);
-         if (this.playerEntity != null && this.playerEntity.method_5805()) {
+         if (this.playerEntity != null && this.playerEntity.isAlive()) {
             double doubleValue = this.computeDouble();
-            if (mc.field_1724.method_6057(this.playerEntity)) {
+            if (mc.player.internalSetAbsorptionAmount(this.playerEntity)) {
                if (this.testEntity(getPlayerEntity(this), doubleValue)) {
-                  class_239 crosshairTarget = mc.field_1765;
-                  if (crosshairTarget instanceof class_3966 && ((class_3966)crosshairTarget).method_17782() == this.playerEntity) {
+                  HitResult crosshairTarget = mc.hitResult;
+                  if (crosshairTarget instanceof EntityHitResult && ((EntityHitResult)crosshairTarget).getEntity() == this.playerEntity) {
                      return true;
                   }
 
@@ -1584,14 +1584,14 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
    }
 
    private boolean checkCondition14() {
-      if (mc.field_1724 == null) {
+      if (mc.player == null) {
          return false;
       }
 
       if (getIntState(this) >= 0 && this.intState <= 8) {
-         int selectedSlot = mc.field_1724.method_31548().method_67532();
+         int selectedSlot = mc.player.getInventory().createInventoryUpdatePacket();
          if (selectedSlot != getIntState(this)) {
-            MinecraftClientAccess38.getPlayer(mc).method_31548().method_61496(getIntState(this));
+            MinecraftClientAccess38.getPlayer(mc).getInventory().addResource(getIntState(this));
          }
 
          return true;
@@ -1600,10 +1600,10 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
       }
    }
 
-   private class_243 computeVec3d2() {
+   private Vec3 computeVec3d2() {
       if (MinecraftClientAccess38.getPlayer(mc) != null && getPlayerEntity(this) != null) {
-         class_243 vec3d = this.computeVec3dForEntity2(getPlayerEntity(this));
-         return new class_243(MinecraftClientAccess38.getX(vec3d), mc.field_1724.method_23320(), MinecraftClientAccess38.getZ(vec3d));
+         Vec3 vec3d = this.computeVec3dForEntity2(getPlayerEntity(this));
+         return new Vec3(MinecraftClientAccess38.getX(vec3d), mc.player.getEyeY(), MinecraftClientAccess38.getZ(vec3d));
       } else {
          return null;
       }
@@ -1630,7 +1630,7 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
       autoMaceModule.booleanState5 = booleanState52;
    }
 
-   private boolean testEntity6(class_1297 entity) {
+   private boolean testEntity6(Entity entity) {
       return this.testEntity2(entity);
    }
 
@@ -1652,7 +1652,7 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
       if (this.swapBackSetting.isOn() && this.selectedSlot2 >= 0) {
          int selectedSlot22 = getSelectedSlot2(this);
          if (selectedSlot22 <= 8) {
-            mc.field_1724.method_31548().method_61496(this.selectedSlot2);
+            mc.player.getInventory().addResource(this.selectedSlot2);
             this.selectedSlot2 = -1;
             return;
          }
@@ -1695,19 +1695,19 @@ public class AutoMaceModule extends Module implements AttackInputBlocker {
       return autoMaceModule.intState3;
    }
 
-   private int computeIntForItemStack2(class_1799 itemStack) {
-      if (itemStack.method_7960()) {
+   private int computeIntForItemStack2(ItemStack itemStack) {
+      if (itemStack.lambda$validateStrict$8()) {
          return 0;
       }
 
-      class_9304 itemEnchantmentsComponent = (class_9304)itemStack.method_58694(MinecraftClientAccess38.getENCHANTMENTS());
+      ItemEnchantments itemEnchantmentsComponent = (ItemEnchantments)itemStack.getOrDefault(MinecraftClientAccess38.getENCHANTMENTS());
       if (itemEnchantmentsComponent == null) {
          return 0;
       }
 
-      for (class_6880 registryEntry : itemEnchantmentsComponent.method_57534()) {
-         if (registryEntry.method_40230().isPresent() && ((class_5321)registryEntry.method_40230().get()).method_29177().method_12832().contains("density")) {
-            return itemEnchantmentsComponent.method_57536(registryEntry);
+      for (Holder registryEntry : itemEnchantmentsComponent.lambda$static$0()) {
+         if (registryEntry.unwrapKey().isPresent() && ((ResourceKey)registryEntry.unwrapKey().get()).lambda$create$2().lambda$read$0().contains("density")) {
+            return itemEnchantmentsComponent.lambda$static$0(registryEntry);
          }
       }
 

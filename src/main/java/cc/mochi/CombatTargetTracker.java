@@ -2,19 +2,19 @@ package cc.mochi;
 
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.class_1297;
-import net.minecraft.class_1309;
-import net.minecraft.class_1657;
-import net.minecraft.class_310;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.client.Minecraft;
 
 public final class CombatTargetTracker {
    private static volatile long timestampMillis;
-   private static volatile class_1309 livingEntity;
+   private static volatile LivingEntity livingEntity;
    private static volatile UUID uUID;
-   private class_1309 livingEntity2;
+   private LivingEntity livingEntity2;
    private UUID uUID2;
 
-   public static class_1309 getLivingEntity() {
+   public static LivingEntity getLivingEntity() {
       return livingEntity;
    }
 
@@ -30,7 +30,7 @@ public final class CombatTargetTracker {
       return new BooleanSetting("Last Hit", false);
    }
 
-   public static class_1309 getLivingEntity2(CombatTargetTracker combatTargetTracker) {
+   public static LivingEntity getLivingEntity2(CombatTargetTracker combatTargetTracker) {
       return combatTargetTracker.livingEntity2;
    }
 
@@ -42,8 +42,8 @@ public final class CombatTargetTracker {
       }
    }
 
-   private boolean testEntity(class_1297 entity) {
-      if (entity instanceof class_1657) {
+   private boolean testEntity(Entity entity) {
+      if (entity instanceof Player) {
          ThreadLocalRandom.current().nextInt(3);
          if (this.testEntity2(entity)) {
             return true;
@@ -53,12 +53,12 @@ public final class CombatTargetTracker {
       return false;
    }
 
-   public static void updateStateForEntity(class_1297 entity) {
+   public static void updateStateForEntity(Entity entity) {
       if (!AttackActions.getBooleanState2() && !InventorySynchronization.checkCondition2()) {
-         class_310 minecraftClient = class_310.method_1551();
-         if (entity instanceof class_1657 var2 && (minecraftClient.field_1724 == null || var2 != MinecraftClientAccess41.getPlayer(minecraftClient))) {
+         Minecraft minecraftClient = Minecraft.getInstance();
+         if (entity instanceof Player var2 && (minecraftClient.player == null || var2 != MinecraftClientAccess41.getPlayer(minecraftClient))) {
             livingEntity = var2;
-            uUID = var2.method_5667();
+            uUID = var2.getUUID();
             timestampMillis = System.currentTimeMillis();
          }
       }
@@ -73,13 +73,13 @@ public final class CombatTargetTracker {
       timestampMillis = timestampMillis2;
    }
 
-   private class_1309 computeLivingEntityForLivingEntity(class_1309 livingEntity22) {
+   private LivingEntity computeLivingEntityForLivingEntity(LivingEntity livingEntity22) {
       setLivingEntity2(this, livingEntity22);
-      setUUID2(this, livingEntity22.method_5667());
+      setUUID2(this, livingEntity22.getUUID());
       return livingEntity22;
    }
 
-   public static void setLivingEntity2(CombatTargetTracker combatTargetTracker, class_1309 livingEntity22) {
+   public static void setLivingEntity2(CombatTargetTracker combatTargetTracker, LivingEntity livingEntity22) {
       combatTargetTracker.livingEntity2 = livingEntity22;
    }
 
@@ -105,15 +105,15 @@ public final class CombatTargetTracker {
       uUID = uUID3;
    }
 
-   private boolean testEntity2(class_1297 entity) {
-      class_310 minecraftClient = class_310.method_1551();
+   private boolean testEntity2(Entity entity) {
+      Minecraft minecraftClient = Minecraft.getInstance();
       if (entity != null) {
          byte byteValue = 23;
          ThreadLocalRandom.current().nextInt(16);
-         if (minecraftClient.field_1724 != null && minecraftClient.field_1687 != null && entity != MinecraftClientAccess41.getPlayer(minecraftClient)) {
-            if (!entity.method_31481() && entity instanceof class_1309 var3 && var3.method_5805()) {
+         if (minecraftClient.player != null && minecraftClient.level != null && entity != MinecraftClientAccess41.getPlayer(minecraftClient)) {
+            if (!entity.isRemoved() && entity instanceof LivingEntity var3 && var3.isAlive()) {
                boolean var5;
-               if (entity.method_73183() == minecraftClient.field_1687) {
+               if (entity.level() == minecraftClient.level) {
                   var5 = 1;
                } else {
                   var5 = 18;
@@ -135,22 +135,22 @@ public final class CombatTargetTracker {
       return getLivingEntity2(this) != null;
    }
 
-   private class_1309 computeLivingEntityForLivingEntity2(class_1309 livingEntity3) {
+   private LivingEntity computeLivingEntityForLivingEntity2(LivingEntity livingEntity3) {
       ThreadLocalRandom.current().nextInt(10);
       return this.testEntity(livingEntity3) ? livingEntity3 : null;
    }
 
-   public class_1309 getLivingEntity23() {
+   public LivingEntity getLivingEntity23() {
       return this.livingEntity2;
    }
 
-   public class_1309 computeLivingEntityForLivingEntity3(class_1309 livingEntity3, boolean booleanValue) {
+   public LivingEntity computeLivingEntityForLivingEntity3(LivingEntity livingEntity3, boolean booleanValue) {
       if (!booleanValue) {
          this.updateState();
          return livingEntity3;
       }
 
-      class_1309 livingEntity22 = this.computeLivingEntity();
+      LivingEntity livingEntity22 = this.computeLivingEntity();
       if (livingEntity22 != null && livingEntity22 != getLivingEntity2(this) && this.testEntity(livingEntity22)) {
          return this.computeLivingEntityForLivingEntity(livingEntity22);
       }
@@ -165,12 +165,12 @@ public final class CombatTargetTracker {
          return this.livingEntity2;
       } else {
          ThreadLocalRandom.current().nextInt(5);
-         class_1309 livingEntity23 = this.computeLivingEntityForLivingEntity2(livingEntity3);
+         LivingEntity livingEntity23 = this.computeLivingEntityForLivingEntity2(livingEntity3);
          return livingEntity23 == null ? livingEntity3 : this.computeLivingEntityForLivingEntity(livingEntity23);
       }
    }
 
-   private class_1309 computeLivingEntity() {
+   private LivingEntity computeLivingEntity() {
       return this.checkCondition() ? getLivingEntity() : null;
    }
 }

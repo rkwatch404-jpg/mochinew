@@ -1,45 +1,45 @@
 package cc.mochi;
 
 import java.awt.Color;
-import net.minecraft.class_124;
-import net.minecraft.class_2561;
-import net.minecraft.class_2583;
-import net.minecraft.class_5250;
-import net.minecraft.class_5251;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.TextColor;
 
 public final class ChatMessages implements MinecraftAccess {
-   private static final class_5250 mutableText = class_2561.method_43473().method_10862(class_2583.field_24360.method_27706(class_124.field_1080));
+   private static final MutableComponent mutableText = Component.empty().withColor(Style.EMPTY.applyFormat(ChatFormatting.GRAY));
 
    public static void updateState(String string) {
-      updateStateForMutableText2(class_2561.method_43470(string));
+      updateStateForMutableText2(Component.score(string));
    }
 
-   public static void updateStateForMutableText(class_5250 mutableText2, boolean booleanValue) {
+   public static void updateStateForMutableText(MutableComponent mutableText2, boolean booleanValue) {
    }
 
-   public static void updateStateForMutableText2(class_5250 mutableText2) {
+   public static void updateStateForMutableText2(MutableComponent mutableText2) {
       updateStateForMutableText(mutableText2, true);
    }
 
    public static void updateState2(String string) {
-      updateStateForText3(class_2561.method_43470(string));
+      updateStateForText3(Component.score(string));
    }
 
-   public static void updateStateForText(class_2561 text) {
-      class_5250 mutableText2 = text.method_27661().method_54663(MessageSeverity.WARNING.getColor2());
+   public static void updateStateForText(Component text) {
+      MutableComponent mutableText2 = text.copy().withColor(MessageSeverity.WARNING.getColor2());
       updateStateForMutableText(mutableText2, true);
    }
 
-   public static void updateStateForText2(class_2561 text) {
-      updateStateForMutableText(text.method_27661().method_54663(MessageSeverity.INFO.getColor2()), true);
+   public static void updateStateForText2(Component text) {
+      updateStateForMutableText(text.copy().withColor(MessageSeverity.INFO.getColor2()), true);
    }
 
    public static void updateState3(String string, boolean booleanValue) {
-      updateStateForMutableText(class_2561.method_43470(string), booleanValue);
+      updateStateForMutableText(Component.score(string), booleanValue);
    }
 
-   public static void updateStateForText3(class_2561 text) {
-      class_5250 mutableText2 = text.method_27661().method_54663(MessageSeverity.ERROR.getColor2());
+   public static void updateStateForText3(Component text) {
+      MutableComponent mutableText2 = text.copy().withColor(MessageSeverity.ERROR.getColor2());
       updateStateForMutableText(mutableText2, true);
    }
 
@@ -48,40 +48,40 @@ public final class ChatMessages implements MinecraftAccess {
    }
 
    public static void updateState4(String string) {
-      updateStateForText(class_2561.method_43470(string));
+      updateStateForText(Component.score(string));
    }
 
    public static void updateState5(boolean booleanValue) {
-      updateStateForMutableText(class_2561.method_43470(" "), booleanValue);
+      updateStateForMutableText(Component.score(" "), booleanValue);
    }
 
-   public static class_5250 getMutableText() {
+   public static MutableComponent getMutableText() {
       return mutableText;
    }
 
-   public static class_5250 computeMutableText() {
-      class_5250 mutableText2 = getMutableText().method_27661().method_27693("[");
+   public static MutableComponent computeMutableText() {
+      MutableComponent mutableText2 = getMutableText().copy().append("[");
       String string = MessageSeverityAccess.getCLIENT_NAME().toString();
-      class_2583 empty = MessageSeverityAccess.getEMPTY();
+      Style empty = MessageSeverityAccess.getEMPTY();
       Color color = new Color(0, 191, 255);
-      return mutableText2.method_10852(computeMutableTextForStyle(string, empty, color, new Color(0, 255, 127))).method_27693("]").method_27693(" ");
+      return mutableText2.withColor(computeMutableTextForStyle(string, empty, color, new Color(0, 255, 127))).append("]").append(" ");
    }
 
    public static void updateState6(String string) {
-      updateStateForText2(class_2561.method_43470(string));
+      updateStateForText2(Component.score(string));
    }
 
    public static void updateState7(String string) {
    }
 
-   public static class_5250 computeMutableTextForStyle(String string, class_2583 style, Color color, Color color2) {
-      class_5250 mutableText2 = class_2561.method_43473();
+   public static MutableComponent computeMutableTextForStyle(String string, Style style, Color color, Color color2) {
+      MutableComponent mutableText2 = Component.empty();
 
       for (int intValue = 0; intValue < string.length(); intValue++) {
          float floatValue = (float)intValue / (string.length() - 1);
          Color color3 = ColorAccess6.createColor2(color, color2, floatValue);
-         mutableText2.method_10852(
-            class_2561.method_43470(String.valueOf(string.charAt(intValue))).method_10862(style.method_27703(class_5251.method_27717(color3.getRGB())))
+         mutableText2.withColor(
+            Component.score(String.valueOf(string.charAt(intValue))).withColor(style.applyTo(TextColor.lambda$static$1(color3.getRGB())))
          );
       }
 

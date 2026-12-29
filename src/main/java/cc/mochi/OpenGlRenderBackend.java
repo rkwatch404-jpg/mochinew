@@ -1,7 +1,7 @@
 package cc.mochi;
 
 import java.awt.Color;
-import net.minecraft.class_2960;
+import net.minecraft.resources.Identifier;
 
 final class OpenGlRenderBackend implements UiRenderBackend {
    private boolean closed;
@@ -51,7 +51,7 @@ final class OpenGlRenderBackend implements UiRenderBackend {
 
    @Override
    public void drawTextureRegion(
-      class_2960 identifier,
+      Identifier identifier,
       float floatValue,
       float floatValue2,
       float floatValue3,

@@ -7,7 +7,7 @@ import java.util.ArrayDeque;
 import java.util.Iterator;
 import java.util.concurrent.locks.LockSupport;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.class_310;
+import net.minecraft.client.Minecraft;
 
 public final class ActionSchedulers {
    private final TickActionScheduler tickActionScheduler;
@@ -23,7 +23,7 @@ public final class ActionSchedulers {
 
    @EventHandler
    private void onWorldChange(WorldChangeEvent worldChangeEvent) {
-      if (worldChangeEvent.getWorld() != class_310.method_1551().field_1687) {
+      if (worldChangeEvent.getWorld() != Minecraft.getInstance().level) {
          updateState5();
       }
    }

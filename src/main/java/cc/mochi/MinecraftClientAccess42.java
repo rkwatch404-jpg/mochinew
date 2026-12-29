@@ -1,17 +1,17 @@
 package cc.mochi;
 
-import net.minecraft.class_310;
-import net.minecraft.class_746;
-import net.minecraft.class_9304;
-import net.minecraft.class_9331;
-import net.minecraft.class_9334;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
 
 public class MinecraftClientAccess42 {
-   public static class_746 getPlayer(class_310 minecraftClient) {
-      return minecraftClient.field_1724;
+   public static LocalPlayer getPlayer(Minecraft minecraftClient) {
+      return minecraftClient.player;
    }
 
-   public static class_9331<class_9304> getENCHANTMENTS() {
-      return class_9334.field_49633;
+   public static DataComponentType<ItemEnchantments> getENCHANTMENTS() {
+      return DataComponents.ENCHANTMENTS;
    }
 }

@@ -1,9 +1,9 @@
 package cc.mochi;
 
-import net.minecraft.class_2338;
-import net.minecraft.class_243;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.Vec3;
 
-public record ObstacleTarget(ObstacleKind kind, class_2338 cell, class_243 aimPoint, double distance, int ticksAhead) {
+public record ObstacleTarget(ObstacleKind kind, BlockPos cell, Vec3 aimPoint, double distance, int ticksAhead) {
    public static int getTicksAhead(ObstacleTarget obstacleTarget) {
       return obstacleTarget.ticksAhead;
    }
@@ -12,7 +12,7 @@ public record ObstacleTarget(ObstacleKind kind, class_2338 cell, class_243 aimPo
       return obstacleTarget.distance;
    }
 
-   public class_243 getAimPoint() {
+   public Vec3 getAimPoint() {
       return this.aimPoint;
    }
 
@@ -32,7 +32,7 @@ public record ObstacleTarget(ObstacleKind kind, class_2338 cell, class_243 aimPo
       return getKind(this);
    }
 
-   public class_2338 getCell() {
+   public BlockPos getCell() {
       return this.cell;
    }
 }

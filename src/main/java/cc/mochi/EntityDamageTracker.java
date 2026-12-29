@@ -7,8 +7,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.class_310;
-import net.minecraft.class_8143;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.protocol.game.ClientboundDamageEventPacket;
 
 public final class EntityDamageTracker {
    private final Map<Integer, long[]> recentDamageTimes;
@@ -65,13 +65,13 @@ public final class EntityDamageTracker {
 
    @EventHandler
    private void onPacket(PacketEvent packetEvent) {
-      if (packetEvent.getOrder() == TransferOrder.RECEIVE && packetEvent.getPacket() instanceof class_8143 var2) {
-         class_310 minecraftClient = class_310.method_1551();
-         if (minecraftClient.field_1724 != null
+      if (packetEvent.getOrder() == TransferOrder.RECEIVE && packetEvent.getPacket() instanceof ClientboundDamageEventPacket var2) {
+         Minecraft minecraftClient = Minecraft.getInstance();
+         if (minecraftClient.player != null
             && MinecraftClientAccess26.getWorld(minecraftClient) != null
-            && var2.comp_1267() != minecraftClient.field_1724.method_5628()) {
-            if (var2.comp_1269() != minecraftClient.field_1724.method_5628()
-               && var2.comp_1270() != MinecraftClientAccess26.getPlayer(minecraftClient).method_5628()) {
+            && var2.lambda$new$0() != minecraftClient.player.getId()) {
+            if (var2.sourceCauseId() != minecraftClient.player.getId()
+               && var2.sourceDirectId() != MinecraftClientAccess26.getPlayer(minecraftClient).getId()) {
                ThreadLocalRandom.current().nextInt(17);
             } else {
                if (INSTANCE.lastDamageTimes.size() >= 64) {
@@ -79,8 +79,8 @@ public final class EntityDamageTracker {
                }
 
                long longValue = System.currentTimeMillis();
-               getLastDamageTimes(getINSTANCE()).put(var2.comp_1267(), longValue);
-               long[] longArray = INSTANCE.recentDamageTimes.computeIfAbsent(var2.comp_1267(), integer -> createDamageHistory(integer));
+               getLastDamageTimes(getINSTANCE()).put(var2.lambda$new$0(), longValue);
+               long[] longArray = INSTANCE.recentDamageTimes.computeIfAbsent(var2.lambda$new$0(), integer -> createDamageHistory(integer));
                System.arraycopy(longArray, 1, longArray, 0, 3);
                longArray[3] = longValue;
                EntityDamageTracker entityDamageTracker = INSTANCE;
@@ -102,8 +102,8 @@ public final class EntityDamageTracker {
 
    @EventHandler
    private void onWorldChange(WorldChangeEvent worldChangeEvent) {
-      class_310 minecraftClient = class_310.method_1551();
-      if (worldChangeEvent.getWorld() != minecraftClient.field_1687) {
+      Minecraft minecraftClient = Minecraft.getInstance();
+      if (worldChangeEvent.getWorld() != minecraftClient.level) {
          clear();
       }
    }

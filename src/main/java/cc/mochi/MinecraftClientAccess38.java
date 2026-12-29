@@ -1,102 +1,102 @@
 package cc.mochi;
 
-import net.minecraft.class_1792;
-import net.minecraft.class_238;
-import net.minecraft.class_239;
-import net.minecraft.class_243;
-import net.minecraft.class_304;
-import net.minecraft.class_310;
-import net.minecraft.class_315;
-import net.minecraft.class_3489;
-import net.minecraft.class_638;
-import net.minecraft.class_6862;
-import net.minecraft.class_746;
-import net.minecraft.class_9304;
-import net.minecraft.class_9331;
-import net.minecraft.class_9334;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Options;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.tags.TagKey;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
 
 public class MinecraftClientAccess38 {
-   public static class_746 getPlayer(class_310 minecraftClient) {
-      return minecraftClient.field_1724;
+   public static LocalPlayer getPlayer(Minecraft minecraftClient) {
+      return minecraftClient.player;
    }
 
-   public static double getX(class_243 vec3d) {
-      return vec3d.field_1352;
+   public static double getX(Vec3 vec3d) {
+      return vec3d.x;
    }
 
-   public static double getMinY(class_238 box) {
-      return box.field_1322;
+   public static double getMinY(AABB box) {
+      return box.minY;
    }
 
-   public static double getZ(class_243 vec3d) {
-      return vec3d.field_1350;
+   public static double getZ(Vec3 vec3d) {
+      return vec3d.z;
    }
 
-   public static class_304 getUseKey(class_315 gameOptions) {
-      return gameOptions.field_1904;
+   public static KeyMapping getUseKey(Options gameOptions) {
+      return gameOptions.keyUse;
    }
 
-   public static double getY(class_243 vec3d) {
-      return vec3d.field_1351;
+   public static double getY(Vec3 vec3d) {
+      return vec3d.y;
    }
 
-   public static double getMaxZ(class_238 box) {
-      return box.field_1324;
+   public static double getMaxZ(AABB box) {
+      return box.maxZ;
    }
 
-   public static class_6862<class_1792> getSPEARS() {
-      return class_3489.field_63257;
+   public static TagKey<Item> getSPEARS() {
+      return ItemTags.SPEARS;
    }
 
-   public static class_638 getWorld(class_310 minecraftClient) {
-      return minecraftClient.field_1687;
+   public static ClientLevel getWorld(Minecraft minecraftClient) {
+      return minecraftClient.level;
    }
 
-   public static class_315 getOptions(class_310 minecraftClient) {
-      return minecraftClient.field_1690;
+   public static Options getOptions(Minecraft minecraftClient) {
+      return minecraftClient.options;
    }
 
-   public static class_239 getCrosshairTarget(class_310 minecraftClient) {
-      return minecraftClient.field_1765;
+   public static HitResult getCrosshairTarget(Minecraft minecraftClient) {
+      return minecraftClient.hitResult;
    }
 
-   public static void setCrosshairTarget(class_310 minecraftClient, class_239 crosshairTarget) {
-      minecraftClient.field_1765 = crosshairTarget;
+   public static void setCrosshairTarget(Minecraft minecraftClient, HitResult crosshairTarget) {
+      minecraftClient.hitResult = crosshairTarget;
    }
 
    public static MochiClient getINSTANCE() {
       return MochiClient.INSTANCE;
    }
 
-   public static double getMaxY(class_238 box) {
-      return box.field_1325;
+   public static double getMaxY(AABB box) {
+      return box.maxY;
    }
 
-   public static double getMaxX(class_238 box) {
-      return box.field_1320;
+   public static double getMaxX(AABB box) {
+      return box.maxX;
    }
 
-   public static class_9331<class_9304> getENCHANTMENTS() {
-      return class_9334.field_49633;
+   public static DataComponentType<ItemEnchantments> getENCHANTMENTS() {
+      return DataComponents.ENCHANTMENTS;
    }
 
-   public static double getMinZ(class_238 box) {
-      return box.field_1321;
+   public static double getMinZ(AABB box) {
+      return box.minZ;
    }
 
-   public static class_6862<class_1792> getSWORDS() {
-      return class_3489.field_42611;
+   public static TagKey<Item> getSWORDS() {
+      return ItemTags.SWORDS;
    }
 
    public static ActionPriority getHIGH() {
       return ActionPriority.HIGH;
    }
 
-   public static class_243 getZERO() {
-      return class_243.field_1353;
+   public static Vec3 getZERO() {
+      return Vec3.ZERO;
    }
 
-   public static double getMinX(class_238 box) {
-      return box.field_1323;
+   public static double getMinX(AABB box) {
+      return box.minX;
    }
 }

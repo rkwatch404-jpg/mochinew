@@ -5,7 +5,7 @@ import cc.mochi.event.impl.world.WorldChangeEvent;
 import java.util.Arrays;
 import java.util.concurrent.ThreadLocalRandom;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.class_310;
+import net.minecraft.client.Minecraft;
 
 public final class CombatTickBudget {
    private boolean booleanState;
@@ -129,11 +129,11 @@ public final class CombatTickBudget {
 
    private void updateState3() {
       if (this.intState >= 0) {
-         class_310 minecraftClient = class_310.method_1551();
+         Minecraft minecraftClient = Minecraft.getInstance();
          int intState2 = getIntState(this);
          setIntState(this, -1);
-         if (minecraftClient != null && minecraftClient.field_1724 != null && minecraftClient.field_1724.method_31548().method_67532() != intState2) {
-            MinecraftClientAccess21.getPlayer(minecraftClient).method_31548().method_61496(intState2);
+         if (minecraftClient != null && minecraftClient.player != null && minecraftClient.player.getInventory().createInventoryUpdatePacket() != intState2) {
+            MinecraftClientAccess21.getPlayer(minecraftClient).getInventory().addResource(intState2);
             this.booleanState2 = true;
             return;
          }

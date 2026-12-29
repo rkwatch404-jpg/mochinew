@@ -2,33 +2,33 @@ package cc.mochi;
 
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.BiFunction;
-import net.minecraft.class_1297;
-import net.minecraft.class_1675;
-import net.minecraft.class_1937;
-import net.minecraft.class_2246;
-import net.minecraft.class_2338;
-import net.minecraft.class_238;
-import net.minecraft.class_239;
-import net.minecraft.class_243;
-import net.minecraft.class_2680;
-import net.minecraft.class_3959;
-import net.minecraft.class_3965;
-import net.minecraft.class_3966;
-import net.minecraft.class_746;
-import net.minecraft.class_239.class_240;
-import net.minecraft.class_3959.class_242;
-import net.minecraft.class_3959.class_3960;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.phys.HitResult.Type;
+import net.minecraft.world.level.ClipContext.Fluid;
+import net.minecraft.world.level.ClipContext.Block;
 
 public final class BlockInteractUtils implements MinecraftAccess {
-   public static boolean testWorld(class_1937 world, class_746 clientPlayerEntity, class_3965 blockHitResult, class_243 vec3d) {
+   public static boolean testWorld(Level world, LocalPlayer clientPlayerEntity, BlockHitResult blockHitResult, Vec3 vec3d) {
       if (world != null) {
          ThreadLocalRandom.current().nextInt(6);
          if (clientPlayerEntity != null) {
             return testBlockHitResult2(
                blockHitResult,
                vec3d,
-               clientPlayerEntity.method_55754(),
-               (objectValue, objectValue2) -> raycast(world, clientPlayerEntity, (class_243)objectValue, (class_243)objectValue2)
+               clientPlayerEntity.blockInteractionRange(),
+               (objectValue, objectValue2) -> raycast(world, clientPlayerEntity, (Vec3)objectValue, (Vec3)objectValue2)
             );
          }
       }
@@ -36,53 +36,53 @@ public final class BlockInteractUtils implements MinecraftAccess {
       return false;
    }
 
-   public static class_2338 computeBlockPosForBlockHitResult(class_3965 blockHitResult) {
+   public static BlockPos computeBlockPosForBlockHitResult(BlockHitResult blockHitResult) {
       if (blockHitResult != null && MinecraftClientAccess4.getWorld(mc) != null) {
-         class_2680 blockState = mc.field_1687.method_8320(blockHitResult.method_17777());
+         BlockState blockState = mc.level.getBlockState(blockHitResult.getBlockPos());
          byte byteValue;
-         if (!blockState.method_45474() && !blockState.method_27852(MinecraftClientAccess4.getFIRE()) && !blockState.method_27852(class_2246.field_22089)) {
+         if (!blockState.canBeReplaced() && !blockState.lambda$static$1(MinecraftClientAccess4.getFIRE()) && !blockState.lambda$static$1(Blocks.SOUL_FIRE)) {
             byteValue = 0;
          } else {
             byteValue = 1;
          }
 
          byte byteValue2 = byteValue;
-         return byteValue2 != 0 ? blockHitResult.method_17777() : blockHitResult.method_17777().method_10093(blockHitResult.method_17780());
+         return byteValue2 != 0 ? blockHitResult.getBlockPos() : blockHitResult.getBlockPos().lambda$static$0(blockHitResult.getDirection());
       } else {
          return null;
       }
    }
 
-   public static class_2338 computeBlockPos() {
-      class_3965 blockHitResult = computeBlockHitResult2();
-      return blockHitResult != null && blockHitResult.method_17783() == MinecraftClientAccess4.getBLOCK()
+   public static BlockPos computeBlockPos() {
+      BlockHitResult blockHitResult = computeBlockHitResult2();
+      return blockHitResult != null && blockHitResult.getType() == MinecraftClientAccess4.getBLOCK()
          ? computeBlockPosForBlockHitResult(blockHitResult)
          : null;
    }
 
-   public static class_239 computeHitResult(float floatValue, float floatValue2, double doubleValue) {
-      if (mc.field_1724 != null && mc.field_1687 != null) {
-         class_243 eyePos = MinecraftClientAccess4.getPlayer(mc).method_33571();
-         class_243 vec3d = computeVec3d(floatValue2, floatValue);
-         double blockInteractionRange = mc.field_1724.method_55754();
-         class_243 vec3d2 = eyePos.method_1019(vec3d.method_1021(blockInteractionRange));
-         class_3965 blockHitResult = MinecraftClientAccess4.getWorld(mc)
-            .method_17742(new class_3959(eyePos, vec3d2, MinecraftClientAccess4.getOUTLINE(), MinecraftClientAccess4.getNONE(), mc.field_1724));
-         class_243 vec3d3 = eyePos.method_1019(vec3d.method_1021(doubleValue));
-         class_238 box = new class_238(eyePos, vec3d3).method_1014(1.0);
-         class_3966 entityCollision = class_1675.method_37226(
-            MinecraftClientAccess4.getWorld(mc), mc.field_1724, eyePos, vec3d3, box, entity -> testEntity(entity), 0.3F
+   public static HitResult computeHitResult(float floatValue, float floatValue2, double doubleValue) {
+      if (mc.player != null && mc.level != null) {
+         Vec3 eyePos = MinecraftClientAccess4.getPlayer(mc).getEyePosition();
+         Vec3 vec3d = computeVec3d(floatValue2, floatValue);
+         double blockInteractionRange = mc.player.blockInteractionRange();
+         Vec3 vec3d2 = eyePos.reverse(vec3d.z(blockInteractionRange));
+         BlockHitResult blockHitResult = MinecraftClientAccess4.getWorld(mc)
+            .lambda$isBlockInLine$0(new ClipContext(eyePos, vec3d2, MinecraftClientAccess4.getOUTLINE(), MinecraftClientAccess4.getNONE(), mc.player));
+         Vec3 vec3d3 = eyePos.reverse(vec3d.z(doubleValue));
+         AABB box = new AABB(eyePos, vec3d3).getBottomCenter(1.0);
+         EntityHitResult entityCollision = ProjectileUtil.getMobArrow(
+            MinecraftClientAccess4.getWorld(mc), mc.player, eyePos, vec3d3, box, entity -> testEntity(entity), 0.3F
          );
          if (entityCollision != null) {
             double doubleValue2;
             if (blockHitResult != null) {
-               doubleValue2 = eyePos.method_1025(blockHitResult.method_17784());
+               doubleValue2 = eyePos.length(blockHitResult.getLocation());
             } else {
                doubleValue2 = Double.MAX_VALUE;
             }
 
             double doubleValue22 = doubleValue2;
-            double doubleValue4 = eyePos.method_1025(entityCollision.method_17784());
+            double doubleValue4 = eyePos.length(entityCollision.getLocation());
             if (doubleValue4 < doubleValue22) {
                return entityCollision;
             }
@@ -94,26 +94,26 @@ public final class BlockInteractUtils implements MinecraftAccess {
       }
    }
 
-   public static class_239 computeHitResult2() {
-      if (mc.field_1724 != null && mc.field_1687 != null) {
-         class_746 player4 = MinecraftClientAccess4.getPlayer(mc);
-         return player4.method_76762(1.0F, mc.field_1724);
+   public static HitResult computeHitResult2() {
+      if (mc.player != null && mc.level != null) {
+         LocalPlayer player4 = MinecraftClientAccess4.getPlayer(mc);
+         return player4.lambda$updateAutoJump$0(1.0F, mc.player);
       } else {
          return null;
       }
    }
 
-   public static class_3965 computeBlockHitResult(float floatValue, float floatValue2) {
+   public static BlockHitResult computeBlockHitResult(float floatValue, float floatValue2) {
       if (MinecraftClientAccess4.getPlayer(mc) != null && MinecraftClientAccess4.getWorld(mc) != null) {
          ThreadLocalRandom.current().nextInt(15);
-         class_243 eyePos = mc.field_1724.method_33571();
-         class_243 vec3d = computeVec3d(floatValue2, floatValue);
-         double blockInteractionRange = MinecraftClientAccess4.getPlayer(mc).method_55754();
+         Vec3 eyePos = mc.player.getEyePosition();
+         Vec3 vec3d = computeVec3d(floatValue2, floatValue);
+         double blockInteractionRange = MinecraftClientAccess4.getPlayer(mc).blockInteractionRange();
          return MinecraftClientAccess4.getWorld(mc)
-            .method_17742(
-               new class_3959(
+            .lambda$isBlockInLine$0(
+               new ClipContext(
                   eyePos,
-                  eyePos.method_1019(vec3d.method_1021(blockInteractionRange)),
+                  eyePos.reverse(vec3d.z(blockInteractionRange)),
                   MinecraftClientAccess4.getOUTLINE(),
                   MinecraftClientAccess4.getNONE(),
                   MinecraftClientAccess4.getPlayer(mc)
@@ -124,18 +124,18 @@ public final class BlockInteractUtils implements MinecraftAccess {
       }
    }
 
-   public static class_3965 computeBlockHitResult2() {
-      if (MinecraftClientAccess4.getPlayer(mc) != null && mc.field_1687 != null) {
-         class_243 eyePos = MinecraftClientAccess4.getPlayer(mc).method_33571();
-         class_243 rotationVec = mc.field_1724.method_5828(1.0F);
-         double blockInteractionRange = mc.field_1724.method_55754();
+   public static BlockHitResult computeBlockHitResult2() {
+      if (MinecraftClientAccess4.getPlayer(mc) != null && mc.level != null) {
+         Vec3 eyePos = MinecraftClientAccess4.getPlayer(mc).getEyePosition();
+         Vec3 rotationVec = mc.player.getRandomZ(1.0F);
+         double blockInteractionRange = mc.player.blockInteractionRange();
          return MinecraftClientAccess4.getWorld(mc)
-            .method_17742(
-               new class_3959(
+            .lambda$isBlockInLine$0(
+               new ClipContext(
                   eyePos,
-                  eyePos.method_1019(rotationVec.method_1021(blockInteractionRange)),
-                  class_3960.field_17559,
-                  class_242.field_1348,
+                  eyePos.reverse(rotationVec.z(blockInteractionRange)),
+                  Block.OUTLINE,
+                  Fluid.NONE,
                   MinecraftClientAccess4.getPlayer(mc)
                )
             );
@@ -144,20 +144,20 @@ public final class BlockInteractUtils implements MinecraftAccess {
       }
    }
 
-   public static class_3965 computeBlockHitResult3() {
-      if (mc.field_1724 != null && MinecraftClientAccess4.getWorld(mc) != null) {
-         class_243 eyePos = mc.field_1724.method_33571();
-         class_243 vec3d = eyePos.method_1019(MinecraftClientAccess4.getPlayer(mc).method_5828(1.0F).method_1021(mc.field_1724.method_55754()));
-         class_3965 blockHitResult = mc.field_1687
-            .method_17742(new class_3959(eyePos, vec3d, MinecraftClientAccess4.getOUTLINE(), MinecraftClientAccess4.getSOURCE_ONLY(), mc.field_1724));
-         return blockHitResult.method_17783() == MinecraftClientAccess4.getBLOCK() && blockHitResult instanceof class_3965 ? blockHitResult : null;
+   public static BlockHitResult computeBlockHitResult3() {
+      if (mc.player != null && MinecraftClientAccess4.getWorld(mc) != null) {
+         Vec3 eyePos = mc.player.getEyePosition();
+         Vec3 vec3d = eyePos.reverse(MinecraftClientAccess4.getPlayer(mc).getRandomZ(1.0F).z(mc.player.blockInteractionRange()));
+         BlockHitResult blockHitResult = mc.level
+            .lambda$isBlockInLine$0(new ClipContext(eyePos, vec3d, MinecraftClientAccess4.getOUTLINE(), MinecraftClientAccess4.getSOURCE_ONLY(), mc.player));
+         return blockHitResult.getType() == MinecraftClientAccess4.getBLOCK() && blockHitResult instanceof BlockHitResult ? blockHitResult : null;
       } else {
          return null;
       }
    }
 
-   private static boolean testEntity(class_1297 entity) {
-      if (!entity.method_7325() && entity != mc.field_1724 && entity.method_5863()) {
+   private static boolean testEntity(Entity entity) {
+      if (!entity.isSpectator() && entity != mc.player && entity.isPickable()) {
          ThreadLocalRandom.current().nextInt(13);
          return true;
       } else {
@@ -165,31 +165,31 @@ public final class BlockInteractUtils implements MinecraftAccess {
       }
    }
 
-   public static boolean testBlockHitResult(class_3965 blockHitResult, class_243 vec3d) {
-      return testWorld(mc.field_1687, mc.field_1724, blockHitResult, vec3d);
+   public static boolean testBlockHitResult(BlockHitResult blockHitResult, Vec3 vec3d) {
+      return testWorld(mc.level, mc.player, blockHitResult, vec3d);
    }
 
-   private static class_3965 raycast(class_1937 world, class_746 clientPlayerEntity, class_243 vec3d, class_243 vec3d2) {
-      return world.method_17742(new class_3959(vec3d, vec3d2, class_3960.field_17559, MinecraftClientAccess4.getNONE(), clientPlayerEntity));
+   private static BlockHitResult raycast(Level world, LocalPlayer clientPlayerEntity, Vec3 vec3d, Vec3 vec3d2) {
+      return world.lambda$isBlockInLine$0(new ClipContext(vec3d, vec3d2, Block.OUTLINE, MinecraftClientAccess4.getNONE(), clientPlayerEntity));
    }
 
-   static boolean testBlockHitResult2(class_3965 blockHitResult, class_243 vec3d, double doubleValue, BiFunction biFunction) {
+   static boolean testBlockHitResult2(BlockHitResult blockHitResult, Vec3 vec3d, double doubleValue, BiFunction biFunction) {
       if (blockHitResult != null
-         && blockHitResult.method_17783() == class_240.field_1332
+         && blockHitResult.getType() == Type.BLOCK
          && testVec3d(vec3d)
-         && testVec3d(blockHitResult.method_17784())
+         && testVec3d(blockHitResult.getLocation())
          && Double.isFinite(doubleValue)
          && !(doubleValue <= 0.0)
          && biFunction != null) {
-         class_243 vec3d2 = blockHitResult.method_17784().method_1020(vec3d);
-         double doubleValue2 = vec3d2.method_1033();
+         Vec3 vec3d2 = blockHitResult.getLocation().multiply(vec3d);
+         double doubleValue2 = vec3d2.length();
          if (Double.isFinite(doubleValue2) && !(doubleValue2 < 1.0E-7) && !(doubleValue2 > doubleValue)) {
-            class_243 vec3d3 = blockHitResult.method_17784().method_1019(vec3d2.method_1021(1.0E-4 / doubleValue2));
-            class_3965 blockHitResult2 = (class_3965)biFunction.apply(vec3d, vec3d3);
+            Vec3 vec3d3 = blockHitResult.getLocation().reverse(vec3d2.z(1.0E-4 / doubleValue2));
+            BlockHitResult blockHitResult2 = (BlockHitResult)biFunction.apply(vec3d, vec3d3);
             return blockHitResult2 != null
-               && blockHitResult2.method_17783() == MinecraftClientAccess4.getBLOCK()
-               && blockHitResult2.method_17777().equals(blockHitResult.method_17777())
-               && blockHitResult2.method_17780() == blockHitResult.method_17780();
+               && blockHitResult2.getType() == MinecraftClientAccess4.getBLOCK()
+               && blockHitResult2.getBlockPos().equals(blockHitResult.getBlockPos())
+               && blockHitResult2.getDirection() == blockHitResult.getDirection();
          } else {
             return false;
          }
@@ -198,29 +198,29 @@ public final class BlockInteractUtils implements MinecraftAccess {
       }
    }
 
-   public static class_2338 computeBlockPos2() {
-      class_3965 blockHitResult = computeBlockHitResult2();
-      return blockHitResult != null && blockHitResult.method_17783() == class_240.field_1332 ? blockHitResult.method_17777() : null;
+   public static BlockPos computeBlockPos2() {
+      BlockHitResult blockHitResult = computeBlockHitResult2();
+      return blockHitResult != null && blockHitResult.getType() == Type.BLOCK ? blockHitResult.getBlockPos() : null;
    }
 
-   public static class_3965 computeBlockHitResultForBlockPos(class_2338 blockPos) {
-      class_3965 blockHitResult = computeBlockHitResult3();
-      return blockHitResult != null && blockHitResult.method_17777().equals(blockPos) ? blockHitResult : null;
+   public static BlockHitResult computeBlockHitResultForBlockPos(BlockPos blockPos) {
+      BlockHitResult blockHitResult = computeBlockHitResult3();
+      return blockHitResult != null && blockHitResult.getBlockPos().equals(blockPos) ? blockHitResult : null;
    }
 
-   public static class_3965 computeBlockHitResultForBlockPos2(class_2338 blockPos) {
-      class_3965 blockHitResult = computeBlockHitResult2();
+   public static BlockHitResult computeBlockHitResultForBlockPos2(BlockPos blockPos) {
+      BlockHitResult blockHitResult = computeBlockHitResult2();
       return blockHitResult != null
-            && blockHitResult.method_17783() == MinecraftClientAccess4.getBLOCK()
+            && blockHitResult.getType() == MinecraftClientAccess4.getBLOCK()
             && blockPos.equals(computeBlockPosForBlockHitResult(blockHitResult))
          ? blockHitResult
          : null;
    }
 
-   public static class_239 computeHitResult3(float floatValue, float floatValue2) {
+   public static HitResult computeHitResult3(float floatValue, float floatValue2) {
       double entityInteractionRange;
       if (MinecraftClientAccess4.getPlayer(mc) != null) {
-         entityInteractionRange = MinecraftClientAccess4.getPlayer(mc).method_55755();
+         entityInteractionRange = MinecraftClientAccess4.getPlayer(mc).entityInteractionRange();
       } else {
          entityInteractionRange = 3.0;
          ThreadLocalRandom.current().nextInt(7);
@@ -230,24 +230,24 @@ public final class BlockInteractUtils implements MinecraftAccess {
       return computeHitResult(floatValue, floatValue2, entityInteractionRange2);
    }
 
-   public static class_243 computeVec3d(float floatValue, float floatValue2) {
+   public static Vec3 computeVec3d(float floatValue, float floatValue2) {
       float floatValue3 = floatValue * (float) (Math.PI / 180.0);
       float floatValue4 = -floatValue2 * (float) (Math.PI / 180.0);
       float floatValue5 = (float)Math.cos(floatValue4);
       float floatValue6 = (float)Math.sin(floatValue4);
       float floatValue7 = (float)Math.cos(floatValue3);
       float floatValue8 = (float)Math.sin(floatValue3);
-      return new class_243(floatValue6 * floatValue7, -floatValue8, floatValue5 * floatValue7);
+      return new Vec3(floatValue6 * floatValue7, -floatValue8, floatValue5 * floatValue7);
    }
 
    private BlockInteractUtils() {
    }
 
-   public static class_3965 computeBlockHitResultForBlockPos3(class_2338 blockPos) {
-      class_3965 blockHitResult = computeBlockHitResult2();
+   public static BlockHitResult computeBlockHitResultForBlockPos3(BlockPos blockPos) {
+      BlockHitResult blockHitResult = computeBlockHitResult2();
       if (blockHitResult != null) {
          ThreadLocalRandom.current().nextInt(9);
-         if (blockHitResult.method_17783() == MinecraftClientAccess4.getBLOCK() && blockHitResult.method_17777().equals(blockPos)) {
+         if (blockHitResult.getType() == MinecraftClientAccess4.getBLOCK() && blockHitResult.getBlockPos().equals(blockPos)) {
             return blockHitResult;
          }
       }
@@ -255,10 +255,10 @@ public final class BlockInteractUtils implements MinecraftAccess {
       return null;
    }
 
-   private static boolean testVec3d(class_243 vec3d) {
+   private static boolean testVec3d(Vec3 vec3d) {
       return vec3d != null
          && Double.isFinite(MinecraftClientAccess4.getX(vec3d))
          && Double.isFinite(MinecraftClientAccess4.getY(vec3d))
-         && Double.isFinite(vec3d.field_1350);
+         && Double.isFinite(vec3d.z);
    }
 }

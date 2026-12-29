@@ -7,8 +7,8 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BooleanSupplier;
 import java.util.function.DoubleSupplier;
-import net.minecraft.class_2960;
-import net.minecraft.class_332;
+import net.minecraft.resources.Identifier;
+import net.minecraft.client.gui.GuiGraphics;
 import org.slf4j.Logger;
 import org.slf4j.helpers.NOPLogger;
 
@@ -34,7 +34,7 @@ public final class HudBloomRenderer {
    }
 
    public static void drawTextureRegion(
-      class_2960 identifier,
+      Identifier identifier,
       float floatValue,
       float floatValue2,
       float floatValue3,
@@ -72,7 +72,7 @@ public final class HudBloomRenderer {
 
    public static void updateStateForRender2DEvent(
       Render2DEvent render2DEvent,
-      class_2960 identifier,
+      Identifier identifier,
       float floatValue,
       float floatValue2,
       float floatValue3,
@@ -154,7 +154,7 @@ public final class HudBloomRenderer {
       requireActiveBackend().fillVerticalGradient(x, y, width, height, radius, topColor, bottomColor);
    }
 
-   public static UiRenderBackend computeUiRenderBackendForDrawContext(class_332 drawContext, int intValue, int intValue2) {
+   public static UiRenderBackend computeUiRenderBackendForDrawContext(GuiGraphics drawContext, int intValue, int intValue2) {
       requireNoActiveFrame();
       return activateBackend(RenderBackendManager.getINSTANCE().computeUiRenderBackendForDrawContext2(drawContext, intValue, intValue2));
    }

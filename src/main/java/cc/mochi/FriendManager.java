@@ -11,7 +11,7 @@ import java.util.UUID;
 import java.util.Map.Entry;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Collectors;
-import net.minecraft.class_1657;
+import net.minecraft.world.entity.player.Player;
 
 public final class FriendManager {
    private static final Map<String, FriendEntry> friendEntryByString = new LinkedHashMap<>();
@@ -77,8 +77,8 @@ public final class FriendManager {
       }
    }
 
-   public static boolean testPlayerEntity(class_1657 playerEntity) {
-      return playerEntity != null ? testUUID(playerEntity.method_5667()) || checkCondition(playerEntity.method_5477().getString()) : false;
+   public static boolean testPlayerEntity(Player playerEntity) {
+      return playerEntity != null ? testUUID(playerEntity.getUUID()) || checkCondition(playerEntity.getName().getString()) : false;
    }
 
    public static void updateStateForUUID3(UUID uuid) {

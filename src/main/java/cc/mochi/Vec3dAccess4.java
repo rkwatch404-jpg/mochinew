@@ -1,9 +1,9 @@
 package cc.mochi;
 
-import net.minecraft.class_243;
+import net.minecraft.world.phys.Vec3;
 
 public class Vec3dAccess4 {
-   public static class_243 getZERO() {
-      return class_243.field_1353;
+   public static Vec3 getZERO() {
+      return Vec3.ZERO;
    }
 }

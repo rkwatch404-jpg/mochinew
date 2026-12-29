@@ -1,72 +1,72 @@
 package cc.mochi;
 
-import net.minecraft.class_1309;
-import net.minecraft.class_238;
-import net.minecraft.class_239;
-import net.minecraft.class_243;
-import net.minecraft.class_304;
-import net.minecraft.class_310;
-import net.minecraft.class_315;
-import net.minecraft.class_437;
-import net.minecraft.class_636;
-import net.minecraft.class_638;
-import net.minecraft.class_746;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Options;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.multiplayer.MultiPlayerGameMode;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.LocalPlayer;
 
 public class MinecraftClientAccess17 {
-   public static class_746 getPlayer(class_310 minecraftClient) {
-      return minecraftClient.field_1724;
+   public static LocalPlayer getPlayer(Minecraft minecraftClient) {
+      return minecraftClient.player;
    }
 
-   public static class_638 getWorld(class_310 minecraftClient) {
-      return minecraftClient.field_1687;
+   public static ClientLevel getWorld(Minecraft minecraftClient) {
+      return minecraftClient.level;
    }
 
-   public static class_636 getInteractionManager(class_310 minecraftClient) {
-      return minecraftClient.field_1761;
+   public static MultiPlayerGameMode getInteractionManager(Minecraft minecraftClient) {
+      return minecraftClient.gameMode;
    }
 
-   public static int getHurtTime(class_1309 livingEntity) {
-      return livingEntity.field_6235;
+   public static int getHurtTime(LivingEntity livingEntity) {
+      return livingEntity.hurtTime;
    }
 
-   public static void setCrosshairTarget(class_310 minecraftClient, class_239 crosshairTarget) {
-      minecraftClient.field_1765 = crosshairTarget;
+   public static void setCrosshairTarget(Minecraft minecraftClient, HitResult crosshairTarget) {
+      minecraftClient.hitResult = crosshairTarget;
    }
 
-   public static class_437 getCurrentScreen(class_310 minecraftClient) {
-      return minecraftClient.field_1755;
+   public static Screen getCurrentScreen(Minecraft minecraftClient) {
+      return minecraftClient.screen;
    }
 
-   public static class_315 getOptions(class_310 minecraftClient) {
-      return minecraftClient.field_1690;
+   public static Options getOptions(Minecraft minecraftClient) {
+      return minecraftClient.options;
    }
 
-   public static class_304 getForwardKey(class_315 gameOptions) {
-      return gameOptions.field_1894;
+   public static KeyMapping getForwardKey(Options gameOptions) {
+      return gameOptions.keyUp;
    }
 
-   public static double getMinZ(class_238 box) {
-      return box.field_1321;
+   public static double getMinZ(AABB box) {
+      return box.minZ;
    }
 
-   public static double getMinY(class_238 box) {
-      return box.field_1322;
+   public static double getMinY(AABB box) {
+      return box.minY;
    }
 
-   public static double getY(class_243 vec3d) {
-      return vec3d.field_1351;
+   public static double getY(Vec3 vec3d) {
+      return vec3d.y;
    }
 
-   public static class_304 getUseKey(class_315 gameOptions) {
-      return gameOptions.field_1904;
+   public static KeyMapping getUseKey(Options gameOptions) {
+      return gameOptions.keyUse;
    }
 
    public static AttackWaitState getRELEASE_AND_WAIT() {
       return AttackWaitState.RELEASE_AND_WAIT;
    }
 
-   public static double getX(class_243 vec3d) {
-      return vec3d.field_1352;
+   public static double getX(Vec3 vec3d) {
+      return vec3d.x;
    }
 
    public static boolean getBooleanState() {

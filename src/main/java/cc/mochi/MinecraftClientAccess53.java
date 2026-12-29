@@ -1,95 +1,95 @@
 package cc.mochi;
 
-import net.minecraft.class_1268;
-import net.minecraft.class_1792;
-import net.minecraft.class_1802;
-import net.minecraft.class_2248;
-import net.minecraft.class_2350;
-import net.minecraft.class_238;
-import net.minecraft.class_310;
-import net.minecraft.class_3481;
-import net.minecraft.class_3489;
-import net.minecraft.class_437;
-import net.minecraft.class_636;
-import net.minecraft.class_638;
-import net.minecraft.class_6862;
-import net.minecraft.class_746;
-import net.minecraft.class_9278;
-import net.minecraft.class_9331;
-import net.minecraft.class_9334;
-import net.minecraft.class_1269.class_9861;
-import net.minecraft.class_239.class_240;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.core.Direction;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.client.Minecraft;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.multiplayer.MultiPlayerGameMode;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.tags.TagKey;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.item.component.ChargedProjectiles;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.InteractionResult.SwingSource;
+import net.minecraft.world.phys.HitResult.Type;
 
 public class MinecraftClientAccess53 {
-   public static class_746 getPlayer(class_310 minecraftClient) {
-      return minecraftClient.field_1724;
+   public static LocalPlayer getPlayer(Minecraft minecraftClient) {
+      return minecraftClient.player;
    }
 
-   public static class_638 getWorld(class_310 minecraftClient) {
-      return minecraftClient.field_1687;
+   public static ClientLevel getWorld(Minecraft minecraftClient) {
+      return minecraftClient.level;
    }
 
-   public static class_6862<class_1792> getWOODEN_SLABS() {
-      return class_3489.field_15534;
+   public static TagKey<Item> getWOODEN_SLABS() {
+      return ItemTags.WOODEN_SLABS;
    }
 
-   public static class_1268 getMAIN_HAND() {
-      return class_1268.field_5808;
+   public static InteractionHand getMAIN_HAND() {
+      return InteractionHand.MAIN_HAND;
    }
 
-   public static class_240 getBLOCK() {
-      return class_240.field_1332;
+   public static Type getBLOCK() {
+      return Type.BLOCK;
    }
 
-   public static double getMinX(class_238 box) {
-      return box.field_1323;
+   public static double getMinX(AABB box) {
+      return box.minX;
    }
 
-   public static class_636 getInteractionManager(class_310 minecraftClient) {
-      return minecraftClient.field_1761;
+   public static MultiPlayerGameMode getInteractionManager(Minecraft minecraftClient) {
+      return minecraftClient.gameMode;
    }
 
    public static ActionPriority getHIGH() {
       return ActionPriority.HIGH;
    }
 
-   public static double getMaxX(class_238 box) {
-      return box.field_1320;
+   public static double getMaxX(AABB box) {
+      return box.maxX;
    }
 
-   public static class_437 getCurrentScreen(class_310 minecraftClient) {
-      return minecraftClient.field_1755;
+   public static Screen getCurrentScreen(Minecraft minecraftClient) {
+      return minecraftClient.screen;
    }
 
-   public static class_1792 getFIREWORK_ROCKET() {
-      return class_1802.field_8639;
+   public static Item getFIREWORK_ROCKET() {
+      return Items.FIREWORK_ROCKET;
    }
 
-   public static class_2350 getUP() {
-      return class_2350.field_11036;
+   public static Direction getUP() {
+      return Direction.UP;
    }
 
-   public static double getMinY(class_238 box) {
-      return box.field_1322;
+   public static double getMinY(AABB box) {
+      return box.minY;
    }
 
-   public static class_6862<class_2248> getFIRE() {
-      return class_3481.field_21952;
+   public static TagKey<Block> getFIRE() {
+      return BlockTags.FIRE;
    }
 
-   public static double getMinZ(class_238 box) {
-      return box.field_1321;
+   public static double getMinZ(AABB box) {
+      return box.minZ;
    }
 
-   public static class_9861 getCLIENT() {
-      return class_9861.field_52427;
+   public static SwingSource getCLIENT() {
+      return SwingSource.CLIENT;
    }
 
-   public static class_6862<class_2248> getRAILS() {
-      return class_3481.field_15463;
+   public static TagKey<Block> getRAILS() {
+      return BlockTags.RAILS;
    }
 
-   public static class_9331<class_9278> getCHARGED_PROJECTILES() {
-      return class_9334.field_49649;
+   public static DataComponentType<ChargedProjectiles> getCHARGED_PROJECTILES() {
+      return DataComponents.CHARGED_PROJECTILES;
    }
 }

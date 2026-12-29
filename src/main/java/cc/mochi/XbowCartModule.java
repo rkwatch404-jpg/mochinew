@@ -12,39 +12,39 @@ import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Predicate;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.class_1268;
-import net.minecraft.class_1269;
-import net.minecraft.class_1701;
-import net.minecraft.class_1747;
-import net.minecraft.class_1750;
-import net.minecraft.class_1792;
-import net.minecraft.class_1799;
-import net.minecraft.class_1802;
-import net.minecraft.class_1934;
-import net.minecraft.class_2241;
-import net.minecraft.class_2338;
-import net.minecraft.class_2350;
-import net.minecraft.class_238;
-import net.minecraft.class_239;
-import net.minecraft.class_243;
-import net.minecraft.class_2680;
-import net.minecraft.class_2768;
-import net.minecraft.class_3481;
-import net.minecraft.class_3532;
-import net.minecraft.class_3726;
-import net.minecraft.class_3965;
-import net.minecraft.class_3966;
-import net.minecraft.class_4770;
-import net.minecraft.class_638;
-import net.minecraft.class_746;
-import net.minecraft.class_9278;
-import net.minecraft.class_1269.class_9860;
-import net.minecraft.class_239.class_240;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.vehicle.minecart.MinecartTNT;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.BaseRailBlock;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.RailShape;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.level.block.BaseFireBlock;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.item.component.ChargedProjectiles;
+import net.minecraft.world.InteractionResult.Success;
+import net.minecraft.world.phys.HitResult.Type;
 
 public final class XbowCartModule extends Module {
    private XbowCartState xbowCartState;
    private int intState;
-   private class_243 vec3d;
+   private Vec3 vec3d;
    private float pitch2;
    private long longState;
    private final DoubleSetting doubleSetting;
@@ -53,30 +53,30 @@ public final class XbowCartModule extends Module {
    private int intState2;
    private ShotAngle shotAngle;
    private final BooleanSetting silentSwapSetting;
-   private class_243 vec3d2;
+   private Vec3 vec3d2;
    private long currentTick222;
    private boolean booleanState;
    private final BooleanSetting safeFallbackSetting;
-   private class_2338 blockPos;
-   private class_2338 blockPos2;
+   private BlockPos blockPos;
+   private BlockPos blockPos2;
    private final BooleanSetting safeModeSetting;
    private long longState2;
    private int intState3;
    private final List<Integer> integerList;
-   private class_243 vec3d3;
-   private class_638 clientWorld;
+   private Vec3 vec3d3;
+   private ClientLevel clientWorld;
    private BlockPlacementPlan blockPlacementPlan;
    private int intState4;
-   private class_746 clientPlayerEntity;
+   private LocalPlayer clientPlayerEntity;
    private RotationProfile rotationProfile;
    private boolean on2;
    private float yaw2;
-   private class_1792 item;
+   private Item item;
    private long currentTick223;
 
-   private boolean testItemStack(class_1799 itemStack) {
+   private boolean testItemStack(ItemStack itemStack) {
       if (getItem(this) != null) {
-         if (itemStack.method_31574(this.item)) {
+         if (itemStack.lambda$static$2(this.item)) {
             return true;
          }
 
@@ -100,29 +100,29 @@ public final class XbowCartModule extends Module {
       return XbowCartState.FIRE;
    }
 
-   public static class_2338 getBlockPos(XbowCartModule xbowCartModule) {
+   public static BlockPos getBlockPos(XbowCartModule xbowCartModule) {
       return xbowCartModule.blockPos;
    }
 
    private boolean checkCondition() {
       ThreadLocalRandom.current().nextInt(12);
-      return this.computeItemStack2() == null || !mc.field_1687.method_8320(this.blockPos).method_45474();
+      return this.computeItemStack2() == null || !mc.level.getBlockState(this.blockPos).canBeReplaced();
    }
 
-   public static class_2338 getBlockPos2(XbowCartModule xbowCartModule) {
+   public static BlockPos getBlockPos2(XbowCartModule xbowCartModule) {
       return xbowCartModule.blockPos2;
    }
 
    private int computeIntForPredicate(Predicate predicate, boolean booleanValue) {
       int intValue = InventoryUtils.computeInt();
-      if (intValue >= 0 && predicate.test(MinecraftClientAccess53.getPlayer(mc).method_31548().method_5438(intValue))) {
+      if (intValue >= 0 && predicate.test(MinecraftClientAccess53.getPlayer(mc).getInventory().lambda$hasAnyOf$0(intValue))) {
          return intValue;
       } else {
          return booleanValue ? InventoryUtils.computeIntForPredicate(predicate) : InventoryUtils.computeIntForPredicate2(predicate);
       }
    }
 
-   private class_3965 computeBlockHitResultForXbowCartState(XbowCartState xbowCartState2) {
+   private BlockHitResult computeBlockHitResultForXbowCartState(XbowCartState xbowCartState2) {
       ThreadLocalRandom.current().nextInt(10);
 
       return switch (xbowCartState2) {
@@ -135,16 +135,16 @@ public final class XbowCartModule extends Module {
    }
 
    private void updateStateForXbowCartState(XbowCartState xbowCartState2, long longState3) {
-      class_746 player = mc.field_1724;
+      LocalPlayer player = mc.player;
       if (this.isEnabled() && this.getCurrentTick22() == longState3) {
          if (this.longState2 == longState3) {
             if (this.xbowCartState == xbowCartState2
                && this.checkCondition10()
                && this.checkCondition3()
                && RotationManager.computeVec3d(this) != null
-               && !player.method_6115()
+               && !player.isUsingItem()
                && InventoryUtils.computeInt() == getIntState(this)
-               && this.computePredicateForXbowCartState(xbowCartState2).test(player.method_6047())
+               && this.computePredicateForXbowCartState(xbowCartState2).test(player.getMainHandItem())
                && CombatTickBudget.checkCondition4()
                && !CombatTickBudget.getBooleanState5()
                && this.testXbowCartState2(xbowCartState2)) {
@@ -181,7 +181,7 @@ public final class XbowCartModule extends Module {
       this.longState2 = Long.MIN_VALUE;
    }
 
-   public static class_638 getClientWorld(XbowCartModule xbowCartModule) {
+   public static ClientLevel getClientWorld(XbowCartModule xbowCartModule) {
       return xbowCartModule.clientWorld;
    }
 
@@ -201,18 +201,18 @@ public final class XbowCartModule extends Module {
       return XbowCartState.IDLE;
    }
 
-   private class_243 computeVec3d() {
-      class_746 player = mc.field_1724;
+   private Vec3 computeVec3d() {
+      LocalPlayer player = mc.player;
       return CartExplosionPlanner.computeVec3dForVec3d(
-         new class_243(player.method_23317(), player.method_23318(), player.method_23321()), player.method_18381(player.method_18376())
+         new Vec3(player.getX(), player.getY(), player.getZ()), player.getRandomX(player.getPose())
       );
    }
 
-   private boolean testBlockHitResult(class_3965 blockHitResult, class_2338 blockPos3) {
+   private boolean testBlockHitResult(BlockHitResult blockHitResult, BlockPos blockPos3) {
       if (blockHitResult != null
-         && blockHitResult.method_17783() == MinecraftClientAccess53.getBLOCK()
-         && blockHitResult.method_17777().equals(blockPos3)
-         && blockHitResult.method_17780() == class_2350.field_11036
+         && blockHitResult.getType() == MinecraftClientAccess53.getBLOCK()
+         && blockHitResult.getBlockPos().equals(blockPos3)
+         && blockHitResult.getDirection() == Direction.UP
          && getBlockPos2(this).equals(BlockInteractUtils.computeBlockPosForBlockHitResult(blockHitResult))) {
          ThreadLocalRandom.current().nextInt(9);
          return true;
@@ -277,12 +277,12 @@ public final class XbowCartModule extends Module {
          }
       }
 
-      if (!this.checkCondition10() || !mc.field_1724.method_5805()) {
+      if (!this.checkCondition10() || !mc.player.isAlive()) {
          this.updateState5(true);
       } else if (getXbowCartState(this) == XbowCartState.DONE) {
          long longValue = this.getCurrentTick22() - this.currentTick223;
          if (longValue <= 6L && this.checkCondition3() && this.testBlockPos2(getBlockPos2(this))) {
-            this.vec3d3 = CartExplosionPlanner.computeBoxForWorld(MinecraftClientAccess53.getWorld(mc), this.blockPos2).method_1005();
+            this.vec3d3 = CartExplosionPlanner.computeBoxForWorld(MinecraftClientAccess53.getWorld(mc), this.blockPos2).getCenter();
             this.updateStateForList(
                ProjectileAimPlanner.computeListForWorld3(MinecraftClientAccess53.getWorld(mc), MinecraftClientAccess53.getPlayer(mc), 1, this.yaw2), true
             );
@@ -297,11 +297,11 @@ public final class XbowCartModule extends Module {
 
          if (currentTick22 - this.currentTick223 <= this.computeInt2()
             && this.checkCondition3()
-            && !mc.field_1724.method_6115()
+            && !mc.player.isUsingItem()
             && InventoryUtils.computeInt() == this.intState) {
             this.updateState();
             if (getXbowCartState(this) == XbowCartState.SHOOT) {
-               if (InventoryUtils.computeIntForPredicate(objectValue -> testItemStack2((class_1799)objectValue)) < 0) {
+               if (InventoryUtils.computeIntForPredicate(objectValue -> testItemStack2((ItemStack)objectValue)) < 0) {
                   this.updateState6();
                   return;
                }
@@ -310,28 +310,28 @@ public final class XbowCartModule extends Module {
                ThreadLocalRandom.current().nextInt(3);
             }
 
-            List list = ProjectileAimPlanner.computeListForWorld3(MinecraftClientAccess53.getWorld(mc), mc.field_1724, 1, this.yaw2);
+            List list = ProjectileAimPlanner.computeListForWorld3(MinecraftClientAccess53.getWorld(mc), mc.player, 1, this.yaw2);
             if (!this.testList(list)) {
                this.updateState6();
             } else {
                int intValue = this.computeInt();
                if (intValue >= 0
                   && !this.computePredicateForXbowCartState(this.xbowCartState)
-                     .test(MinecraftClientAccess53.getPlayer(mc).method_31548().method_5438(intValue))) {
+                     .test(MinecraftClientAccess53.getPlayer(mc).getInventory().lambda$hasAnyOf$0(intValue))) {
                   HotbarSelectionManager.updateState(this);
                } else {
                   HotbarSelectionManager.updateState3(this);
                   if (this.xbowCartState != XbowCartState.SHOOT) {
                      this.updateStateForList(list, true);
                   } else if (!this.testVec3d(
-                     new class_243(
-                        mc.field_1724.method_23317(),
-                        MinecraftClientAccess53.getPlayer(mc).method_23318(),
-                        MinecraftClientAccess53.getPlayer(mc).method_23321()
+                     new Vec3(
+                        mc.player.getX(),
+                        MinecraftClientAccess53.getPlayer(mc).getY(),
+                        MinecraftClientAccess53.getPlayer(mc).getZ()
                      )
                   )) {
                      int intValue2 = list.size();
-                     this.updateStateForBox((class_238)list.get(Math.min(1, intValue2 - 1)));
+                     this.updateStateForBox((AABB)list.get(Math.min(1, intValue2 - 1)));
                   }
                }
             }
@@ -341,14 +341,14 @@ public final class XbowCartModule extends Module {
       }
    }
 
-   private boolean testBlockPos(class_2338 blockPos3) {
-      class_238 box = new class_238(blockPos3);
+   private boolean testBlockPos(BlockPos blockPos3) {
+      AABB box = new AABB(blockPos3);
       Iterator iterator = this.computeList().iterator();
 
       while (iterator.hasNext()) {
          ThreadLocalRandom.current().nextInt(16);
-         class_238 box2 = (class_238)iterator.next();
-         if (box.method_994(box2)) {
+         AABB box2 = (AABB)iterator.next();
+         if (box.getYsize(box2)) {
             return true;
          }
       }
@@ -356,27 +356,27 @@ public final class XbowCartModule extends Module {
       return false;
    }
 
-   private class_3965 computeBlockHitResult() {
-      class_1799 itemStack = this.computeItemStack2();
-      if (itemStack != null && itemStack.method_7909() instanceof class_1747 var2) {
-         class_3965 blockHitResult = BlockInteractUtils.computeBlockHitResult2();
+   private BlockHitResult computeBlockHitResult() {
+      ItemStack itemStack = this.computeItemStack2();
+      if (itemStack != null && itemStack.lambda$static$0() instanceof BlockItem var2) {
+         BlockHitResult blockHitResult = BlockInteractUtils.computeBlockHitResult2();
          if (testBlockHitResult2(blockHitResult)
-            && CartExplosionPlanner.testWorld4(mc.field_1687, MinecraftClientAccess53.getPlayer(mc), var2, itemStack, getBlockPos(this), blockHitResult)) {
-            class_2680 blockState = MinecraftClientAccess53.getWorld(mc).method_8320(blockHitResult.method_17777());
-            if (!blockState.method_31709() && !blockState.method_26164(MinecraftClientAccess53.getRAILS())) {
-               double x = getBlockPos(this).method_10263();
-               double y = getBlockPos(this).method_10264();
-               double z = this.blockPos.method_10260();
-               double doubleValue = this.blockPos.method_10263() + 1;
-               double y2 = this.blockPos.method_10264();
-               class_238 box = new class_238(x, y, z, doubleValue, y2 + 0.5, getBlockPos(this).method_10260() + 1);
-               class_238 boundingBox = MinecraftClientAccess53.getPlayer(mc).method_5829();
-               class_238 box2 = boundingBox.method_989(
-                  MinecraftClientAccess53.getPlayer(mc).field_6014 - mc.field_1724.method_23317(),
-                  MinecraftClientAccess53.getPlayer(mc).field_6036 - MinecraftClientAccess53.getPlayer(mc).method_23318(),
-                  MinecraftClientAccess53.getPlayer(mc).field_5969 - mc.field_1724.method_23321()
+            && CartExplosionPlanner.testWorld4(mc.level, MinecraftClientAccess53.getPlayer(mc), var2, itemStack, getBlockPos(this), blockHitResult)) {
+            BlockState blockState = MinecraftClientAccess53.getWorld(mc).getBlockState(blockHitResult.getBlockPos());
+            if (!blockState.hasBlockEntity() && !blockState.lambda$static$1(MinecraftClientAccess53.getRAILS())) {
+               double x = getBlockPos(this).setX();
+               double y = getBlockPos(this).getY();
+               double z = this.blockPos.getZ();
+               double doubleValue = this.blockPos.setX() + 1;
+               double y2 = this.blockPos.getY();
+               AABB box = new AABB(x, y, z, doubleValue, y2 + 0.5, getBlockPos(this).getZ() + 1);
+               AABB boundingBox = MinecraftClientAccess53.getPlayer(mc).getBoundingBox();
+               AABB box2 = boundingBox.distanceToSqr(
+                  MinecraftClientAccess53.getPlayer(mc).xo - mc.player.getX(),
+                  MinecraftClientAccess53.getPlayer(mc).yo - MinecraftClientAccess53.getPlayer(mc).getY(),
+                  MinecraftClientAccess53.getPlayer(mc).zo - mc.player.getZ()
                );
-               return !box.method_994(boundingBox) && !box.method_994(box2) ? blockHitResult : null;
+               return !box.getYsize(boundingBox) && !box.getYsize(box2) ? blockHitResult : null;
             } else {
                return null;
             }
@@ -398,17 +398,17 @@ public final class XbowCartModule extends Module {
       return XbowCartState.DONE;
    }
 
-   private static boolean isOf(class_1799 itemStack) {
-      return itemStack.method_31574(class_1802.field_8069);
+   private static boolean isOf(ItemStack itemStack) {
+      return itemStack.lambda$static$2(Items.TNT_MINECART);
    }
 
    private boolean checkCondition2() {
-      class_746 player13 = MinecraftClientAccess53.getPlayer(mc);
-      class_1799 mainHandStack = player13.method_6047();
-      if (testItemStack2(mainHandStack) && !player13.method_7357().method_7904(mainHandStack)) {
-         class_1269 actionResult = mc.field_1761.method_2919(player13, MinecraftClientAccess53.getMAIN_HAND());
+      LocalPlayer player13 = MinecraftClientAccess53.getPlayer(mc);
+      ItemStack mainHandStack = player13.getMainHandItem();
+      if (testItemStack2(mainHandStack) && !player13.getCooldowns().removeCooldown(mainHandStack)) {
+         InteractionResult actionResult = mc.gameMode.lambda$startDestroyBlock$1(player13, MinecraftClientAccess53.getMAIN_HAND());
          CombatTickBudget.enableBooleanState4();
-         if (!(actionResult instanceof class_9860)) {
+         if (!(actionResult instanceof Success)) {
             return false;
          }
 
@@ -425,10 +425,10 @@ public final class XbowCartModule extends Module {
          int intState22 = this.computeInt();
          if (intState22 >= 0) {
             Predicate predicate = this.computePredicateForXbowCartState(getXbowCartState(this));
-            if (!predicate.test(mc.field_1724.method_31548().method_5438(intState22))
+            if (!predicate.test(mc.player.getInventory().lambda$hasAnyOf$0(intState22))
                && HotbarSelectionManager.checkCondition2()
                && !CombatTickBudget.checkCondition()) {
-               if (!mc.field_1724.method_6115()) {
+               if (!mc.player.isUsingItem()) {
                   if (InventoryUtils.computeInt() == intState22) {
                      int intValue2 = InventoryUtils.computeIntForPredicate(predicate);
                      if (intValue2 >= 0 && intValue2 != intState22) {
@@ -458,15 +458,15 @@ public final class XbowCartModule extends Module {
       xbowCartModule.intState4 = intState42;
    }
 
-   private static boolean testItemStack2(class_1799 itemStack) {
-      if (!itemStack.method_31574(class_1802.field_8399)) {
+   private static boolean testItemStack2(ItemStack itemStack) {
+      if (!itemStack.lambda$static$2(Items.CROSSBOW)) {
          return false;
       }
 
-      class_9278 chargedProjectilesComponent = (class_9278)itemStack.method_58694(MinecraftClientAccess53.getCHARGED_PROJECTILES());
+      ChargedProjectiles chargedProjectilesComponent = (ChargedProjectiles)itemStack.getOrDefault(MinecraftClientAccess53.getCHARGED_PROJECTILES());
       if (chargedProjectilesComponent != null) {
          ThreadLocalRandom.current().nextInt(13);
-         if (!chargedProjectilesComponent.method_57442() && !chargedProjectilesComponent.method_57438(MinecraftClientAccess53.getFIREWORK_ROCKET())) {
+         if (!chargedProjectilesComponent.lambda$static$0() && !chargedProjectilesComponent.lambda$static$1(MinecraftClientAccess53.getFIREWORK_ROCKET())) {
             return true;
          }
       }
@@ -474,7 +474,7 @@ public final class XbowCartModule extends Module {
       return false;
    }
 
-   public static class_1792 getItem(XbowCartModule xbowCartModule) {
+   public static Item getItem(XbowCartModule xbowCartModule) {
       return xbowCartModule.item;
    }
 
@@ -500,8 +500,8 @@ public final class XbowCartModule extends Module {
                   yield null;
                }
             }
-            case SLAB -> CartExplosionPlanner.testWorld3(mc.field_1687, this.blockPos) ? XbowCartState.FIRE : null;
-            case FIRE -> MinecraftClientAccess53.getWorld(mc).method_8320(this.blockPlacementPlan.getCell2()).method_26164(class_3481.field_21952)
+            case SLAB -> CartExplosionPlanner.testWorld3(mc.level, this.blockPos) ? XbowCartState.FIRE : null;
+            case FIRE -> MinecraftClientAccess53.getWorld(mc).getBlockState(this.blockPlacementPlan.getCell2()).lambda$static$1(BlockTags.FIRE)
                ? XbowCartState.SHOOT
                : null;
             default -> null;
@@ -514,12 +514,12 @@ public final class XbowCartModule extends Module {
       }
    }
 
-   private static boolean isOf2(class_1799 itemStack) {
-      return itemStack.method_31574(class_1802.field_8884);
+   private static boolean isOf2(ItemStack itemStack) {
+      return itemStack.lambda$static$2(Items.FLINT_AND_STEEL);
    }
 
-   private class_1799 computeItemStack(boolean booleanValue) {
-      class_1799 stack2 = null;
+   private ItemStack computeItemStack(boolean booleanValue) {
+      ItemStack stack2 = null;
       byte byteValue;
       if (booleanValue) {
          byteValue = 36;
@@ -530,10 +530,10 @@ public final class XbowCartModule extends Module {
       byte byteValue2 = byteValue;
 
       for (int intValue = 0; intValue < byteValue2; intValue++) {
-         class_1799 stack = mc.field_1724.method_31548().method_5438(intValue);
-         if (stack.method_31573(MinecraftClientAccess53.getWOODEN_SLABS())) {
-            if (stack.method_7909() instanceof class_1747 var6) {
-               if (CartExplosionPlanner.testBlockState(var6.method_7711().method_9564())) {
+         ItemStack stack = mc.player.getInventory().lambda$hasAnyOf$0(intValue);
+         if (stack.lambda$static$2(MinecraftClientAccess53.getWOODEN_SLABS())) {
+            if (stack.lambda$static$0() instanceof BlockItem var6) {
+               if (CartExplosionPlanner.testBlockState(var6.getBlock().withPropertiesOf())) {
                   return stack;
                }
 
@@ -554,33 +554,33 @@ public final class XbowCartModule extends Module {
       return xbowCartModule.longState2;
    }
 
-   private boolean testBlockPos2(class_2338 blockPos3) {
+   private boolean testBlockPos2(BlockPos blockPos3) {
       return !MinecraftClientAccess53.getWorld(mc)
-         .method_8390(class_1701.class, new class_238(blockPos3).method_1014(0.05), tntMinecartEntity -> tntMinecartEntity.method_5805())
+         .hasNearbyAlivePlayer(MinecartTNT.class, new AABB(blockPos3).getBottomCenter(0.05), tntMinecartEntity -> tntMinecartEntity.isAlive())
          .isEmpty();
    }
 
-   private class_1799 computeItemStack2() {
+   private ItemStack computeItemStack2() {
       Predicate predicate = this.computePredicateForXbowCartState(XbowCartState.SLAB);
       int intValue = this.computeIntForPredicate(predicate, false);
-      return intValue < 0 ? null : mc.field_1724.method_31548().method_5438(intValue);
+      return intValue < 0 ? null : mc.player.getInventory().lambda$hasAnyOf$0(intValue);
    }
 
    private boolean checkCondition3() {
-      return mc.field_1724 != null
+      return mc.player != null
          && MinecraftClientAccess53.getWorld(mc) != null
-         && mc.field_1761 != null
+         && mc.gameMode != null
          && MinecraftClientAccess53.getCurrentScreen(mc) == null
-         && !mc.method_1493()
-         && MinecraftClientAccess53.getPlayer(mc).method_5805()
-         && !mc.field_1724.method_5765()
-         && mc.field_1761.method_2920() != class_1934.field_9219;
+         && !mc.isPaused()
+         && MinecraftClientAccess53.getPlayer(mc).isAlive()
+         && !mc.player.isPassenger()
+         && mc.gameMode.getPlayerMode() != GameType.SPECTATOR;
    }
 
    private boolean testList(List list) {
-      class_746 player16 = MinecraftClientAccess53.getPlayer(mc);
-      class_243 vec3d4 = ProjectileAimPlanner.createVec3d(player16, (class_238)list.get(Math.min(1, list.size() - 1)));
-      class_238 box = CartExplosionPlanner.computeBoxForBlockPos(this.blockPos2);
+      LocalPlayer player16 = MinecraftClientAccess53.getPlayer(mc);
+      Vec3 vec3d4 = ProjectileAimPlanner.createVec3d(player16, (AABB)list.get(Math.min(1, list.size() - 1)));
+      AABB box = CartExplosionPlanner.computeBoxForBlockPos(this.blockPos2);
       if (this.xbowCartState == XbowCartState.SLAB && this.checkCondition()) {
          ThreadLocalRandom.current().nextInt(3);
          if (this.checkCondition4()) {
@@ -591,21 +591,21 @@ public final class XbowCartModule extends Module {
          case RAIL -> !ProjectileAimPlanner.testWorld(MinecraftClientAccess53.getWorld(mc), getBlockPos2(this))
             ? null
             : ProjectileAimPlanner.computeBlockAimForWorld3(
-               mc.field_1687, player16, vec3d4, getBlockPos2(this).method_10074(), class_2350.field_11036, this.blockPos2, this.yaw2
+               mc.level, player16, vec3d4, getBlockPos2(this).subtract(), Direction.UP, this.blockPos2, this.yaw2
             );
          case CART -> {
             if (!this.testBlockPos3(getBlockPos2(this))) {
                yield null;
             } else {
-               class_638 world = mc.field_1687;
-               class_2338 blockPos22 = this.blockPos2;
+               ClientLevel world = mc.level;
+               BlockPos blockPos22 = this.blockPos2;
                yield ProjectileAimPlanner.computeBlockAimForWorld2(world, player16, vec3d4, blockPos22, 0.0625, getYaw2(this));
             }
          }
          case SLAB -> {
-            class_1799 itemStack = this.computeItemStack2();
-            if (itemStack != null && mc.field_1687.method_8320(this.blockPos).method_45474()) {
-               yield CartExplosionPlanner.computeBlockAimForWorld(mc.field_1687, player16, vec3d4, getBlockPos(this), itemStack, getYaw2(this), List.of(box));
+            ItemStack itemStack = this.computeItemStack2();
+            if (itemStack != null && mc.level.getBlockState(this.blockPos).canBeReplaced()) {
+               yield CartExplosionPlanner.computeBlockAimForWorld(mc.level, player16, vec3d4, getBlockPos(this), itemStack, getYaw2(this), List.of(box));
             } else {
                yield null;
             }
@@ -614,13 +614,13 @@ public final class XbowCartModule extends Module {
             if (!this.checkCondition7() && !this.checkCondition9()) {
                yield null;
             } else {
-               yield CartExplosionPlanner.computeBlockAimForWorld2(mc.field_1687, player16, vec3d4, this.blockPlacementPlan, getYaw2(this), List.of(box));
+               yield CartExplosionPlanner.computeBlockAimForWorld2(mc.level, player16, vec3d4, this.blockPlacementPlan, getYaw2(this), List.of(box));
             }
          }
          default -> null;
       };
       if (getXbowCartState(this) == XbowCartState.SHOOT) {
-         if (!mc.field_1687.method_8320(this.blockPlacementPlan.getCell2()).method_26164(MinecraftClientAccess53.getFIRE())) {
+         if (!mc.level.getBlockState(this.blockPlacementPlan.getCell2()).lambda$static$1(MinecraftClientAccess53.getFIRE())) {
             this.updateStateForXbowCartState3(XbowCartState.FIRE);
             return this.testList(list);
          } else {
@@ -650,8 +650,8 @@ public final class XbowCartModule extends Module {
       if (!this.safeFallbackSetting.isOn()) {
          return false;
       } else {
-         class_2338 blockPos9 = getBlockPos(this);
-         class_1792 item2 = getItem(this);
+         BlockPos blockPos9 = getBlockPos(this);
+         Item item2 = getItem(this);
          this.blockPos = null;
          setItem(this, null);
          if (!this.checkCondition9()) {
@@ -666,23 +666,23 @@ public final class XbowCartModule extends Module {
    }
 
    private void updateState2() {
-      class_746 clientPlayerEntity2 = mc.field_1724;
+      LocalPlayer clientPlayerEntity2 = mc.player;
       if (this.currentTick222 == Long.MIN_VALUE) {
-         this.yaw2 = clientPlayerEntity2.method_36454();
-         this.pitch2 = clientPlayerEntity2.method_36455();
+         this.yaw2 = clientPlayerEntity2.getYRot();
+         this.pitch2 = clientPlayerEntity2.getXRot();
       }
 
-      class_2338 blockPos22 = this.computeBlockPos();
+      BlockPos blockPos22 = this.computeBlockPos();
       if (blockPos22 != null) {
          boolean booleanValue = this.testBlockPos3(blockPos22);
          if (!booleanValue
             && (
-               !ProjectileAimPlanner.testWorld(mc.field_1687, blockPos22)
+               !ProjectileAimPlanner.testWorld(mc.level, blockPos22)
                   || ProjectileAimPlanner.computeBlockAimForWorld3(
-                        mc.field_1687,
+                        mc.level,
                         clientPlayerEntity2,
-                        clientPlayerEntity2.method_33571(),
-                        blockPos22.method_10074(),
+                        clientPlayerEntity2.getEyePosition(),
+                        blockPos22.subtract(),
                         MinecraftClientAccess53.getUP(),
                         blockPos22,
                         this.yaw2
@@ -694,10 +694,10 @@ public final class XbowCartModule extends Module {
 
          boolean booleanValue2 = this.testBlockPos2(blockPos22);
          List list = this.computeList();
-         class_238 box = CartExplosionPlanner.computeBoxForBlockPos(blockPos22);
+         AABB box = CartExplosionPlanner.computeBoxForBlockPos(blockPos22);
 
-         for (class_238 box2 : list) {
-            if (box2.method_994(box)) {
+         for (AABB box2 : list) {
+            if (box2.getYsize(box)) {
                ThreadLocalRandom.current().nextInt(10);
                return;
             }
@@ -705,16 +705,16 @@ public final class XbowCartModule extends Module {
 
          if (booleanValue || this.computeIntForBlockPos(blockPos22) >= 0) {
             if (!booleanValue2) {
-               Predicate predicate = objectValue -> isOf((class_1799)objectValue);
+               Predicate predicate = objectValue -> isOf((ItemStack)objectValue);
                if (this.computeIntForPredicate(predicate, false) < 0) {
                   return;
                }
             }
 
-            if (this.computeIntForPredicate(objectValue2 -> isOf2((class_1799)objectValue2), false) >= 0) {
+            if (this.computeIntForPredicate(objectValue2 -> isOf2((ItemStack)objectValue2), false) >= 0) {
                this.item = null;
                boolean on = getSafeModeSetting(this).isOn();
-               class_1799 itemStack = on ? this.computeItemStack(false) : null;
+               ItemStack itemStack = on ? this.computeItemStack(false) : null;
                CartCollisionScene cartCollisionScene = new CartCollisionScene(blockPos22, null, null, box, list);
                CartExplosionPlan cartExplosionPlan = on && itemStack == null
                   ? null
@@ -724,13 +724,13 @@ public final class XbowCartModule extends Module {
                      cartCollisionScene,
                      itemStack,
                      this.computeVec3d(),
-                     clientPlayerEntity2.method_33571(),
+                     clientPlayerEntity2.getEyePosition(),
                      this.yaw2
                   );
                if (cartExplosionPlan == null && on && this.safeFallbackSetting.isOn()) {
                   itemStack = null;
                   cartExplosionPlan = CartExplosionPlanner.computeCartExplosionPlanForWorld(
-                     mc.field_1687, clientPlayerEntity2, cartCollisionScene, null, this.computeVec3d(), clientPlayerEntity2.method_33571(), this.yaw2
+                     mc.level, clientPlayerEntity2, cartCollisionScene, null, this.computeVec3d(), clientPlayerEntity2.getEyePosition(), this.yaw2
                   );
                }
 
@@ -739,7 +739,7 @@ public final class XbowCartModule extends Module {
                }
 
                if (itemStack != null) {
-                  setItem(this, itemStack.method_7909());
+                  setItem(this, itemStack.lambda$static$0());
                }
 
                this.clientPlayerEntity = clientPlayerEntity2;
@@ -774,7 +774,7 @@ public final class XbowCartModule extends Module {
 
    private int computeInt() {
       return getXbowCartState(this) == XbowCartState.SHOOT
-            && InventoryUtils.computeIntForPredicate2(objectValue -> testItemStack2((class_1799)objectValue)) < 0
+            && InventoryUtils.computeIntForPredicate2(objectValue -> testItemStack2((ItemStack)objectValue)) < 0
          ? getIntState(this)
          : -1;
    }
@@ -796,31 +796,31 @@ public final class XbowCartModule extends Module {
       return xbowCartModule.rotationProfile;
    }
 
-   public static class_746 getClientPlayerEntity(XbowCartModule xbowCartModule) {
+   public static LocalPlayer getClientPlayerEntity(XbowCartModule xbowCartModule) {
       return xbowCartModule.clientPlayerEntity;
    }
 
-   public static void setVec3d(XbowCartModule xbowCartModule, class_243 vec3d4) {
+   public static void setVec3d(XbowCartModule xbowCartModule, Vec3 vec3d4) {
       xbowCartModule.vec3d = vec3d4;
    }
 
    private static float computeFloat() {
-      return RotationMath.computeFloat2((Double)mc.field_1690.method_42495().method_41753());
+      return RotationMath.computeFloat2((Double)mc.options.lambda$new$50().lambda$createBoolean$1());
    }
 
    private boolean checkCondition5() {
       int keyCode = getActivationKeySetting(this).getKeyCode();
-      return keyCode != -1 && keyCode != 0 && mc.field_1755 == null ? KeybindUtils.checkCondition2(keyCode) : false;
+      return keyCode != -1 && keyCode != 0 && mc.screen == null ? KeybindUtils.checkCondition2(keyCode) : false;
    }
 
-   private static boolean testBlockHitResult2(class_3965 blockHitResult) {
+   private static boolean testBlockHitResult2(BlockHitResult blockHitResult) {
       ThreadLocalRandom.current().nextInt(15);
       return blockHitResult != null
-         && blockHitResult.method_17783() == class_240.field_1332
-         && BlockInteractUtils.computeHitResult2() instanceof class_3965 var1
-         && var1.method_17783() == MinecraftClientAccess53.getBLOCK()
-         && var1.method_17777().equals(blockHitResult.method_17777())
-         && var1.method_17780() == blockHitResult.method_17780();
+         && blockHitResult.getType() == Type.BLOCK
+         && BlockInteractUtils.computeHitResult2() instanceof BlockHitResult var1
+         && var1.getType() == MinecraftClientAccess53.getBLOCK()
+         && var1.getBlockPos().equals(blockHitResult.getBlockPos())
+         && var1.getDirection() == blockHitResult.getDirection();
    }
 
    public static void setCurrentTick222(XbowCartModule xbowCartModule, long currentTick2222) {
@@ -850,18 +850,18 @@ public final class XbowCartModule extends Module {
       return xbowCartModule.longState;
    }
 
-   public static void setItem(XbowCartModule xbowCartModule, class_1792 item2) {
+   public static void setItem(XbowCartModule xbowCartModule, Item item2) {
       xbowCartModule.item = item2;
    }
 
    private boolean checkCondition6() {
       return switch (this.xbowCartState) {
-         case RAIL -> ProjectileAimPlanner.testWorld(mc.field_1687, this.blockPos2) ? 1 : 0;
+         case RAIL -> ProjectileAimPlanner.testWorld(mc.level, this.blockPos2) ? 1 : 0;
          case CART -> this.testBlockPos3(this.blockPos2) ? 1 : 0;
          case SLAB -> {
             int intValue = 17;
             ThreadLocalRandom.current().nextInt(9);
-            yield mc.field_1687.method_8320(getBlockPos(this)).method_45474() ? 1 : 0;
+            yield mc.level.getBlockState(getBlockPos(this)).canBeReplaced() ? 1 : 0;
          }
          case FIRE -> this.checkCondition7() ? 1 : 0;
          default -> 1;
@@ -869,8 +869,8 @@ public final class XbowCartModule extends Module {
    }
 
    private boolean checkCondition7() {
-      if (class_4770.method_30032(
-         MinecraftClientAccess53.getWorld(mc), getBlockPlacementPlan(this).getCell2(), MinecraftClientAccess53.getPlayer(mc).method_5735()
+      if (BaseFireBlock.canBePlacedAt(
+         MinecraftClientAccess53.getWorld(mc), getBlockPlacementPlan(this).getCell2(), MinecraftClientAccess53.getPlayer(mc).getDirection()
       )) {
          if (!this.testBlockPos(this.blockPlacementPlan.getCell2())) {
             return true;
@@ -883,29 +883,29 @@ public final class XbowCartModule extends Module {
       return false;
    }
 
-   private void updateStateForBox(class_238 box) {
-      class_746 player = mc.field_1724;
-      if (MinecraftClientAccess53.getWorld(mc).method_8320(getBlockPlacementPlan(this).getCell2()).method_26164(class_3481.field_21952)) {
+   private void updateStateForBox(AABB box) {
+      LocalPlayer player = mc.player;
+      if (MinecraftClientAccess53.getWorld(mc).getBlockState(getBlockPlacementPlan(this).getCell2()).lambda$static$1(BlockTags.FIRE)) {
          double doubleValue = (MinecraftClientAccess53.getMinX(box) + MinecraftClientAccess53.getMaxX(box)) / 2.0;
-         double minY = box.field_1322;
-         double doubleValue2 = box.field_1321 + box.field_1324;
-         class_243 vec3d4 = new class_243(doubleValue, minY, doubleValue2 / 2.0);
-         class_243 vec3d5 = CartExplosionPlanner.computeVec3dForVec3d(vec3d4, player.method_18381(player.method_18376()));
+         double minY = box.minY;
+         double doubleValue2 = box.minZ + box.maxZ;
+         Vec3 vec3d4 = new Vec3(doubleValue, minY, doubleValue2 / 2.0);
+         Vec3 vec3d5 = CartExplosionPlanner.computeVec3dForVec3d(vec3d4, player.getRandomX(player.getPose()));
          RotationStep rotationStep = new RotationStep(getYaw2(this), getPitch2(this), computeFloat());
          setShotAngle(
             this,
             CartExplosionPlanner.computeShotAngleForWorld(
-               mc.field_1687, player, vec3d5, this.blockPos2, this.blockPlacementPlan.getCell2(), null, this.yaw2, rotationStep
+               mc.level, player, vec3d5, this.blockPos2, this.blockPlacementPlan.getCell2(), null, this.yaw2, rotationStep
             )
          );
-         class_243 vec3d6;
+         Vec3 vec3d6;
          if (this.shotAngle != null) {
             vec3d6 = CartExplosionPlanner.computeVec3d(this.shotAngle.getYaw(), this.shotAngle.getPitch());
          } else {
-            vec3d6 = CartExplosionPlanner.computeBoxForWorld(mc.field_1687, getBlockPos2(this)).method_1005().method_1020(player.method_33571()).method_1029();
+            vec3d6 = CartExplosionPlanner.computeBoxForWorld(mc.level, getBlockPos2(this)).getCenter().multiply(player.getEyePosition()).multiply();
          }
 
-         class_243 vec3d62 = vec3d6;
+         Vec3 vec3d62 = vec3d6;
          setVec3d(this, vec3d62);
          RotationManager.updateStateForActionPriority(this, ActionPriority.HIGH, () -> computeVec3dForVec3d(vec3d62), this.rotationProfile);
          RotationManager.updateState11(this, this.yaw2, this.pitch2);
@@ -913,7 +913,7 @@ public final class XbowCartModule extends Module {
    }
 
    private boolean testXbowCartState(XbowCartState xbowCartState2) {
-      class_3965 blockHitResult = this.computeBlockHitResultForXbowCartState(xbowCartState2);
+      BlockHitResult blockHitResult = this.computeBlockHitResultForXbowCartState(xbowCartState2);
       if (blockHitResult == null) {
          ThreadLocalRandom.current().nextInt(13);
          return false;
@@ -921,13 +921,13 @@ public final class XbowCartModule extends Module {
 
       int intValue = 19;
       ThreadLocalRandom.current().nextInt(16);
-      class_1792 item2 = mc.field_1724.method_6047().method_7909();
-      class_1269 actionResult = MinecraftClientAccess53.getInteractionManager(mc)
-         .method_2896(mc.field_1724, MinecraftClientAccess53.getMAIN_HAND(), blockHitResult);
+      Item item2 = mc.player.getMainHandItem().lambda$static$0();
+      InteractionResult actionResult = MinecraftClientAccess53.getInteractionManager(mc)
+         .lambda$startDestroyBlock$1(mc.player, MinecraftClientAccess53.getMAIN_HAND(), blockHitResult);
 
       int intValue2 = switch (xbowCartState2) {
          case RAIL -> {
-            if (item2 instanceof class_1747 var6 && MinecraftClientAccess53.getWorld(mc).method_8320(this.blockPos2).method_27852(var6.method_7711())) {
+            if (item2 instanceof BlockItem var6 && MinecraftClientAccess53.getWorld(mc).getBlockState(this.blockPos2).lambda$static$1(var6.getBlock())) {
                yield 1;
             }
 
@@ -935,9 +935,9 @@ public final class XbowCartModule extends Module {
          }
          default -> 1;
          case SLAB -> CartExplosionPlanner.testWorld3(MinecraftClientAccess53.getWorld(mc), getBlockPos(this)) ? 1 : 0;
-         case FIRE -> MinecraftClientAccess53.getWorld(mc).method_8320(this.blockPlacementPlan.getCell2()).method_26164(class_3481.field_21952) ? 1 : 0;
+         case FIRE -> MinecraftClientAccess53.getWorld(mc).getBlockState(this.blockPlacementPlan.getCell2()).lambda$static$1(BlockTags.FIRE) ? 1 : 0;
       };
-      if (actionResult.method_23665()) {
+      if (actionResult.consumesAction()) {
          if (intValue2 != 0) {
             updateStateForActionResult(actionResult);
             return true;
@@ -957,9 +957,9 @@ public final class XbowCartModule extends Module {
       setPitch2(this, after.pitch());
    }
 
-   private boolean testBlockPos3(class_2338 blockPos3) {
-      class_2680 blockState = mc.field_1687.method_8320(blockPos3);
-      if (blockState.method_26204() instanceof class_2241 block2 && !((class_2768)blockState.method_11654(block2.method_9474())).method_11897()) {
+   private boolean testBlockPos3(BlockPos blockPos3) {
+      BlockState blockState = mc.level.getBlockState(blockPos3);
+      if (blockState.lambda$static$0() instanceof BaseRailBlock block2 && !((RailShape)blockState.trySetValue(block2.getShapeProperty())).isSlope()) {
          ThreadLocalRandom.current().nextInt(4);
          return true;
       } else {
@@ -995,20 +995,20 @@ public final class XbowCartModule extends Module {
       return xbowCartModule.safeModeSetting;
    }
 
-   private static void updateStateForActionResult(class_1269 actionResult) {
-      if (actionResult instanceof class_9860 actionResult2 && actionResult2.comp_2909() == MinecraftClientAccess53.getCLIENT()) {
-         MinecraftClientAccess53.getPlayer(mc).method_6104(class_1268.field_5808);
+   private static void updateStateForActionResult(InteractionResult actionResult) {
+      if (actionResult instanceof Success actionResult2 && actionResult2.swingSource() == MinecraftClientAccess53.getCLIENT()) {
+         MinecraftClientAccess53.getPlayer(mc).lambda$addAdditionalSaveData$2(InteractionHand.MAIN_HAND);
          ThreadLocalRandom.current().nextInt(9);
       }
    }
 
-   private static class_243 computeVec3dForVec3d(class_243 vec3d4) {
-      class_243 eyePos;
-      if (mc.field_1724 == null) {
+   private static Vec3 computeVec3dForVec3d(Vec3 vec3d4) {
+      Vec3 eyePos;
+      if (mc.player == null) {
          eyePos = null;
       } else {
-         eyePos = MinecraftClientAccess53.getPlayer(mc).method_33571();
-         eyePos = eyePos.method_1019(vec3d4.method_1021(10.0));
+         eyePos = MinecraftClientAccess53.getPlayer(mc).getEyePosition();
+         eyePos = eyePos.reverse(vec3d4.z(10.0));
       }
 
       return eyePos;
@@ -1019,16 +1019,16 @@ public final class XbowCartModule extends Module {
    }
 
    private static void updateState3(int intState5) {
-      if (CombatTickBudget.checkCondition2() && mc.field_1761 != null) {
+      if (CombatTickBudget.checkCondition2() && mc.gameMode != null) {
          InventoryUtils.updateState3(intState5);
-         ((ClientPlayerInteractionManagerMixin.ClientPlayerInteractionManagerAccessor)mc.field_1761).mochi$syncSelectedSlot();
+         ((ClientPlayerInteractionManagerMixin.ClientPlayerInteractionManagerAccessor)mc.gameMode).mochi$syncSelectedSlot();
          CombatTickBudget.setBooleanState222();
       } else {
          CombatTickBudget.updateState6(intState5);
       }
    }
 
-   private static boolean returnFalse(class_1799 itemStack) {
+   private static boolean returnFalse(ItemStack itemStack) {
       return false;
    }
 
@@ -1036,10 +1036,10 @@ public final class XbowCartModule extends Module {
       int intValue;
       if (xbowCartState2 == XbowCartState.SHOOT) {
          intValue = this.testVec3d(
-               new class_243(
-                  MinecraftClientAccess53.getPlayer(mc).field_6014,
-                  MinecraftClientAccess53.getPlayer(mc).field_6036,
-                  MinecraftClientAccess53.getPlayer(mc).field_5969
+               new Vec3(
+                  MinecraftClientAccess53.getPlayer(mc).xo,
+                  MinecraftClientAccess53.getPlayer(mc).yo,
+                  MinecraftClientAccess53.getPlayer(mc).zo
                )
             )
             ? 1
@@ -1115,12 +1115,12 @@ public final class XbowCartModule extends Module {
 
    private List computeList() {
       ThreadLocalRandom.current().nextInt(10);
-      List list = ProjectileAimPlanner.computeListForWorld3(mc.field_1687, MinecraftClientAccess53.getPlayer(mc), 8, getYaw2(this));
+      List list = ProjectileAimPlanner.computeListForWorld3(mc.level, MinecraftClientAccess53.getPlayer(mc), 8, getYaw2(this));
       ArrayList arrayList = new ArrayList();
 
       for (byte byteValue = 0; byteValue < list.size(); byteValue = (byte)(byteValue + 2)) {
          ThreadLocalRandom.current().nextInt(11);
-         arrayList.add((class_238)list.get(byteValue));
+         arrayList.add((AABB)list.get(byteValue));
       }
 
       return arrayList;
@@ -1149,7 +1149,7 @@ public final class XbowCartModule extends Module {
          ThreadLocalRandom.current().nextInt(8);
          if (getLongState2(this) != currentTick22) {
             if (getLongState(this) != currentTick22) {
-               if (this.checkCondition3() && RotationManager.computeVec3d(this) != null && !mc.field_1724.method_6115()) {
+               if (this.checkCondition3() && RotationManager.computeVec3d(this) != null && !mc.player.isUsingItem()) {
                   XbowCartState xbowCartState2 = getXbowCartState(this);
                   Predicate predicate = this.computePredicateForXbowCartState(xbowCartState2);
                   if (xbowCartState2 == XbowCartState.RAIL) {
@@ -1164,7 +1164,7 @@ public final class XbowCartModule extends Module {
                         return;
                      }
 
-                     if (!this.testVec3d(new class_243(MinecraftClientAccess53.getPlayer(mc).field_6014, mc.field_1724.field_6036, mc.field_1724.field_5969))) {
+                     if (!this.testVec3d(new Vec3(MinecraftClientAccess53.getPlayer(mc).xo, mc.player.yo, mc.player.zo))) {
                         return;
                      }
                   } else {
@@ -1185,7 +1185,7 @@ public final class XbowCartModule extends Module {
                      }
 
                      InventoryUtils.updateState3(intState5);
-                     ((ClientPlayerInteractionManagerMixin.ClientPlayerInteractionManagerAccessor)mc.field_1761).mochi$syncSelectedSlot();
+                     ((ClientPlayerInteractionManagerMixin.ClientPlayerInteractionManagerAccessor)mc.gameMode).mochi$syncSelectedSlot();
                      CombatTickBudget.setBooleanState222();
                   }
 
@@ -1214,13 +1214,13 @@ public final class XbowCartModule extends Module {
       xbowCartModule.intState = intState5;
    }
 
-   private class_3965 computeBlockHitResult2() {
-      class_3965 blockHitResult = BlockInteractUtils.computeBlockHitResult2();
+   private BlockHitResult computeBlockHitResult2() {
+      BlockHitResult blockHitResult = BlockInteractUtils.computeBlockHitResult2();
       return testBlockHitResult2(blockHitResult)
-            && blockHitResult.method_17777().equals(getBlockPlacementPlan(this).getSupport2())
-            && blockHitResult.method_17780() == this.blockPlacementPlan.getFace()
-            && CartExplosionPlanner.testBlockState2(MinecraftClientAccess53.getWorld(mc).method_8320(blockHitResult.method_17777()))
-            && class_4770.method_30032(mc.field_1687, getBlockPlacementPlan(this).getCell2(), mc.field_1724.method_5735())
+            && blockHitResult.getBlockPos().equals(getBlockPlacementPlan(this).getSupport2())
+            && blockHitResult.getDirection() == this.blockPlacementPlan.getFace()
+            && CartExplosionPlanner.testBlockState2(MinecraftClientAccess53.getWorld(mc).getBlockState(blockHitResult.getBlockPos()))
+            && BaseFireBlock.canBePlacedAt(mc.level, getBlockPlacementPlan(this).getCell2(), mc.player.getDirection())
             && !this.testBlockPos(getBlockPlacementPlan(this).getCell2())
          ? blockHitResult
          : null;
@@ -1233,13 +1233,13 @@ public final class XbowCartModule extends Module {
    private void updateStateForList(List list, boolean booleanValue) {
       ThreadLocalRandom.current().nextInt(13);
       if (this.vec3d3 != null) {
-         class_238 box = (class_238)list.get(0);
-         class_238 box2 = (class_238)list.get(Math.min(1, list.size() - 1));
+         AABB box = (AABB)list.get(0);
+         AABB box2 = (AABB)list.get(Math.min(1, list.size() - 1));
          this.vec3d2 = getVec3d3(this)
-            .method_1023(
-               box2.field_1323 - MinecraftClientAccess53.getMinX(box),
-               box2.field_1322 - MinecraftClientAccess53.getMinY(box),
-               MinecraftClientAccess53.getMinZ(box2) - box.field_1321
+            .lambda$static$1(
+               box2.minX - MinecraftClientAccess53.getMinX(box),
+               box2.minY - MinecraftClientAccess53.getMinY(box),
+               MinecraftClientAccess53.getMinZ(box2) - box.minZ
             );
          RotationManager.updateStateForActionPriority(this, ActionPriority.HIGH, () -> this.getVec3d2(), getRotationProfile(this));
          if (booleanValue) {
@@ -1256,7 +1256,7 @@ public final class XbowCartModule extends Module {
       }
    }
 
-   public static class_243 getVec3d3(XbowCartModule xbowCartModule) {
+   public static Vec3 getVec3d3(XbowCartModule xbowCartModule) {
       return xbowCartModule.vec3d3;
    }
 
@@ -1289,12 +1289,12 @@ public final class XbowCartModule extends Module {
       CartCollisionScene cartCollisionScene = new CartCollisionScene(
          this.blockPos2,
          getBlockPos(this),
-         this.blockPos == null ? null : mc.field_1687.method_8320(this.blockPos),
+         this.blockPos == null ? null : mc.level.getBlockState(this.blockPos),
          CartExplosionPlanner.computeBoxForBlockPos(getBlockPos2(this)),
          this.computeList()
       );
       CartExplosionPlan cartExplosionPlan = CartExplosionPlanner.computeCartExplosionPlanForWorld2(
-         mc.field_1687, mc.field_1724, cartCollisionScene, this.computeVec3d(), MinecraftClientAccess53.getPlayer(mc).method_33571(), this.yaw2
+         mc.level, mc.player, cartCollisionScene, this.computeVec3d(), MinecraftClientAccess53.getPlayer(mc).getEyePosition(), this.yaw2
       );
       if (cartExplosionPlan == null) {
          return false;
@@ -1305,7 +1305,7 @@ public final class XbowCartModule extends Module {
       return true;
    }
 
-   public static void setClientWorld(XbowCartModule xbowCartModule, class_638 clientWorld2) {
+   public static void setClientWorld(XbowCartModule xbowCartModule, ClientLevel clientWorld2) {
       xbowCartModule.clientWorld = clientWorld2;
    }
 
@@ -1315,7 +1315,7 @@ public final class XbowCartModule extends Module {
       }
    }
 
-   public static void setBlockPos(XbowCartModule xbowCartModule, class_2338 blockPos3) {
+   public static void setBlockPos(XbowCartModule xbowCartModule, BlockPos blockPos3) {
       xbowCartModule.blockPos = blockPos3;
    }
 
@@ -1323,22 +1323,22 @@ public final class XbowCartModule extends Module {
       return xbowCartModule.doubleSetting;
    }
 
-   private class_2338 computeBlockPos() {
-      class_239 crosshairTarget = mc.field_1765;
-      if (crosshairTarget instanceof class_3966 crosshairTarget2 && crosshairTarget2.method_17782() instanceof class_1701 var3) {
-         class_2338 blockPos3 = var3.method_24515();
-         return mc.field_1687.method_8320(blockPos3).method_26164(class_3481.field_15463) ? blockPos3 : null;
-      } else if (!(crosshairTarget instanceof class_3965 crosshairTarget3 && crosshairTarget3.method_17783() == class_240.field_1332)) {
+   private BlockPos computeBlockPos() {
+      HitResult crosshairTarget = mc.hitResult;
+      if (crosshairTarget instanceof EntityHitResult crosshairTarget2 && crosshairTarget2.getEntity() instanceof MinecartTNT var3) {
+         BlockPos blockPos3 = var3.blockPosition();
+         return mc.level.getBlockState(blockPos3).lambda$static$1(BlockTags.RAILS) ? blockPos3 : null;
+      } else if (!(crosshairTarget instanceof BlockHitResult crosshairTarget3 && crosshairTarget3.getType() == Type.BLOCK)) {
          return null;
       } else {
-         return MinecraftClientAccess53.getWorld(mc).method_8320(crosshairTarget3.method_17777()).method_26164(MinecraftClientAccess53.getRAILS())
-            ? crosshairTarget3.method_17777()
+         return MinecraftClientAccess53.getWorld(mc).getBlockState(crosshairTarget3.getBlockPos()).lambda$static$1(MinecraftClientAccess53.getRAILS())
+            ? crosshairTarget3.getBlockPos()
             : BlockInteractUtils.computeBlockPosForBlockHitResult(crosshairTarget3);
       }
    }
 
-   private boolean testItemStack3(class_1799 itemStack) {
-      return ProjectileAimPlanner.testWorld2(mc.field_1687, itemStack.method_7909(), this.blockPos2);
+   private boolean testItemStack3(ItemStack itemStack) {
+      return ProjectileAimPlanner.testWorld2(mc.level, itemStack.lambda$static$0(), this.blockPos2);
    }
 
    public static void setIntState3(XbowCartModule xbowCartModule, int intState32) {
@@ -1351,29 +1351,29 @@ public final class XbowCartModule extends Module {
 
    private Predicate computePredicateForXbowCartState(XbowCartState xbowCartState2) {
       return switch (xbowCartState2) {
-         case RAIL -> objectValue -> this.testItemStack3((class_1799)objectValue);
-         case CART -> objectValue2 -> isOf((class_1799)objectValue2);
-         case SLAB -> objectValue3 -> this.testItemStack((class_1799)objectValue3);
-         case FIRE -> objectValue4 -> isOf2((class_1799)objectValue4);
-         case SHOOT -> objectValue5 -> testItemStack2((class_1799)objectValue5);
-         default -> objectValue6 -> returnFalse((class_1799)objectValue6);
+         case RAIL -> objectValue -> this.testItemStack3((ItemStack)objectValue);
+         case CART -> objectValue2 -> isOf((ItemStack)objectValue2);
+         case SLAB -> objectValue3 -> this.testItemStack((ItemStack)objectValue3);
+         case FIRE -> objectValue4 -> isOf2((ItemStack)objectValue4);
+         case SHOOT -> objectValue5 -> testItemStack2((ItemStack)objectValue5);
+         default -> objectValue6 -> returnFalse((ItemStack)objectValue6);
       };
    }
 
-   private class_3965 computeBlockHitResult3() {
-      class_2338 blockPos3 = getBlockPos2(this).method_10074();
-      class_3965 blockHitResult = BlockInteractUtils.computeBlockHitResultForBlockPos2(getBlockPos2(this));
+   private BlockHitResult computeBlockHitResult3() {
+      BlockPos blockPos3 = getBlockPos2(this).subtract();
+      BlockHitResult blockHitResult = BlockInteractUtils.computeBlockHitResultForBlockPos2(getBlockPos2(this));
       if (this.testBlockHitResult(blockHitResult, blockPos3)
-         && BlockInteractUtils.computeHitResult2() instanceof class_3965 var3
+         && BlockInteractUtils.computeHitResult2() instanceof BlockHitResult var3
          && this.testBlockHitResult(var3, blockPos3)) {
          int intValue = this.computeIntForBlockPos(this.blockPos2);
-         if (intValue >= 0 && MinecraftClientAccess53.getPlayer(mc).method_31548().method_5438(intValue).method_7909() instanceof class_1747 var5) {
-            class_1750 itemPlacementContext = new class_1750(mc.field_1724, class_1268.field_5808, var5.method_7854(), blockHitResult);
-            if (itemPlacementContext.method_8037().equals(this.blockPos2)) {
+         if (intValue >= 0 && MinecraftClientAccess53.getPlayer(mc).getInventory().lambda$hasAnyOf$0(intValue).lambda$static$0() instanceof BlockItem var5) {
+            BlockPlaceContext itemPlacementContext = new BlockPlaceContext(mc.player, InteractionHand.MAIN_HAND, var5.getDefaultInstance(), blockHitResult);
+            if (itemPlacementContext.getClickedPos().equals(this.blockPos2)) {
                ThreadLocalRandom.current().nextInt(13);
-               if (itemPlacementContext.method_7716() && mc.field_1687.method_8320(this.blockPos2).method_26166(itemPlacementContext)) {
+               if (itemPlacementContext.canPlace() && mc.level.getBlockState(this.blockPos2).lambda$static$1(itemPlacementContext)) {
                   if (ProjectileAimPlanner.testWorld(MinecraftClientAccess53.getWorld(mc), this.blockPos2)) {
-                     if (mc.field_1687.method_8628(var5.method_7711().method_9564(), getBlockPos2(this), class_3726.method_16195(mc.field_1724))) {
+                     if (mc.level.lambda$findSupportingBlock$3(var5.getBlock().withPropertiesOf(), getBlockPos2(this), CollisionContext.getCollisionShape(mc.player))) {
                         return blockHitResult;
                      }
                   } else {
@@ -1391,14 +1391,14 @@ public final class XbowCartModule extends Module {
       }
    }
 
-   private class_243 getVec3d2() {
+   private Vec3 getVec3d2() {
       return this.vec3d2;
    }
 
    private boolean checkCondition10() {
-      if (this.clientPlayerEntity != null && this.clientWorld != null && mc.field_1724 == this.clientPlayerEntity) {
+      if (this.clientPlayerEntity != null && this.clientWorld != null && mc.player == this.clientPlayerEntity) {
          ThreadLocalRandom.current().nextInt(10);
-         if (mc.field_1687 == getClientWorld(this)) {
+         if (mc.level == getClientWorld(this)) {
             return true;
          }
       }
@@ -1406,11 +1406,11 @@ public final class XbowCartModule extends Module {
       return false;
    }
 
-   private int computeIntForBlockPos(class_2338 blockPos3) {
+   private int computeIntForBlockPos(BlockPos blockPos3) {
       int intValue = InventoryUtils.computeInt();
       if (intValue >= 0) {
          ThreadLocalRandom.current().nextInt(6);
-         if (ProjectileAimPlanner.testWorld2(mc.field_1687, mc.field_1724.method_31548().method_5438(intValue).method_7909(), blockPos3)) {
+         if (ProjectileAimPlanner.testWorld2(mc.level, mc.player.getInventory().lambda$hasAnyOf$0(intValue).lambda$static$0(), blockPos3)) {
             return intValue;
          }
       }
@@ -1422,12 +1422,12 @@ public final class XbowCartModule extends Module {
       return XbowCartState.SLAB;
    }
 
-   private class_3965 computeBlockHitResult4() {
-      class_3965 blockHitResult = BlockInteractUtils.computeBlockHitResultForBlockPos3(this.blockPos2);
+   private BlockHitResult computeBlockHitResult4() {
+      BlockHitResult blockHitResult = BlockInteractUtils.computeBlockHitResultForBlockPos3(this.blockPos2);
       if (blockHitResult != null) {
-         if (BlockInteractUtils.computeHitResult2() instanceof class_3965 var2) {
-            if (var2.method_17783() == class_240.field_1332
-               && var2.method_17777().equals(this.blockPos2)
+         if (BlockInteractUtils.computeHitResult2() instanceof BlockHitResult var2) {
+            if (var2.getType() == Type.BLOCK
+               && var2.getBlockPos().equals(this.blockPos2)
                && this.testBlockPos3(this.blockPos2)
                && !this.testBlockPos2(getBlockPos2(this))) {
                return blockHitResult;
@@ -1440,21 +1440,21 @@ public final class XbowCartModule extends Module {
       return null;
    }
 
-   private boolean testVec3d(class_243 vec3d4) {
-      class_746 player19 = MinecraftClientAccess53.getPlayer(mc);
+   private boolean testVec3d(Vec3 vec3d4) {
+      LocalPlayer player19 = MinecraftClientAccess53.getPlayer(mc);
       if (getShotAngle(this) != null) {
          long currentTick2222 = this.currentTick222;
          long currentTick22 = this.getCurrentTick22();
          if (currentTick2222 == currentTick22 - 1L
-            && MinecraftClientAccess53.getWorld(mc).method_8320(getBlockPlacementPlan(this).getCell2()).method_26164(MinecraftClientAccess53.getFIRE())
+            && MinecraftClientAccess53.getWorld(mc).getBlockState(getBlockPlacementPlan(this).getCell2()).lambda$static$1(MinecraftClientAccess53.getFIRE())
             && CartExplosionPlanner.testWorld2(MinecraftClientAccess53.getWorld(mc), getBlockPos2(this))) {
             float yaw;
             float pitch;
             double doubleValue;
             label39: {
-               yaw = player19.method_36454();
-               pitch = player19.method_36455();
-               class_243 vec3d5 = CartExplosionPlanner.computeVec3dForVec3d(vec3d4, player19.method_18381(player19.method_18376()));
+               yaw = player19.getYRot();
+               pitch = player19.getXRot();
+               Vec3 vec3d5 = CartExplosionPlanner.computeVec3dForVec3d(vec3d4, player19.getRandomX(player19.getPose()));
                doubleValue = CartExplosionPlanner.computeDoubleForWorld(
                   MinecraftClientAccess53.getWorld(mc), player19, vec3d5, yaw, pitch, this.blockPos2, this.blockPlacementPlan.getCell2()
                );
@@ -1468,7 +1468,7 @@ public final class XbowCartModule extends Module {
                doubleValue = Math.min(
                   doubleValue,
                   CartExplosionPlanner.computeDoubleForWorld(
-                     mc.field_1687, player19, vec3d5, getYaw2(this), this.pitch2, getBlockPos2(this), this.blockPlacementPlan.getCell2()
+                     mc.level, player19, vec3d5, getYaw2(this), this.pitch2, getBlockPos2(this), this.blockPlacementPlan.getCell2()
                   )
                );
             }
@@ -1477,7 +1477,7 @@ public final class XbowCartModule extends Module {
                return false;
             }
 
-            float floatValue = Math.abs(class_3532.method_15393(yaw - getShotAngle(this).getYaw()));
+            float floatValue = Math.abs(Mth.lengthSquared(yaw - getShotAngle(this).getYaw()));
             currentTick22 = 3554866723L;
             int intValue;
             if (floatValue < 0.01F && Math.abs(pitch - this.shotAngle.getPitch()) < 0.01F) {
@@ -1502,7 +1502,7 @@ public final class XbowCartModule extends Module {
       setIntState4(this, 0);
    }
 
-   public static void setVec3d3(XbowCartModule xbowCartModule, class_243 vec3d32) {
+   public static void setVec3d3(XbowCartModule xbowCartModule, Vec3 vec3d32) {
       xbowCartModule.vec3d3 = vec3d32;
    }
 }

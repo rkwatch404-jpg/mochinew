@@ -3,22 +3,22 @@ package cc.mochi.mixin;
 import cc.mochi.ModuleLookup;
 import cc.mochi.PlayerStatusListener;
 import cc.mochi.RenderBackendManager;
-import net.minecraft.class_1657;
-import net.minecraft.class_2663;
-import net.minecraft.class_2724;
-import net.minecraft.class_310;
-import net.minecraft.class_634;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.network.protocol.game.ClientboundEntityEventPacket;
+import net.minecraft.network.protocol.game.ClientboundRespawnPacket;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientPacketListener;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(class_634.class)
+@Mixin(ClientPacketListener.class)
 public class ClientPlayNetworkHandlerMixin {
    @Inject(method = "onEntityStatus(Lnet/minecraft/network/packet/s2c/play/EntityStatusS2CPacket;)V", at = @At("HEAD"))
-   private void mochi$onEntityStatus(class_2663 packet, CallbackInfo ci) {
-      class_310 minecraftClient = class_310.method_1551();
-      if (minecraftClient.field_1687 != null && packet.method_11470() == 30 && packet.method_11469(minecraftClient.field_1687) instanceof class_1657 var5) {
+   private void mochi$onEntityStatus(ClientboundEntityEventPacket packet, CallbackInfo ci) {
+      Minecraft minecraftClient = Minecraft.getInstance();
+      if (minecraftClient.level != null && packet.getEventId() == 30 && packet.handle(minecraftClient.level) instanceof Player var5) {
          for (PlayerStatusListener playerStatusListener : ModuleLookup.computeListForClass(PlayerStatusListener.class)) {
             playerStatusListener.onPlayerStatus(var5);
          }
@@ -26,7 +26,7 @@ public class ClientPlayNetworkHandlerMixin {
    }
 
    @Inject(method = "onPlayerRespawn(Lnet/minecraft/network/packet/s2c/play/PlayerRespawnS2CPacket;)V", at = @At("TAIL"))
-   private void mochi$onPlayerRespawn(class_2724 packet, CallbackInfo ci) {
+   private void mochi$onPlayerRespawn(ClientboundRespawnPacket packet, CallbackInfo ci) {
       RenderBackendManager.getINSTANCE().enableBooleanState();
    }
 }

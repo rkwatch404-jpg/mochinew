@@ -62,8 +62,8 @@ public class ClickGuiModule extends Module {
    @Override
    public void onEnable() {
       ThemeManager.updateState(ClickGuiModuleAccess2.getThemeSetting().getSelected());
-      if (mc.field_1755 == null) {
-         mc.method_1507(new ClickGuiScreen());
+      if (mc.screen == null) {
+         mc.lambda$new$2(new ClickGuiScreen());
       }
 
       this.setEnabled(false);

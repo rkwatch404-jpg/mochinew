@@ -1,8 +1,8 @@
 package cc.mochi;
 
-import net.minecraft.class_243;
+import net.minecraft.world.phys.Vec3;
 
-public record KnockbackCandidate(float yaw, HazardVolume hazard, class_243 contact, int ticks, double score) {
+public record KnockbackCandidate(float yaw, HazardVolume hazard, Vec3 contact, int ticks, double score) {
    public float getYaw() {
       return this.yaw;
    }
@@ -11,7 +11,7 @@ public record KnockbackCandidate(float yaw, HazardVolume hazard, class_243 conta
       return getHazard(this);
    }
 
-   public class_243 getContact2() {
+   public Vec3 getContact2() {
       return getContact(this);
    }
 
@@ -23,7 +23,7 @@ public record KnockbackCandidate(float yaw, HazardVolume hazard, class_243 conta
       return this.score;
    }
 
-   public static class_243 getContact(KnockbackCandidate knockbackCandidate) {
+   public static Vec3 getContact(KnockbackCandidate knockbackCandidate) {
       return knockbackCandidate.contact;
    }
 

@@ -1,9 +1,9 @@
 package cc.mochi;
 
-import net.minecraft.class_243;
-import net.minecraft.class_3965;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.BlockHitResult;
 
-public record BlockAim(class_243 point, float yaw, float pitch, class_3965 hit) {
+public record BlockAim(Vec3 point, float yaw, float pitch, BlockHitResult hit) {
    public static float getPitch(BlockAim blockAim) {
       return blockAim.pitch;
    }
@@ -12,11 +12,11 @@ public record BlockAim(class_243 point, float yaw, float pitch, class_3965 hit) 
       return blockAim.yaw;
    }
 
-   public class_243 getPoint2() {
+   public Vec3 getPoint2() {
       return getPoint(this);
    }
 
-   public class_3965 getHit() {
+   public BlockHitResult getHit() {
       return this.hit;
    }
 
@@ -24,7 +24,7 @@ public record BlockAim(class_243 point, float yaw, float pitch, class_3965 hit) 
       return getPitch(this);
    }
 
-   public static class_243 getPoint(BlockAim blockAim) {
+   public static Vec3 getPoint(BlockAim blockAim) {
       return blockAim.point;
    }
 

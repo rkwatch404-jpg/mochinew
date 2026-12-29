@@ -6,9 +6,9 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
 import java.util.Locale;
-import net.minecraft.class_310;
-import net.minecraft.class_329;
-import net.minecraft.class_437;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.screens.Screen;
 
 public class MediaFileAccess {
    public static StandardOpenOption getCREATE() {
@@ -23,16 +23,16 @@ public class MediaFileAccess {
       return StandardCharsets.UTF_8;
    }
 
-   public static class_437 getCurrentScreen(class_310 minecraftClient) {
-      return minecraftClient.field_1755;
+   public static Screen getCurrentScreen(Minecraft minecraftClient) {
+      return minecraftClient.screen;
    }
 
-   public static class_329 getInGameHud(class_310 minecraftClient) {
-      return minecraftClient.field_1705;
+   public static Gui getInGameHud(Minecraft minecraftClient) {
+      return minecraftClient.gui;
    }
 
-   public static File getRunDirectory(class_310 minecraftClient) {
-      return minecraftClient.field_1697;
+   public static File getRunDirectory(Minecraft minecraftClient) {
+      return minecraftClient.gameDirectory;
    }
 
    public static StandardOpenOption getTRUNCATE_EXISTING() {
