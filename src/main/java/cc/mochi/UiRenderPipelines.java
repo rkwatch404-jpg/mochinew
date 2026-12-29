@@ -20,9 +20,9 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.UniformType;
-import net.minecraft.DefaultVertexFormat;
-import net.minecraft.Identifier;
+import com.mojang.blaze3d.shaders.UniformType;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import net.minecraft.resources.Identifier;
 
 final class UiRenderPipelines {
    static final VertexFormatElement SHAPE_ELEMENT = registerVertexElement();

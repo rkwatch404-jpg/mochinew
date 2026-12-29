@@ -2,14 +2,14 @@ package cc.mochi;
 
 import cc.mochi.mixin.MinecraftClientAccessor;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.InteractionHand;
-import net.minecraft.Entity;
-import net.minecraft.Player;
-import net.minecraft.ItemStack;
-import net.minecraft.GameType;
-import net.minecraft.Minecraft;
-import net.minecraft.EntityHitResult;
-import net.minecraft.HitResult.Type;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult.Type;
 
 public class AttackActions {
    private static boolean booleanState = false;

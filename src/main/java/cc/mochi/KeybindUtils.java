@@ -1,8 +1,8 @@
 package cc.mochi;
 
 import cc.mochi.mixin.KeyBindingAccessor;
-import net.minecraft.KeyMapping;
-import net.minecraft.InputConstants.Key;
+import net.minecraft.client.KeyMapping;
+import com.mojang.blaze3d.platform.InputConstants.Key;
 import org.apache.commons.lang3.StringUtils;
 import org.lwjgl.glfw.GLFW;
 

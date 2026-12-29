@@ -1,6 +1,6 @@
 package cc.mochi;
 
-import net.minecraft.Vec3;
+import net.minecraft.world.phys.Vec3;
 
 public record KnockbackCandidate(float yaw, HazardVolume hazard, Vec3 contact, int ticks, double score) {
    public float getYaw() {

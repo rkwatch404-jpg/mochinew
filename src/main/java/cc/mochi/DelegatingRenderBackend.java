@@ -1,7 +1,7 @@
 package cc.mochi;
 
 import java.awt.Color;
-import net.minecraft.Identifier;
+import net.minecraft.resources.Identifier;
 
 abstract class DelegatingRenderBackend implements UiRenderBackend {
    protected final UiRenderBackend uiRenderBackend;

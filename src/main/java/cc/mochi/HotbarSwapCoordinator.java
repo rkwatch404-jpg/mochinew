@@ -1,11 +1,11 @@
 package cc.mochi;
 
-import net.minecraft.LivingEntity;
-import net.minecraft.Inventory;
-import net.minecraft.ItemStack;
-import net.minecraft.Mth;
-import net.minecraft.ClientLevel;
-import net.minecraft.LocalPlayer;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.util.Mth;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.LocalPlayer;
 
 public final class HotbarSwapCoordinator implements MinecraftAccess {
    private static Object object;

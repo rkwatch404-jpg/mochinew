@@ -32,20 +32,14 @@ public final class ModuleManager {
    }
 
    private void registerModules() {
-      // Minimal 26.2 build: 8 requested modules only
+      // Separate minimal mod: 4 requested modules only (keybind-toggled via KeyboardMixin)
       Module[] gameplayModules = new Module[]{
          new TriggerBotModule(),
          new XbowCartModule(),
-         new InstaCartModule(),
-         new LungeSwapModule(),
          new AutoMaceModule(),
-         new FastXPModule(),
-         new AutoWebModule(),
-         new AutoStunModule()
+         new LungeSwapModule()
       };
       this.addModules(gameplayModules);
-      Module guiModule = PlatformService.isMobile() ? new ClickGuiLauncherModule() : new ClickGuiModule();
-      this.addModules(guiModule);
    }
 
    private void addModules(Module... moduleArray) {

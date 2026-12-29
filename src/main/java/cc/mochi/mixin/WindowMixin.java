@@ -1,6 +1,6 @@
 package cc.mochi.mixin;
 
-import net.minecraft.Window;
+import net.minecraft.class_1041;
 import org.lwjgl.glfw.GLFW;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.At.Shift;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(Window.class)
+@Mixin(class_1041.class)
 public class WindowMixin {
    @Inject(
       method = "<init>",

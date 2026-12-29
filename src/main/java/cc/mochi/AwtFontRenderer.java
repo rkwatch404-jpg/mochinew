@@ -14,11 +14,11 @@ import java.awt.Color;
 import java.awt.Font;
 import java.io.Closeable;
 import java.util.List;
-import net.minecraft.BufferBuilder;
-import net.minecraft.Tesselator;
-import net.minecraft.DefaultVertexFormat;
-import net.minecraft.Identifier;
-import net.minecraft.PoseStack;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.Tesselator;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import net.minecraft.resources.Identifier;
+import com.mojang.blaze3d.vertex.PoseStack;
 import org.joml.Matrix4f;
 import org.lwjgl.opengl.GL11;
 

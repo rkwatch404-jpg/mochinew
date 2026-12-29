@@ -1,18 +1,18 @@
 package cc.mochi.mixin;
 
-import net.minecraft.KeyMapping;
-import net.minecraft.InputConstants.Key;
+import net.minecraft.client.KeyMapping;
+import com.mojang.blaze3d.platform.InputConstants.Key;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(KeyMapping.class)
 public interface KeyBindingAccessor {
-   @Accessor("timesPressed")
+   @Accessor("clickCount:I")
    int getTimesPressed();
 
-   @Accessor("boundKey")
+   @Accessor("key:Lcom/mojang/blaze3d/platform/InputConstants$Key;")
    Key getBoundKey();
 
-   @Accessor("timesPressed")
+   @Accessor("clickCount:I")
    void setTimesPressed(int var1);
 }

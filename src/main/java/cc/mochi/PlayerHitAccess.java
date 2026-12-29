@@ -1,68 +1,68 @@
 package cc.mochi;
 
-import net.minecraft.InteractionHand;
-import net.minecraft.GameType;
-import net.minecraft.AABB;
-import net.minecraft.HitResult;
-import net.minecraft.Vec3;
-import net.minecraft.Minecraft;
-import net.minecraft.Screen;
-import net.minecraft.MultiPlayerGameMode;
-import net.minecraft.ClientLevel;
-import net.minecraft.LocalPlayer;
-import net.minecraft.HitResult.Type;
-import net.minecraft.ClipContext.Fluid;
+import net.minecraft.class_1268;
+import net.minecraft.class_1934;
+import net.minecraft.class_238;
+import net.minecraft.class_239;
+import net.minecraft.class_243;
+import net.minecraft.class_310;
+import net.minecraft.class_437;
+import net.minecraft.class_636;
+import net.minecraft.class_638;
+import net.minecraft.class_746;
+import net.minecraft.class_239.class_240;
+import net.minecraft.class_3959.class_242;
 
 public class PlayerHitAccess {
-   public static double getY(Vec3 vec3d) {
-      return vec3d.y;
+   public static double getY(class_243 vec3d) {
+      return vec3d.field_1351;
    }
 
-   public static Type getBLOCK() {
-      return Type.BLOCK;
+   public static class_240 getBLOCK() {
+      return class_240.field_1332;
    }
 
-   public static MultiPlayerGameMode getInteractionManager(Minecraft minecraftClient) {
-      return minecraftClient.gameMode;
+   public static class_636 getInteractionManager(class_310 minecraftClient) {
+      return minecraftClient.field_1761;
    }
 
-   public static HitResult getCrosshairTarget(Minecraft minecraftClient) {
-      return minecraftClient.hitResult;
+   public static class_239 getCrosshairTarget(class_310 minecraftClient) {
+      return minecraftClient.field_1765;
    }
 
-   public static double getZ(Vec3 vec3d) {
-      return vec3d.z;
+   public static double getZ(class_243 vec3d) {
+      return vec3d.field_1350;
    }
 
-   public static double getX(Vec3 vec3d) {
-      return vec3d.x;
+   public static double getX(class_243 vec3d) {
+      return vec3d.field_1352;
    }
 
-   public static InteractionHand getMAIN_HAND() {
-      return InteractionHand.MAIN_HAND;
+   public static class_1268 getMAIN_HAND() {
+      return class_1268.field_5808;
    }
 
-   public static Fluid getNONE() {
-      return Fluid.NONE;
+   public static class_242 getNONE() {
+      return class_242.field_1348;
    }
 
-   public static ClientLevel getWorld(Minecraft minecraftClient) {
-      return minecraftClient.level;
+   public static class_638 getWorld(class_310 minecraftClient) {
+      return minecraftClient.field_1687;
    }
 
-   public static Screen getCurrentScreen(Minecraft minecraftClient) {
-      return minecraftClient.screen;
+   public static class_437 getCurrentScreen(class_310 minecraftClient) {
+      return minecraftClient.field_1755;
    }
 
-   public static double getMaxX(AABB box) {
-      return box.maxX;
+   public static double getMaxX(class_238 box) {
+      return box.field_1320;
    }
 
-   public static LocalPlayer getPlayer(Minecraft minecraftClient) {
-      return minecraftClient.player;
+   public static class_746 getPlayer(class_310 minecraftClient) {
+      return minecraftClient.field_1724;
    }
 
-   public static GameType getSPECTATOR() {
-      return GameType.SPECTATOR;
+   public static class_1934 getSPECTATOR() {
+      return class_1934.field_9219;
    }
 }

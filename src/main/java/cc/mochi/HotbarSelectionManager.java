@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.KeyMapping;
+import net.minecraft.client.KeyMapping;
 
 public final class HotbarSelectionManager implements MinecraftAccess {
    private static final Set<Object> objectSet = Collections.newSetFromMap(new IdentityHashMap<>());

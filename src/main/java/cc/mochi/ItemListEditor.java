@@ -7,23 +7,23 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.IntConsumer;
-import net.minecraft.Item;
-import net.minecraft.ItemStack;
-import net.minecraft.BuiltInRegistries;
+import net.minecraft.class_1792;
+import net.minecraft.class_1799;
+import net.minecraft.class_7923;
 
 public final class ItemListEditor {
-   private static List<Item> itemList;
-   private static final Map<Item, ItemStack> itemStackByItem = new HashMap<>();
+   private static List<class_1792> itemList;
+   private static final Map<class_1792, class_1799> itemStackByItem = new HashMap<>();
 
    private static List computeList() {
       if (itemList == null) {
          ArrayList arrayList = new ArrayList();
 
-         for (Item item : BuiltInRegistries.ITEM) {
+         for (class_1792 item : class_7923.field_41178) {
             arrayList.add(item);
          }
 
-         arrayList.sort(Comparator.comparing(objectValue -> getString((Item)objectValue), TextStyleAccess4.getCASE_INSENSITIVE_ORDER()));
+         arrayList.sort(Comparator.comparing(objectValue -> getString((class_1792)objectValue), TextStyleAccess4.getCASE_INSENSITIVE_ORDER()));
          setItemList(List.copyOf(arrayList));
       }
 
@@ -31,7 +31,7 @@ public final class ItemListEditor {
    }
 
    private static void updateStateForUiContext(
-      UiContext uiContext, Rect rect, Item item, boolean booleanValue, float progress, float floatValue2, boolean booleanValue2
+      UiContext uiContext, Rect rect, class_1792 item, boolean booleanValue, float progress, float floatValue2, boolean booleanValue2
    ) {
       ThemeSnapshot themeSnapshot2 = uiContext.getThemeSnapshot();
       Color color = ThemeSnapshot.computeColorForColor(themeSnapshot2.getAccent2());
@@ -48,7 +48,7 @@ public final class ItemListEditor {
       if (booleanValue2 && floatValue2 > 0.95F) {
          uiContext.getUiRenderContext()
             .drawItemStack(
-               itemStackByItem.computeIfAbsent(item, item2 -> new ItemStack(item2)), rect.getX() + 1.0F, rect.getY() + 1.0F, rect.getWidth() - 2.0F
+               itemStackByItem.computeIfAbsent(item, item2 -> new class_1799(item2)), rect.getX() + 1.0F, rect.getY() + 1.0F, rect.getWidth() - 2.0F
             );
       } else {
          String string = getString(item);
@@ -62,16 +62,16 @@ public final class ItemListEditor {
       }
    }
 
-   private static void updateStateForItemListSetting(ItemListSetting itemListSetting, Item item) {
+   private static void updateStateForItemListSetting(ItemListSetting itemListSetting, class_1792 item) {
       itemListSetting.removeItem(item);
       ClientSounds.updateState5();
    }
 
-   public static String getString(Item item) {
-      return item.getName().getString();
+   public static String getString(class_1792 item) {
+      return item.method_63680().getString();
    }
 
-   private static void updateStateForItemListSetting2(ItemListSetting itemListSetting, Item item) {
+   private static void updateStateForItemListSetting2(ItemListSetting itemListSetting, class_1792 item) {
       itemListSetting.toggleItem(item);
       ClientSounds.updateState4();
    }
@@ -147,7 +147,7 @@ public final class ItemListEditor {
       }
 
       for (int intValue2 = 0; intValue2 < items.size(); intValue2++) {
-         Item item = (Item)items.get(intValue2);
+         class_1792 item = (class_1792)items.get(intValue2);
          Rect rect4 = new Rect(x + intValue2 % intValue * 21.0F, floatValue6 + intValue2 / intValue * 21.0F, 18.0F, 18.0F);
          Rect rect5 = rect4.intersection(rect2);
          boolean hovered = uiContext.isHovered(rect5, uiLayer);
@@ -186,12 +186,12 @@ public final class ItemListEditor {
       String string2 = string == null ? "" : string.trim().toLowerCase(TextStyleAccess4.getROOT());
       ArrayList arrayList = new ArrayList();
 
-      for (Item item : computeList()) {
+      for (class_1792 item : computeList()) {
          if (itemListSetting.isAllowed(item)
             && (
                string2.isEmpty()
                   || getString(item).toLowerCase(TextStyleAccess4.getROOT()).contains(string2)
-                  || BuiltInRegistries.ITEM.getKey(item).getPath().contains(string2)
+                  || class_7923.field_41178.method_10221(item).method_12832().contains(string2)
             )) {
             arrayList.add(item);
          }
@@ -234,7 +234,7 @@ public final class ItemListEditor {
       int intValue7 = Math.min(list.size(), intValue6 + 5 * intValue2);
 
       for (int intValue62 = intValue6; intValue62 < intValue7; intValue62++) {
-         Item item = (Item)list.get(intValue62);
+         class_1792 item = (class_1792)list.get(intValue62);
          int intValue9 = intValue62 - intValue6;
          Rect rect4 = new Rect(x + intValue9 % intValue2 * 21.0F, floatValue5 + intValue9 / intValue2 * 21.0F, 18.0F, 18.0F);
          Rect rect5 = rect4.intersection(rect);

@@ -1,18 +1,18 @@
 package cc.mochi;
 
-import net.minecraft.Difficulty;
-import net.minecraft.MobEffect;
-import net.minecraft.MobEffects;
-import net.minecraft.EquipmentSlot;
-import net.minecraft.Blocks;
-import net.minecraft.Block;
-import net.minecraft.Direction;
-import net.minecraft.AABB;
-import net.minecraft.Vec3;
-import net.minecraft.EnumProperty;
-import net.minecraft.PointedDripstoneBlock;
-import net.minecraft.DripstoneThickness;
-import net.minecraft.Holder;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EquipmentSlot;
+import n;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.core.Direction;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.PointedDripstoneBlock;
+import net.minecraft.world.level.block.state.properties.DripstoneThickness;
+import net.minecraft.core.Holder;
 
 public class BoxAccess {
    public static double getMaxZ(AABB box) {

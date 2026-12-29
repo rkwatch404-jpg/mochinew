@@ -7,8 +7,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.Minecraft;
-import net.minecraft.ClientboundDamageEventPacket;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.protocol.game.ClientboundDamageEventPacket;
 
 public final class EntityDamageTracker {
    private final Map<Integer, long[]> recentDamageTimes;

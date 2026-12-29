@@ -8,14 +8,14 @@ import cc.mochi.MochiClient;
 import cc.mochi.ModuleLookup;
 import cc.mochi.event.impl.player.AttackEvent;
 import cc.mochi.event.impl.player.BowReleaseEvent;
-import net.minecraft.PiercingWeapon;
-import net.minecraft.InteractionHand;
-import net.minecraft.InteractionResult;
-import net.minecraft.Entity;
-import net.minecraft.Player;
-import net.minecraft.BlockHitResult;
-import net.minecraft.MultiPlayerGameMode;
-import net.minecraft.LocalPlayer;
+import net.minecraft.world.item.component.PiercingWeapon;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.client.multiplayer.MultiPlayerGameMode;
+import net.minecraft.client.player.LocalPlayer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.gen.Accessor;
@@ -29,21 +29,21 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(MultiPlayerGameMode.class)
 public class ClientPlayerInteractionManagerMixin {
    @Inject(
-      method = "attackWithPiercingWeapon",
-      at = @At(value = "INVOKE", target = "Lnet/minecraft/client/network/ClientPlayerInteractionManager;syncSelectedSlot()V", shift = Shift.AFTER)
+      method = "piercingAttack",
+      at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;ensureHasSentCarriedItem()V", shift = Shift.AFTER)
    )
    private void observePiercingAttack(PiercingWeapon weapon, CallbackInfo ci) {
       CombatTickBudget.updateState2();
    }
 
-   @Inject(method = "interactBlock", at = @At("HEAD"))
+   @Inject(method = "useItemOn", at = @At("HEAD"))
    private void onInteractBlock(LocalPlayer player, InteractionHand hand, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
       CombatTickBudget.setBooleanState322();
    }
 
    @Inject(
-      method = "attackEntity",
-      at = @At(value = "INVOKE", target = "Lnet/minecraft/client/network/ClientPlayerInteractionManager;syncSelectedSlot()V", shift = Shift.AFTER)
+      method = "attack",
+      at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;ensureHasSentCarriedItem()V", shift = Shift.AFTER)
    )
    private void attackEntityInject(Player player, Entity target, CallbackInfo callbackInfo) {
       CombatTickBudget.updateState2();
@@ -53,7 +53,7 @@ public class ClientPlayerInteractionManagerMixin {
       EntityMotionTracker.updateStateForEntity2(target);
    }
 
-   @Inject(method = "stopUsingItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/PlayerEntity;stopUsingItem()V"))
+   @Inject(method = "releaseUsingItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;releaseUsingItem()V"))
    private void observeBowRelease(Player player, CallbackInfo ci) {
       if (MochiClient.INSTANCE != null) {
          MochiClient.INSTANCE.getMochiEventBus().post(new BowReleaseEvent(player));
@@ -63,10 +63,10 @@ public class ClientPlayerInteractionManagerMixin {
    @Mixin(MultiPlayerGameMode.class)
    public interface ClientPlayerInteractionManagerAccessor {
       @Mutable
-      @Accessor("blockBreakingCooldown")
+      @Accessor("destroyDelay")
       void setBlockBreakingCooldown(int var1);
 
-      @Invoker("syncSelectedSlot")
+      @Invoker("ensureHasSentCarriedItem")
       void mochi$syncSelectedSlot();
    }
 }

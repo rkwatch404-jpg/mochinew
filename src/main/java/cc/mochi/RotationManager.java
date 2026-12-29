@@ -2,11 +2,11 @@ package cc.mochi;
 
 import java.util.Random;
 import java.util.function.Supplier;
-import net.minecraft.Entity;
-import net.minecraft.Vec3;
-import net.minecraft.Minecraft;
-import net.minecraft.Mth;
-import net.minecraft.LocalPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.Mth;
+import net.minecraft.client.player.LocalPlayer;
 
 public class RotationManager {
    private static final Minecraft minecraftClient = Minecraft.getInstance();

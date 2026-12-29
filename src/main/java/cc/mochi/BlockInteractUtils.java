@@ -2,22 +2,22 @@ package cc.mochi;
 
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.BiFunction;
-import net.minecraft.Entity;
-import net.minecraft.ProjectileUtil;
-import net.minecraft.Level;
-import net.minecraft.Blocks;
-import net.minecraft.BlockPos;
-import net.minecraft.AABB;
-import net.minecraft.HitResult;
-import net.minecraft.Vec3;
-import net.minecraft.BlockState;
-import net.minecraft.ClipContext;
-import net.minecraft.BlockHitResult;
-import net.minecraft.EntityHitResult;
-import net.minecraft.LocalPlayer;
-import net.minecraft.HitResult.Type;
-import net.minecraft.ClipContext.Fluid;
-import net.minecraft.ClipContext.Block;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.world.level.Level;
+import n;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.phys.HitResult.Type;
+import net.minecraft.world.level.ClipContext.Fluid;
+import net.minecraft.world.level.ClipContext.Block;
 
 public final class BlockInteractUtils implements MinecraftAccess {
    public static boolean testWorld(Level world, LocalPlayer clientPlayerEntity, BlockHitResult blockHitResult, Vec3 vec3d) {

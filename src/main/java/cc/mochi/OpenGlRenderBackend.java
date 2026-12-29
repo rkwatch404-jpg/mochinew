@@ -1,7 +1,7 @@
 package cc.mochi;
 
 import java.awt.Color;
-import net.minecraft.Identifier;
+import net.minecraft.resources.Identifier;
 
 final class OpenGlRenderBackend implements UiRenderBackend {
    private boolean closed;

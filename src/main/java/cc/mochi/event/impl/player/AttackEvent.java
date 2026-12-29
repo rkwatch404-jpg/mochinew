@@ -1,7 +1,7 @@
 package cc.mochi.event.impl.player;
 
 import cc.mochi.event.types.CancellableEvent;
-import net.minecraft.Entity;
+import net.minecraft.world.entity.Entity;
 
 public class AttackEvent extends CancellableEvent {
    Entity target;

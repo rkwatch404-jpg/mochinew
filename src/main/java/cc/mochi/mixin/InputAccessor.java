@@ -1,12 +1,12 @@
 package cc.mochi.mixin;
 
-import net.minecraft.Vec2;
-import net.minecraft.ClientInput;
+import net.minecraft.world.phys.Vec2;
+import net.minecraft.client.player.ClientInput;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(ClientInput.class)
 public interface InputAccessor {
-   @Accessor("movementVector")
+   @Accessor("moveVector:Lnet/minecraft/world/phys/Vec2;")
    void setMovementVector(Vec2 var1);
 }

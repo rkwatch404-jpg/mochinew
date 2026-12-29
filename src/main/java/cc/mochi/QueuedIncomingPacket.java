@@ -1,7 +1,7 @@
 package cc.mochi;
 
-import net.minecraft.PacketListener;
-import net.minecraft.Packet;
+import net.minecraft.network.PacketListener;
+import net.minecraft.network.protocol.Packet;
 
 public final class QueuedIncomingPacket {
    public final Packet<?> packet;

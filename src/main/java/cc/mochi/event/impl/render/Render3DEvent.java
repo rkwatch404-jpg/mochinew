@@ -1,21 +1,21 @@
 package cc.mochi.event.impl.render;
 
 import cc.mochi.event.types.Event;
-import net.minecraft.Vec3;
-import net.minecraft.PoseStack;
+import net.minecraft.class_243;
+import net.minecraft.class_4587;
 
 public class Render3DEvent implements Event {
-   private final Vec3 cameraPos;
+   private final class_243 cameraPos;
    private final float tickDelta;
-   private final PoseStack matrixStack;
+   private final class_4587 matrixStack;
 
-   public Render3DEvent(PoseStack matrixStack2, Vec3 cameraPos2, float tickDelta2) {
+   public Render3DEvent(class_4587 matrixStack2, class_243 cameraPos2, float tickDelta2) {
       this.matrixStack = matrixStack2;
       this.cameraPos = cameraPos2;
       this.tickDelta = tickDelta2;
    }
 
-   public PoseStack getMatrixStack() {
+   public class_4587 getMatrixStack() {
       return this.matrixStack;
    }
 
@@ -23,7 +23,7 @@ public class Render3DEvent implements Event {
       return this.tickDelta;
    }
 
-   public Vec3 getCameraPos() {
+   public class_243 getCameraPos() {
       return this.cameraPos;
    }
 }

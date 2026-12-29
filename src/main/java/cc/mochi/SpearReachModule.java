@@ -1,9 +1,9 @@
 package cc.mochi;
 
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.Minecraft;
-import net.minecraft.EntityHitResult;
-import net.minecraft.LocalPlayer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.client.player.LocalPlayer;
 
 public final class SpearReachModule extends Module {
    private final ChoiceSetting swapModeSetting;

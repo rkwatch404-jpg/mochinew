@@ -1,7 +1,7 @@
 package cc.mochi;
 
-import net.minecraft.Vec3;
-import net.minecraft.Mth;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.util.Mth;
 
 public final class RotationMath {
    public static Vec3 computeVec3d(float floatValue, float floatValue2) {

@@ -1,8 +1,8 @@
 package cc.mochi;
 
 import java.util.List;
-import net.minecraft.AABB;
-import net.minecraft.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.level.block.state.BlockState;
 
 public record BlockCollisionData(BlockState state, List<AABB> collisions) {
    public List getCollisions2() {

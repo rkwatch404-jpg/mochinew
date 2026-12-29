@@ -1,6 +1,6 @@
 package cc.mochi;
 
-import net.minecraft.Vec3;
+import net.minecraft.world.phys.Vec3;
 
 public final class EntityMotionHistory {
    public long timestampMillis;

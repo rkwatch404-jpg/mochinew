@@ -2,34 +2,34 @@ package cc.mochi.mixin;
 
 import cc.mochi.ItemMeshRenderer;
 import java.util.List;
-import net.minecraft.TextureAtlasSprite;
-import net.minecraft.SubmitNodeCollection;
-import net.minecraft.RenderType;
-import net.minecraft.Model;
-import net.minecraft.PoseStack;
-import net.minecraft.ModelPart;
-import net.minecraft.BakedQuad;
-import net.minecraft.ItemDisplayContext;
-import net.minecraft.ItemStackRenderState.FoilType;
-import net.minecraft.ModelFeatureRenderer.CrumblingOverlay;
+import net.minecraft.class_1058;
+import net.minecraft.class_11788;
+import net.minecraft.class_1921;
+import net.minecraft.class_3879;
+import net.minecraft.class_4587;
+import net.minecraft.class_630;
+import net.minecraft.class_777;
+import net.minecraft.class_811;
+import net.minecraft.class_10444.class_10445;
+import net.minecraft.class_11683.class_11792;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(SubmitNodeCollection.class)
+@Mixin(class_11788.class)
 public class BatchingRenderCommandQueueMixin {
    @Inject(method = "submitItem", at = @At("HEAD"))
    private void mochi$captureItem(
-      PoseStack matrices,
-      ItemDisplayContext displayContext,
+      class_4587 matrices,
+      class_811 displayContext,
       int light,
       int overlay,
       int outlineColors,
       int[] tintLayers,
-      List<BakedQuad> quads,
-      RenderType renderLayer,
-      FoilType glintType,
+      List<class_777> quads,
+      class_1921 renderLayer,
+      class_10445 glintType,
       CallbackInfo ci
    ) {
       ItemMeshRenderer.updateStateForMatrixStack(matrices, quads, renderLayer, light, overlay);
@@ -37,16 +37,16 @@ public class BatchingRenderCommandQueueMixin {
 
    @Inject(method = "submitModelPart", at = @At("HEAD"))
    private void mochi$capturePart(
-      ModelPart part,
-      PoseStack matrices,
-      RenderType renderLayer,
+      class_630 part,
+      class_4587 matrices,
+      class_1921 renderLayer,
       int light,
       int overlay,
-      TextureAtlasSprite sprite,
+      class_1058 sprite,
       boolean sheeted,
       boolean hasGlint,
       int tintedColor,
-      CrumblingOverlay crumblingOverlay,
+      class_11792 crumblingOverlay,
       int outlineColor,
       CallbackInfo ci
    ) {
@@ -55,16 +55,16 @@ public class BatchingRenderCommandQueueMixin {
 
    @Inject(method = "submitModel", at = @At("HEAD"))
    private void mochi$captureModel(
-      Model<?> model,
+      class_3879<?> model,
       Object state,
-      PoseStack matrices,
-      RenderType renderLayer,
+      class_4587 matrices,
+      class_1921 renderLayer,
       int light,
       int overlay,
       int tintedColor,
-      TextureAtlasSprite sprite,
+      class_1058 sprite,
       int outlineColor,
-      CrumblingOverlay crumblingOverlay,
+      class_11792 crumblingOverlay,
       CallbackInfo ci
    ) {
       ItemMeshRenderer.updateStateForModel(model, state, matrices, renderLayer, light, overlay, sprite);

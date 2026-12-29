@@ -7,18 +7,18 @@ import java.util.Optional;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.BiFunction;
 import java.util.function.Predicate;
-import net.minecraft.Entity;
-import net.minecraft.EntityType;
-import net.minecraft.Arrow;
-import net.minecraft.ProjectileUtil;
-import net.minecraft.Level;
-import net.minecraft.BlockPos;
-import net.minecraft.AABB;
-import net.minecraft.Vec3;
-import net.minecraft.ClipContext;
-import net.minecraft.BlockHitResult;
-import net.minecraft.HitResult.Type;
-import net.minecraft.ClipContext.Block;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.projectile.arrow.Arrow;
+import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.world.level.Level;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult.Type;
+import net.minecraft.world.level.ClipContext.Block;
 
 public final class ProjectilePhysics {
    static int computeIntForList(List list, BlockPos blockPos, double doubleValue, double doubleValue2) {

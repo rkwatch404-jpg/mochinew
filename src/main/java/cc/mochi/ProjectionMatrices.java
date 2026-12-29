@@ -1,7 +1,7 @@
 package cc.mochi;
 
-import net.minecraft.Vec3;
-import net.minecraft.Minecraft;
+import net.minecraft.class_243;
+import net.minecraft.class_310;
 import org.joml.Matrix4f;
 import org.joml.Vector4f;
 
@@ -14,12 +14,12 @@ public class ProjectionMatrices {
       return "proj=" + matrix4f2.toString() + " model=" + matrix4f.toString();
    }
 
-   public static Vec3 computeVec3dForVec3d(Vec3 vec3d) {
-      Minecraft minecraftClient = Minecraft.getInstance();
-      if (minecraftClient != null && minecraftClient.getEntityRenderDispatcher() != null && minecraftClient.getEntityRenderDispatcher().camera != null) {
-         int framebufferHeight = minecraftClient.getWindow().getHeight();
-         int framebufferWidth = minecraftClient.getWindow().getWidth();
-         vector4f.set((float)vec3d.x, (float)vec3d.y, (float)vec3d.z, 1.0F);
+   public static class_243 computeVec3dForVec3d(class_243 vec3d) {
+      class_310 minecraftClient = class_310.method_1551();
+      if (minecraftClient != null && minecraftClient.method_1561() != null && minecraftClient.method_1561().field_4686 != null) {
+         int framebufferHeight = minecraftClient.method_22683().method_4506();
+         int framebufferWidth = minecraftClient.method_22683().method_4489();
+         vector4f.set((float)vec3d.field_1352, (float)vec3d.field_1351, (float)vec3d.field_1350, 1.0F);
          matrix4f.transform(vector4f);
          matrix4f2.transform(vector4f);
          float floatValue = vector4f.w();
@@ -32,7 +32,7 @@ public class ProjectionMatrices {
          float floatValue2 = framebufferWidth * (vector4f.x() * 0.5F + 0.5F);
          float floatValue3 = framebufferHeight * (vector4f.y() * 0.5F + 0.5F);
          float floatValue4 = vector4f.z() * 0.5F + 0.5F;
-         return new Vec3(floatValue2 / UiViewport.getScale(), (framebufferHeight - floatValue3) / UiViewport.getScale(), floatValue4);
+         return new class_243(floatValue2 / UiViewport.getScale(), (framebufferHeight - floatValue3) / UiViewport.getScale(), floatValue4);
       } else {
          return null;
       }

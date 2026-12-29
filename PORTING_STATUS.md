@@ -1,3 +1,15 @@
+
+# ⚡ АКТУАЛЬНЫЙ СТАТУС (отдельный минимальный мод, 2026-12-29)
+- **Сборка сужена до 4 модулей**: TriggerBotModule, XbowCartModule, AutoMaceModule, LungeSwapModule
+  (+ AutoStunModule как кодовая зависимость TriggerBot; НЕ регистрируется, см. ModuleManager.registerModules()).
+- **Компилируемый набор: 305 файлов** (482 в `mochiMinimalExcludes` через `setExcludes(List)`; исходники сохранены).
+- **Миксины: 25 записей в mochi.mixins.json** (24 файла; отцеплены: GUI/HUD/фичевые миксины без потребителей).
+- **Ремап**: scripts/remap_intermediary.py (v3) — дескрипторный джойн, ремонт импортов, перестройка
+  mixin-аннотаций через src_decompiled/mochi.refmap.json; --verify: 0 tokens / 0 lambda$ / 0 yarn-остатков /
+  0 unresolved-imports. Спец-имена: blockBreakingCooldown→destroyDelay, syncSelectedSlot→ensureHasSentCarriedItem.
+- Переключение модулей: через кейбинды (KeyboardMixin, hold/toggle). GUI (ClickGui*) исключён из сборки.
+- Детали: REMAP_REPORT.md.
+
 # Mochi Client: Инвентаризация и план портирования (1.21.11 → Fabric 26.2)
 
 ## Статус переноса исходников

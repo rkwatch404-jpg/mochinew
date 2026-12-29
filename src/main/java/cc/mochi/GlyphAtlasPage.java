@@ -6,7 +6,7 @@ import com.mojang.blaze3d.textures.FilterMode;
 import com.mojang.blaze3d.textures.GpuTexture;
 import com.mojang.blaze3d.textures.GpuTextureView;
 import com.mojang.blaze3d.textures.TextureFormat;
-import net.minecraft.GpuSampler;
+import com.mojang.blaze3d.textures.GpuSampler;
 
 final class GlyphAtlasPage {
    private int intState;

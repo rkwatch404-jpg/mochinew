@@ -1,11 +1,11 @@
 package cc.mochi;
 
 import com.mojang.blaze3d.vertex.VertexFormat.Mode;
-import net.minecraft.RenderType;
-import net.minecraft.BufferBuilder;
-import net.minecraft.DefaultVertexFormat;
-import net.minecraft.ByteBufferBuilder;
-import net.minecraft.MeshData;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.ByteBufferBuilder;
+import com.mojang.blaze3d.vertex.MeshData;
 
 final class WorldRenderBatch {
    private BufferBuilder bufferBuilder;

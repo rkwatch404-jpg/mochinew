@@ -1,6 +1,6 @@
 package cc.mochi;
 
-import net.minecraft.BlockPos;
+import net.minecraft.core.BlockPos;
 
 public record BlockExposure(BlockPos cell, double exposure) {
    public static BlockPos getCell(BlockExposure blockExposure) {

@@ -1,10 +1,10 @@
 package cc.mochi;
 
 import com.mojang.blaze3d.vertex.VertexFormat.Mode;
-import net.minecraft.AABB;
-import net.minecraft.Vec3;
-import net.minecraft.BufferBuilder;
-import net.minecraft.Minecraft;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import net.minecraft.client.Minecraft;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fc;
 import org.joml.Quaternionf;

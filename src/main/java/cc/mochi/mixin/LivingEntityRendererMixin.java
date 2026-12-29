@@ -1,10 +1,10 @@
 package cc.mochi.mixin;
 
 import cc.mochi.RotationManager;
-import net.minecraft.LivingEntityRenderState;
-import net.minecraft.LivingEntity;
-import net.minecraft.Mth;
-import net.minecraft.LivingEntityRenderer;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.util.Mth;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(LivingEntityRenderer.class)
 public class LivingEntityRendererMixin {
    @Inject(
-      method = "updateRenderState(Lnet/minecraft/entity/LivingEntity;Lnet/minecraft/client/render/entity/state/LivingEntityRenderState;F)V",
+      method = "Lnet/minecraft/client/renderer/entity/LivingEntityRenderer;extractRenderState(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;F)V",
       at = @At("RETURN")
    )
    private void mochi$easeLocalLook(LivingEntity entity, LivingEntityRenderState state, float tickDelta, CallbackInfo ci) {

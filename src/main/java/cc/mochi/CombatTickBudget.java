@@ -5,7 +5,7 @@ import cc.mochi.event.impl.world.WorldChangeEvent;
 import java.util.Arrays;
 import java.util.concurrent.ThreadLocalRandom;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.Minecraft;
+import net.minecraft.client.Minecraft;
 
 public final class CombatTickBudget {
    private boolean booleanState;

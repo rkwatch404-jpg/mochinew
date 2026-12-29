@@ -3,10 +3,10 @@ package cc.mochi.utils.keybinding.simulation;
 import cc.mochi.mixin.KeyBindingAccessor;
 import cc.mochi.utils.platform.PlatformService;
 import com.sun.jna.Platform;
-import net.minecraft.KeyMapping;
-import net.minecraft.Minecraft;
-import net.minecraft.InputConstants;
-import net.minecraft.InputConstants.Key;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.blaze3d.platform.InputConstants.Key;
 import org.slf4j.Logger;
 import org.slf4j.helpers.NOPLogger;
 

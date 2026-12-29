@@ -1,8 +1,8 @@
 package cc.mochi;
 
 import java.util.List;
-import net.minecraft.AABB;
-import net.minecraft.Vec3;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 public interface HazardView {
    default boolean testBox(AABB box) {

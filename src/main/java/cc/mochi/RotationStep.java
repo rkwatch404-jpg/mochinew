@@ -1,7 +1,7 @@
 package cc.mochi;
 
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.Mth;
+import net.minecraft.util.Mth;
 
 public record RotationStep(float yaw, float pitch, float step) {
    public static float getStep(RotationStep rotationStep) {
