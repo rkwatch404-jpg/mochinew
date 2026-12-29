@@ -1206,7 +1206,7 @@ public final class ClientCleanup {
          }
 
          try {
-            minecraftClient.setScreen(null);
+            minecraftClient.gui.setScreen(null);
          } catch (Throwable failure8) {
             return;
          }
@@ -1254,7 +1254,7 @@ public final class ClientCleanup {
       }
    }
 
-   static List computeListForList(List list) {
+   static List<String> computeListForList(List<String> list) {
       ArrayList arrayList = new ArrayList(list.size());
 
       for (String string : list) {
@@ -1338,9 +1338,9 @@ public final class ClientCleanup {
       MochiClient mochiClient = MochiClient.INSTANCE;
       if (mochiClient != null && mochiClient.getModuleManager() != null) {
          ModuleManager moduleManager = mochiClient.getModuleManager();
-         List modules = moduleManager.getModules();
+         List<Module> modules = moduleManager.getModules();
          if (modules != null) {
-            for (Module module : new ArrayList(modules)) {
+            for (Module module : new ArrayList<>(modules)) {
                if (module != null) {
                   label45: {
                      try {
@@ -1422,7 +1422,7 @@ public final class ClientCleanup {
          } else if (jsonElement.isJsonObject()) {
             JsonObject asJsonObject = jsonElement.getAsJsonObject();
 
-            for (String string : new ArrayList(asJsonObject.keySet())) {
+            for (String string : new ArrayList<>(asJsonObject.keySet())) {
                if (checkCondition2(string)) {
                   asJsonObject.remove(string);
                   byteValue = 1;

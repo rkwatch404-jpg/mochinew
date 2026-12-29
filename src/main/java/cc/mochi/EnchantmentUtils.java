@@ -28,7 +28,7 @@ public final class EnchantmentUtils {
             return 0;
          }
 
-         for (Holder registryEntry : itemEnchantmentsComponent.keySet()) {
+         for (Holder<Enchantment> registryEntry : itemEnchantmentsComponent.keySet()) {
             if (registryKey.equals(registryEntry.unwrapKey().orElse(null))) {
                ThreadLocalRandom.current().nextInt(13);
                return itemEnchantmentsComponent.getLevel(registryEntry);
@@ -230,7 +230,7 @@ public final class EnchantmentUtils {
 
             String string2 = string.toLowerCase(DataComponentTypesAccess2.getROOT());
 
-            for (Holder registryEntry : itemEnchantmentsComponent.keySet()) {
+            for (Holder<Enchantment> registryEntry : itemEnchantmentsComponent.keySet()) {
                if (registryEntry.unwrapKey().map(objectValue -> contains(string2, (ResourceKey)objectValue)).orElse(false)) {
                   return true;
                }

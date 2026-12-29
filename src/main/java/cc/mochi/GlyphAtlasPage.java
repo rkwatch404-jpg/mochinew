@@ -7,6 +7,7 @@ import com.mojang.blaze3d.textures.GpuTexture;
 import com.mojang.blaze3d.textures.GpuTextureView;
 import com.mojang.blaze3d.textures.TextureFormat;
 import com.mojang.blaze3d.textures.GpuSampler;
+import org.joml.Vector4f;
 
 final class GlyphAtlasPage {
    private int intState;
@@ -20,7 +21,7 @@ final class GlyphAtlasPage {
       this.gpuTexture = RenderSystem.getDevice().createTexture("Mochi glyphs " + intValue, 13, TextureFormat.RED8, 2048, 2048, 1, 1);
       this.gpuTextureView = RenderSystem.getDevice().createTextureView(this.gpuTexture);
       CommandEncoder commandEncoder = RenderSystem.getDevice().createCommandEncoder();
-      commandEncoder.clearColorTexture(this.gpuTexture, 0);
+      commandEncoder.clearColorTexture(this.gpuTexture, new Vector4f(0.0F, 0.0F, 0.0F, 0.0F));
       GpuSampler gpuSampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
       this.textureHandle = new TextureHandle(this.gpuTextureView, gpuSampler, 2048, 2048, true, false);
    }

@@ -406,7 +406,7 @@ public final class RenderUtils {
          }
 
          int rgb = new Color(color.getRed(), color.getGreen(), color.getBlue(), alpha).getRGB();
-         drawContext.drawString(textRenderer, string, intValue + byteValue, intValue2 + byteValue2, rgb, false);
+         drawContext.text(textRenderer, string, intValue + byteValue, intValue2 + byteValue2, rgb, false);
       }
    }
 

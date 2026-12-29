@@ -87,7 +87,7 @@ final class DrawContextRenderBackend implements UiRenderBackend {
          matrices.pushMatrix();
          matrices.translate(x, y);
          matrices.scale(floatValue, floatValue);
-         this.drawContext.drawString(Minecraft.getInstance().font, Component.literal(text), 0, 0, color.getRGB(), false);
+         this.drawContext.text(Minecraft.getInstance().font, Component.literal(text), 0, 0, color.getRGB(), false);
          matrices.popMatrix();
       }
    }

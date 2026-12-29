@@ -34,7 +34,7 @@ public final class HotbarSwapSession implements MinecraftAccess {
       this.updateState();
    }
 
-   private HotbarSwapSession(Object object2, LocalPlayer clientPlayerEntity2, ClientLevel clientWorld2, int intState22, List list) {
+   private HotbarSwapSession(Object object2, LocalPlayer clientPlayerEntity2, ClientLevel clientWorld2, int intState22, List<Integer> list) {
       this.object = object2;
       this.clientPlayerEntity = clientPlayerEntity2;
       this.clientWorld = clientWorld2;

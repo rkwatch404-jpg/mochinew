@@ -59,7 +59,7 @@ jobs:
           mkdir -p build/diagnostics
           grep -E 'error:' build/diagnostics/build-full-log.txt > build/diagnostics/errors-full.txt || true
           grep -B1 -A3 'error:' build/diagnostics/build-full-log.txt > build/diagnostics/errors-context.txt || true
-          grep -oE 'net\.minecraft\.[a-zA-Z0-9_$.]+' build/diagnostics/errors-full.txt | sort -u > build/diagnostics/classes-in-errors.txt || true
+          grep -oE '(net\.minecraft|com\.mojang)\.[a-zA-Z0-9_$]+' build/diagnostics/errors-full.txt | sort -u > build/diagnostics/classes-in-errors.txt || true
           MC_JAR=$(find ~/.gradle/caches -type f -name '*.jar' | grep -E 'minecraft.*(client|merged|mapped|26\.2)' | head -n 1)
           {
             for c in net.minecraft.world.phys.Vec3 \
@@ -80,11 +80,38 @@ jobs:
                      net.minecraft.world.level.block.Blocks \
                      net.minecraft.client.multiplayer.MultiPlayerGameMode \
                      net.minecraft.client.renderer.MultiBufferSource \
+                     net.minecraft.client.renderer.GameRenderer \
+                     net.minecraft.world.level.Level \
+                     net.minecraft.core.BlockPos \
+                     net.minecraft.client.gui.components.ChatComponent \
+                     net.minecraft.client.renderer.RenderType \
+                     net.minecraft.world.level.block.state.properties.DripstoneThickness \
+                     com.mojang.blaze3d.vertex.VertexFormat \
+                     com.mojang.blaze3d.vertex.VertexFormat$Builder \
+                     com.mojang.blaze3d.vertex.VertexFormatElement \
+                     com.mojang.blaze3d.vertex.Tesselator \
+                     com.mojang.blaze3d.vertex.MeshData \
+                     com.mojang.blaze3d.platform.DepthTestFunction \
+                     com.mojang.blaze3d.opengl.GlStateManager \
+                     com.mojang.blaze3d.opengl.GlDevice \
+                     com.mojang.blaze3d.systems.RenderPass \
+                     com.mojang.blaze3d.systems.RenderSystem \
+                     com.mojang.blaze3d.systems.GpuDevice \
+                     com.mojang.blaze3d.systems.CommandEncoder \
+                     com.mojang.blaze3d.textures.GpuTexture \
+                     com.mojang.blaze3d.pipeline.RenderSetupBuilder \
                      $(cat build/diagnostics/classes-in-errors.txt 2>/dev/null); do
               echo "### $c"
               javap -cp "$MC_JAR" "$c" 2>/dev/null || echo "(javap failed for $c)"
             done
           } > build/diagnostics/javap-slices.txt || true
+          {
+            echo '### package listing (classes that actually exist in 26.2)'
+            for pkg in com/mojang/blaze3d/textures com/mojang/blaze3d/vertex com/mojang/blaze3d/platform com/mojang/blaze3d/systems com/mojang/blaze3d/pipeline com/mojang/blaze3d/opengl net/minecraft/world/level/block/state/properties; do
+              echo "-- $pkg"
+              unzip -l "$MC_JAR" 2>/dev/null | grep -E " $pkg/[A-Z][A-Za-z]+\.class" | awk '{print $4}' | grep -v '\$' || true
+            done
+          } > build/diagnostics/package-listing.txt || true
           echo "--- diagnostics ---"
           wc -l build/diagnostics/errors-full.txt build/diagnostics/errors-context.txt build/diagnostics/javap-slices.txt || true
           ERR_COUNT=$(grep -c 'error:' build/diagnostics/errors-full.txt 2>/dev/null || echo 0)

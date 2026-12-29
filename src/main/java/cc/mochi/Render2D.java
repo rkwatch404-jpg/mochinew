@@ -1211,7 +1211,7 @@ public final class Render2D {
 
    public static void updateState21() {
       if (!runnableList.isEmpty()) {
-         ArrayList arrayList = new ArrayList<>(runnableList);
+         ArrayList<Runnable> arrayList = new ArrayList<>(runnableList);
          runnableList.clear();
 
          for (Runnable runnable : arrayList) {

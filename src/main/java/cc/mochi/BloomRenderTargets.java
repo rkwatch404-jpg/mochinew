@@ -17,6 +17,7 @@ import com.mojang.blaze3d.textures.GpuSampler;
 import org.lwjgl.system.MemoryStack;
 import org.slf4j.Logger;
 import org.slf4j.helpers.NOPLogger;
+import java.util.Optional;
 
 final class BloomRenderTargets {
    private int intState;
@@ -154,7 +155,7 @@ final class BloomRenderTargets {
       GpuSampler gpuSampler,
       String string
    ) {
-      com.mojang.blaze3d.systems.RenderPass renderPass = commandEncoder.createRenderPass(() -> computeString(string), gpuTextureView, OptionalInt.empty());
+      com.mojang.blaze3d.systems.RenderPass renderPass = commandEncoder.createRenderPass(() -> computeString(string), gpuTextureView, Optional.empty());
 
       try {
          renderPass.setPipeline(renderPipeline);

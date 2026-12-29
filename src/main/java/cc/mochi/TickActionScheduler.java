@@ -76,7 +76,7 @@ public final class TickActionScheduler {
          }
 
          this.expired = true;
-         List list = List.copyOf(this.scheduledActions);
+         List<ScheduledTickAction> list = List.copyOf(this.scheduledActions);
          this.scheduledActions.clear();
 
          for (ScheduledTickAction scheduledTickAction3 : list) {
@@ -134,7 +134,7 @@ public final class TickActionScheduler {
    public void beginTick() {
       this.currentTick = getCurrentTick(this) + 1L;
       this.expired = false;
-      List list = List.copyOf(this.scheduledActions);
+      List<ScheduledTickAction> list = List.copyOf(this.scheduledActions);
       getScheduledTickActionList(this).clear();
 
       for (ScheduledTickAction scheduledTickAction : list) {

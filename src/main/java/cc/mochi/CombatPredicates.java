@@ -87,7 +87,7 @@ public final class CombatPredicates {
       return entityHitResult.getEntity() instanceof Player var1 && FriendManager.testPlayerEntity(var1);
    }
 
-   public static <T> Collection<T> computeCollectionForClientPlayerEntity3(
+   public static Collection<EntityHitResult> computeCollectionForClientPlayerEntity3(
       LocalPlayer clientPlayerEntity, ItemStack itemStack, Vec3 vec3d, Vec3 vec3d2, float floatValue
    ) {
       AttackRange attackRangeComponent = (AttackRange)itemStack.get(DataComponentTypesAccess.getATTACK_RANGE());
@@ -131,7 +131,7 @@ public final class CombatPredicates {
    }
 
    public static LivingEntity computeLivingEntityForPlayerEntity(
-      Player playerEntity, Vec3 vec3d, Collection collection, boolean booleanValue, double doubleValue
+      Player playerEntity, Vec3 vec3d, Collection<EntityHitResult> collection, boolean booleanValue, double doubleValue
    ) {
       if (collection.stream().anyMatch(objectValue -> testEntityHitResult2((EntityHitResult)objectValue))) {
          return null;

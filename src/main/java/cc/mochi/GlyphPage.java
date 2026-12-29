@@ -37,7 +37,7 @@ class GlyphPage {
          int intValue7 = 0;
          int intValue8 = 0;
          int intValue9 = 0;
-         ArrayList arrayList = new ArrayList();
+         ArrayList<Glyph> arrayList = new ArrayList<>();
          AffineTransform affineTransform = new AffineTransform();
          FontRenderContext fontRenderContext = new FontRenderContext(affineTransform, true, false);
 
