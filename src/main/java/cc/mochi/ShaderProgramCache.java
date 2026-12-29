@@ -8,9 +8,9 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
-import net.minecraft.class_2960;
-import net.minecraft.class_310;
-import net.minecraft.class_3298;
+import net.minecraft.resources.Identifier;
+import net.minecraft.client.Minecraft;
+import net.minecraft.server.packs.resources.Resource;
 import org.lwjgl.opengl.GL20;
 
 public class ShaderProgramCache {
@@ -57,17 +57,17 @@ public class ShaderProgramCache {
    }
 
    private static int compileShaderResource(String string, int intValue) {
-      class_310 minecraftClient = class_310.method_1551();
-      if (minecraftClient != null && minecraftClient.method_1478() != null) {
+      Minecraft minecraftClient = Minecraft.getInstance();
+      if (minecraftClient != null && minecraftClient.getResourceManager() != null) {
          try {
-            class_2960 identifier = class_2960.method_60655("mochi", string);
-            class_3298 resource = (class_3298)minecraftClient.method_1478().method_14486(identifier).orElse(null);
+            Identifier identifier = Identifier.fromNamespaceAndPath("mochi", string);
+            Resource resource = (Resource)minecraftClient.getResourceManager().getResource(identifier).orElse(null);
             if (resource == null) {
                return 0;
             }
 
             String string2;
-            try (InputStream inputStream = resource.method_14482()) {
+            try (InputStream inputStream = resource.open()) {
                string2 = new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
             }
 
@@ -127,8 +127,8 @@ public class ShaderProgramCache {
       }
    }
 
-   private static Map createUniformCache(String string) {
-      return new HashMap();
+   private static Map<String, Integer> createUniformCache(String string) {
+      return new HashMap<>();
    }
 
    private static Integer glGetUniformLocation(Integer integer, String string, String string2) {

@@ -1,18 +1,18 @@
 package cc.mochi;
 
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
-import net.minecraft.class_4587;
-import net.minecraft.class_4587.class_4665;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fc;
 import org.joml.Quaternionfc;
 
-public class CachedMatrixStack extends class_4587 {
+public class CachedMatrixStack extends PoseStack {
    private final ObjectArrayList<MatrixSnapshot> objectArrayList = new ObjectArrayList(8);
    private MatrixSnapshot matrixSnapshot;
 
-   public void method_22903() {
+   public void pushPose() {
       this.objectArrayList
          .add(this.matrixSnapshot = new MatrixSnapshot(new Matrix4f(this.matrixSnapshot.positionMatrix()), new Matrix3f(this.matrixSnapshot.normalMatrix())));
    }
@@ -21,22 +21,22 @@ public class CachedMatrixStack extends class_4587 {
       this.objectArrayList.add(this.matrixSnapshot = new MatrixSnapshot(new Matrix4f(), new Matrix3f()));
    }
 
-   public void method_49278(Quaternionfc quaternion, float originX, float originY, float originZ) {
+   public void rotateAround(Quaternionfc quaternion, float originX, float originY, float originZ) {
       this.matrixSnapshot.positionMatrix().rotateAround(quaternion, originX, originY, originZ);
       this.matrixSnapshot.normalMatrix().rotate(quaternion);
    }
 
-   public void method_34426() {
+   public void setIdentity() {
       this.matrixSnapshot.positionMatrix().identity();
       this.matrixSnapshot.normalMatrix().identity();
    }
 
-   public void method_22907(Quaternionfc quaternion) {
+   public void mulPose(Quaternionfc quaternion) {
       this.matrixSnapshot.positionMatrix().rotate(quaternion);
       this.matrixSnapshot.normalMatrix().rotate(quaternion);
    }
 
-   public void method_22905(float x, float y, float z) {
+   public void scale(float x, float y, float z) {
       this.matrixSnapshot.positionMatrix().scale(x, y, z);
       if (x != y || y != z) {
          float floatValue = 1.0F / x;
@@ -49,26 +49,26 @@ public class CachedMatrixStack extends class_4587 {
       }
    }
 
-   public void method_46416(float x, float y, float z) {
+   public void translate(float x, float y, float z) {
       this.matrixSnapshot.positionMatrix().translate(x, y, z);
    }
 
-   public class_4665 method_23760() {
-      class_4665 entry = new class_4665();
-      entry.method_23761().set(this.matrixSnapshot.positionMatrix());
-      entry.method_23762().set(this.matrixSnapshot.normalMatrix());
+   public Pose last() {
+      Pose entry = new Pose();
+      entry.pose().set(this.matrixSnapshot.positionMatrix());
+      entry.normal().set(this.matrixSnapshot.normalMatrix());
       return entry;
    }
 
-   public void method_34425(Matrix4fc matrix) {
+   public void mulPose(Matrix4fc matrix) {
       this.matrixSnapshot.positionMatrix().mul(matrix);
    }
 
-   public boolean method_67795() {
+   public boolean isEmpty() {
       return this.objectArrayList.size() == 1;
    }
 
-   public void method_22909() {
+   public void popPose() {
       if (this.objectArrayList.size() == 1) {
          throw new IllegalStateException("Trying to pop an empty stack");
       }

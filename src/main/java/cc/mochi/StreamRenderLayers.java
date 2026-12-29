@@ -9,10 +9,10 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.textures.GpuTexture;
 import com.mojang.blaze3d.textures.GpuTextureView;
 import com.mojang.blaze3d.textures.TextureFormat;
-import net.minecraft.class_10868;
-import net.minecraft.class_276;
-import net.minecraft.class_310;
-import net.minecraft.class_758.class_4596;
+import com.mojang.blaze3d.opengl.GlTexture;
+import com.mojang.blaze3d.pipeline.RenderTarget;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.fog.FogRenderer.FogMode;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL13;
 import org.lwjgl.opengl.GL20;
@@ -94,14 +94,14 @@ public final class StreamRenderLayers {
 
    public static void updateState2() {
       if (booleanState4 && counter <= 0 && checkCondition4()) {
-         class_310 minecraftClient = class_310.method_1551();
-         class_276 framebuffer = minecraftClient.method_1522();
-         if (framebuffer != null && framebuffer.method_30278() instanceof class_10868 var2 && gpuTexture3 instanceof class_10868 var3) {
+         Minecraft minecraftClient = Minecraft.getInstance();
+         RenderTarget framebuffer = minecraftClient.getMainRenderTarget();
+         if (framebuffer != null && framebuffer.getDepthTexture() instanceof GlTexture var2 && gpuTexture3 instanceof GlTexture var3) {
             OpenGlStateSnapshot openGlStateSnapshot = OpenGlStateSnapshot.capture();
             int intValue = GL11.glGetInteger(2932);
 
             try {
-               updateState16(var3.method_68427(), var2.method_68427());
+               updateState16(var3.glId(), var2.glId());
                if (GL30.glCheckFramebufferStatus(36160) != 36053) {
                   return;
                }
@@ -128,7 +128,7 @@ public final class StreamRenderLayers {
    }
 
    private static boolean checkCondition() {
-      class_276 framebuffer = class_310.method_1551().method_1522();
+      RenderTarget framebuffer = Minecraft.getInstance().getMainRenderTarget();
       GpuTexture gpuTexture4 = computeGpuTexture();
       if (framebuffer != null && gpuTexture4 != null) {
          int width = gpuTexture4.getWidth(0);
@@ -211,16 +211,16 @@ public final class StreamRenderLayers {
    }
 
    private static void updateStateForGpuTexture(GpuTexture gpuTexture4) {
-      if (gpuTexture2 instanceof class_10868 var1 && gpuTexture4 instanceof class_10868 var2) {
+      if (gpuTexture2 instanceof GlTexture var1 && gpuTexture4 instanceof GlTexture var2) {
          OpenGlStateSnapshot openGlStateSnapshot = OpenGlStateSnapshot.capture();
 
          try {
-            updateState16(var1.method_68427(), 0);
+            updateState16(var1.glId(), 0);
             if (GL30.glCheckFramebufferStatus(36160) == 36053) {
                updateState14(true);
                GL30.glBlendFuncSeparate(1, 771, 1, 771);
                streamFrameShader.updateState(0.0F);
-               updateState12(0, var2.method_68427());
+               updateState12(0, var2.glId());
                GL20.glUniform1i(streamFrameShader.glGetUniformLocation("uLayer"), 0);
                GL11.glDrawArrays(4, 0, 3);
                return;
@@ -232,13 +232,13 @@ public final class StreamRenderLayers {
    }
 
    private static void updateState5() {
-      class_310 minecraftClient = class_310.method_1551();
-      if (minecraftClient != null && minecraftClient.field_1773 != null) {
-         GameRendererAccessor gameRenderer = (GameRendererAccessor)minecraftClient.field_1773;
+      Minecraft minecraftClient = Minecraft.getInstance();
+      if (minecraftClient != null && minecraftClient.gameRenderer != null) {
+         GameRendererAccessor gameRenderer = (GameRendererAccessor)minecraftClient.gameRenderer;
          counter2++;
 
          try {
-            gameRenderer.getGuiRenderer().method_70890(gameRenderer.getFogRenderer().method_71109(class_4596.field_60101));
+            gameRenderer.getGuiRenderer().render(gameRenderer.getFogRenderer().getBuffer(FogMode.NONE));
          } finally {
             counter2--;
          }
@@ -295,13 +295,13 @@ public final class StreamRenderLayers {
    }
 
    private static void updateStateForGpuTexture2(GpuTexture gpuTexture4, GpuTextureView gpuTextureView4) {
-      class_276 framebuffer = class_310.method_1551().method_1522();
+      RenderTarget framebuffer = Minecraft.getInstance().getMainRenderTarget();
       if (counter >= gpuTextureArray.length) {
          throw new IllegalStateException("Stream frame swaps nested too deep");
       }
 
-      gpuTextureArray[counter] = framebuffer.method_30277();
-      gpuTextureViewArray[counter] = framebuffer.method_71639();
+      gpuTextureArray[counter] = framebuffer.getColorTexture();
+      gpuTextureViewArray[counter] = framebuffer.getColorTextureView();
       counter++;
       FramebufferAccessor framebuffer2 = (FramebufferAccessor)framebuffer;
       framebuffer2.mochi$setColorAttachment(gpuTexture4);
@@ -322,8 +322,8 @@ public final class StreamRenderLayers {
             checkCondition3();
          }
 
-         if (booleanState2 && booleanState && gpuTexture2 instanceof class_10868 var0) {
-            OverlayWindowManager.presentTexture(var0.method_68427(), width2, height2);
+         if (booleanState2 && booleanState && gpuTexture2 instanceof GlTexture var0) {
+            OverlayWindowManager.presentTexture(var0.glId(), width2, height2);
          }
       } finally {
          booleanState2 = false;
@@ -382,18 +382,18 @@ public final class StreamRenderLayers {
 
    private static void updateState8() {
       GpuTexture gpuTexture4 = computeGpuTexture();
-      if (gpuTexture2 instanceof class_10868 var1 && gpuTexture instanceof class_10868 var2 && gpuTexture4 instanceof class_10868 var3 && checkCondition4()) {
+      if (gpuTexture2 instanceof GlTexture var1 && gpuTexture instanceof GlTexture var2 && gpuTexture4 instanceof GlTexture var3 && checkCondition4()) {
          OpenGlStateSnapshot openGlStateSnapshot = OpenGlStateSnapshot.capture();
          GL13.glActiveTexture(33985);
          int intValue = GL11.glGetInteger(32873);
 
          try {
-            updateState16(var1.method_68427(), 0);
+            updateState16(var1.glId(), 0);
             if (GL30.glCheckFramebufferStatus(36160) == 36053) {
                updateState14(false);
                streamFrameShader2.updateState(0.0F);
-               updateState12(0, var2.method_68427());
-               updateState12(1, var3.method_68427());
+               updateState12(0, var2.glId());
+               updateState12(1, var3.glId());
                GL20.glUniform1i(streamFrameShader2.glGetUniformLocation("uSnapshot"), 0);
                GL20.glUniform1i(streamFrameShader2.glGetUniformLocation("uMain"), 1);
                GL11.glDrawArrays(4, 0, 3);
@@ -420,7 +420,7 @@ public final class StreamRenderLayers {
    private static void updateState10() {
       if (counter != 0) {
          counter--;
-         class_276 framebuffer = class_310.method_1551().method_1522();
+         RenderTarget framebuffer = Minecraft.getInstance().getMainRenderTarget();
          FramebufferAccessor framebuffer2 = (FramebufferAccessor)framebuffer;
          framebuffer2.mochi$setColorAttachment(gpuTextureArray[counter]);
          framebuffer2.mochi$setColorAttachmentView(gpuTextureViewArray[counter]);
@@ -444,8 +444,8 @@ public final class StreamRenderLayers {
          return gpuTextureArray[0];
       }
 
-      class_276 framebuffer = class_310.method_1551().method_1522();
-      return framebuffer == null ? null : framebuffer.method_30277();
+      RenderTarget framebuffer = Minecraft.getInstance().getMainRenderTarget();
+      return framebuffer == null ? null : framebuffer.getColorTexture();
    }
 
    public static void updateState13(boolean booleanValue) {

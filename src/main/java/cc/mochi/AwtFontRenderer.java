@@ -2,7 +2,7 @@ package cc.mochi;
 
 import com.google.common.base.Preconditions;
 import com.mojang.blaze3d.opengl.GlStateManager;
-import com.mojang.blaze3d.vertex.VertexFormat.class_5596;
+import com.mojang.blaze3d.vertex.VertexFormat.Mode;
 import it.unimi.dsi.fastutil.chars.Char2IntArrayMap;
 import it.unimi.dsi.fastutil.chars.Char2ObjectArrayMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectArrayMap;
@@ -14,11 +14,11 @@ import java.awt.Color;
 import java.awt.Font;
 import java.io.Closeable;
 import java.util.List;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_2960;
-import net.minecraft.class_4587;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.Tesselator;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import net.minecraft.resources.Identifier;
+import com.mojang.blaze3d.vertex.PoseStack;
 import org.joml.Matrix4f;
 import org.lwjgl.opengl.GL11;
 
@@ -32,7 +32,7 @@ public class AwtFontRenderer implements Closeable {
    private final int intState2;
    private final int intState3;
    private int intState4;
-   private static final Object2ObjectArrayMap<class_2960, ObjectList<GlyphDraw>> object2ObjectArrayMap = new Object2ObjectArrayMap();
+   private static final Object2ObjectArrayMap<Identifier, ObjectList<GlyphDraw>> object2ObjectArrayMap = new Object2ObjectArrayMap();
 
    private void updateState(Font[] fontArray2, float floatValue) {
       this.intState = ClientRenderHelpers.max();
@@ -57,7 +57,7 @@ public class AwtFontRenderer implements Closeable {
       this.updateState(fontArray2, floatState2);
    }
 
-   public void updateStateForMatrixStack(class_4587 matrixStack, String string, float floatValue, float floatValue2, Color color) {
+   public void updateStateForMatrixStack(PoseStack matrixStack, String string, float floatValue, float floatValue2, Color color) {
       this.updateStateForMatrixStack2(matrixStack, string, floatValue - this.computeFloat2(string) / 2.0F, floatValue2, color);
    }
 
@@ -99,7 +99,7 @@ public class AwtFontRenderer implements Closeable {
       return intValue2 * (int)Math.floor((double)intValue / intValue2);
    }
 
-   public void updateStateForMatrixStack2(class_4587 matrixStack, String string, float floatValue, float floatValue2, Color color) {
+   public void updateStateForMatrixStack2(PoseStack matrixStack, String string, float floatValue, float floatValue2, Color color) {
       float floatValue3 = color.getRed() / 255.0F;
       float floatValue4 = color.getGreen() / 255.0F;
       float floatValue5 = color.getBlue() / 255.0F;
@@ -108,14 +108,14 @@ public class AwtFontRenderer implements Closeable {
       float floatValue32 = floatValue3;
       float floatValue42 = floatValue4;
       float floatValue52 = floatValue5;
-      matrixStack.method_22903();
-      matrixStack.method_46416(floatValue, floatValue2, 0.0F);
-      matrixStack.method_22905(1.0F / this.intState4, 1.0F / this.intState4, 1.0F);
+      matrixStack.pushPose();
+      matrixStack.translate(floatValue, floatValue2, 0.0F);
+      matrixStack.scale(1.0F / this.intState4, 1.0F / this.intState4, 1.0F);
       GlStateManager._enableBlend();
       GlStateManager._blendFuncSeparate(770, 771, 1, 0);
       GlStateManager._disableCull();
       RenderSystemAccess.updateState2();
-      Matrix4f positionMatrix = matrixStack.method_23760().method_23761();
+      Matrix4f positionMatrix = matrixStack.last().pose();
       char[] charArray = string.toCharArray();
       float floatValue10 = 0.0F;
       float floatValue11 = 0.0F;
@@ -147,7 +147,7 @@ public class AwtFontRenderer implements Closeable {
          } else {
             Glyph glyph = this.computeIfAbsent(charValue);
             if (glyph.getValue() != ' ') {
-               class_2960 identifier = glyph.getOwner().identifier;
+               Identifier identifier = glyph.getOwner().identifier;
                GlyphDraw glyphDraw = new GlyphDraw(floatValue10, floatValue11, floatValue32, floatValue42, floatValue52, glyph);
                ((ObjectList)object2ObjectArrayMap.computeIfAbsent(identifier, objectValue -> createObjectList(objectValue))).add(glyphDraw);
             }
@@ -159,11 +159,11 @@ public class AwtFontRenderer implements Closeable {
       ObjectIterator objectIterator = object2ObjectArrayMap.keySet().iterator();
 
       while (objectIterator.hasNext()) {
-         class_2960 identifier2 = (class_2960)objectIterator.next();
+         Identifier identifier2 = (Identifier)objectIterator.next();
          GL11.glTexParameteri(3553, 10241, 9728);
          GL11.glTexParameteri(3553, 10240, 9728);
-         List list = (List)object2ObjectArrayMap.get(identifier2);
-         class_287 bufferBuilder = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1575);
+         List<GlyphDraw> list = (List<GlyphDraw>)object2ObjectArrayMap.get(identifier2);
+         BufferBuilder bufferBuilder = Tesselator.getInstance().begin(Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
 
          for (GlyphDraw glyphDraw2 : list) {
             float floatValue12 = glyphDraw2.atX();
@@ -179,24 +179,24 @@ public class AwtFontRenderer implements Closeable {
             float floatValue18 = (float)glyph2.getV() / owner.height;
             float floatValue19 = (float)(glyph2.getU() + glyph2.getWidth()) / owner.width;
             float floatValue20 = (float)(glyph2.getV() + glyph2.getHeight()) / owner.height;
-            bufferBuilder.method_22918(positionMatrix, floatValue12 + 0.0F, floatValue13 + height, 0.0F)
-               .method_22913(floatValue17, floatValue20)
-               .method_22915(floatValue14, floatValue15, floatValue16, floatValue6);
-            bufferBuilder.method_22918(positionMatrix, floatValue12 + width, floatValue13 + height, 0.0F)
-               .method_22913(floatValue19, floatValue20)
-               .method_22915(floatValue14, floatValue15, floatValue16, floatValue6);
-            bufferBuilder.method_22918(positionMatrix, floatValue12 + width, floatValue13 + 0.0F, 0.0F)
-               .method_22913(floatValue19, floatValue18)
-               .method_22915(floatValue14, floatValue15, floatValue16, floatValue6);
-            bufferBuilder.method_22918(positionMatrix, floatValue12 + 0.0F, floatValue13 + 0.0F, 0.0F)
-               .method_22913(floatValue17, floatValue18)
-               .method_22915(floatValue14, floatValue15, floatValue16, floatValue6);
+            bufferBuilder.addVertex(positionMatrix, floatValue12 + 0.0F, floatValue13 + height, 0.0F)
+               .setUv(floatValue17, floatValue20)
+               .setColor(floatValue14, floatValue15, floatValue16, floatValue6);
+            bufferBuilder.addVertex(positionMatrix, floatValue12 + width, floatValue13 + height, 0.0F)
+               .setUv(floatValue19, floatValue20)
+               .setColor(floatValue14, floatValue15, floatValue16, floatValue6);
+            bufferBuilder.addVertex(positionMatrix, floatValue12 + width, floatValue13 + 0.0F, 0.0F)
+               .setUv(floatValue19, floatValue18)
+               .setColor(floatValue14, floatValue15, floatValue16, floatValue6);
+            bufferBuilder.addVertex(positionMatrix, floatValue12 + 0.0F, floatValue13 + 0.0F, 0.0F)
+               .setUv(floatValue17, floatValue18)
+               .setColor(floatValue14, floatValue15, floatValue16, floatValue6);
          }
 
          BufferSubmission.updateStateForBufferBuilder(bufferBuilder);
       }
 
-      matrixStack.method_22909();
+      matrixStack.popPose();
       object2ObjectArrayMap.clear();
    }
 

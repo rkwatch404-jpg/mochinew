@@ -10,17 +10,17 @@ import cc.mochi.event.impl.render.RenderHandPostEvent;
 import cc.mochi.event.impl.render.RenderWorldPostEvent;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import net.minecraft.class_11228;
-import net.minecraft.class_243;
-import net.minecraft.class_310;
-import net.minecraft.class_332;
-import net.minecraft.class_4184;
-import net.minecraft.class_437;
-import net.minecraft.class_4587;
-import net.minecraft.class_757;
-import net.minecraft.class_758;
-import net.minecraft.class_9779;
-import net.minecraft.class_758.class_4596;
+import net.minecraft.client.gui.render.GuiRenderer;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.Camera;
+import net.minecraft.client.gui.screens.Screen;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.client.renderer.fog.FogRenderer;
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.renderer.fog.FogRenderer.FogMode;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.spongepowered.asm.mixin.Final;
@@ -31,55 +31,55 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.At.Shift;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(class_757.class)
+@Mixin(GameRenderer.class)
 public class GameRendererMixin {
    @Shadow
    @Final
-   private class_11228 field_59965;
+   private GuiRenderer guiRenderer;
    @Shadow
    @Final
-   private class_758 field_60793;
+   private FogRenderer fogRenderer;
 
-   @Inject(method = "render(Lnet/minecraft/client/render/RenderTickCounter;Z)V", at = @At("TAIL"))
-   private void mochi$endStreamFrame(class_9779 tickCounter, boolean tick, CallbackInfo ci) {
+   @Inject(method = "Lnet/minecraft/client/renderer/GameRenderer;render(Lnet/minecraft/client/DeltaTracker;Z)V", at = @At("TAIL"))
+   private void mochi$endStreamFrame(DeltaTracker tickCounter, boolean tick, CallbackInfo ci) {
       GlCapabilities.updateState();
    }
 
    @Inject(
-      method = "renderWorld",
+      method = "renderLevel",
       at = @At(
          value = "INVOKE",
-         target = "Lnet/minecraft/client/render/WorldRenderer;render(Lnet/minecraft/client/util/ObjectAllocator;Lnet/minecraft/client/render/RenderTickCounter;ZLnet/minecraft/client/render/Camera;Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Lorg/joml/Vector4f;Z)V",
+         target = "Lnet/minecraft/client/renderer/LevelRenderer;renderLevel(Lcom/mojang/blaze3d/resource/GraphicsResourceAllocator;Lnet/minecraft/client/DeltaTracker;ZLnet/minecraft/client/Camera;Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Lorg/joml/Vector4f;Z)V",
          shift = Shift.AFTER
       )
    )
-   private void onWorldRendered(class_9779 tickCounter, CallbackInfo ci) {
+   private void onWorldRendered(DeltaTracker tickCounter, CallbackInfo ci) {
       MochiClient.INSTANCE.getMochiEventBus().post(new RenderWorldPostEvent());
    }
 
-   @Inject(method = "renderWorld", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/GameRenderer;renderHand(FZLorg/joml/Matrix4f;)V"))
-   private void renderHand(class_9779 tickCounter, CallbackInfo ci) {
-      class_310 minecraftClient = class_310.method_1551();
-      class_4184 camera = minecraftClient.field_1773.method_19418();
-      float tickProgress = tickCounter.method_60637(false);
-      float floatValue = this.method_3196(camera, tickProgress, true);
-      ProjectionMatrices.matrix4f2.set(minecraftClient.field_1773.method_22973(floatValue));
-      class_243 cameraPos = camera.method_71156();
-      Quaternionf quaternionf = camera.method_23767().conjugate(new Quaternionf());
+   @Inject(method = "renderLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GameRenderer;renderItemInHand(FZLorg/joml/Matrix4f;)V"))
+   private void renderHand(DeltaTracker tickCounter, CallbackInfo ci) {
+      Minecraft minecraftClient = Minecraft.getInstance();
+      Camera camera = minecraftClient.gameRenderer.getMainCamera();
+      float tickProgress = tickCounter.getGameTimeDeltaPartialTick(false);
+      float floatValue = this.getFov(camera, tickProgress, true);
+      ProjectionMatrices.matrix4f2.set(minecraftClient.gameRenderer.getProjectionMatrix(floatValue));
+      Vec3 cameraPos = camera.position();
+      Quaternionf quaternionf = camera.rotation().conjugate(new Quaternionf());
       Matrix4f matrix4f = new Matrix4f().rotation(quaternionf);
-      matrix4f.translate((float)(-cameraPos.field_1352), (float)(-cameraPos.field_1351), (float)(-cameraPos.field_1350));
+      matrix4f.translate((float)(-cameraPos.x), (float)(-cameraPos.y), (float)(-cameraPos.z));
       ProjectionMatrices.matrix4f.set(matrix4f);
    }
 
    private void callback$mochi$renderScreenForStream$1() {
-      this.field_59965.method_70890(this.field_60793.method_71109(class_4596.field_60101));
+      this.guiRenderer.render(this.fogRenderer.getBuffer(FogMode.NONE));
    }
 
    @WrapOperation(
-      method = "render(Lnet/minecraft/client/render/RenderTickCounter;Z)V",
-      at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screen/Screen;renderWithTooltip(Lnet/minecraft/client/gui/DrawContext;IIF)V")
+      method = "Lnet/minecraft/client/renderer/GameRenderer;render(Lnet/minecraft/client/DeltaTracker;Z)V",
+      at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/Screen;renderWithTooltipAndSubtitles(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V")
    )
-   private void mochi$renderScreenForStream(class_437 screen, class_332 context, int mouseX, int mouseY, float delta, Operation<Void> original) {
+   private void mochi$renderScreenForStream(Screen screen, GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, Operation<Void> original) {
       GlCapabilities.updateStateForScreen(
          screen,
          () -> callback$mochi$renderScreenForStream$0(original, screen, context, mouseX, mouseY, delta),
@@ -88,32 +88,32 @@ public class GameRendererMixin {
    }
 
    @Inject(
-      method = "renderHand",
+      method = "renderItemInHand",
       at = @At(
          value = "INVOKE",
-         target = "Lnet/minecraft/client/render/item/HeldItemRenderer;renderItem(FLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;Lnet/minecraft/client/network/ClientPlayerEntity;I)V"
+         target = "Lnet/minecraft/client/renderer/ItemInHandRenderer;renderHandsWithItems(FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/player/LocalPlayer;I)V"
       )
    )
    private void mochi$beginHandOutline(float tickProgress, boolean sleeping, Matrix4f positionMatrix, CallbackInfo ci) {
-      class_310 minecraftClient = class_310.method_1551();
-      int framebufferWidth = minecraftClient.method_22683().method_4489();
-      int framebufferHeight = minecraftClient.method_22683().method_4506();
+      Minecraft minecraftClient = Minecraft.getInstance();
+      int framebufferWidth = minecraftClient.getWindow().getWidth();
+      int framebufferHeight = minecraftClient.getWindow().getHeight();
       if (framebufferWidth > 0 && framebufferHeight > 0) {
-         float floatValue = this.method_3196(minecraftClient.field_1773.method_19418(), tickProgress, false);
+         float floatValue = this.getFov(minecraftClient.gameRenderer.getMainCamera(), tickProgress, false);
          Matrix4f matrix4f = new Matrix4f().perspective(floatValue * (float) (Math.PI / 180.0), (float)framebufferWidth / framebufferHeight, 0.05F, 100.0F);
          ItemMeshRenderer.updateStateForMatrix4fc(positionMatrix, matrix4f);
       }
    }
 
-   private static void callback$mochi$renderScreenForStream$0(Operation original, class_437 screen, class_332 context, int mouseX, int mouseY, float delta) {
+   private static void callback$mochi$renderScreenForStream$0(Operation original, Screen screen, GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
       original.call(new Object[]{screen, context, mouseX, mouseY, delta});
    }
 
    @Inject(
-      method = "renderHand",
+      method = "renderItemInHand",
       at = @At(
          value = "INVOKE",
-         target = "Lnet/minecraft/client/render/item/HeldItemRenderer;renderItem(FLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;Lnet/minecraft/client/network/ClientPlayerEntity;I)V",
+         target = "Lnet/minecraft/client/renderer/ItemInHandRenderer;renderHandsWithItems(FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/player/LocalPlayer;I)V",
          shift = Shift.AFTER
       )
    )
@@ -123,13 +123,13 @@ public class GameRendererMixin {
    }
 
    @Shadow
-   private float method_3196(class_4184 camera, float tickDelta, boolean changingFov) {
+   private float getFov(Camera camera, float tickDelta, boolean changingFov) {
       throw new AssertionError("shadowed");
    }
 
-   @Inject(method = "renderWorld", at = @At("TAIL"))
-   private void onRenderWorldTail(class_9779 tickCounter, CallbackInfo ci) {
-      RotationManager.updateState2(tickCounter.method_60637(true));
+   @Inject(method = "renderLevel", at = @At("TAIL"))
+   private void onRenderWorldTail(DeltaTracker tickCounter, CallbackInfo ci) {
+      RotationManager.updateState2(tickCounter.getGameTimeDeltaPartialTick(true));
       StreamRenderLayers.updateState2();
    }
 }

@@ -4,8 +4,8 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.textures.GpuTexture;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.class_10868;
-import net.minecraft.class_310;
+import com.mojang.blaze3d.opengl.GlTexture;
+import net.minecraft.client.Minecraft;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL13;
 import org.lwjgl.opengl.GL14;
@@ -266,10 +266,10 @@ public final class KawaseBlurRenderer {
       }
 
       BlurQuality blurQuality2 = blurQuality == null ? BlurQuality.BALANCED : blurQuality;
-      class_310 minecraftClient = class_310.method_1551();
-      if (minecraftClient != null && minecraftClient.method_1522() != null) {
-         GpuTexture colorAttachment = minecraftClient.method_1522().method_30277();
-         if (!(colorAttachment instanceof class_10868 var10)) {
+      Minecraft minecraftClient = Minecraft.getInstance();
+      if (minecraftClient != null && minecraftClient.getMainRenderTarget() != null) {
+         GpuTexture colorAttachment = minecraftClient.getMainRenderTarget().getColorTexture();
+         if (!(colorAttachment instanceof GlTexture var10)) {
             updateState3(
                "KawaseBlur: framebuffer color attachment is not a GlTexture ("
                   + (colorAttachment == null ? "null" : colorAttachment.getClass().getName())
@@ -277,7 +277,7 @@ public final class KawaseBlurRenderer {
             );
             return false;
          } else {
-            int glId = var10.method_68427();
+            int glId = var10.glId();
             if (glId != 0 && GL11.glIsTexture(glId)) {
                OpenGlStateSnapshot openGlStateSnapshot = OpenGlStateSnapshot.capture();
 

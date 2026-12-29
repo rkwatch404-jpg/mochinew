@@ -74,7 +74,7 @@ final class FontResourceCache {
          return stbFontRendererArray;
       }
 
-      ArrayList arrayList = new ArrayList();
+      ArrayList<StbFontRenderer> arrayList = new ArrayList<>();
 
       for (String string : fontResourceFamily.resources) {
          StbFontRenderer stbFontRenderer = computeStbFontRenderer(string);

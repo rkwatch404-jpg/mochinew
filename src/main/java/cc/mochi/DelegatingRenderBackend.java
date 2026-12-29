@@ -1,7 +1,7 @@
 package cc.mochi;
 
 import java.awt.Color;
-import net.minecraft.class_2960;
+import net.minecraft.resources.Identifier;
 
 abstract class DelegatingRenderBackend implements UiRenderBackend {
    protected final UiRenderBackend uiRenderBackend;
@@ -16,7 +16,7 @@ abstract class DelegatingRenderBackend implements UiRenderBackend {
    }
 
    private void drawTextureRegion2(
-      class_2960 identifier,
+      Identifier identifier,
       float floatValue,
       float floatValue2,
       float floatValue3,
@@ -353,7 +353,7 @@ abstract class DelegatingRenderBackend implements UiRenderBackend {
 
    @Override
    public void drawTextureRegion(
-      class_2960 identifier,
+      Identifier identifier,
       float floatValue,
       float floatValue2,
       float floatValue3,

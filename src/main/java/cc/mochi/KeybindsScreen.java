@@ -6,7 +6,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.class_310;
+import net.minecraft.client.Minecraft;
 
 public final class KeybindsScreen extends UiScreen {
    private final TextInputModel textInputModel = new TextInputModel(32);
@@ -102,9 +102,9 @@ public final class KeybindsScreen extends UiScreen {
          UiControlAccess.getINSTANCE().getProfileManager().updateState3("default", true);
       }
 
-      class_310 minecraftClient = class_310.method_1551();
+      Minecraft minecraftClient = Minecraft.getInstance();
       if (minecraftClient != null) {
-         minecraftClient.method_1507(new ClickGuiScreen());
+         minecraftClient.setScreen(new ClickGuiScreen());
       }
    }
 
@@ -794,10 +794,10 @@ public final class KeybindsScreen extends UiScreen {
    }
 
    public static void setScreen() {
-      class_310.method_1551().method_1507(new KeybindsScreen());
+      Minecraft.getInstance().setScreen(new KeybindsScreen());
    }
 
-   public void method_25419() {
+   public void onClose() {
       this.updateState();
    }
 

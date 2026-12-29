@@ -5,8 +5,8 @@ import cc.mochi.mixin.MinecraftClientAccessor;
 import cc.mochi.utils.keybinding.simulation.ClickSimulator;
 import java.util.concurrent.ThreadLocalRandom;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.class_1779;
-import net.minecraft.class_1799;
+import net.minecraft.world.item.ExperienceBottleItem;
+import net.minecraft.world.item.ItemStack;
 
 public class FastXPModule extends Module {
    private final DoubleSetting skipChanceSetting;
@@ -114,13 +114,13 @@ public class FastXPModule extends Module {
    private void onTickEvent(TickEvent tickEvent) {
       if (MinecraftClientAccess33.getPlayer(mc) != null
          && MinecraftClientAccess33.getOptions(mc) != null
-         && mc.field_1690.field_1904.method_1434()
+         && mc.options.keyUse.isDown()
          && MinecraftClientAccess33.getCurrentScreen(mc) == null
          && !this.checkCondition()) {
-         class_1799 mainHandStack = MinecraftClientAccess33.getPlayer(mc).method_6047();
-         class_1799 offHandStack = mc.field_1724.method_6079();
-         boolean booleanValue = mainHandStack.method_7909() instanceof class_1779;
-         boolean booleanValue2 = offHandStack.method_7909() instanceof class_1779;
+         ItemStack mainHandStack = MinecraftClientAccess33.getPlayer(mc).getMainHandItem();
+         ItemStack offHandStack = mc.player.getOffhandItem();
+         boolean booleanValue = mainHandStack.getItem() instanceof ExperienceBottleItem;
+         boolean booleanValue2 = offHandStack.getItem() instanceof ExperienceBottleItem;
          if (booleanValue || this.offHandSetting.isOn() && booleanValue2) {
             long longValue = System.currentTimeMillis();
             if (longValue >= getLongState(this)) {
@@ -154,11 +154,11 @@ public class FastXPModule extends Module {
    }
 
    private boolean checkCondition() {
-      if (!MinecraftClientAccess33.getOptions(mc).field_1886.method_1434()
-         && !MinecraftClientAccess33.getPlayer(mc).method_6039()
-         && !mc.field_1724.method_6115()) {
+      if (!MinecraftClientAccess33.getOptions(mc).keyAttack.isDown()
+         && !MinecraftClientAccess33.getPlayer(mc).isBlocking()
+         && !mc.player.isUsingItem()) {
          ThreadLocalRandom.current().nextInt(3);
-         if (!MinecraftClientAccess33.getPlayer(mc).method_5624() && !MinecraftClientAccess33.getPlayer(mc).method_5715()) {
+         if (!MinecraftClientAccess33.getPlayer(mc).isSprinting() && !MinecraftClientAccess33.getPlayer(mc).isShiftKeyDown()) {
             return false;
          }
       }

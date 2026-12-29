@@ -1,10 +1,10 @@
 package cc.mochi;
 
-import com.mojang.blaze3d.vertex.VertexFormat.class_5596;
-import net.minecraft.class_238;
-import net.minecraft.class_243;
-import net.minecraft.class_287;
-import net.minecraft.class_310;
+import com.mojang.blaze3d.vertex.VertexFormat.Mode;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import net.minecraft.client.Minecraft;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fc;
 import org.joml.Quaternionf;
@@ -14,11 +14,11 @@ import org.slf4j.helpers.NOPLogger;
 
 public final class Render3D {
    private static final Logger logger = NOPLogger.NOP_LOGGER;
-   private static final WorldRenderBatch worldRenderBatch = new WorldRenderBatch(WorldRenderLayers.renderLayer3, class_5596.field_27379, false);
+   private static final WorldRenderBatch worldRenderBatch = new WorldRenderBatch(WorldRenderLayers.renderLayer3, Mode.TRIANGLES, false);
    private static double x;
-   private static final WorldRenderBatch worldRenderBatch2 = new WorldRenderBatch(WorldRenderLayers.renderLayer, class_5596.field_27379, false);
-   private static final WorldRenderBatch worldRenderBatch3 = new WorldRenderBatch(WorldRenderLayers.renderLayer4, class_5596.field_27377, true);
-   private static final WorldRenderBatch worldRenderBatch4 = new WorldRenderBatch(WorldRenderLayers.renderLayer2, class_5596.field_27377, true);
+   private static final WorldRenderBatch worldRenderBatch2 = new WorldRenderBatch(WorldRenderLayers.renderLayer, Mode.TRIANGLES, false);
+   private static final WorldRenderBatch worldRenderBatch3 = new WorldRenderBatch(WorldRenderLayers.renderLayer4, Mode.LINES, true);
+   private static final WorldRenderBatch worldRenderBatch4 = new WorldRenderBatch(WorldRenderLayers.renderLayer2, Mode.LINES, true);
    private static final Matrix4f matrix4f = new Matrix4f();
    private static final Vector3f vector3f = new Vector3f();
    private static float floatState;
@@ -173,12 +173,12 @@ public final class Render3D {
    }
 
    public static void updateStateForVec3d(
-      class_243 vec3d, class_243 vec3d2, double doubleValue, double doubleValue2, int intValue, int intValue2, int intValue3, boolean booleanValue
+      Vec3 vec3d, Vec3 vec3d2, double doubleValue, double doubleValue2, int intValue, int intValue2, int intValue3, boolean booleanValue
    ) {
-      class_243 vec3d3 = vec3d2.method_1027() < 1.0E-9 ? new class_243(0.0, 1.0, 0.0) : vec3d2.method_1029();
-      class_243 vec3d4 = Math.abs(vec3d3.field_1351) < 0.9 ? new class_243(0.0, 1.0, 0.0) : new class_243(1.0, 0.0, 0.0);
-      class_243 vec3d5 = vec3d3.method_1036(vec3d4).method_1029();
-      class_243 vec3d6 = vec3d3.method_1036(vec3d5);
+      Vec3 vec3d3 = vec3d2.lengthSqr() < 1.0E-9 ? new Vec3(0.0, 1.0, 0.0) : vec3d2.normalize();
+      Vec3 vec3d4 = Math.abs(vec3d3.y) < 0.9 ? new Vec3(0.0, 1.0, 0.0) : new Vec3(1.0, 0.0, 0.0);
+      Vec3 vec3d5 = vec3d3.cross(vec3d4).normalize();
+      Vec3 vec3d6 = vec3d3.cross(vec3d5);
       int intValue4 = Math.max(3, intValue3);
       double doubleValue62 = 1.0;
       double doubleValue72 = 0.0;
@@ -188,21 +188,21 @@ public final class Render3D {
          double doubleValue6 = Math.cos(doubleValue5);
          double doubleValue7 = Math.sin(doubleValue5);
          updateState3(
-            vec3d.field_1352 + (vec3d5.field_1352 * doubleValue62 + vec3d6.field_1352 * doubleValue72) * doubleValue,
-            vec3d.field_1351 + (vec3d5.field_1351 * doubleValue62 + vec3d6.field_1351 * doubleValue72) * doubleValue,
-            vec3d.field_1350 + (vec3d5.field_1350 * doubleValue62 + vec3d6.field_1350 * doubleValue72) * doubleValue,
+            vec3d.x + (vec3d5.x * doubleValue62 + vec3d6.x * doubleValue72) * doubleValue,
+            vec3d.y + (vec3d5.y * doubleValue62 + vec3d6.y * doubleValue72) * doubleValue,
+            vec3d.z + (vec3d5.z * doubleValue62 + vec3d6.z * doubleValue72) * doubleValue,
             intValue,
-            vec3d.field_1352 + (vec3d5.field_1352 * doubleValue62 + vec3d6.field_1352 * doubleValue72) * doubleValue2,
-            vec3d.field_1351 + (vec3d5.field_1351 * doubleValue62 + vec3d6.field_1351 * doubleValue72) * doubleValue2,
-            vec3d.field_1350 + (vec3d5.field_1350 * doubleValue62 + vec3d6.field_1350 * doubleValue72) * doubleValue2,
+            vec3d.x + (vec3d5.x * doubleValue62 + vec3d6.x * doubleValue72) * doubleValue2,
+            vec3d.y + (vec3d5.y * doubleValue62 + vec3d6.y * doubleValue72) * doubleValue2,
+            vec3d.z + (vec3d5.z * doubleValue62 + vec3d6.z * doubleValue72) * doubleValue2,
             intValue2,
-            vec3d.field_1352 + (vec3d5.field_1352 * doubleValue6 + vec3d6.field_1352 * doubleValue7) * doubleValue2,
-            vec3d.field_1351 + (vec3d5.field_1351 * doubleValue6 + vec3d6.field_1351 * doubleValue7) * doubleValue2,
-            vec3d.field_1350 + (vec3d5.field_1350 * doubleValue6 + vec3d6.field_1350 * doubleValue7) * doubleValue2,
+            vec3d.x + (vec3d5.x * doubleValue6 + vec3d6.x * doubleValue7) * doubleValue2,
+            vec3d.y + (vec3d5.y * doubleValue6 + vec3d6.y * doubleValue7) * doubleValue2,
+            vec3d.z + (vec3d5.z * doubleValue6 + vec3d6.z * doubleValue7) * doubleValue2,
             intValue2,
-            vec3d.field_1352 + (vec3d5.field_1352 * doubleValue6 + vec3d6.field_1352 * doubleValue7) * doubleValue,
-            vec3d.field_1351 + (vec3d5.field_1351 * doubleValue6 + vec3d6.field_1351 * doubleValue7) * doubleValue,
-            vec3d.field_1350 + (vec3d5.field_1350 * doubleValue6 + vec3d6.field_1350 * doubleValue7) * doubleValue,
+            vec3d.x + (vec3d5.x * doubleValue6 + vec3d6.x * doubleValue7) * doubleValue,
+            vec3d.y + (vec3d5.y * doubleValue6 + vec3d6.y * doubleValue7) * doubleValue,
+            vec3d.z + (vec3d5.z * doubleValue6 + vec3d6.z * doubleValue7) * doubleValue,
             intValue,
             booleanValue
          );
@@ -220,10 +220,10 @@ public final class Render3D {
       return booleanState;
    }
 
-   public static void updateStateForVec3d2(class_243 vec3d, float floatState2) {
-      x = vec3d.field_1352;
-      y = vec3d.field_1351;
-      z = vec3d.field_1350;
+   public static void updateStateForVec3d2(Vec3 vec3d, float floatState2) {
+      x = vec3d.x;
+      y = vec3d.y;
+      z = vec3d.z;
       floatState = floatState2;
       booleanState = true;
    }
@@ -231,13 +231,13 @@ public final class Render3D {
    private Render3D() {
    }
 
-   public static void updateStateForBox(class_238 box, float floatValue, int intValue, boolean booleanValue) {
-      double minX = box.field_1323;
-      double minY = box.field_1322;
-      double minZ = box.field_1321;
-      double maxX = box.field_1320;
-      double maxY = box.field_1325;
-      double maxZ = box.field_1324;
+   public static void updateStateForBox(AABB box, float floatValue, int intValue, boolean booleanValue) {
+      double minX = box.minX;
+      double minY = box.minY;
+      double minZ = box.minZ;
+      double maxX = box.maxX;
+      double maxY = box.maxY;
+      double maxZ = box.maxZ;
       updateState9(minX, minY, minZ, maxX, minY, minZ, floatValue, intValue, booleanValue);
       updateState9(maxX, minY, minZ, maxX, minY, maxZ, floatValue, intValue, booleanValue);
       updateState9(maxX, minY, maxZ, minX, minY, maxZ, floatValue, intValue, booleanValue);
@@ -378,13 +378,13 @@ public final class Render3D {
       }
    }
 
-   public static void updateStateForBox2(class_238 box, int intValue, boolean booleanValue) {
-      double minX = box.field_1323;
-      double minY = box.field_1322;
-      double minZ = box.field_1321;
-      double maxX = box.field_1320;
-      double maxY = box.field_1325;
-      double maxZ = box.field_1324;
+   public static void updateStateForBox2(AABB box, int intValue, boolean booleanValue) {
+      double minX = box.minX;
+      double minY = box.minY;
+      double minZ = box.minZ;
+      double maxX = box.maxX;
+      double maxY = box.maxY;
+      double maxZ = box.maxZ;
       updateState3(minX, minY, minZ, intValue, maxX, minY, minZ, intValue, maxX, minY, maxZ, intValue, minX, minY, maxZ, intValue, booleanValue);
       updateState3(minX, maxY, minZ, intValue, maxX, maxY, minZ, intValue, maxX, maxY, maxZ, intValue, minX, maxY, maxZ, intValue, booleanValue);
       updateState3(minX, minY, minZ, intValue, maxX, minY, minZ, intValue, maxX, maxY, minZ, intValue, minX, maxY, minZ, intValue, booleanValue);
@@ -405,7 +405,7 @@ public final class Render3D {
       boolean booleanValue
    ) {
       if (booleanState && intValue >>> 24 != 0) {
-         class_287 bufferBuilder = (booleanValue ? worldRenderBatch4 : worldRenderBatch3).computeBufferBuilder();
+         BufferBuilder bufferBuilder = (booleanValue ? worldRenderBatch4 : worldRenderBatch3).computeBufferBuilder();
          float floatValue2 = (float)(doubleValue - x);
          float floatValue3 = (float)(doubleValue2 - y);
          float floatValue4 = (float)(doubleValue3 - z);
@@ -420,14 +420,14 @@ public final class Render3D {
             floatValue8 /= floatValue11;
             floatValue9 /= floatValue11;
             floatValue10 /= floatValue11;
-            bufferBuilder.method_22912(floatValue2, floatValue3, floatValue4)
-               .method_39415(intValue)
-               .method_22914(floatValue8, floatValue9, floatValue10)
-               .method_75298(floatValue);
-            bufferBuilder.method_22912(floatValue5, floatValue6, floatValue7)
-               .method_39415(intValue)
-               .method_22914(floatValue8, floatValue9, floatValue10)
-               .method_75298(floatValue);
+            bufferBuilder.addVertex(floatValue2, floatValue3, floatValue4)
+               .setColor(intValue)
+               .setNormal(floatValue8, floatValue9, floatValue10)
+               .setLineWidth(floatValue);
+            bufferBuilder.addVertex(floatValue5, floatValue6, floatValue7)
+               .setColor(intValue)
+               .setNormal(floatValue8, floatValue9, floatValue10)
+               .setLineWidth(floatValue);
          }
       }
    }
@@ -448,10 +448,10 @@ public final class Render3D {
       boolean booleanValue
    ) {
       if (booleanState && (intValue | intValue2 | intValue3) >>> 24 != 0) {
-         class_287 bufferBuilder = (booleanValue ? worldRenderBatch2 : worldRenderBatch).computeBufferBuilder();
-         bufferBuilder.method_22912((float)(doubleValue - x), (float)(doubleValue2 - y), (float)(doubleValue3 - z)).method_39415(intValue);
-         bufferBuilder.method_22912((float)(doubleValue4 - x), (float)(doubleValue5 - y), (float)(doubleValue6 - z)).method_39415(intValue2);
-         bufferBuilder.method_22912((float)(doubleValue7 - x), (float)(doubleValue8 - y), (float)(doubleValue9 - z)).method_39415(intValue3);
+         BufferBuilder bufferBuilder = (booleanValue ? worldRenderBatch2 : worldRenderBatch).computeBufferBuilder();
+         bufferBuilder.addVertex((float)(doubleValue - x), (float)(doubleValue2 - y), (float)(doubleValue3 - z)).setColor(intValue);
+         bufferBuilder.addVertex((float)(doubleValue4 - x), (float)(doubleValue5 - y), (float)(doubleValue6 - z)).setColor(intValue2);
+         bufferBuilder.addVertex((float)(doubleValue7 - x), (float)(doubleValue8 - y), (float)(doubleValue9 - z)).setColor(intValue3);
       }
    }
 
@@ -482,9 +482,9 @@ public final class Render3D {
    }
 
    private static boolean checkCondition() {
-      class_310 minecraftClient = class_310.method_1551();
-      if (minecraftClient != null && minecraftClient.field_1773 != null) {
-         Quaternionf rotation = minecraftClient.field_1773.method_19418().method_23767();
+      Minecraft minecraftClient = Minecraft.getInstance();
+      if (minecraftClient != null && minecraftClient.gameRenderer != null) {
+         Quaternionf rotation = minecraftClient.gameRenderer.getMainCamera().rotation();
          rotation.transform(1.0F, 0.0F, 0.0F, vector3f);
          rotation.transform(0.0F, 1.0F, 0.0F, vector3f2);
          return true;
@@ -493,8 +493,8 @@ public final class Render3D {
       }
    }
 
-   public static class_243 createVec3d() {
-      return new class_243(x, y, z);
+   public static Vec3 createVec3d() {
+      return new Vec3(x, y, z);
    }
 
    public static int computeInt2(int intValue, int intValue2) {

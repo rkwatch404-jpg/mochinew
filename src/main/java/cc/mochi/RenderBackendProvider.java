@@ -1,7 +1,7 @@
 package cc.mochi;
 
-import net.minecraft.class_2960;
-import net.minecraft.class_332;
+import net.minecraft.resources.Identifier;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 public interface RenderBackendProvider {
    void resetResources();
@@ -9,10 +9,10 @@ public interface RenderBackendProvider {
    boolean isFallback();
 
    void drawTexture(
-      class_332 var1,
+      GuiGraphicsExtractor var1,
       int var2,
       int var3,
-      class_2960 var4,
+      Identifier var4,
       float var5,
       float var6,
       float var7,
@@ -30,7 +30,7 @@ public interface RenderBackendProvider {
 
    void initialize();
 
-   UiRenderBackend openUnscaled(class_332 var1, int var2, int var3);
+   UiRenderBackend openUnscaled(GuiGraphicsExtractor var1, int var2, int var3);
 
-   UiRenderBackend openScaled(class_332 var1, int var2, int var3);
+   UiRenderBackend openScaled(GuiGraphicsExtractor var1, int var2, int var3);
 }

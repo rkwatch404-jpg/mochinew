@@ -32,7 +32,6 @@
     "KeyBindingAccessor",
     "LivingEntityAccessor",
     "LivingEntityRendererMixin",
-    "RenderLayerAccessor",
-    "WorldRendererAccessor"
+    "RenderLayerAccessor"
   ]
 }
