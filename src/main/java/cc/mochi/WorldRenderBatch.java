@@ -1,23 +1,23 @@
 package cc.mochi;
 
-import com.mojang.blaze3d.vertex.VertexFormat.Mode;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.ByteBufferBuilder;
-import com.mojang.blaze3d.vertex.MeshData;
+import com.mojang.blaze3d.vertex.VertexFormat.class_5596;
+import net.minecraft.class_1921;
+import net.minecraft.class_287;
+import net.minecraft.class_290;
+import net.minecraft.class_9799;
+import net.minecraft.class_9801;
 
 final class WorldRenderBatch {
-   private BufferBuilder bufferBuilder;
-   private ByteBufferBuilder bufferAllocator;
-   private final RenderType renderLayer;
-   private final Mode drawMode;
+   private class_287 bufferBuilder;
+   private class_9799 bufferAllocator;
+   private final class_1921 renderLayer;
+   private final class_5596 drawMode;
    private final boolean booleanState;
 
    public void updateState() {
       if (this.bufferBuilder != null) {
          try {
-            MeshData builtBuffer = this.bufferBuilder.build();
+            class_9801 builtBuffer = this.bufferBuilder.method_60794();
             if (builtBuffer != null) {
                builtBuffer.close();
             }
@@ -30,27 +30,27 @@ final class WorldRenderBatch {
 
    public void updateState2() {
       if (this.bufferBuilder != null) {
-         MeshData builtBuffer = this.bufferBuilder.build();
+         class_9801 builtBuffer = this.bufferBuilder.method_60794();
          this.bufferBuilder = null;
          if (builtBuffer != null) {
-            this.renderLayer.draw(builtBuffer);
+            this.renderLayer.method_60895(builtBuffer);
          }
       }
    }
 
-   public BufferBuilder computeBufferBuilder() {
+   public class_287 computeBufferBuilder() {
       if (this.bufferBuilder == null) {
          if (this.bufferAllocator == null) {
-            this.bufferAllocator = new ByteBufferBuilder(65536);
+            this.bufferAllocator = new class_9799(65536);
          }
 
-         this.bufferBuilder = new BufferBuilder(this.bufferAllocator, this.drawMode, this.booleanState ? DefaultVertexFormat.POSITION_COLOR_NORMAL_LINE_WIDTH : DefaultVertexFormat.POSITION_COLOR);
+         this.bufferBuilder = new class_287(this.bufferAllocator, this.drawMode, this.booleanState ? class_290.field_63455 : class_290.field_1576);
       }
 
       return this.bufferBuilder;
    }
 
-   public WorldRenderBatch(RenderType renderLayer2, Mode drawMode2, boolean booleanState2) {
+   public WorldRenderBatch(class_1921 renderLayer2, class_5596 drawMode2, boolean booleanState2) {
       this.renderLayer = renderLayer2;
       this.drawMode = drawMode2;
       this.booleanState = booleanState2;

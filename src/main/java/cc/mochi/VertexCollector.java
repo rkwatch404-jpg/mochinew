@@ -1,8 +1,8 @@
 package cc.mochi;
 
-import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.class_4588;
 
-final class VertexCollector implements VertexConsumer {
+final class VertexCollector implements class_4588 {
    private float x2;
    private float y2;
    private float v2;
@@ -11,13 +11,13 @@ final class VertexCollector implements VertexConsumer {
    private boolean booleanState;
    private float u2;
 
-   public VertexConsumer setUv(float u, float v) {
+   public class_4588 method_22913(float u, float v) {
       this.u2 = u;
       this.v2 = v;
       return this;
    }
 
-   public VertexConsumer addVertex(float x, float y, float z) {
+   public class_4588 method_22912(float x, float y, float z) {
       this.updateState();
       this.x2 = x;
       this.y2 = y;
@@ -27,14 +27,14 @@ final class VertexCollector implements VertexConsumer {
       return this;
    }
 
-   public VertexConsumer setUv2(int u, int v) {
+   public class_4588 method_22921(int u, int v) {
       return this;
    }
 
    public VertexCollector() {
    }
 
-   public VertexConsumer setNormal(float x, float y, float z) {
+   public class_4588 method_22914(float x, float y, float z) {
       return this;
    }
 
@@ -46,19 +46,19 @@ final class VertexCollector implements VertexConsumer {
       this.booleanState = false;
    }
 
-   public VertexConsumer setColor(int red, int green, int blue, int alpha) {
+   public class_4588 method_1336(int red, int green, int blue, int alpha) {
       return this;
    }
 
-   public VertexConsumer setUv1(int u, int v) {
+   public class_4588 method_60796(int u, int v) {
       return this;
    }
 
-   public VertexConsumer setColor(int argb) {
+   public class_4588 method_39415(int argb) {
       return this;
    }
 
-   public VertexConsumer setLineWidth(float width) {
+   public class_4588 method_75298(float width) {
       return this;
    }
 

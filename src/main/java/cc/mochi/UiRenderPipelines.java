@@ -11,7 +11,7 @@ import com.mojang.blaze3d.systems.GpuDevice;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormatElement;
-import com.mojang.blaze3d.vertex.VertexFormat.Mode;
+import com.mojang.blaze3d.vertex.VertexFormat.class_5596;
 import com.mojang.blaze3d.vertex.VertexFormatElement.Type;
 import com.mojang.blaze3d.vertex.VertexFormatElement.Usage;
 import java.io.IOException;
@@ -20,9 +20,9 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import com.mojang.blaze3d.shaders.UniformType;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import net.minecraft.resources.Identifier;
+import net.minecraft.class_10789;
+import net.minecraft.class_290;
+import net.minecraft.class_2960;
 
 final class UiRenderPipelines {
    static final VertexFormatElement SHAPE_ELEMENT = registerVertexElement();
@@ -41,29 +41,29 @@ final class UiRenderPipelines {
    static final RenderPipeline UI_EMISSIVE = createUiPipeline("pipeline/ui_emissive", true);
    static final RenderPipeline BLOOM_PREFILTER = fullscreenPipelineBuilder("pipeline/bloom_prefilter", "bloom/downsample")
       .withShaderDefine("MOCHI_PREFILTER")
-      .withUniform("MochiBloom", UniformType.UNIFORM_BUFFER)
+      .withUniform("MochiBloom", class_10789.field_60031)
       .withSampler("Source")
       .withoutBlend()
       .build();
    static final RenderPipeline BLOOM_DOWNSAMPLE = fullscreenPipelineBuilder("pipeline/bloom_downsample", "bloom/downsample")
-      .withUniform("MochiBloom", UniformType.UNIFORM_BUFFER)
+      .withUniform("MochiBloom", class_10789.field_60031)
       .withSampler("Source")
       .withoutBlend()
       .build();
    static final RenderPipeline BLOOM_UPSAMPLE = fullscreenPipelineBuilder("pipeline/bloom_upsample", "bloom/upsample")
-      .withUniform("MochiBloom", UniformType.UNIFORM_BUFFER)
+      .withUniform("MochiBloom", class_10789.field_60031)
       .withSampler("Source")
       .withBlend(BlendFunction.ADDITIVE)
       .build();
    static final RenderPipeline BLOOM_COMPOSITE = fullscreenPipelineBuilder("pipeline/bloom_composite", "bloom/composite")
-      .withUniform("MochiBloom", UniformType.UNIFORM_BUFFER)
+      .withUniform("MochiBloom", class_10789.field_60031)
       .withSampler("Source")
       .withSampler("Core")
       .withBlend(BlendFunction.ADDITIVE)
       .withColorWrite(true, false)
       .build();
    static final RenderPipeline AURORA_BACKDROP = fullscreenPipelineBuilder("pipeline/aurora_backdrop", "backdrop/aurora")
-      .withUniform("MochiBackdrop", UniformType.UNIFORM_BUFFER)
+      .withUniform("MochiBackdrop", class_10789.field_60031)
       .withBlend(BlendFunction.TRANSLUCENT_PREMULTIPLIED_ALPHA)
       .withColorWrite(true, false)
       .build();
@@ -74,21 +74,21 @@ final class UiRenderPipelines {
 
    private static Builder fullscreenPipelineBuilder(String pipelinePath, String fragmentShaderPath) {
       return RenderPipeline.builder(new Snippet[0])
-         .withLocation(Identifier.fromNamespaceAndPath("mochi", pipelinePath))
-         .withVertexShader(Identifier.fromNamespaceAndPath("mochi", "bloom/fullscreen"))
-         .withFragmentShader(Identifier.fromNamespaceAndPath("mochi", fragmentShaderPath))
+         .withLocation(class_2960.method_60655("mochi", pipelinePath))
+         .withVertexShader(class_2960.method_60655("mochi", "bloom/fullscreen"))
+         .withFragmentShader(class_2960.method_60655("mochi", fragmentShaderPath))
          .withDepthWrite(false)
          .withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST)
          .withCull(false)
-         .withVertexFormat(DefaultVertexFormat.EMPTY, Mode.TRIANGLES);
+         .withVertexFormat(class_290.field_60033, class_5596.field_27379);
    }
 
-   private static String loadShaderSource(Identifier shaderId, ShaderType shaderType) {
-      if (!"mochi".equals(shaderId.getNamespace())) {
+   private static String loadShaderSource(class_2960 shaderId, ShaderType shaderType) {
+      if (!"mochi".equals(shaderId.method_12836())) {
          return null;
       }
 
-      String string = "assets/mochi/shaders/" + shaderId.getPath() + (shaderType == ShaderType.VERTEX ? ".vsh" : ".fsh");
+      String string = "assets/mochi/shaders/" + shaderId.method_12832() + (shaderType == ShaderType.VERTEX ? ".vsh" : ".fsh");
       return SHADER_SOURCE_CACHE.computeIfAbsent(string, resourcePath -> readResourceUtf8(resourcePath));
    }
 
@@ -158,16 +158,16 @@ final class UiRenderPipelines {
 
    private static RenderPipeline createUiPipeline(String pipelinePath, boolean emissive) {
       Builder builder = RenderPipeline.builder(new Snippet[0])
-         .withLocation(Identifier.fromNamespaceAndPath("mochi", pipelinePath))
-         .withVertexShader(Identifier.fromNamespaceAndPath("mochi", "ui/ui"))
-         .withFragmentShader(Identifier.fromNamespaceAndPath("mochi", "ui/ui"))
-         .withUniform("MochiUi", UniformType.UNIFORM_BUFFER)
+         .withLocation(class_2960.method_60655("mochi", pipelinePath))
+         .withVertexShader(class_2960.method_60655("mochi", "ui/ui"))
+         .withFragmentShader(class_2960.method_60655("mochi", "ui/ui"))
+         .withUniform("MochiUi", class_10789.field_60031)
          .withSampler("Sampler0")
          .withBlend(BlendFunction.TRANSLUCENT_PREMULTIPLIED_ALPHA)
          .withDepthWrite(false)
          .withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST)
          .withCull(false)
-         .withVertexFormat(UI_VERTEX_FORMAT, Mode.QUADS);
+         .withVertexFormat(UI_VERTEX_FORMAT, class_5596.field_27382);
       if (emissive) {
          builder.withShaderDefine("MOCHI_EMISSIVE");
       }

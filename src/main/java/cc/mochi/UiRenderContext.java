@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import org.joml.Matrix3x2fStack;
 
 public final class UiRenderContext {
@@ -16,7 +16,7 @@ public final class UiRenderContext {
    private final Map<String, Float> fontHeightCache;
    private float clipWidth;
    private final Map<String, Float> textWidthCache = new HashMap<>();
-   private GuiGraphicsExtractor drawContext;
+   private GuiGraphics drawContext;
    private float clipHeight;
    private static final Color TRANSPARENT = new Color(0, 0, 0, 0);
    private boolean clipEnabled;
@@ -42,7 +42,7 @@ public final class UiRenderContext {
       getUiRenderBackend(this).popOpacity();
    }
 
-   public void setDrawContext(GuiGraphicsExtractor drawContext2) {
+   public void setDrawContext(GuiGraphics drawContext2) {
       setDrawContext(this, drawContext2);
    }
 
@@ -421,7 +421,7 @@ public final class UiRenderContext {
       this.uiRenderBackend.pushBloom(Math.max(0.0F, floatValue));
    }
 
-   public static GuiGraphicsExtractor getDrawContext(UiRenderContext uiRenderContext) {
+   public static GuiGraphics getDrawContext(UiRenderContext uiRenderContext) {
       return uiRenderContext.drawContext;
    }
 
@@ -518,7 +518,7 @@ public final class UiRenderContext {
       getClipStack(this).clear();
    }
 
-   public static void setDrawContext(UiRenderContext uiRenderContext, GuiGraphicsExtractor drawContext2) {
+   public static void setDrawContext(UiRenderContext uiRenderContext, GuiGraphics drawContext2) {
       uiRenderContext.drawContext = drawContext2;
    }
 
@@ -586,7 +586,7 @@ public final class UiRenderContext {
    }
 
    public void drawItemStack(ItemStack itemStack, float x, float y, float size) {
-      GuiGraphicsExtractor drawContext2 = getDrawContext(this);
+      GuiGraphics drawContext2 = getDrawContext(this);
       if (drawContext2 != null && itemStack != null && !itemStack.isEmpty() && !(size <= 0.0F)) {
          float floatValue = x * this.scale;
          float floatValue2 = y * this.scale;

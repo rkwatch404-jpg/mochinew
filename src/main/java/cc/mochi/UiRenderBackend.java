@@ -1,7 +1,7 @@
 package cc.mochi;
 
 import java.awt.Color;
-import net.minecraft.resources.Identifier;
+import net.minecraft.class_2960;
 
 public interface UiRenderBackend extends AutoCloseable {
    default void drawShadow(float x, float y, float width, float height, float radius, float blur, float offset, Color color) {
@@ -86,7 +86,7 @@ public interface UiRenderBackend extends AutoCloseable {
    void fillGlowingRoundedRect(float var1, float var2, float var3, float var4, float var5, Color var6, Color var7, float var8, float var9);
 
    default void drawTextureRegion(
-      Identifier identifier,
+      class_2960 identifier,
       float floatValue,
       float floatValue2,
       float floatValue3,

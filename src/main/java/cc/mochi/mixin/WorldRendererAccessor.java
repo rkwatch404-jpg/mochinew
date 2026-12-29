@@ -1,12 +1,12 @@
 package cc.mochi.mixin;
 
-import net.minecraft.client.renderer.culling.Frustum;
-import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.class_4604;
+import net.minecraft.class_761;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-@Mixin(LevelRenderer.class)
+@Mixin(class_761.class)
 public interface WorldRendererAccessor {
-   @Accessor("capturedFrustum:Lnet/minecraft/client/renderer/culling/Frustum;")
-   Frustum getFrustum();
+   @Accessor("capturedFrustum")
+   class_4604 getFrustum();
 }

@@ -918,6 +918,14 @@ public final class ChatAccess {
         bg = bg.replace(f"'{keep}'", f"'{keep}'")
     # collapse possible dangling empty lines in the list literal
     bg = re.sub("\\n\\n(    )'", "\\n\\1'", bg)
+    # self-heal: loom 1.20 rejects `include` of flat-file jars ("not a module
+    # component"); norbit/orbit are bundled via META-INF/jars + fabric.mod.json
+    bg = bg.replace(
+        "    include implementation(files('libs/norbit-1.2.0.jar'))",
+        "    implementation files('libs/norbit-1.2.0.jar')")
+    bg = bg.replace(
+        "    include implementation(files('libs/orbit-0.2.4.jar'))",
+        "    implementation files('libs/orbit-0.2.4.jar')")
     bgp.write_text(bg, encoding='utf-8')
     LOG.append('build.gradle: ScreenAccess/EntityTypeBridge removed from excludes')
 

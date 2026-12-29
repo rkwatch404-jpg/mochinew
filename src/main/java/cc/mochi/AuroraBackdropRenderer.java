@@ -8,7 +8,6 @@ import com.mojang.blaze3d.textures.GpuTextureView;
 import java.nio.ByteBuffer;
 import java.util.OptionalInt;
 import org.lwjgl.system.MemoryStack;
-import java.util.Optional;
 
 final class AuroraBackdropRenderer {
    private GpuBuffer gpuBuffer;
@@ -70,7 +69,7 @@ final class AuroraBackdropRenderer {
          memoryStack.close();
       }
 
-      com.mojang.blaze3d.systems.RenderPass renderPass = commandEncoder.createRenderPass(() -> getStringConstant(), gpuTextureView, Optional.empty());
+      com.mojang.blaze3d.systems.RenderPass renderPass = commandEncoder.createRenderPass(() -> getStringConstant(), gpuTextureView, OptionalInt.empty());
 
       try {
          renderPass.setPipeline(UiRenderPipelines.AURORA_BACKDROP);
