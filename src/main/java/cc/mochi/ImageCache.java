@@ -17,11 +17,11 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
-import net.minecraft.class_1044;
-import net.minecraft.class_12137;
-import net.minecraft.class_2960;
-import net.minecraft.class_310;
-import net.minecraft.class_1011.class_1012;
+import net.minecraft.client.renderer.texture.AbstractTexture;
+import com.mojang.blaze3d.textures.GpuSampler;
+import net.minecraft.resources.Identifier;
+import net.minecraft.client.Minecraft;
+import com.mojang.blaze3d.platform.NativeImage.Format;
 import org.lwjgl.stb.STBImage;
 import org.lwjgl.system.MemoryStack;
 import org.lwjgl.system.MemoryUtil;
@@ -98,7 +98,7 @@ final class ImageCache {
 
       GpuTexture texture = RenderSystem.getDevice().createTexture("Mochi image " + string, 5, TextureFormat.RGBA8, intValue, intValue2, 1, intValue3);
       CommandEncoder commandEncoder = RenderSystem.getDevice().createCommandEncoder();
-      commandEncoder.writeToTexture(texture, byteBuffer, class_1012.field_4997, 0, 0, 0, 0, intValue, intValue2);
+      commandEncoder.writeToTexture(texture, byteBuffer, Format.RGBA, 0, 0, 0, 0, intValue, intValue2);
       ByteBuffer byteBuffer2 = byteBuffer;
       int intValue4 = intValue;
       int intValue5 = intValue2;
@@ -110,7 +110,7 @@ final class ImageCache {
 
          try {
             updateStateForByteBuffer2(byteBuffer2, intValue4, intValue5, byteBuffer3, intValue7, intValue8);
-            commandEncoder.writeToTexture(texture, byteBuffer3, class_1012.field_4997, intValue6, 0, 0, 0, intValue7, intValue8);
+            commandEncoder.writeToTexture(texture, byteBuffer3, Format.RGBA, intValue6, 0, 0, 0, intValue7, intValue8);
          } catch (RuntimeException failure) {
             MemoryUtil.memFree(byteBuffer3);
             throw failure;
@@ -130,7 +130,7 @@ final class ImageCache {
       }
 
       GpuTextureView textureView = RenderSystem.getDevice().createTextureView(texture);
-      class_12137 gpuSampler = RenderSystem.getSamplerCache().method_76520(FilterMode.LINEAR, true);
+      GpuSampler gpuSampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR, true);
       return new TextureResource(texture, textureView, new TextureHandle(textureView, gpuSampler, intValue, intValue2, true, false));
    }
 
@@ -213,19 +213,19 @@ final class ImageCache {
       return textureResource2;
    }
 
-   TextureHandle computeTextureHandleForIdentifier(class_2960 identifier) {
-      class_310 minecraftClient = class_310.method_1551();
+   TextureHandle computeTextureHandleForIdentifier(Identifier identifier) {
+      Minecraft minecraftClient = Minecraft.getInstance();
       if (minecraftClient != null && identifier != null) {
-         class_1044 texture = minecraftClient.method_1531().method_4619(identifier);
+         AbstractTexture texture = minecraftClient.getTextureManager().getTexture(identifier);
          if (texture == null) {
             return null;
          }
 
-         GpuTextureView glTextureView = texture.method_71659();
+         GpuTextureView glTextureView = texture.getTextureView();
          return glTextureView != null && !glTextureView.isClosed()
             ? new TextureHandle(
                glTextureView,
-               RenderSystem.getSamplerCache().method_75294(FilterMode.NEAREST),
+               RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST),
                glTextureView.getWidth(0),
                glTextureView.getHeight(0),
                false,

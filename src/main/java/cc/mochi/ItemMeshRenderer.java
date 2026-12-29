@@ -3,24 +3,24 @@ package cc.mochi;
 import cc.mochi.mixin.RenderLayerAccessor;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.textures.GpuTextureView;
-import com.mojang.blaze3d.vertex.VertexFormat.class_5596;
+import com.mojang.blaze3d.vertex.VertexFormat.Mode;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import net.minecraft.class_10017;
-import net.minecraft.class_1058;
-import net.minecraft.class_10868;
-import net.minecraft.class_12247;
-import net.minecraft.class_1297;
-import net.minecraft.class_1921;
-import net.minecraft.class_3879;
-import net.minecraft.class_4587;
-import net.minecraft.class_4588;
-import net.minecraft.class_630;
-import net.minecraft.class_777;
-import net.minecraft.class_12247.class_12337;
-import net.minecraft.class_4587.class_4665;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import com.mojang.blaze3d.opengl.GlTexture;
+import net.minecraft.client.renderer.rendertype.RenderSetup;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.model.Model;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.rendertype.RenderSetup.TextureAndSampler;
+import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import org.joml.Matrix4fc;
 
 public final class ItemMeshRenderer {
@@ -33,11 +33,11 @@ public final class ItemMeshRenderer {
    private static boolean booleanState;
    private static volatile boolean booleanState2;
    private static boolean booleanState3;
-   private static final Map<class_10017, Integer> integerByEntityRenderState = new IdentityHashMap<>();
-   private static final Map<class_1921, Integer> integerByRenderLayer = new IdentityHashMap<>();
+   private static final Map<EntityRenderState, Integer> integerByEntityRenderState = new IdentityHashMap<>();
+   private static final Map<RenderType, Integer> integerByRenderLayer = new IdentityHashMap<>();
    private static int intState;
 
-   private static boolean testRenderLayer(class_1921 renderLayer) {
+   private static boolean testRenderLayer(RenderType renderLayer) {
       if (renderLayer == null) {
          return false;
       }
@@ -61,7 +61,7 @@ public final class ItemMeshRenderer {
       return itemMeshContext2.transform;
    }
 
-   public static void updateStateForEntity(class_1297 entity, class_10017 entityRenderState) {
+   public static void updateStateForEntity(Entity entity, EntityRenderState entityRenderState) {
       EntityFlagProvider entityFlagProvider2 = entityFlagProvider;
       if (booleanState && entityFlagProvider2 != null && entity != null && entityRenderState != null) {
          int intValue;
@@ -81,8 +81,8 @@ public final class ItemMeshRenderer {
       return itemMeshContext3.glint ? itemMeshContext3.mesh : null;
    }
 
-   private static class_4588 computeVertexConsumerForSprite(class_1058 sprite) {
-      return sprite == null ? vertexCollector : sprite.method_24108(vertexCollector);
+   private static VertexConsumer computeVertexConsumerForSprite(TextureAtlasSprite sprite) {
+      return sprite == null ? vertexCollector : sprite.wrap(vertexCollector);
    }
 
    public static void updateState() {
@@ -98,8 +98,8 @@ public final class ItemMeshRenderer {
       }
    }
 
-   private static int computeIntForRenderLayer(class_1921 renderLayer) {
-      if (renderLayer.method_23033() != class_5596.field_27382) {
+   private static int computeIntForRenderLayer(RenderType renderLayer) {
+      if (renderLayer.mode() != Mode.QUADS) {
          return -1;
       }
 
@@ -112,14 +112,14 @@ public final class ItemMeshRenderer {
             && !string.contains("shadow")
             && !string.contains("crumbling")
             && !string.startsWith("outline")) {
-            class_12247 renderSetup = renderLayer2.mochi$getRenderSetup();
-            class_12337 texture = (class_12337)renderSetup.method_75926().get("Sampler0");
+            RenderSetup renderSetup = renderLayer2.mochi$getRenderSetup();
+            TextureAndSampler texture = (TextureAndSampler)renderSetup.getTextures().get("Sampler0");
             if (texture == null) {
                return 0;
             }
 
-            GpuTextureView gpuTextureView = texture.comp_5226();
-            return gpuTextureView != null && gpuTextureView.texture() instanceof class_10868 var6 ? var6.method_68427() : -1;
+            GpuTextureView gpuTextureView = texture.textureView();
+            return gpuTextureView != null && gpuTextureView.texture() instanceof GlTexture var6 ? var6.glId() : -1;
          } else {
             return -1;
          }
@@ -128,7 +128,7 @@ public final class ItemMeshRenderer {
       }
    }
 
-   public static void updateStateForEntityRenderState(class_10017 entityRenderState) {
+   public static void updateStateForEntityRenderState(EntityRenderState entityRenderState) {
       if (booleanState) {
          updateState6();
          Integer integer = integerByEntityRenderState.get(entityRenderState);
@@ -168,11 +168,11 @@ public final class ItemMeshRenderer {
    }
 
    public static void updateStateForModelPart(
-      class_630 modelPart, class_4587 matrixStack, class_1921 renderLayer, int intValue, int intValue2, class_1058 sprite
+      ModelPart modelPart, PoseStack matrixStack, RenderType renderLayer, int intValue, int intValue2, TextureAtlasSprite sprite
    ) {
       if (checkCondition() && testRenderLayer(renderLayer)) {
          try {
-            modelPart.method_22698(matrixStack, computeVertexConsumerForSprite(sprite), intValue, intValue2);
+            modelPart.render(matrixStack, computeVertexConsumerForSprite(sprite), intValue, intValue2);
          } catch (RuntimeException var10) {
          } finally {
             vertexCollector.updateState();
@@ -181,12 +181,12 @@ public final class ItemMeshRenderer {
    }
 
    public static void updateStateForModel(
-      class_3879 model, Object objectValue, class_4587 matrixStack, class_1921 renderLayer, int intValue, int intValue2, class_1058 sprite
+      Model model, Object objectValue, PoseStack matrixStack, RenderType renderLayer, int intValue, int intValue2, TextureAtlasSprite sprite
    ) {
       if (checkCondition() && testRenderLayer(renderLayer)) {
          try {
-            model.method_2819(objectValue);
-            model.method_62100(matrixStack, computeVertexConsumerForSprite(sprite), intValue, intValue2, -1);
+            model.setupAnim(objectValue);
+            model.renderToBuffer(matrixStack, computeVertexConsumerForSprite(sprite), intValue, intValue2, -1);
          } catch (RuntimeException var11) {
          } finally {
             vertexCollector.updateState();
@@ -194,13 +194,13 @@ public final class ItemMeshRenderer {
       }
    }
 
-   public static void updateStateForMatrixStack(class_4587 matrixStack, List list, class_1921 renderLayer, int intValue, int intValue2) {
+   public static void updateStateForMatrixStack(PoseStack matrixStack, List list, RenderType renderLayer, int intValue, int intValue2) {
       if (checkCondition() && list != null && !list.isEmpty() && testRenderLayer(renderLayer)) {
          try {
-            class_4665 entry = matrixStack.method_23760();
+            Pose entry = matrixStack.last();
 
-            for (class_777 bakedQuad : list) {
-               vertexCollector.method_22919(entry, bakedQuad, 1.0F, 1.0F, 1.0F, 1.0F, intValue, intValue2);
+            for (BakedQuad bakedQuad : list) {
+               vertexCollector.putBulkData(entry, bakedQuad, 1.0F, 1.0F, 1.0F, 1.0F, intValue, intValue2);
                vertexCollector.updateState();
             }
          } catch (RuntimeException var11) {

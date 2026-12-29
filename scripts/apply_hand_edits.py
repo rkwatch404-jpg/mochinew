@@ -23,6 +23,7 @@ Contents (all evidence-based, see REMAP_REPORT.md):
      CartCollisionScene, CombatPredicates.
 """
 
+import json
 import pathlib
 import re
 import sys
@@ -792,6 +793,45 @@ public final class EntityTypeBridge {
     edit(SRC / 'WorldHazardView.java',
         ('blockState.getValue(BoxAccess.getTHICKNESS()) == BoxAccess.getTIP()',
          'String.valueOf(blockState.getValue(BoxAccess.getTHICKNESS())).equalsIgnoreCase("tip")'))
+
+    # --- runtime run-35: Minecraft.destroy renamed stop() in 26.2 (javap slice) ---
+    edit(SRC / 'mixin' / 'MinecraftClientMixin.java',
+        ('@Inject(method = "destroy", at = @At("HEAD"))', '@Inject(method = "stop", at = @At("HEAD"))'))
+
+    # --- runtime run-35: 26.2 extractArmedEntityRenderState no longer calls
+    #     getMainHandItem(); the item now flows through getItemHeldByArm(arm)
+    #     (26.2-mcp sources). Wrap that and substitute only the main arm. ---
+    edit(SRC / 'mixin' / 'ArmedEntityRenderStateMixin.java',
+        ('import net.minecraft.world.entity.LivingEntity;\n',
+         'import net.minecraft.world.entity.HumanoidArm;\nimport net.minecraft.world.entity.LivingEntity;\n'))
+    edit(SRC / 'mixin' / 'ArmedEntityRenderStateMixin.java',
+        ('''   @WrapOperation(
+      method = "extractArmedEntityRenderState",
+      at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getMainHandItem()Lnet/minecraft/world/item/ItemStack;")
+   )
+   private static ItemStack mochi$visualMainHand(LivingEntity entity, Operation<ItemStack> original) {
+      return HotbarSwapCoordinator.computeItemStackForLivingEntity(entity, (ItemStack)original.call(new Object[]{entity}));
+   }''',
+         '''   @WrapOperation(
+      method = "extractArmedEntityRenderState",
+      at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getItemHeldByArm(Lnet/minecraft/world/entity/HumanoidArm;)Lnet/minecraft/world/item/ItemStack;")
+   )
+   private static ItemStack mochi$visualMainHand(LivingEntity entity, HumanoidArm arm, Operation<ItemStack> original) {
+      ItemStack itemStack = (ItemStack)original.call(new Object[]{entity, arm});
+      return arm == entity.getMainArm()
+         ? HotbarSwapCoordinator.computeItemStackForLivingEntity(entity, itemStack)
+         : itemStack;
+   }'''))
+
+    # --- runtime run-35: LevelRenderer.capturedFrustum is gone in 26.2 and the
+    #     accessor has no consumers in the 4-module closure -> drop the mixin ---
+    mjp = REPO / 'src' / 'main' / 'resources' / 'mochi.mixins.json'
+    mjd = json.loads(mjp.read_text(encoding='utf-8'))
+    for key in ('mixins', 'client'):
+        if key in mjd and 'WorldRendererAccessor' in mjd[key]:
+            mjd[key].remove('WorldRendererAccessor')
+            LOG.append('mixins.json: WorldRendererAccessor removed (capturedFrustum gone in 26.2)')
+    mjp.write_text(json.dumps(mjd, indent=2) + '\n', encoding='utf-8')
 
     # --- ChatAccess: 26.2 has NO ChatComponent accessor (Gui.getChat gone;
     #     javap -p of Gui/Minecraft shows no chat field). Locate the live

@@ -143,7 +143,7 @@ public class MinecraftClientMixin implements MinecraftAccess {
       }
    }
 
-   @Inject(method = "destroy", at = @At("HEAD"))
+   @Inject(method = "stop", at = @At("HEAD"))
    public void stopInject(CallbackInfo ci) {
       if (MochiClient.INSTANCE != null) {
          ProfileManager profileManager = MochiClient.INSTANCE.getProfileManager();

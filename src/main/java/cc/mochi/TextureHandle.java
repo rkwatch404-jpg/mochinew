@@ -1,14 +1,14 @@
 package cc.mochi;
 
 import com.mojang.blaze3d.textures.GpuTextureView;
-import net.minecraft.class_12137;
+import com.mojang.blaze3d.textures.GpuSampler;
 
-public record TextureHandle(GpuTextureView view, class_12137 sampler, int width, int height, boolean premultiplied, boolean flipY) {
+public record TextureHandle(GpuTextureView view, GpuSampler sampler, int width, int height, boolean premultiplied, boolean flipY) {
    public int getHeight() {
       return this.height;
    }
 
-   public class_12137 getSampler() {
+   public GpuSampler getSampler() {
       return this.sampler;
    }
 

@@ -6,13 +6,13 @@ import cc.mochi.Render3D;
 import cc.mochi.StreamRenderLayers;
 import cc.mochi.event.impl.render.Render3DEvent;
 import com.mojang.blaze3d.buffers.GpuBufferSlice;
-import net.minecraft.class_243;
-import net.minecraft.class_310;
-import net.minecraft.class_4184;
-import net.minecraft.class_4587;
-import net.minecraft.class_761;
-import net.minecraft.class_9779;
-import net.minecraft.class_9922;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Camera;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.DeltaTracker;
+import com.mojang.blaze3d.resource.GraphicsResourceAllocator;
 import org.joml.Matrix4f;
 import org.joml.Vector4f;
 import org.spongepowered.asm.mixin.Mixin;
@@ -21,22 +21,22 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.At.Shift;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(class_761.class)
+@Mixin(LevelRenderer.class)
 public class WorldRendererMixin {
    @Inject(
-      method = "method_62214",
-      at = @At(value = "INVOKE:LAST", target = "Lnet/minecraft/client/render/VertexConsumerProvider$Immediate;draw()V", shift = Shift.AFTER)
+      method = "lambda$addMainPass$1",
+      at = @At(value = "INVOKE:LAST", target = "Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;endBatch()V", shift = Shift.AFTER)
    )
    private void mochi$renderWorldVisuals(CallbackInfo ci) {
-      class_310 minecraftClient = class_310.method_1551();
-      if (MochiClient.INSTANCE != null && minecraftClient.field_1687 != null && minecraftClient.field_1773 != null) {
-         class_243 cameraPos = minecraftClient.field_1773.method_19418().method_71156();
-         float tickProgress = minecraftClient.method_61966().method_60637(true);
+      Minecraft minecraftClient = Minecraft.getInstance();
+      if (MochiClient.INSTANCE != null && minecraftClient.level != null && minecraftClient.gameRenderer != null) {
+         Vec3 cameraPos = minecraftClient.gameRenderer.getMainCamera().position();
+         float tickProgress = minecraftClient.getDeltaTracker().getGameTimeDeltaPartialTick(true);
          boolean booleanValue = StreamRenderLayers.checkCondition2();
          Render3D.updateStateForVec3d2(cameraPos, tickProgress);
 
          try {
-            MochiClient.INSTANCE.getMochiEventBus().post(new Render3DEvent(new class_4587(), cameraPos, tickProgress));
+            MochiClient.INSTANCE.getMochiEventBus().post(new Render3DEvent(new PoseStack(), cameraPos, tickProgress));
          } finally {
             try {
                Render3D.updateState11();
@@ -49,12 +49,12 @@ public class WorldRendererMixin {
       }
    }
 
-   @Inject(method = "render", at = @At("HEAD"))
+   @Inject(method = "renderLevel", at = @At("HEAD"))
    private void mochi$beginOutlineFrame(
-      class_9922 allocator,
-      class_9779 tickCounter,
+      GraphicsResourceAllocator allocator,
+      DeltaTracker tickCounter,
       boolean renderBlockOutline,
-      class_4184 camera,
+      Camera camera,
       Matrix4f positionMatrix,
       Matrix4f basicProjectionMatrix,
       Matrix4f projectionMatrix,
@@ -67,12 +67,12 @@ public class WorldRendererMixin {
       Render3D.mul(positionMatrix, basicProjectionMatrix);
    }
 
-   @Inject(method = "render", at = @At("RETURN"))
+   @Inject(method = "renderLevel", at = @At("RETURN"))
    private void mochi$endOutlineFrame(
-      class_9922 allocator,
-      class_9779 tickCounter,
+      GraphicsResourceAllocator allocator,
+      DeltaTracker tickCounter,
       boolean renderBlockOutline,
-      class_4184 camera,
+      Camera camera,
       Matrix4f positionMatrix,
       Matrix4f basicProjectionMatrix,
       Matrix4f projectionMatrix,

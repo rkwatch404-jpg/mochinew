@@ -2,14 +2,14 @@ package cc.mochi;
 
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.class_238;
+import net.minecraft.world.phys.AABB;
 
-public record PredictedEntityPath(List<class_238> boxes, int landTick, boolean airborne) {
+public record PredictedEntityPath(List<AABB> boxes, int landTick, boolean airborne) {
    public int getLandTick() {
       return this.landTick;
    }
 
-   public static List<class_238> getBoxes(PredictedEntityPath predictedEntityPath) {
+   public static List<AABB> getBoxes(PredictedEntityPath predictedEntityPath) {
       return predictedEntityPath.boxes;
    }
 
@@ -21,9 +21,9 @@ public record PredictedEntityPath(List<class_238> boxes, int landTick, boolean a
       return predictedEntityPath.landTick;
    }
 
-   public class_238 computeBox() {
+   public AABB computeBox() {
       ThreadLocalRandom.current().nextInt(11);
-      class_238 box;
+      AABB box;
       if (getLandTick2(this) >= 0) {
          ThreadLocalRandom.current().nextInt(14);
          box = this.boxes.get(getLandTick2(this));
@@ -42,7 +42,7 @@ public record PredictedEntityPath(List<class_238> boxes, int landTick, boolean a
       return getBoxes(this);
    }
 
-   public class_238 get(int intValue) {
+   public AABB get(int intValue) {
       return this.boxes.get(Math.min(Math.max(0, intValue), getBoxes(this).size() - 1));
    }
 }

@@ -4,7 +4,7 @@ import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 
 public abstract class UiScreen extends Screen {
@@ -18,8 +18,8 @@ public abstract class UiScreen extends Screen {
    }
 
    public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
-      double pointX = click.comp_4798() / this.computeFloat6();
-      double pointY = click.comp_4799() / this.computeFloat6();
+      double pointX = click.x() / this.computeFloat6();
+      double pointY = click.y() / this.computeFloat6();
       if (this.checkCondition2(pointX, pointY, click.button())) {
          return true;
       }
@@ -32,7 +32,7 @@ public abstract class UiScreen extends Screen {
       return false;
    }
 
-   public void renderBackground(GuiGraphics context, int mouseX, int mouseY, float deltaTicks) {
+   public void renderBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
    }
 
    public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
@@ -61,7 +61,7 @@ public abstract class UiScreen extends Screen {
    }
 
    public boolean mouseDragged(MouseButtonEvent click, double offsetX, double offsetY) {
-      getUiContext(this).getInputRouter().updateDrag(click.comp_4798() / this.computeFloat6(), click.comp_4799() / this.computeFloat6());
+      getUiContext(this).getInputRouter().updateDrag(click.x() / this.computeFloat6(), click.y() / this.computeFloat6());
       return true;
    }
 
@@ -78,7 +78,7 @@ public abstract class UiScreen extends Screen {
    }
 
    public boolean mouseReleased(MouseButtonEvent click) {
-      getUiContext(this).getInputRouter().endDrag(click.comp_4798() / this.computeFloat6(), click.comp_4799() / this.computeFloat6());
+      getUiContext(this).getInputRouter().endDrag(click.x() / this.computeFloat6(), click.y() / this.computeFloat6());
       return true;
    }
 
@@ -112,7 +112,7 @@ public abstract class UiScreen extends Screen {
       uiScreen.floatState2 = floatState22;
    }
 
-   public void render(GuiGraphics context, int mouseX, int mouseY, float deltaTicks) {
+   public void render(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
       long timestampNanos2 = System.nanoTime();
       float deltaSeconds = Math.min(0.1F, Math.max(1.0E-4F, (float)(timestampNanos2 - this.timestampNanos) * 1.0E-9F));
       setTimestampNanos(this, timestampNanos2);

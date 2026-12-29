@@ -12,11 +12,12 @@ import com.mojang.blaze3d.textures.GpuTextureView;
 import com.mojang.blaze3d.textures.TextureFormat;
 import java.nio.ByteBuffer;
 import java.util.OptionalInt;
-import net.minecraft.class_10865;
-import net.minecraft.class_12137;
+import com.mojang.blaze3d.opengl.GlDevice;
+import com.mojang.blaze3d.textures.GpuSampler;
 import org.lwjgl.system.MemoryStack;
 import org.slf4j.Logger;
 import org.slf4j.helpers.NOPLogger;
+import java.util.Optional;
 
 final class BloomRenderTargets {
    private int intState;
@@ -64,7 +65,7 @@ final class BloomRenderTargets {
          if (!(floatValue <= 0.001F) && this.gpuTextureViewArray[0] != null) {
             GpuDevice device = RenderSystem.getDevice();
             CommandEncoder commandEncoder = device.createCommandEncoder();
-            class_12137 gpuSampler = RenderSystem.getSamplerCache().method_75294(FilterMode.LINEAR);
+            GpuSampler gpuSampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
 
             for (int intValue = 1; intValue < 6; intValue++) {
                GpuTexture gpuTexture = this.gpuTextureArray[intValue - 1];
@@ -151,10 +152,10 @@ final class BloomRenderTargets {
       GpuBuffer gpuBuffer,
       GpuTextureView gpuTextureView2,
       GpuTextureView gpuTextureView3,
-      class_12137 gpuSampler,
+      GpuSampler gpuSampler,
       String string
    ) {
-      com.mojang.blaze3d.systems.RenderPass renderPass = commandEncoder.createRenderPass(() -> computeString(string), gpuTextureView, OptionalInt.empty());
+      com.mojang.blaze3d.systems.RenderPass renderPass = commandEncoder.createRenderPass(() -> computeString(string), gpuTextureView, Optional.empty());
 
       try {
          renderPass.setPipeline(renderPipeline);
@@ -183,7 +184,7 @@ final class BloomRenderTargets {
    }
 
    private GpuTexture computeGpuTexture(String string, int intValue, int intValue2) {
-      if (this.booleanState && RenderSystem.getDevice() instanceof class_10865) {
+      if (this.booleanState && RenderSystem.getDevice() instanceof GlDevice) {
          try {
             return HdrGlTexture.computeHdrGlTexture(string, intValue, intValue2);
          } catch (RuntimeException failure) {

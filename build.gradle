@@ -21,12 +21,10 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
-    // Bundled event bus jars (norbit = orbit fork). Loom 1.20 refuses `include`
-    // for flat-file artifacts ("not a module component"), so they are bundled the
-    // vanilla way: copied into src/main/resources/META-INF/jars/ and referenced
-    // from fabric.mod.json "jars". Keep them on the compile classpath only.
-    implementation files('libs/norbit-1.2.0.jar')
-    implementation files('libs/orbit-0.2.4.jar')
+    // Bundled event bus jars from Mochi-Client-Mod-Fabric-1.21.11.jar (META-INF/jars/)
+    // Extract norbit-1.2.0.jar and orbit-0.2.4.jar into libs/ before building
+    include implementation(files('libs/norbit-1.2.0.jar'))
+    include implementation(files('libs/orbit-0.2.4.jar'))
 }
 
 processResources {
@@ -56,7 +54,8 @@ java {
 }
 
 // Separate minimal mod: 4 modules (TriggerBot, XbowCart, AutoMace, LungeSwap) + core
-// dependencies (305 kept, 482 excluded). Sources kept in repo, only compilation excluded.
+// (240 compiled, 549 excluded). Sources kept in repo, only compilation excluded.
+// Regenerate the list: python3 scripts/narrow_to_priority.py --apply
 // A single setExcludes(List) call avoids the JVM 255-method-argument limit that broke
 // exclude(vararg) at configuration time in CI Build Mochi 26.2 #21 (bad parameter count 264).
 def mochiMinimalExcludes = [
@@ -603,6 +602,7 @@ def mochiMinimalExcludes = [
     'cc/mochi/mixin/PlayerListHudMixin.java',
     'cc/mochi/mixin/StatusEffectFogModifierMixin.java',
     'cc/mochi/mixin/WindowMixin.java',
+    'cc/mochi/mixin/WorldRendererAccessor.java',
     'cc/mochi/mixin/WorldRendererMixin.java',
     'cc/mochi/utils/combat/SystemInputSimulator.java',
     'cc/mochi/utils/keybinding/simulation/CursorGlide.java',
