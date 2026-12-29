@@ -3,7 +3,6 @@ package cc.mochi.mixin;
 import cc.mochi.GlCapabilities;
 import cc.mochi.ItemMeshRenderer;
 import cc.mochi.MochiClient;
-import cc.mochi.NoHurtCamModule;
 import cc.mochi.ProjectionMatrices;
 import cc.mochi.RotationManager;
 import cc.mochi.StreamRenderLayers;
@@ -74,13 +73,6 @@ public class GameRendererMixin {
 
    private void callback$mochi$renderScreenForStream$1() {
       this.field_59965.method_70890(this.field_60793.method_71109(class_4596.field_60101));
-   }
-
-   @Inject(method = "tiltViewWhenHurt(Lnet/minecraft/client/util/math/MatrixStack;F)V", at = @At("HEAD"), cancellable = true)
-   private void onTiltViewWhenHurt(class_4587 matrices, float tickDelta, CallbackInfo ci) {
-      if (NoHurtCamModule.checkCondition()) {
-         ci.cancel();
-      }
    }
 
    @WrapOperation(

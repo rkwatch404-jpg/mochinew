@@ -1,15 +1,11 @@
 package cc.mochi.mixin;
 
 import cc.mochi.ActionSchedulers;
-import cc.mochi.AnchorModule;
-import cc.mochi.AntiMissModule;
 import cc.mochi.AttackInputBlocker;
-import cc.mochi.AutoHitCrystalModule;
 import cc.mochi.AutoMaceModule;
 import cc.mochi.BlockInteractUtils;
 import cc.mochi.CombatTickBudget;
 import cc.mochi.FriendManager;
-import cc.mochi.FriendsModule;
 import cc.mochi.HeldItemOverride;
 import cc.mochi.IncomingPacketQueue;
 import cc.mochi.InventorySynchronization;
@@ -80,12 +76,13 @@ public class MinecraftClientMixin implements MinecraftAccess {
    }
 
    private float getReroutedYaw() {
-      return AnchorModule.checkCondition6() ? AnchorModule.computeFloat() : RotationManager.computeFloat2();
+      return RotationManager.computeFloat2();
    }
 
    @Inject(method = "handleBlockBreaking", at = @At("HEAD"), cancellable = true)
    public void handleBlockBreakingInject(boolean breaking, CallbackInfo ci) {
-      if (!AnchorModule.checkCondition2() && !AutoHitCrystalModule.checkCondition6()) {
+      // Minimal 26.2 build: anchor / crystal hit modules unhooked (not registered)
+      if (true) {
          if (breaking) {
             CombatTickBudget.updateState4();
          }
@@ -124,7 +121,6 @@ public class MinecraftClientMixin implements MinecraftAccess {
             MochiClient.INSTANCE.getMochiEventBus().post(new TickEvent());
          }
 
-         MochiClient.INSTANCE.getModuleManager().findFirst(FriendsModule.class).ifPresent(objectValue -> ((FriendsModule)objectValue).updateState2());
       }
    }
 
@@ -157,11 +153,11 @@ public class MinecraftClientMixin implements MinecraftAccess {
    }
 
    private float getReroutedPitch() {
-      return AnchorModule.checkCondition6() ? AnchorModule.computeFloat4() : RotationManager.computeFloat7();
+      return RotationManager.computeFloat7();
    }
 
    private boolean shouldRerouteSilentClicks() {
-      return AnchorModule.checkCondition6() || RotationManager.checkCondition4() && this.field_1724 != null;
+      return RotationManager.checkCondition4() && this.field_1724 != null;
    }
 
    @Inject(method = "onDisconnected", at = @At("HEAD"))
@@ -198,8 +194,6 @@ public class MinecraftClientMixin implements MinecraftAccess {
          && FriendManager.testPlayerEntity(var3)) {
          InventorySynchronization.checkCondition2();
          cir.setReturnValue(false);
-      } else if (AnchorModule.checkCondition2()) {
-         cir.setReturnValue(false);
       } else {
          try {
             if (this.shouldRerouteSilentClicks() && this.field_1724 != null) {
@@ -230,18 +224,6 @@ public class MinecraftClientMixin implements MinecraftAccess {
          } catch (Throwable var9) {
          }
 
-         try {
-            Optional optional = MochiClient.INSTANCE.getModuleManager().findFirst(AntiMissModule.class);
-            if (optional.isPresent()
-               && ((AntiMissModule)optional.get()).isEnabled()
-               && AntiMissModule.checkCondition()
-               && (this.field_1765 == null || this.field_1765.method_17783() == class_240.field_1333)) {
-               cir.setReturnValue(false);
-               return;
-            }
-         } catch (Throwable var8) {
-         }
-
          DoAttackEvent doAttackEvent = new DoAttackEvent();
          MochiClient.INSTANCE.getMochiEventBus().post(doAttackEvent);
       }
@@ -263,8 +245,6 @@ public class MinecraftClientMixin implements MinecraftAccess {
    @Inject(method = "doItemUse", at = @At("HEAD"), cancellable = true)
    public final void doItemUseInject(CallbackInfo ci) {
       if (HeldItemOverride.checkCondition2()) {
-         ci.cancel();
-      } else if (AnchorModule.checkCondition2() && !AnchorModule.booleanState) {
          ci.cancel();
       } else {
          try {
@@ -312,10 +292,6 @@ public class MinecraftClientMixin implements MinecraftAccess {
    }
 
    private class_239 getReroutedCrosshairTarget() {
-      if (AnchorModule.checkCondition6()) {
-         return AnchorModule.computeHitResult();
-      }
-
       Optional optional = MochiClient.INSTANCE.getModuleManager().findFirst(AutoMaceModule.class);
       return optional.isPresent() && ((AutoMaceModule)optional.get()).isEnabled() && ((AutoMaceModule)optional.get()).checkCondition10()
          ? BlockInteractUtils.computeHitResult(RotationManager.computeFloat2(), RotationManager.computeFloat7(), 4.5)

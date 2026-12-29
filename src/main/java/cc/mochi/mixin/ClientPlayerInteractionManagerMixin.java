@@ -1,7 +1,5 @@
 package cc.mochi.mixin;
 
-import cc.mochi.AnchorModuleAccess;
-import cc.mochi.AutoComboModule;
 import cc.mochi.CombatTargetTracker;
 import cc.mochi.CombatTickBudget;
 import cc.mochi.EntityMotionTracker;
@@ -41,7 +39,6 @@ public class ClientPlayerInteractionManagerMixin {
    @Inject(method = "interactBlock", at = @At("HEAD"))
    private void onInteractBlock(class_746 player, class_1268 hand, class_3965 hitResult, CallbackInfoReturnable<class_1269> cir) {
       CombatTickBudget.setBooleanState322();
-      AnchorModuleAccess.updateStateForHitResult(hitResult);
    }
 
    @Inject(
@@ -54,10 +51,6 @@ public class ClientPlayerInteractionManagerMixin {
       MochiClient.INSTANCE.getMochiEventBus().post(new AttackEvent(target));
       CombatTargetTracker.updateStateForEntity(target);
       EntityMotionTracker.updateStateForEntity2(target);
-      AutoComboModule autoComboModule = (AutoComboModule)ModuleLookup.computeModuleForClass(AutoComboModule.class);
-      if (autoComboModule != null && autoComboModule.isEnabled()) {
-         autoComboModule.updateStateForEntity(target);
-      }
    }
 
    @Inject(method = "stopUsingItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/PlayerEntity;stopUsingItem()V"))

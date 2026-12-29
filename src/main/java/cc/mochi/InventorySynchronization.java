@@ -14,8 +14,7 @@ public final class InventorySynchronization {
    }
 
    public static boolean checkCondition() {
-      ClickSimulationModule clickSimulationModule = (ClickSimulationModule)ModuleLookup.computeModuleForClass(ClickSimulationModule.class);
-      return clickSimulationModule != null && clickSimulationModule.isEnabled() && clickSimulationModule.getValue2();
+      return false;
    }
 
    public static void updateStateForMinecraftClient2(class_310 minecraftClient) {
@@ -76,8 +75,7 @@ public final class InventorySynchronization {
    }
 
    public static boolean checkCondition4() {
-      ClickSimulationModule clickSimulationModule = (ClickSimulationModule)ModuleLookup.computeModuleForClass(ClickSimulationModule.class);
-      return clickSimulationModule != null && clickSimulationModule.isEnabled();
+      return false;
    }
 
    public static void setLongState2() {
@@ -133,8 +131,7 @@ public final class InventorySynchronization {
    }
 
    public static boolean checkCondition5() {
-      ClickSimulationModule clickSimulationModule = (ClickSimulationModule)ModuleLookup.computeModuleForClass(ClickSimulationModule.class);
-      return clickSimulationModule != null && clickSimulationModule.isEnabled() && clickSimulationModule.getValue();
+      return false;
    }
 
    public static void setLongState(long longState2) {
