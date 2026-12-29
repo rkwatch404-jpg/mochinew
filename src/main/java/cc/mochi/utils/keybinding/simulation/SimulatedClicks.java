@@ -1,5 +1,7 @@
 package cc.mochi.utils.keybinding.simulation;
 
+import cc.mochi.ScreenAccess;
+
 import cc.mochi.event.impl.player.TickEndEvent;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.world.entity.Entity;

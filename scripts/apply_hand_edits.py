@@ -70,6 +70,16 @@ def var_screen_replace():
         for v in varnames:
             new = re.sub(rf'\b{v}\.screen\b', f'ScreenAccess.getScreen({v})', new)
         if new != t:
+            # files outside the cc.mochi package need the import
+            if rel.startswith('cc/mochi/mixin/') or '/utils/' in rel:
+                if 'import cc.mochi.ScreenAccess;' not in new:
+                    new = new.replace('package ', 'package ', 1)
+                    lines = new.split('\n')
+                    for i, line in enumerate(lines):
+                        if line.startswith('package '):
+                            lines.insert(i + 1, '\nimport cc.mochi.ScreenAccess;')
+                            break
+                    new = '\n'.join(lines)
             p.write_text(new, encoding='utf-8')
             n_files += 1
             LOG.append(f'screen-rewrite {rel}')
