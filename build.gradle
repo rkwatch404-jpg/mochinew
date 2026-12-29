@@ -411,7 +411,6 @@ def mochiMinimalExcludes = [
     'cc/mochi/ScaffoldMode.java',
     'cc/mochi/ScaffoldModule.java',
     'cc/mochi/ScaffoldPlacement.java',
-    'cc/mochi/ScreenAccess.java',
     'cc/mochi/ScreenProjectionMath.java',
     'cc/mochi/ScreenRenderCompatibility.java',
     'cc/mochi/ScrollModel.java',

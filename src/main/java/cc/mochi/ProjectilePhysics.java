@@ -241,8 +241,8 @@ public final class ProjectilePhysics {
       return computeIntForList3(
          projectileLanding.getPath2(),
          blockPos,
-         EntityType.TNT_MINECART.getWidth(),
-         EntityTypeAccess.getTNT_MINECART().getHeight(),
+         EntityTypeBridge.getWidth(EntityTypeAccess.getTNT_MINECART()),
+         EntityTypeBridge.getHeight(EntityTypeAccess.getTNT_MINECART()),
          projectileLanding.getInitialAge()
       );
    }

@@ -3,6 +3,9 @@ name: Build Mochi 26.2
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest

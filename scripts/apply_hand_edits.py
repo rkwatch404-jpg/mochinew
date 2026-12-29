@@ -207,6 +207,36 @@ public final class ScreenAccess {
 }
 ''')
 
+    # 3b. mixin target casts: javac cannot cast mixin `this` to the target type
+    # without the (Object) bridge
+    for mixin_name, target in (('ClientPlayerMovementMixin', 'LocalPlayer'),
+                               ('MinecraftClientMixin', 'Minecraft'),
+                               ('MixinClientConnection', 'Connection')):
+        mp_ = SRC / 'mixin' / f'{mixin_name}.java'
+        t = mp_.read_text(encoding='utf-8')
+        new_t = t.replace(f'({target})this', f'({target})(Object)this')
+        if new_t != t:
+            mp_.write_text(new_t, encoding='utf-8')
+            LOG.append(f'mixin casts fixed: {mixin_name}')
+
+    # 3c. ProjectilePhysics: remaining EntityType.TNT_MINECART constant
+    edit(SRC / 'ProjectilePhysics.java',
+        ('''      return computeIntForList3(
+         projectileLanding.getPath2(),
+         blockPos,
+         EntityType.TNT_MINECART.getWidth(),
+         EntityTypeAccess.getTNT_MINECART().getHeight(),
+         projectileLanding.getInitialAge()
+      );''',
+         '''      return computeIntForList3(
+         projectileLanding.getPath2(),
+         blockPos,
+         EntityTypeBridge.getWidth(EntityTypeAccess.getTNT_MINECART()),
+         EntityTypeBridge.getHeight(EntityTypeAccess.getTNT_MINECART()),
+         projectileLanding.getInitialAge()
+      );'''),
+        optional=True)
+
     # 4. EntityTypeBridge (reflection; javap evidence pending in CI diagnostics)
     write(SRC / 'EntityTypeBridge.java', '''package cc.mochi;
 
@@ -384,6 +414,21 @@ public final class EntityTypeBridge {
             true
          );'''),
         optional=True)
+
+    # un-exclude files created/rewritten by this script that consumers reference:
+    # ScreenAccess.java was swept into mochiMinimalExcludes by the closure pass
+    # (it did not exist when reachability was computed).
+    bgp = REPO / 'build.gradle'
+    bg = bgp.read_text(encoding='utf-8')
+    for keep in ('cc/mochi/ScreenAccess.java', 'cc/mochi/EntityTypeBridge.java'):
+        for line_form in (f"    '{keep}',\n", f"    '{keep}'\n"):
+            if line_form in bg:
+                bg = bg.replace(line_form, '')
+        bg = bg.replace(f"'{keep}'", f"'{keep}'")
+    # collapse possible dangling empty lines in the list literal
+    bg = re.sub("\\n\\n(    )'", "\\n\\1'", bg)
+    bgp.write_text(bg, encoding='utf-8')
+    LOG.append('build.gradle: ScreenAccess/EntityTypeBridge removed from excludes')
 
     for line in LOG:
         print(line)

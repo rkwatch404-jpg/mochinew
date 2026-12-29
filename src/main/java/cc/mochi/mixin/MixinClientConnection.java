@@ -61,14 +61,14 @@ public class MixinClientConnection {
 
    @Inject(method = "Lnet/minecraft/network/Connection;send(Lnet/minecraft/network/protocol/Packet;Lio/netty/channel/ChannelFutureListener;Z)V", at = @At("HEAD"), cancellable = true)
    private void holdOutboundInject(Packet<?> packet, ChannelFutureListener callbacks, boolean flush, CallbackInfo ci) {
-      if (OutgoingPacketQueue.getINSTANCE2().testClientConnection2((Connection)this, packet, callbacks, flush)) {
+      if (OutgoingPacketQueue.getINSTANCE2().testClientConnection2((Connection)(Object)this, packet, callbacks, flush)) {
          ci.cancel();
       }
    }
 
    @Inject(method = "setupOutboundProtocol", at = @At("HEAD"))
    private void releaseHeldBeforeTransitionInject(ProtocolInfo<?> state, CallbackInfo ci) {
-      OutgoingPacketQueue.getINSTANCE2().updateStateForClientConnection((Connection)this);
+      OutgoingPacketQueue.getINSTANCE2().updateStateForClientConnection((Connection)(Object)this);
    }
 
    @Inject(method = "handleDisconnection", at = @At("HEAD"))
