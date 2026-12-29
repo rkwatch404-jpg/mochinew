@@ -1,6 +1,6 @@
-package cc.mochi.event.impl.render;
+package cc.mochi262.event.impl.render;
 
-import cc.mochi.event.types.Event;
+import cc.mochi262.event.types.Event;
 import net.minecraft.class_243;
 import net.minecraft.class_4587;
 

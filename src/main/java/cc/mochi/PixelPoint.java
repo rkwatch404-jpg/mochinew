@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public record PixelPoint(int x, int y) {
    public int getY() {

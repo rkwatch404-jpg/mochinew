@@ -1,4 +1,4 @@
-package cc.mochi.mixin;
+package cc.mochi262.mixin;
 
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;

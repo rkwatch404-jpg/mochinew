@@ -1,7 +1,7 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.event.impl.player.TickEvent;
-import cc.mochi.event.impl.render.Render2DEvent;
+import cc.mochi262.event.impl.player.TickEvent;
+import cc.mochi262.event.impl.render.Render2DEvent;
 import java.awt.Color;
 import java.net.http.HttpClient;
 import java.net.http.HttpClient.Builder;

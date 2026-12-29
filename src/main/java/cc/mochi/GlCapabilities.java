@@ -1,6 +1,6 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.utils.platform.OverlayWindowManager;
+import cc.mochi262.utils.platform.OverlayWindowManager;
 import net.minecraft.class_437;
 
 public final class GlCapabilities {

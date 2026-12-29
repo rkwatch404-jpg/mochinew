@@ -1,7 +1,7 @@
-package cc.mochi.mixin;
+package cc.mochi262.mixin;
 
-import cc.mochi.ModuleLookup;
-import cc.mochi.MouseTweaksModule;
+import cc.mochi262.ModuleLookup;
+import cc.mochi262.MouseTweaksModule;
 import net.minecraft.class_11909;
 import net.minecraft.class_465;
 import org.spongepowered.asm.mixin.Mixin;

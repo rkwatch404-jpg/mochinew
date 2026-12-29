@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public class AnchorAlignment {
    private final int intState;

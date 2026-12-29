@@ -1,8 +1,8 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.event.impl.network.PacketEvent;
-import cc.mochi.event.impl.world.WorldChangeEvent;
-import cc.mochi.event.types.TransferOrder;
+import cc.mochi262.event.impl.network.PacketEvent;
+import cc.mochi262.event.impl.world.WorldChangeEvent;
+import cc.mochi262.event.types.TransferOrder;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;

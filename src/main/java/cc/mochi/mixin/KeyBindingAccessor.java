@@ -1,4 +1,4 @@
-package cc.mochi.mixin;
+package cc.mochi262.mixin;
 
 import net.minecraft.client.KeyMapping;
 import com.mojang.blaze3d.platform.InputConstants.Key;

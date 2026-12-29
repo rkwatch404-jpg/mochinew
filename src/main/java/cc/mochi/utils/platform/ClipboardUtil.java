@@ -1,6 +1,6 @@
-package cc.mochi.utils.platform;
+package cc.mochi262.utils.platform;
 
-import cc.mochi.MochiClient;
+import cc.mochi262.MochiClient;
 import net.minecraft.class_310;
 import org.lwjgl.glfw.GLFW;
 

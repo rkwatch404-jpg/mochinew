@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public record ThemeParseResult(Theme theme, String error) {
    public String getError() {

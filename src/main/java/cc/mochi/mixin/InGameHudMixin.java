@@ -1,14 +1,14 @@
-package cc.mochi.mixin;
+package cc.mochi262.mixin;
 
-import cc.mochi.ClientGuiScreen;
-import cc.mochi.GlCapabilities;
-import cc.mochi.HotbarSwapCoordinator;
-import cc.mochi.HudBloomRenderer;
-import cc.mochi.MochiClient;
-import cc.mochi.RenderUtils;
-import cc.mochi.StreamRenderLayers;
-import cc.mochi.UiViewport;
-import cc.mochi.event.impl.render.Render2DEvent;
+import cc.mochi262.ClientGuiScreen;
+import cc.mochi262.GlCapabilities;
+import cc.mochi262.HotbarSwapCoordinator;
+import cc.mochi262.HudBloomRenderer;
+import cc.mochi262.MochiClient;
+import cc.mochi262.RenderUtils;
+import cc.mochi262.StreamRenderLayers;
+import cc.mochi262.UiViewport;
+import cc.mochi262.event.impl.render.Render2DEvent;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.opengl.GlStateManager;

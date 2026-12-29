@@ -1,7 +1,7 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.event.impl.player.TickEvent;
-import cc.mochi.mixin.LivingEntityAccessor;
+import cc.mochi262.event.impl.player.TickEvent;
+import cc.mochi262.mixin.LivingEntityAccessor;
 import it.unimi.dsi.fastutil.objects.Object2IntMap.Entry;
 import java.util.concurrent.ThreadLocalRandom;
 import meteordevelopment.orbit.EventHandler;

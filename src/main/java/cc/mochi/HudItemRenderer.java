@@ -1,6 +1,6 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.event.impl.render.Render2DEvent;
+import cc.mochi262.event.impl.render.Render2DEvent;
 import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.class_1799;
 import net.minecraft.class_332;

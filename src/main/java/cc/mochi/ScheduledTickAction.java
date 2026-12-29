@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public record ScheduledTickAction(Object owner, long tick, long deadline, Runnable action, Runnable expired) {
    public Runnable getExpired2() {

@@ -1,11 +1,11 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.event.impl.network.DisconnectEvent;
-import cc.mochi.event.impl.player.MovementSendEvent;
-import cc.mochi.event.impl.player.TickEndEvent;
-import cc.mochi.event.impl.player.TickEvent;
-import cc.mochi.event.impl.world.WorldChangeEvent;
-import cc.mochi.mixin.ClientPlayerInteractionManagerMixin;
+import cc.mochi262.event.impl.network.DisconnectEvent;
+import cc.mochi262.event.impl.player.MovementSendEvent;
+import cc.mochi262.event.impl.player.TickEndEvent;
+import cc.mochi262.event.impl.player.TickEvent;
+import cc.mochi262.event.impl.world.WorldChangeEvent;
+import cc.mochi262.mixin.ClientPlayerInteractionManagerMixin;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;

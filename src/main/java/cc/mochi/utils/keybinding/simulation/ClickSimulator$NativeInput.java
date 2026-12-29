@@ -1,4 +1,4 @@
-package cc.mochi.utils.keybinding.simulation;
+package cc.mochi262.utils.keybinding.simulation;
 
 import com.mojang.blaze3d.platform.InputConstants.Key;
 

@@ -1,8 +1,8 @@
-package cc.mochi.utils.keybinding.simulation;
+package cc.mochi262.utils.keybinding.simulation;
 
-import cc.mochi.ScreenAccess;
+import cc.mochi262.ScreenAccess;
 
-import cc.mochi.event.impl.player.TickEndEvent;
+import cc.mochi262.event.impl.player.TickEndEvent;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.core.BlockPos;

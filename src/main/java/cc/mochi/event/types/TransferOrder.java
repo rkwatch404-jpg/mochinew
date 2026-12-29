@@ -1,4 +1,4 @@
-package cc.mochi.event.types;
+package cc.mochi262.event.types;
 
 public enum TransferOrder {
    SEND,

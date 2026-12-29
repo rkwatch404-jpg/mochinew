@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 import java.lang.reflect.Method;
 import java.util.Locale;

@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public class InstaCartStateSwitchMap {
    static final int[] intArray2 = new int[InstaCartState.values().length];

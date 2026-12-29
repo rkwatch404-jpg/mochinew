@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 import net.minecraft.world.phys.Vec3;
 

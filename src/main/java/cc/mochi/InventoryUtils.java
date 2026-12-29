@@ -1,7 +1,7 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.mixin.HandledScreenAccessor;
-import cc.mochi.mixin.KeyBindingAccessor;
+import cc.mochi262.mixin.HandledScreenAccessor;
+import cc.mochi262.mixin.KeyBindingAccessor;
 import java.util.Objects;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Predicate;

@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 import java.math.BigDecimal;
 import java.util.concurrent.ThreadLocalRandom;

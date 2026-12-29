@@ -1,4 +1,4 @@
-package cc.mochi.mixin;
+package cc.mochi262.mixin;
 
 import net.minecraft.class_4604;
 import net.minecraft.class_761;

@@ -53,6 +53,28 @@ jobs:
           tail -n 40 build/diagnostics/build-full-log.txt
           exit $STATUS
 
+      - name: Jar fingerprint (bytecode sanity)
+        if: always()
+        run: |
+          mkdir -p build/diagnostics
+          python3 - <<'PY' | tee build/diagnostics/jar-fingerprint.txt
+          import zipfile, hashlib, glob
+          for j in [p for p in glob.glob('build/libs/*.jar') if 'sources' not in p]:
+              print('jar:', j)
+              print('sha256:', hashlib.sha256(open(j, 'rb').read()).hexdigest())
+              z = zipfile.ZipFile(j)
+              hits = [n for n in z.namelist() if n.endswith('MinecraftClientMixin.class')]
+              print('MinecraftClientMixin.class entries:', hits)
+              for n in hits:
+                  b = z.read(n)
+                  print('bytecode destroy-present:', b'destroy' in b, '| stop-present:', b'stop' in b)
+              try:
+                  pkg = [l.strip() for l in z.read('mochi.mixins.json').decode().splitlines() if '"package"' in l]
+                  print('mixins.json package:', pkg)
+              except KeyError:
+                  print('mochi.mixins.json: MISSING')
+          PY
+
       - name: Extract full error list + javap slices
         if: always()
         run: |
@@ -164,6 +186,7 @@ jobs:
             build/diagnostics/errors-context.txt
             build/diagnostics/classes-in-errors.txt
             build/diagnostics/javap-slices.txt
+            build/diagnostics/jar-fingerprint.txt
 
       - name: Push diagnostics to ci-diagnostics branch
         if: always()

@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 import net.minecraft.network.PacketListener;
 import net.minecraft.network.protocol.Packet;

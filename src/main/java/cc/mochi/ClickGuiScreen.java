@@ -1,6 +1,6 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.utils.platform.PlatformService;
+import cc.mochi262.utils.platform.PlatformService;
 import java.awt.Color;
 import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.client.input.CharacterEvent;

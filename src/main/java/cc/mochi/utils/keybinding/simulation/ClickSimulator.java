@@ -1,7 +1,7 @@
-package cc.mochi.utils.keybinding.simulation;
+package cc.mochi262.utils.keybinding.simulation;
 
-import cc.mochi.mixin.KeyBindingAccessor;
-import cc.mochi.utils.platform.PlatformService;
+import cc.mochi262.mixin.KeyBindingAccessor;
+import cc.mochi262.utils.platform.PlatformService;
 import com.sun.jna.Platform;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;

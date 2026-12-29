@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public final class ClientText {
    public static final XorText FONTS = XorText.fromLiteral("Mochi/Fonts", new char[]{'\u0b11', '돇', '可', '퉏', '案', 'Ⴅ', '\udf72', '곞', '䙘', '\ude31', '刋'});

@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 import com.google.common.base.Preconditions;
 import org.jetbrains.annotations.Range;

@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public record HazardPreferences(boolean voids, boolean falls, boolean webs, boolean lava, boolean fire, boolean contact, boolean snow, String priority) {
    public boolean getFire() {

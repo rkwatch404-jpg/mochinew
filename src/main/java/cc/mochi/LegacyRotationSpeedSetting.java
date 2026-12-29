@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public class LegacyRotationSpeedSetting extends DoubleSetting {
    LegacyRotationSpeedSetting(InstaCartModule instaCartModule, String name, double minimum, double maximum, double doubleValue, double step) {

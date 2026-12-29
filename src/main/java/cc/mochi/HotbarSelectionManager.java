@@ -1,6 +1,6 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.mixin.KeyBindingAccessor;
+import cc.mochi262.mixin.KeyBindingAccessor;
 import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.Set;

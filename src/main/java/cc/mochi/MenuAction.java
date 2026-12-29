@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public record MenuAction(String label, String detail, Icon icon, ControlTone tone, boolean checked, Runnable action) {
    public static final MenuAction INSTANCE = new MenuAction(null, null, null, ControlTone.NEUTRAL, false, null);

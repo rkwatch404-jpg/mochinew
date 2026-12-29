@@ -1,7 +1,7 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.mixin.ClientPlayerInteractionManagerMixin;
-import cc.mochi.mixin.KeyBindingAccessor;
+import cc.mochi262.mixin.ClientPlayerInteractionManagerMixin;
+import cc.mochi262.mixin.KeyBindingAccessor;
 import java.util.Collection;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.locks.LockSupport;

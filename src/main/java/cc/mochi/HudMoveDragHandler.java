@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public class HudMoveDragHandler implements DragHandler {
    final HudElement hudElement;

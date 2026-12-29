@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public final class SwingSpeedModule extends Module {
    public static final DoubleSetting swingSpeedSetting = new DoubleSetting("Swing Speed", 1.0, 20.0, 12.0, 1.0);

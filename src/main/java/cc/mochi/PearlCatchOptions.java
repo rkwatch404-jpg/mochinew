@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public record PearlCatchOptions(
    boolean silent, float flickSpeed, int minDelay, int maxDelay, int spawnWait, int maxCatch, float minConfidence, boolean swapBack, boolean macro

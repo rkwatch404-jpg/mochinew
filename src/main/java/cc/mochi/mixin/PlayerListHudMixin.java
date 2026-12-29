@@ -1,6 +1,6 @@
-package cc.mochi.mixin;
+package cc.mochi262.mixin;
 
-import cc.mochi.NickModule;
+import cc.mochi262.NickModule;
 import net.minecraft.class_2561;
 import net.minecraft.class_310;
 import net.minecraft.class_355;

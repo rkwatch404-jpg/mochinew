@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public record KeyboardKey(int code, String label, float units, boolean spacer) {
    public int getCode() {

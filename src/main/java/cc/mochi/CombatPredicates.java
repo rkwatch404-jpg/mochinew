@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 import java.util.Collection;
 import java.util.Comparator;

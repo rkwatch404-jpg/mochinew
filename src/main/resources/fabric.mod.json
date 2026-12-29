@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "id": "mochi",
+  "id": "mochi262",
   "version": "${version}",
-  "name": "Mochi Client",
+  "name": "Mochi 26.2",
   "description": "Mochi Client ported to Fabric 26.2.",
   "environment": "client",
   "entrypoints": {
     "client": [
-      "cc.mochi.MochiClient"
+      "cc.mochi262.MochiClient"
     ]
   },
   "mixins": [

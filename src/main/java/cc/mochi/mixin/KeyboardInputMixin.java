@@ -1,7 +1,7 @@
-package cc.mochi.mixin;
+package cc.mochi262.mixin;
 
-import cc.mochi.FreeCamModule;
-import cc.mochi.MovementInputOverride;
+import cc.mochi262.FreeCamModule;
+import cc.mochi262.MovementInputOverride;
 import net.minecraft.class_10185;
 import net.minecraft.class_241;
 import net.minecraft.class_310;

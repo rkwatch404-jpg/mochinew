@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 record TextureRegion(TextureHandle texture, float u0, float v0, float u1, float v1) {
    public float getV1() {

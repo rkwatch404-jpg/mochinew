@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public final class JumpCircleInstance {
    public final float[] floatArray;

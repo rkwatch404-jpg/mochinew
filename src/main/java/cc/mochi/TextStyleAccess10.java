@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public class TextStyleAccess10 {
    public static float getSize(TextStyle textStyle) {

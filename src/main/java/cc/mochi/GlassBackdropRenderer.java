@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 import com.mojang.blaze3d.opengl.GlTexture;
 import com.mojang.blaze3d.pipeline.RenderTarget;

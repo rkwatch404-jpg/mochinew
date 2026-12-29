@@ -1,6 +1,6 @@
-package cc.mochi.event.impl.world;
+package cc.mochi262.event.impl.world;
 
-import cc.mochi.event.types.Event;
+import cc.mochi262.event.types.Event;
 import net.minecraft.client.multiplayer.ClientLevel;
 
 public class WorldChangeEvent implements Event {

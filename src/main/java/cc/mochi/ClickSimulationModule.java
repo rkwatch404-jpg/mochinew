@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public final class ClickSimulationModule extends Module {
    private final BooleanSetting simulateAttacksSetting;

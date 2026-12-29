@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public interface DragHandler {
    void drag(double var1, double var3);

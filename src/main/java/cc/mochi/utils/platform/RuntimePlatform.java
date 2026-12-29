@@ -1,4 +1,4 @@
-package cc.mochi.utils.platform;
+package cc.mochi262.utils.platform;
 
 public enum RuntimePlatform {
    DESKTOP,

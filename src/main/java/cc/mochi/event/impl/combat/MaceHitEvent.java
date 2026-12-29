@@ -1,6 +1,6 @@
-package cc.mochi.event.impl.combat;
+package cc.mochi262.event.impl.combat;
 
-import cc.mochi.event.types.Event;
+import cc.mochi262.event.types.Event;
 
 public class MaceHitEvent implements Event {
 }

@@ -1,6 +1,6 @@
-package cc.mochi.mixin;
+package cc.mochi262.mixin;
 
-import cc.mochi.StreamRenderLayers;
+import cc.mochi262.StreamRenderLayers;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.buffers.GpuBufferSlice;

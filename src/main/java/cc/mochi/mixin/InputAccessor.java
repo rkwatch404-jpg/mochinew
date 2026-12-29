@@ -1,4 +1,4 @@
-package cc.mochi.mixin;
+package cc.mochi262.mixin;
 
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.client.player.ClientInput;

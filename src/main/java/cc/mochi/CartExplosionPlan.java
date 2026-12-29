@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public record CartExplosionPlan(BlockExposure slab, BlockPlacementPlan fire, ShotAngle shot) {
    public BlockPlacementPlan getFire2() {

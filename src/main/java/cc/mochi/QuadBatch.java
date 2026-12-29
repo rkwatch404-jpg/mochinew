@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 record QuadBatch(TextureHandle texture, boolean scissor, int x, int y, int w, int h, int firstQuad, int quadCount) {
    public int getH() {

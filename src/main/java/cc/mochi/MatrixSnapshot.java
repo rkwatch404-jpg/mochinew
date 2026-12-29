@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix3f;

@@ -1,9 +1,9 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.event.impl.network.DisconnectEvent;
-import cc.mochi.event.impl.player.TickEvent;
-import cc.mochi.event.impl.world.WorldChangeEvent;
-import cc.mochi.mixin.MinecraftClientAccessor;
+import cc.mochi262.event.impl.network.DisconnectEvent;
+import cc.mochi262.event.impl.player.TickEvent;
+import cc.mochi262.event.impl.world.WorldChangeEvent;
+import cc.mochi262.mixin.MinecraftClientAccessor;
 import java.util.concurrent.ThreadLocalRandom;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.class_1802;

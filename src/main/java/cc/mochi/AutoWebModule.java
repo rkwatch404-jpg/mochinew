@@ -1,8 +1,8 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.event.impl.player.AttackEvent;
-import cc.mochi.event.impl.player.TickEvent;
-import cc.mochi.event.impl.world.WorldChangeEvent;
+import cc.mochi262.event.impl.player.AttackEvent;
+import cc.mochi262.event.impl.player.TickEvent;
+import cc.mochi262.event.impl.world.WorldChangeEvent;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Supplier;
 import meteordevelopment.orbit.EventHandler;

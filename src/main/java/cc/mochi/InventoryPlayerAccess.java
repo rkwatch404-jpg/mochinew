@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 import net.minecraft.class_1703;
 import net.minecraft.class_1735;

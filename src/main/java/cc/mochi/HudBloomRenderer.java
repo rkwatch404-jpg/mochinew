@@ -1,7 +1,7 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.event.impl.render.Render2DEvent;
-import cc.mochi.utils.platform.PlatformService;
+import cc.mochi262.event.impl.render.Render2DEvent;
+import cc.mochi262.utils.platform.PlatformService;
 import java.awt.Color;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;

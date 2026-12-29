@@ -1,14 +1,14 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.event.impl.network.PacketEvent;
-import cc.mochi.event.impl.player.TickEndEvent;
-import cc.mochi.event.impl.player.TickEvent;
-import cc.mochi.event.impl.render.Render2DEvent;
-import cc.mochi.event.types.TransferOrder;
-import cc.mochi.mixin.HandledScreenAccessor;
-import cc.mochi.utils.combat.SystemInputSimulator;
-import cc.mochi.utils.keybinding.simulation.ClickSimulator;
-import cc.mochi.utils.keybinding.simulation.CursorMovementSimulator;
+import cc.mochi262.event.impl.network.PacketEvent;
+import cc.mochi262.event.impl.player.TickEndEvent;
+import cc.mochi262.event.impl.player.TickEvent;
+import cc.mochi262.event.impl.render.Render2DEvent;
+import cc.mochi262.event.types.TransferOrder;
+import cc.mochi262.mixin.HandledScreenAccessor;
+import cc.mochi262.utils.combat.SystemInputSimulator;
+import cc.mochi262.utils.keybinding.simulation.ClickSimulator;
+import cc.mochi262.utils.keybinding.simulation.CursorMovementSimulator;
 import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
 import meteordevelopment.orbit.EventHandler;

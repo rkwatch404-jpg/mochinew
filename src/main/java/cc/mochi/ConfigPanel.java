@@ -1,6 +1,6 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.utils.platform.ClipboardUtil;
+import cc.mochi262.utils.platform.ClipboardUtil;
 import java.util.List;
 
 public final class ConfigPanel extends UiPanel {

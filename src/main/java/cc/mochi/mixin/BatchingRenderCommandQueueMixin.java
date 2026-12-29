@@ -1,6 +1,6 @@
-package cc.mochi.mixin;
+package cc.mochi262.mixin;
 
-import cc.mochi.ItemMeshRenderer;
+import cc.mochi262.ItemMeshRenderer;
 import java.util.List;
 import net.minecraft.class_1058;
 import net.minecraft.class_11788;

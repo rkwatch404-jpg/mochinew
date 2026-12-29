@@ -1,7 +1,7 @@
 {
   "required": true,
   "refmap": "mochi.refmap.json",
-  "package": "cc.mochi.mixin",
+  "package": "cc.mochi262.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "ChatScreenMixin",

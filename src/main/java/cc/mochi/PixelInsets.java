@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public record PixelInsets(int top, int right, int bottom, int left) {
    public PixelInsets(int intValue) {

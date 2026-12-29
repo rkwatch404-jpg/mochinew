@@ -1,6 +1,6 @@
-package cc.mochi.mixin;
+package cc.mochi262.mixin;
 
-import cc.mochi.AntiDebuffModule;
+import cc.mochi262.AntiDebuffModule;
 import net.minecraft.class_1297;
 import net.minecraft.class_5636;
 import net.minecraft.class_7286;

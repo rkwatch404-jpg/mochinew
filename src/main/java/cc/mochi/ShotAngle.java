@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public record ShotAngle(float yaw, float pitch, double margin) {
    public float getPitch() {

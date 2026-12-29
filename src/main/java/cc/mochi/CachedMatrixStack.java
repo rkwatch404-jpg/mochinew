@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.class_4587;

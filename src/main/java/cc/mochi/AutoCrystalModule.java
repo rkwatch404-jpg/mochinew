@@ -1,6 +1,6 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.event.impl.player.TickEvent;
+import cc.mochi262.event.impl.player.TickEvent;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Predicate;
 import meteordevelopment.orbit.EventHandler;

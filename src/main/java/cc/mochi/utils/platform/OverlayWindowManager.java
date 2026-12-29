@@ -1,4 +1,4 @@
-package cc.mochi.utils.platform;
+package cc.mochi262.utils.platform;
 
 import com.sun.jna.Platform;
 import com.sun.jna.Pointer;

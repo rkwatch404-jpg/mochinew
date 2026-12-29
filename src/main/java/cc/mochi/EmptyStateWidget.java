@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public final class EmptyStateWidget {
    public static void updateStateForUiContext(UiContext uiContext, Rect rect, Icon icon, String text, String string2, float floatValue) {

@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 record GlassPanelUniforms(float x, float y, float width, float height, float radius, float unit, float[] tint, float[] rim, float hover, float brightness) {
    public float getY() {

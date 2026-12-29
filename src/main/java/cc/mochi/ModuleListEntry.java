@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public record ModuleListEntry(String label, String suffix, float visibility, float width) {
    public float getVisibility() {

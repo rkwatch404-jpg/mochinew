@@ -1,6 +1,6 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.utils.platform.ClipboardUtil;
+import cc.mochi262.utils.platform.ClipboardUtil;
 
 public final class TextInputModel {
    private final int intState;

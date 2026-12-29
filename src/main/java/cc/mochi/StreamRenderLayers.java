@@ -1,8 +1,8 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.mixin.FramebufferAccessor;
-import cc.mochi.mixin.GameRendererAccessor;
-import cc.mochi.utils.platform.OverlayWindowManager;
+import cc.mochi262.mixin.FramebufferAccessor;
+import cc.mochi262.mixin.GameRendererAccessor;
+import cc.mochi262.utils.platform.OverlayWindowManager;
 import com.mojang.blaze3d.systems.CommandEncoder;
 import com.mojang.blaze3d.systems.GpuDevice;
 import com.mojang.blaze3d.systems.RenderSystem;

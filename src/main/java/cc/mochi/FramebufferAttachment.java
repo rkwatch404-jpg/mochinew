@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 record FramebufferAttachment(int fbo, int texture, int width, int height) {
    public int getTexture() {

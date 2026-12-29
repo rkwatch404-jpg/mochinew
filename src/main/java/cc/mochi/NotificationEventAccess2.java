@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public class NotificationEventAccess2 {
    public static NotificationEvent getFRIEND_ADDED() {

@@ -1,7 +1,7 @@
-package cc.mochi.mixin;
+package cc.mochi262.mixin;
 
-import cc.mochi.FreeCamModule;
-import cc.mochi.RotationManager;
+import cc.mochi262.FreeCamModule;
+import cc.mochi262.RotationManager;
 import net.minecraft.class_1297;
 import net.minecraft.class_1937;
 import net.minecraft.class_4184;

@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 class FontFaceSwitchMap {
    static final int[] intArray = new int[FontFace.values().length];

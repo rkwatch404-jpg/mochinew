@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 record PositionedGlyph(TextureRegion slot, float xOffset, float yOffset, float width, float height) {
    public TextureRegion getSlot() {

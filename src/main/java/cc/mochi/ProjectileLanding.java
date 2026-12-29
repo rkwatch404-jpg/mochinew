@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 import java.util.List;
 import net.minecraft.world.phys.BlockHitResult;

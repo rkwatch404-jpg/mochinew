@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public class FramebufferSizeMath {
    public static PixelSize computePixelSizeForPixelSize(PixelSize pixelSize, int intValue, int intValue2) {

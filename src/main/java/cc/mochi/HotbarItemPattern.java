@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public record HotbarItemPattern(String item, int count, String potion, String effects, int color, boolean glint) {
    public HotbarItemPattern {

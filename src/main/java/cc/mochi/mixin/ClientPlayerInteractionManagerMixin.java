@@ -1,13 +1,13 @@
-package cc.mochi.mixin;
+package cc.mochi262.mixin;
 
-import cc.mochi.CombatTargetTracker;
-import cc.mochi.CombatTickBudget;
-import cc.mochi.EntityMotionTracker;
-import cc.mochi.HeldItemOverride;
-import cc.mochi.MochiClient;
-import cc.mochi.ModuleLookup;
-import cc.mochi.event.impl.player.AttackEvent;
-import cc.mochi.event.impl.player.BowReleaseEvent;
+import cc.mochi262.CombatTargetTracker;
+import cc.mochi262.CombatTickBudget;
+import cc.mochi262.EntityMotionTracker;
+import cc.mochi262.HeldItemOverride;
+import cc.mochi262.MochiClient;
+import cc.mochi262.ModuleLookup;
+import cc.mochi262.event.impl.player.AttackEvent;
+import cc.mochi262.event.impl.player.BowReleaseEvent;
 import net.minecraft.world.item.component.PiercingWeapon;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;

@@ -1,6 +1,6 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.event.types.TransferOrder;
+import cc.mochi262.event.types.TransferOrder;
 import net.minecraft.class_1268;
 import net.minecraft.class_1792;
 import net.minecraft.class_1802;

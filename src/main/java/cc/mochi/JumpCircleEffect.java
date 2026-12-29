@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public record JumpCircleEffect(double x, double y, double z, long start, float seed, boolean water, float[] sparks, float[] embers) {
    public double getX() {

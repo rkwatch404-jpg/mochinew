@@ -1,6 +1,6 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.utils.platform.PlatformService;
+import cc.mochi262.utils.platform.PlatformService;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;

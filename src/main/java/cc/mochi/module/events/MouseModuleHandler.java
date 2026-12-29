@@ -1,8 +1,8 @@
-package cc.mochi.module.events;
+package cc.mochi262.module.events;
 
-import cc.mochi.MochiClient;
-import cc.mochi.Module;
-import cc.mochi.event.impl.input.MouseClickEvent;
+import cc.mochi262.MochiClient;
+import cc.mochi262.Module;
+import cc.mochi262.event.impl.input.MouseClickEvent;
 import meteordevelopment.orbit.EventHandler;
 
 public class MouseModuleHandler {

@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public class ModuleBrowserAccess {
    public static ConfirmationDialog getConfirmationDialog(ModuleBrowser moduleBrowser) {
