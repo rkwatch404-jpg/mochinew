@@ -686,6 +686,55 @@ public final class EntityTypeBridge {
             entity -> canHit2(clientPlayerEntity, entity),
             true
          );'''))
+    # --- ClickSimulator$MacInput: Vineflower emitted assignments to intValue2
+    #     inside the switch arms while using the variable as an argument of the
+    #     same call -> "might not have been initialized". Hoist the switch out
+    #     of the argument list (semantics unchanged). ---
+    edit(SRC / 'utils' / 'keybinding' / 'simulation' / 'ClickSimulator$MacInput.java',
+        ('''      Pointer pointer = ClickSimulator$MacInput$CoreGraphics.INSTANCE.CGEventCreateMouseEvent(null, intValue2, null, switch (intValue) {
+         case 0 -> {
+            intValue2 = booleanValue ? 1 : 2;
+            yield 0;
+         }
+         case 1 -> {
+            intValue2 = booleanValue ? 3 : 4;
+            yield 1;
+         }
+         default -> {
+            intValue2 = booleanValue ? 25 : 26;
+
+            yield switch (intValue) {
+               case 2 -> 2;
+               case 3 -> 3;
+               case 4 -> 4;
+               default -> 2;
+            };
+         }
+      });''',
+         '''      int mouseButton;
+
+      switch (intValue) {
+         case 0 -> {
+            intValue2 = booleanValue ? 1 : 2;
+            mouseButton = 0;
+         }
+         case 1 -> {
+            intValue2 = booleanValue ? 3 : 4;
+            mouseButton = 1;
+         }
+         default -> {
+            intValue2 = booleanValue ? 25 : 26;
+            mouseButton = switch (intValue) {
+               case 2 -> 2;
+               case 3 -> 3;
+               case 4 -> 4;
+               default -> 2;
+            };
+         }
+      }
+
+      Pointer pointer = ClickSimulator$MacInput$CoreGraphics.INSTANCE.CGEventCreateMouseEvent(null, intValue2, null, mouseButton);'''))
+
     # --- UncheckedExceptions: Vineflower dropped the (E) cast in the sneaky-throw
     #     helper; without it javac demands `throws Throwable` instead of `throws E` ---
     edit(SRC / 'UncheckedExceptions.java', ('      throw error;', '      throw (E)error;'))

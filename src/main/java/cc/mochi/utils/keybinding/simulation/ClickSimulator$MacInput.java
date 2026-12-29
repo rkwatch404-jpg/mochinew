@@ -40,26 +40,29 @@ final class ClickSimulator$MacInput implements ClickSimulator$NativeInput {
    private static void postMouse(int intValue, boolean booleanValue) {
       int intValue2;
 
-      Pointer pointer = ClickSimulator$MacInput$CoreGraphics.INSTANCE.CGEventCreateMouseEvent(null, intValue2, null, switch (intValue) {
+      int mouseButton;
+
+      switch (intValue) {
          case 0 -> {
             intValue2 = booleanValue ? 1 : 2;
-            yield 0;
+            mouseButton = 0;
          }
          case 1 -> {
             intValue2 = booleanValue ? 3 : 4;
-            yield 1;
+            mouseButton = 1;
          }
          default -> {
             intValue2 = booleanValue ? 25 : 26;
-
-            yield switch (intValue) {
+            mouseButton = switch (intValue) {
                case 2 -> 2;
                case 3 -> 3;
                case 4 -> 4;
                default -> 2;
             };
          }
-      });
+      }
+
+      Pointer pointer = ClickSimulator$MacInput$CoreGraphics.INSTANCE.CGEventCreateMouseEvent(null, intValue2, null, mouseButton);
       if (pointer != null) {
          ClickSimulator$MacInput$CoreGraphics.INSTANCE.CGEventPost(0, pointer);
          ClickSimulator$MacInput$CoreGraphics.INSTANCE.CFRelease(pointer);
