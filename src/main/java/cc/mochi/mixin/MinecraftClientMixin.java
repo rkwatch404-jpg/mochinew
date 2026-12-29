@@ -114,7 +114,7 @@ public class MinecraftClientMixin implements MinecraftAccess {
    private void onTick(CallbackInfo ci) {
       ActionSchedulers.updateState3();
       if (MochiClient.INSTANCE != null && MochiClient.mc != null) {
-         HeldItemOverride.updateStateForMinecraftClient((Minecraft)this);
+         HeldItemOverride.updateStateForMinecraftClient((Minecraft)(Object)this);
          IncomingPacketQueue.getINSTANCE().updateState6();
          OutgoingPacketQueue.getINSTANCE2().updateState2();
          if (this.level != null) {

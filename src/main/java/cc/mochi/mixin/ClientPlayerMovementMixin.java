@@ -31,7 +31,7 @@ public class ClientPlayerMovementMixin {
    @Inject(method = "tick", at = @At("HEAD"))
    private void restoreRotationStepOrigin(CallbackInfo ci) {
       ActionSchedulers.finishTick2();
-      RotationManager.updateStateForClientPlayerEntity2((LocalPlayer)this);
+      RotationManager.updateStateForClientPlayerEntity2((LocalPlayer)(Object)this);
    }
 
    @Inject(method = "sendPosition", at = @At("HEAD"))
@@ -47,7 +47,7 @@ public class ClientPlayerMovementMixin {
 
    @Inject(method = "sendPosition", at = @At("RETURN"))
    private void afterMovementSend(CallbackInfo ci) {
-      LocalPlayer clientPlayerEntity = (LocalPlayer)this;
+      LocalPlayer clientPlayerEntity = (LocalPlayer)(Object)this;
       this.mochi$lastEyeHeight = clientPlayerEntity.getEyeY() - clientPlayerEntity.getY();
       if (MochiClient.INSTANCE != null) {
          MochiClient.INSTANCE
