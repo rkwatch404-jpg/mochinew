@@ -1,5 +1,7 @@
 package cc.mochi.mixin;
 
+import cc.mochi.ScreenAccess;
+
 import cc.mochi.MochiClient;
 import cc.mochi.Module;
 import cc.mochi.event.impl.input.KeyInputEvent;
@@ -24,7 +26,7 @@ public class KeyboardMixin {
 
    @Inject(method = "keyPress", at = @At("HEAD"))
    private void onPress(long window, int action, KeyEvent keyInput, CallbackInfo ci) {
-      if (window == this.minecraft.getWindow().handle() && this.ScreenAccess.getScreen(minecraft) == null) {
+      if (window == this.minecraft.getWindow().handle() && ScreenAccess.getScreen(minecraft) == null) {
          int intValue = keyInput.key();
          if (intValue == -1 || intValue == 0) {
             return;

@@ -68,10 +68,11 @@ def var_screen_replace():
         t = p.read_text(encoding='utf-8')
         new = t
         for v in varnames:
-            new = re.sub(rf'\b{v}\.screen\b', f'ScreenAccess.getScreen({v})', new)
+            # also consume an optional `this.` prefix (mixins use this.minecraft.screen)
+            new = re.sub(rf'(\bthis\.)?\b{v}\.screen\b', f'ScreenAccess.getScreen({v})', new)
         if new != t:
             # files outside the cc.mochi package need the import
-            if rel.startswith('cc/mochi/mixin/') or '/utils/' in rel:
+            if 'cc/mochi/mixin/' in rel or '/utils/' in rel:
                 if 'import cc.mochi.ScreenAccess;' not in new:
                     new = new.replace('package ', 'package ', 1)
                     lines = new.split('\n')
