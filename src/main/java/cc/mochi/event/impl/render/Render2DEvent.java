@@ -1,6 +1,6 @@
-package cc.mochi.event.impl.render;
+package cc.mochi262.event.impl.render;
 
-import cc.mochi.event.types.Event;
+import cc.mochi262.event.types.Event;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 public class Render2DEvent implements Event {

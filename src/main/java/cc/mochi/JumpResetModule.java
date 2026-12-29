@@ -1,8 +1,8 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.event.impl.network.PacketEvent;
-import cc.mochi.event.impl.player.TickEvent;
-import cc.mochi.event.types.TransferOrder;
+import cc.mochi262.event.impl.network.PacketEvent;
+import cc.mochi262.event.impl.player.TickEvent;
+import cc.mochi262.event.types.TransferOrder;
 import java.util.concurrent.ThreadLocalRandom;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.class_1282;

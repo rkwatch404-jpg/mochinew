@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public record PlacementShot(BlockPlacementPlan plan, ShotAngle shot, double offLine) {
    public BlockPlacementPlan getPlan() {

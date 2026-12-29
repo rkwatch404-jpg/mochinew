@@ -1,6 +1,6 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.mixin.FireBlockAccessor;
+import cc.mochi262.mixin.FireBlockAccessor;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Iterator;

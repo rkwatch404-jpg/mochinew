@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public class DoubleSetting extends Setting {
    private final double minimum;

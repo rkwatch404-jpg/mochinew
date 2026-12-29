@@ -1,6 +1,6 @@
-package cc.mochi.event.impl.chat;
+package cc.mochi262.event.impl.chat;
 
-import cc.mochi.event.types.CancellableEvent;
+import cc.mochi262.event.types.CancellableEvent;
 
 public class ChatEvent extends CancellableEvent {
    private String message;

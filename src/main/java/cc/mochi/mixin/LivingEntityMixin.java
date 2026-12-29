@@ -1,8 +1,8 @@
-package cc.mochi.mixin;
+package cc.mochi262.mixin;
 
-import cc.mochi.MochiClient;
-import cc.mochi.SwingSpeedModule;
-import cc.mochi.event.impl.player.JumpEvent;
+import cc.mochi262.MochiClient;
+import cc.mochi262.SwingSpeedModule;
+import cc.mochi262.event.impl.player.JumpEvent;
 import java.util.Optional;
 import net.minecraft.class_1309;
 import org.spongepowered.asm.mixin.Mixin;

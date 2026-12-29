@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 import java.lang.reflect.Field;
 import net.minecraft.world.entity.EntityType;

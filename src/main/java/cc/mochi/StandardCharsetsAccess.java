@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;

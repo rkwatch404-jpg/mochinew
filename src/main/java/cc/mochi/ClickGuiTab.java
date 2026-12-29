@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public enum ClickGuiTab {
    CONFIGS("Configs", "Save, load and share setups", Icon.FOLDER, "config profile save load import export"),

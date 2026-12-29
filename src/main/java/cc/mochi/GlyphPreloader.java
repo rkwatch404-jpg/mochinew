@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 final class GlyphPreloader implements GlyphLoadCallback {
    float floatState;

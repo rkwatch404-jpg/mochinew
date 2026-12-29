@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;

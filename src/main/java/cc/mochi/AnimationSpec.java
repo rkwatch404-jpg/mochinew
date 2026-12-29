@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public record AnimationSpec(float startValue, float targetValue, long duration, long delay, EasingFunction easing) {
    public AnimationSpec(float floatValue, float floatValue2, long longValue) {

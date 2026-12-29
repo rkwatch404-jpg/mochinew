@@ -1,4 +1,4 @@
-package cc.mochi.mixin;
+package cc.mochi262.mixin;
 
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.client.Minecraft;

@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public class ClickGuiActionSwitchMap {
    static final int[] intArray3 = new int[ClickGuiTab.values().length];

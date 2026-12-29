@@ -1,6 +1,6 @@
-package cc.mochi.event.impl.player;
+package cc.mochi262.event.impl.player;
 
-import cc.mochi.event.types.Event;
+import cc.mochi262.event.types.Event;
 
 public class DoAttackEvent implements Event {
 }

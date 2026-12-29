@@ -1,4 +1,4 @@
-package cc.mochi.utils.platform;
+package cc.mochi262.utils.platform;
 
 import com.sun.jna.Native;
 import com.sun.jna.platform.win32.WinDef.HWND;

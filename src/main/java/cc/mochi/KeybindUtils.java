@@ -1,6 +1,6 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.mixin.KeyBindingAccessor;
+import cc.mochi262.mixin.KeyBindingAccessor;
 import net.minecraft.client.KeyMapping;
 import com.mojang.blaze3d.platform.InputConstants.Key;
 import org.apache.commons.lang3.StringUtils;

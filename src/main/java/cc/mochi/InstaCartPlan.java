@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public record InstaCartPlan(
    RailPlacementCandidate candidate, int railOffset, int cartOffset, int lastOffset, int hits, CoverPlacementPlan cover, int coverSteps, double distance

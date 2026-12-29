@@ -1,8 +1,8 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.mixin.KeyBindingAccessor;
-import cc.mochi.mixin.MinecraftClientAccessor;
-import cc.mochi.utils.keybinding.simulation.SimulatedClicks;
+import cc.mochi262.mixin.KeyBindingAccessor;
+import cc.mochi262.mixin.MinecraftClientAccessor;
+import cc.mochi262.utils.keybinding.simulation.SimulatedClicks;
 import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.client.Minecraft;
 

@@ -1,6 +1,6 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.mixin.EntityS2CPacketAccessor;
+import cc.mochi262.mixin.EntityS2CPacketAccessor;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentLinkedDeque;

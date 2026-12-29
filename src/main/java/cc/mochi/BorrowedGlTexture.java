@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 import com.mojang.blaze3d.textures.TextureFormat;
 import net.minecraft.class_10868;

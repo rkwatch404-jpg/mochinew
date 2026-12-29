@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public enum ElevationStyle {
    FLAT(0.0F, 0.0F, 0.0F),

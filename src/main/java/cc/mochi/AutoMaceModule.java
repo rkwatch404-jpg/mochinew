@@ -1,13 +1,13 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.event.impl.combat.AutoMaceSyncEvent;
-import cc.mochi.event.impl.combat.MaceHitEvent;
-import cc.mochi.event.impl.combat.ShieldDrainEvent;
-import cc.mochi.event.impl.network.DisconnectEvent;
-import cc.mochi.event.impl.player.TickEvent;
-import cc.mochi.event.impl.render.Render2DEvent;
-import cc.mochi.event.impl.world.WorldChangeEvent;
-import cc.mochi.mixin.KeyBindingAccessor;
+import cc.mochi262.event.impl.combat.AutoMaceSyncEvent;
+import cc.mochi262.event.impl.combat.MaceHitEvent;
+import cc.mochi262.event.impl.combat.ShieldDrainEvent;
+import cc.mochi262.event.impl.network.DisconnectEvent;
+import cc.mochi262.event.impl.player.TickEvent;
+import cc.mochi262.event.impl.render.Render2DEvent;
+import cc.mochi262.event.impl.world.WorldChangeEvent;
+import cc.mochi262.mixin.KeyBindingAccessor;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Supplier;
 import meteordevelopment.orbit.EventHandler;

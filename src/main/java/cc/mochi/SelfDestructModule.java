@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public final class SelfDestructModule extends Module {
    private final BooleanSetting wipeConfigSetting = new BooleanSetting("Wipe Config", true);

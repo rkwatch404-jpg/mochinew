@@ -1,4 +1,4 @@
-package cc.mochi.mixin;
+package cc.mochi262.mixin;
 
 import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.client.MouseHandler;

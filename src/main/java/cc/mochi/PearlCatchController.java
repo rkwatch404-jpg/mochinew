@@ -1,9 +1,9 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.event.impl.combat.PearlThrowEvent;
-import cc.mochi.event.impl.combat.ShieldDrainEvent;
-import cc.mochi.event.impl.player.MovementSendEvent;
-import cc.mochi.mixin.ClientPlayerInteractionManagerMixin;
+import cc.mochi262.event.impl.combat.PearlThrowEvent;
+import cc.mochi262.event.impl.combat.ShieldDrainEvent;
+import cc.mochi262.event.impl.player.MovementSendEvent;
+import cc.mochi262.mixin.ClientPlayerInteractionManagerMixin;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;

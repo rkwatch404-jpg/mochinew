@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 record RenderTarget(int framebuffer, int texture, int width, int height) {
    public int getTexture() {

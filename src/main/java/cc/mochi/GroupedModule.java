@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public record GroupedModule(Module module, String group) {
    public Module getModule2() {

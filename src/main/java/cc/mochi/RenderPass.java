@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 enum RenderPass {
    HUD_TEXT,

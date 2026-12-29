@@ -1,13 +1,13 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.event.impl.network.DisconnectEvent;
-import cc.mochi.event.impl.player.TickEndEvent;
-import cc.mochi.event.impl.player.TickEvent;
-import cc.mochi.event.impl.render.Render2DEvent;
-import cc.mochi.event.impl.world.WorldChangeEvent;
-import cc.mochi.mixin.HandledScreenAccessor;
-import cc.mochi.utils.combat.SystemInputSimulator;
-import cc.mochi.utils.keybinding.simulation.CursorGlide;
+import cc.mochi262.event.impl.network.DisconnectEvent;
+import cc.mochi262.event.impl.player.TickEndEvent;
+import cc.mochi262.event.impl.player.TickEvent;
+import cc.mochi262.event.impl.render.Render2DEvent;
+import cc.mochi262.event.impl.world.WorldChangeEvent;
+import cc.mochi262.mixin.HandledScreenAccessor;
+import cc.mochi262.utils.combat.SystemInputSimulator;
+import cc.mochi262.utils.keybinding.simulation.CursorGlide;
 import java.util.Arrays;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.IntToDoubleFunction;

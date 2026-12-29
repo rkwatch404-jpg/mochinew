@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public class HudResizeDragHandler implements DragHandler {
    final float floatState;

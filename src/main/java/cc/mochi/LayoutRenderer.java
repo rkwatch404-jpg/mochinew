@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 import java.awt.Color;
 import net.minecraft.class_332;

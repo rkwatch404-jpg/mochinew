@@ -1,7 +1,7 @@
-package cc.mochi.mixin;
+package cc.mochi262.mixin;
 
-import cc.mochi.ModuleLookup;
-import cc.mochi.PlayerStatusListener;
+import cc.mochi262.ModuleLookup;
+import cc.mochi262.PlayerStatusListener;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.network.protocol.game.ClientboundEntityEventPacket;
 import net.minecraft.network.protocol.game.ClientboundRespawnPacket;

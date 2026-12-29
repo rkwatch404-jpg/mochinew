@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
@@ -6,7 +6,7 @@ import net.fabricmc.loader.api.ModContainer;
 public final class MochiMetadata {
    public static final String NAME = resolveName();
    public static final String VERSION = resolveVersion();
-   public static final String MOD_ID = "cubes-without-borders";
+   public static final String MOD_ID = "mochi262";
 
    private MochiMetadata() {
    }
@@ -17,7 +17,7 @@ public final class MochiMetadata {
 
    private static String resolveName() {
       return FabricLoader.getInstance()
-         .getModContainer("cubes-without-borders")
+         .getModContainer("mochi262")
          .map(modContainer -> callback$resolveName$0(modContainer))
          .filter(string -> callback$resolveName$1(string))
          .orElse("Cubes Without Borders");
@@ -29,7 +29,7 @@ public final class MochiMetadata {
 
    private static String resolveVersion() {
       return FabricLoader.getInstance()
-         .getModContainer("cubes-without-borders")
+         .getModContainer("mochi262")
          .map(modContainer -> callback$resolveVersion$2(modContainer))
          .filter(string -> callback$resolveVersion$3(string))
          .orElse("dev");

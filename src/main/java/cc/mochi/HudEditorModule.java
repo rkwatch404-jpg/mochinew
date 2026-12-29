@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public final class HudEditorModule extends Module {
    public void setScreen() {

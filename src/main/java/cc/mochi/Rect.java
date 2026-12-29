@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public record Rect(float x, float y, float w, float h) {
    public static final Rect INSTANCE = new Rect(0.0F, 0.0F, 0.0F, 0.0F);

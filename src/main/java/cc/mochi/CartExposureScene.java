@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public record CartExposureScene(CartCollisionScene scene, double exposure) {
    public static double getExposure(CartExposureScene cartExposureScene) {

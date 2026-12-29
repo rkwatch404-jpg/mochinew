@@ -1,6 +1,6 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.event.impl.render.Render3DEvent;
+import cc.mochi262.event.impl.render.Render3DEvent;
 import java.awt.Color;
 import java.util.HashMap;
 import java.util.List;

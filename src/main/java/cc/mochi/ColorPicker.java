@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 import java.awt.Color;
 import java.util.Map;

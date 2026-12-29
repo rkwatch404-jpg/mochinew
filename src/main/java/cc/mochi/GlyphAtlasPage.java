@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 import com.mojang.blaze3d.systems.CommandEncoder;
 import com.mojang.blaze3d.systems.RenderSystem;

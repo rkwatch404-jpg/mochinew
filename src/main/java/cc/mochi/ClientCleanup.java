@@ -1,7 +1,7 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.utils.keybinding.simulation.SimulatedClicks;
-import cc.mochi.utils.platform.OverlayWindowManager;
+import cc.mochi262.utils.keybinding.simulation.SimulatedClicks;
+import cc.mochi262.utils.platform.OverlayWindowManager;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
@@ -1189,7 +1189,7 @@ public final class ClientCleanup {
                }
 
                try {
-                  if (name.startsWith("cc.mochi.")) {
+                  if (name.startsWith("cc.mochi262.")) {
                      break label60;
                   }
                } catch (Throwable failure6) {

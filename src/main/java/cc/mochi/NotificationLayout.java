@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public record NotificationLayout(Notification notification, float x, float y, float width, float height, float alpha, boolean compact) {
    public float getY() {

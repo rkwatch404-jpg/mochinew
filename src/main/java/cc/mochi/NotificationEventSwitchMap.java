@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public class NotificationEventSwitchMap {
    static final int[] intArray = new int[NotificationEvent.values().length];

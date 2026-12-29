@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public final class ResettableFlag {
    private static boolean value;

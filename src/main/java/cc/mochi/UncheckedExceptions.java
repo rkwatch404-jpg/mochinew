@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 final class UncheckedExceptions {
    private UncheckedExceptions() {

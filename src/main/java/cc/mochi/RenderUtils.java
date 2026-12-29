@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 import com.mojang.blaze3d.vertex.VertexFormat.class_5596;
 import java.awt.Color;

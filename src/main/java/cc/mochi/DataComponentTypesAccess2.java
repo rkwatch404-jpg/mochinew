@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 import java.util.Locale;
 import net.minecraft.world.item.enchantment.Enchantment;

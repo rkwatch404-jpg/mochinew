@@ -1,4 +1,4 @@
-package cc.mochi.utils.keybinding.simulation;
+package cc.mochi262.utils.keybinding.simulation;
 
 import com.sun.jna.platform.win32.BaseTSD.ULONG_PTR;
 import com.sun.jna.platform.win32.WinDef.DWORD;

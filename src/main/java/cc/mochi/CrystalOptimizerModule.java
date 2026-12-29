@@ -1,6 +1,6 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.event.impl.player.DoAttackEvent;
+import cc.mochi262.event.impl.player.DoAttackEvent;
 import java.util.concurrent.ThreadLocalRandom;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.class_1293;

@@ -103,6 +103,41 @@ def var_screen_replace():
     LOG.append(f'screen rewrite total: {n_files} files')
 
 
+NAMESPACE_RE = re.compile(r'cc\.mochi(?!2)')
+
+
+def rename_namespace(log):
+    """Unique namespace: mods in the pack (mochirax, hybrid jars) bundle OLD
+    cc.mochi.* classes; Knot classpath order is nondeterministic, so foreign
+    copies shadow ours (destroy-error, old modules querying tool tags ->
+    'Unbound tags' crash). cc.mochi262 can never collide."""
+    renamed = 0
+    for f in SRC.rglob('*.java'):
+        t = f.read_text(encoding='utf-8', errors='replace')
+        n = NAMESPACE_RE.sub('cc.mochi262', t)
+        if n != t:
+            f.write_text(n, encoding='utf-8')
+            renamed += 1
+    res = REPO / 'src' / 'main' / 'resources'
+    for name in ('mochi.mixins.json', 'fabric.mod.json'):
+        f = res / name
+        t = f.read_text(encoding='utf-8')
+        n = NAMESPACE_RE.sub('cc.mochi262', t)
+        n = n.replace('"id": "mochi"', '"id": "mochi262"')
+        n = n.replace('"name": "Mochi Client"', '"name": "Mochi 26.2"')
+        if n != t:
+            f.write_text(n, encoding='utf-8')
+    mm = SRC / 'MochiMetadata.java'
+    t = mm.read_text(encoding='utf-8')
+    t = t.replace('getModContainer("cubes-without-borders")', 'getModContainer("mochi262")')
+    t = t.replace('MOD_ID = "cubes-without-borders"', 'MOD_ID = "mochi262"')
+    mm.write_text(t, encoding='utf-8')
+    assets, assets_new = res / 'assets' / 'mochi', res / 'assets' / 'mochi262'
+    if assets.exists() and not assets_new.exists():
+        assets.rename(assets_new)
+    log.append(f'namespace rename: cc.mochi -> cc.mochi262 ({renamed} java files), mod id -> mochi262, assets -> mochi262')
+
+
 def main():
     # 1. module registration: 4 modules only
     edit(SRC / 'ModuleManager.java',
@@ -929,9 +964,17 @@ public final class ChatAccess {
     bgp.write_text(bg, encoding='utf-8')
     LOG.append('build.gradle: ScreenAccess/EntityTypeBridge removed from excludes')
 
+    rename_namespace(LOG)
+
     for line in LOG:
         print(line)
 
 
 if __name__ == '__main__':
-    main()
+    if '--rename-only' in sys.argv:
+        log = []
+        rename_namespace(log)
+        for line in log:
+            print(line)
+    else:
+        main()

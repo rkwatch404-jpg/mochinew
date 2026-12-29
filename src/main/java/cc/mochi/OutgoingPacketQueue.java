@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 import io.netty.channel.ChannelFutureListener;
 import java.util.ArrayDeque;

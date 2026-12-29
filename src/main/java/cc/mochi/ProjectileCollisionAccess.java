@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 import java.util.function.Predicate;
 import net.minecraft.class_1297;

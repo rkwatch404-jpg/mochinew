@@ -1,4 +1,4 @@
-package cc.mochi.mixin;
+package cc.mochi262.mixin;
 
 import net.minecraft.class_1041;
 import org.lwjgl.glfw.GLFW;

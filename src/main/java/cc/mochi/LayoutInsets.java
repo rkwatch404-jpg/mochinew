@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public record LayoutInsets(int top, int right, int bottom, int left) {
    public LayoutInsets(int intValue, int intValue2) {

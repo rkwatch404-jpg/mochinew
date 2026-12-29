@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public final class UiAnimationState {
    float value;

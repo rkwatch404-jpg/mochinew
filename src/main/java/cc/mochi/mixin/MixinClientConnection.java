@@ -1,11 +1,11 @@
-package cc.mochi.mixin;
+package cc.mochi262.mixin;
 
-import cc.mochi.IncomingPacketQueue;
-import cc.mochi.MochiClient;
-import cc.mochi.OutgoingPacketQueue;
-import cc.mochi.event.impl.network.DisconnectEvent;
-import cc.mochi.event.impl.network.PacketEvent;
-import cc.mochi.event.types.TransferOrder;
+import cc.mochi262.IncomingPacketQueue;
+import cc.mochi262.MochiClient;
+import cc.mochi262.OutgoingPacketQueue;
+import cc.mochi262.event.impl.network.DisconnectEvent;
+import cc.mochi262.event.impl.network.PacketEvent;
+import cc.mochi262.event.types.TransferOrder;
 import io.netty.channel.ChannelFutureListener;
 import io.netty.channel.ChannelHandlerContext;
 import net.minecraft.network.Connection;

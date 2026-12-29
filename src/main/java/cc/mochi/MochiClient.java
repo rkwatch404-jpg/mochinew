@@ -1,8 +1,8 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.module.events.MouseModuleHandler;
-import cc.mochi.utils.keybinding.simulation.SimulatedClicks;
-import cc.mochi.utils.platform.PlatformService;
+import cc.mochi262.module.events.MouseModuleHandler;
+import cc.mochi262.utils.keybinding.simulation.SimulatedClicks;
+import cc.mochi262.utils.platform.PlatformService;
 import io.github.racoondog.norbit.EventBus;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodHandles.Lookup;
@@ -63,7 +63,7 @@ public final class MochiClient implements ClientModInitializer {
       mc = Minecraft.getInstance();
       PlatformService.platform();
       this.MochiEventBus = EventBus.threadSafe();
-      this.MochiEventBus.registerLambdaFactory("cc.mochi", (method, objectValue) -> callback$new$0(method, objectValue));
+      this.MochiEventBus.registerLambdaFactory("cc.mochi262", (method, objectValue) -> callback$new$0(method, objectValue));
       this.moduleManager = new ModuleManager();
       this.profileManager = new ProfileManager();
       this.configManager = new ConfigManager();

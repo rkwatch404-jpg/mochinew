@@ -1,7 +1,7 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.event.impl.render.RenderHandPostEvent;
-import cc.mochi.event.impl.render.RenderWorldPostEvent;
+import cc.mochi262.event.impl.render.RenderHandPostEvent;
+import cc.mochi262.event.impl.render.RenderWorldPostEvent;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Color;
 import meteordevelopment.orbit.EventHandler;

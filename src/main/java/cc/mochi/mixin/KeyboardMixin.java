@@ -1,10 +1,10 @@
-package cc.mochi.mixin;
+package cc.mochi262.mixin;
 
-import cc.mochi.ScreenAccess;
+import cc.mochi262.ScreenAccess;
 
-import cc.mochi.MochiClient;
-import cc.mochi.Module;
-import cc.mochi.event.impl.input.KeyInputEvent;
+import cc.mochi262.MochiClient;
+import cc.mochi262.Module;
+import cc.mochi262.event.impl.input.KeyInputEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.KeyboardHandler;
 import net.minecraft.client.Minecraft;

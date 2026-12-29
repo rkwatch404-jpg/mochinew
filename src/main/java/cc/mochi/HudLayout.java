@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;

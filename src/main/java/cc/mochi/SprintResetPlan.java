@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public record SprintResetPlan(boolean stap, long durationMs) {
    public boolean getStap2() {

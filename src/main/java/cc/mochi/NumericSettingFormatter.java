@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public final class NumericSettingFormatter {
    public static String computeStringForSetting(Setting setting, double doubleValue) {

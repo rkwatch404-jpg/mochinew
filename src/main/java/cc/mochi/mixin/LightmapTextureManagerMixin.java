@@ -1,7 +1,7 @@
-package cc.mochi.mixin;
+package cc.mochi262.mixin;
 
-import cc.mochi.FullBrightModule;
-import cc.mochi.MochiClient;
+import cc.mochi262.FullBrightModule;
+import cc.mochi262.MochiClient;
 import java.util.Optional;
 import net.minecraft.class_2874;
 import net.minecraft.class_765;

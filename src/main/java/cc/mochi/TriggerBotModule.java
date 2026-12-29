@@ -1,9 +1,9 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.event.impl.combat.TriggerBotReadyEvent;
-import cc.mochi.event.impl.player.AttackEvent;
-import cc.mochi.event.impl.player.TickEvent;
-import cc.mochi.mixin.KeyBindingAccessor;
+import cc.mochi262.event.impl.combat.TriggerBotReadyEvent;
+import cc.mochi262.event.impl.player.AttackEvent;
+import cc.mochi262.event.impl.player.TickEvent;
+import cc.mochi262.mixin.KeyBindingAccessor;
 import java.util.Iterator;
 import java.util.concurrent.ThreadLocalRandom;
 import meteordevelopment.orbit.EventHandler;

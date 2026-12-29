@@ -1,9 +1,9 @@
-package cc.mochi.mixin;
+package cc.mochi262.mixin;
 
-import cc.mochi.FreeCamModule;
-import cc.mochi.MochiClient;
-import cc.mochi.RotationManager;
-import cc.mochi.event.impl.input.MouseClickEvent;
+import cc.mochi262.FreeCamModule;
+import cc.mochi262.MochiClient;
+import cc.mochi262.RotationManager;
+import cc.mochi262.event.impl.input.MouseClickEvent;
 import net.minecraft.class_11910;
 import net.minecraft.class_310;
 import net.minecraft.class_312;

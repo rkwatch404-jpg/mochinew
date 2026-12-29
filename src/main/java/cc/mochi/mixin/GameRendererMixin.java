@@ -1,13 +1,13 @@
-package cc.mochi.mixin;
+package cc.mochi262.mixin;
 
-import cc.mochi.GlCapabilities;
-import cc.mochi.ItemMeshRenderer;
-import cc.mochi.MochiClient;
-import cc.mochi.ProjectionMatrices;
-import cc.mochi.RotationManager;
-import cc.mochi.StreamRenderLayers;
-import cc.mochi.event.impl.render.RenderHandPostEvent;
-import cc.mochi.event.impl.render.RenderWorldPostEvent;
+import cc.mochi262.GlCapabilities;
+import cc.mochi262.ItemMeshRenderer;
+import cc.mochi262.MochiClient;
+import cc.mochi262.ProjectionMatrices;
+import cc.mochi262.RotationManager;
+import cc.mochi262.StreamRenderLayers;
+import cc.mochi262.event.impl.render.RenderHandPostEvent;
+import cc.mochi262.event.impl.render.RenderWorldPostEvent;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.class_11228;

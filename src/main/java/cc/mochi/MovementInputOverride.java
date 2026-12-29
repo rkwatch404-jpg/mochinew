@@ -1,6 +1,6 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.mixin.InputAccessor;
+import cc.mochi262.mixin.InputAccessor;
 import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.world.entity.player.Input;
 import net.minecraft.world.phys.Vec2;

@@ -1,6 +1,6 @@
-package cc.mochi.utils.combat;
+package cc.mochi262.utils.combat;
 
-import cc.mochi.utils.keybinding.simulation.CursorMovementSimulator;
+import cc.mochi262.utils.keybinding.simulation.CursorMovementSimulator;
 import net.minecraft.class_310;
 import org.lwjgl.glfw.GLFW;
 

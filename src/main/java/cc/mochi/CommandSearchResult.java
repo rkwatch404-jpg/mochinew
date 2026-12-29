@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public record CommandSearchResult(PaletteCommand command, int score) {
    public PaletteCommand getCommand() {

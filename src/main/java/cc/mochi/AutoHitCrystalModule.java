@@ -1,13 +1,13 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.event.impl.input.KeyInputEvent;
-import cc.mochi.event.impl.input.MouseClickEvent;
-import cc.mochi.event.impl.network.DisconnectEvent;
-import cc.mochi.event.impl.player.ItemUseEvent;
-import cc.mochi.event.impl.player.TickEvent;
-import cc.mochi.event.impl.world.WorldChangeEvent;
-import cc.mochi.mixin.ClientPlayerInteractionManagerMixin;
-import cc.mochi.mixin.KeyBindingAccessor;
+import cc.mochi262.event.impl.input.KeyInputEvent;
+import cc.mochi262.event.impl.input.MouseClickEvent;
+import cc.mochi262.event.impl.network.DisconnectEvent;
+import cc.mochi262.event.impl.player.ItemUseEvent;
+import cc.mochi262.event.impl.player.TickEvent;
+import cc.mochi262.event.impl.world.WorldChangeEvent;
+import cc.mochi262.mixin.ClientPlayerInteractionManagerMixin;
+import cc.mochi262.mixin.KeyBindingAccessor;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Predicate;
 import java.util.function.Supplier;

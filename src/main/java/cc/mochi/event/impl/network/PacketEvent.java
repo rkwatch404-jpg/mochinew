@@ -1,7 +1,7 @@
-package cc.mochi.event.impl.network;
+package cc.mochi262.event.impl.network;
 
-import cc.mochi.event.types.CancellableEvent;
-import cc.mochi.event.types.TransferOrder;
+import cc.mochi262.event.types.CancellableEvent;
+import cc.mochi262.event.types.TransferOrder;
 import net.minecraft.network.protocol.Packet;
 
 public class PacketEvent extends CancellableEvent {

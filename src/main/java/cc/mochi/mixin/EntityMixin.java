@@ -1,6 +1,6 @@
-package cc.mochi.mixin;
+package cc.mochi262.mixin;
 
-import cc.mochi.OutlineESPModule;
+import cc.mochi262.OutlineESPModule;
 import net.minecraft.class_1297;
 import net.minecraft.class_1313;
 import net.minecraft.class_1937;

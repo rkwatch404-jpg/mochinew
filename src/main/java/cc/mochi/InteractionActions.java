@@ -1,6 +1,6 @@
-package cc.mochi;
+package cc.mochi262;
 
-import cc.mochi.mixin.MinecraftClientAccessor;
+import cc.mochi262.mixin.MinecraftClientAccessor;
 import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.class_1268;
 import net.minecraft.class_1297;

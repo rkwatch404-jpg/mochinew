@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public class NormalizedRotationSpeedSetting extends DoubleSetting {
    NormalizedRotationSpeedSetting(XbowCartModule xbowCartModule, String name, double minimum, double maximum, double doubleValue, double step) {

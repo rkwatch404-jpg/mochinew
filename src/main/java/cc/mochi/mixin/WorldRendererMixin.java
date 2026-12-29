@@ -1,10 +1,10 @@
-package cc.mochi.mixin;
+package cc.mochi262.mixin;
 
-import cc.mochi.ItemMeshRenderer;
-import cc.mochi.MochiClient;
-import cc.mochi.Render3D;
-import cc.mochi.StreamRenderLayers;
-import cc.mochi.event.impl.render.Render3DEvent;
+import cc.mochi262.ItemMeshRenderer;
+import cc.mochi262.MochiClient;
+import cc.mochi262.Render3D;
+import cc.mochi262.StreamRenderLayers;
+import cc.mochi262.event.impl.render.Render3DEvent;
 import com.mojang.blaze3d.buffers.GpuBufferSlice;
 import net.minecraft.class_243;
 import net.minecraft.class_310;

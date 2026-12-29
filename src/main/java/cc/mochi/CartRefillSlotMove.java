@@ -1,4 +1,4 @@
-package cc.mochi;
+package cc.mochi262;
 
 public record CartRefillSlotMove(int hotbar, int source) {
    public int getSource() {

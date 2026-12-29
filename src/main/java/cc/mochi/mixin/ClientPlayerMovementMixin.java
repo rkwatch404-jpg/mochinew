@@ -1,9 +1,9 @@
-package cc.mochi.mixin;
+package cc.mochi262.mixin;
 
-import cc.mochi.ActionSchedulers;
-import cc.mochi.MochiClient;
-import cc.mochi.RotationManager;
-import cc.mochi.event.impl.player.MovementSendEvent;
+import cc.mochi262.ActionSchedulers;
+import cc.mochi262.MochiClient;
+import cc.mochi262.RotationManager;
+import cc.mochi262.event.impl.player.MovementSendEvent;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.client.player.LocalPlayer;
 import org.spongepowered.asm.mixin.Mixin;
