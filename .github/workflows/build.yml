@@ -104,6 +104,8 @@ jobs:
                      com.mojang.blaze3d.platform.NativeImage \
                      net.minecraft.world.level.ClipContext \
                      net.minecraft.world.item.component.AttackRange \
+                     net.minecraft.world.level.block.PointedDripstoneBlock \
+                     net.minecraft.client.gui.components.ChatComponent \
                      $(cat build/diagnostics/classes-in-errors.txt 2>/dev/null); do
               echo "### $c"
               javap -cp "$MC_JAR" "$c" 2>/dev/null || echo "(javap failed for $c)"

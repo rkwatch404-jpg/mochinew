@@ -11,7 +11,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.PointedDripstoneBlock;
-import net.minecraft.world.level.block.state.properties.DripstoneThickness;
 import net.minecraft.core.Holder;
 
 public class BoxAccess {
@@ -103,13 +102,11 @@ public class BoxAccess {
       return Blocks.SWEET_BERRY_BUSH;
    }
 
-   public static EnumProperty<DripstoneThickness> getTHICKNESS() {
+   public static EnumProperty<?> getTHICKNESS() {
       return PointedDripstoneBlock.THICKNESS;
    }
 
-   public static DripstoneThickness getTIP() {
-      return DripstoneThickness.TIP;
-   }
+
 
    public static HazardKind getCAMPFIRE() {
       return HazardKind.CAMPFIRE;

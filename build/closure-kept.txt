@@ -24,6 +24,7 @@ cc/mochi/CartExplosionPlanner.java
 cc/mochi/CartExposureScene.java
 cc/mochi/CartGeometryAccess.java
 cc/mochi/CartInterceptPlan.java
+cc/mochi/ChatAccess.java
 cc/mochi/ChatMessages.java
 cc/mochi/ChoiceSetting.java
 cc/mochi/ClientCleanup.java
