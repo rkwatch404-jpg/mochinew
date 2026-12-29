@@ -6,13 +6,13 @@ import cc.mochi.Render3D;
 import cc.mochi.StreamRenderLayers;
 import cc.mochi.event.impl.render.Render3DEvent;
 import com.mojang.blaze3d.buffers.GpuBufferSlice;
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.Camera;
-import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.DeltaTracker;
-import com.mojang.blaze3d.resource.GraphicsResourceAllocator;
+import net.minecraft.Vec3;
+import net.minecraft.Minecraft;
+import net.minecraft.Camera;
+import net.minecraft.PoseStack;
+import net.minecraft.LevelRenderer;
+import net.minecraft.DeltaTracker;
+import net.minecraft.GraphicsResourceAllocator;
 import org.joml.Matrix4f;
 import org.joml.Vector4f;
 import org.spongepowered.asm.mixin.Mixin;
@@ -24,7 +24,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(LevelRenderer.class)
 public class WorldRendererMixin {
    @Inject(
-      method = "lambda$renderLevel$0",
+      method = "lambda$addMainPass$1",
       at = @At(value = "INVOKE:LAST", target = "Lnet/minecraft/client/render/VertexConsumerProvider$Immediate;draw()V", shift = Shift.AFTER)
    )
    private void mochi$renderWorldVisuals(CallbackInfo ci) {

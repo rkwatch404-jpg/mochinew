@@ -1,11 +1,11 @@
 package cc.mochi;
 
 import com.mojang.blaze3d.vertex.VertexFormat.Mode;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.ByteBufferBuilder;
-import com.mojang.blaze3d.vertex.MeshData;
+import net.minecraft.RenderType;
+import net.minecraft.BufferBuilder;
+import net.minecraft.DefaultVertexFormat;
+import net.minecraft.ByteBufferBuilder;
+import net.minecraft.MeshData;
 
 final class WorldRenderBatch {
    private BufferBuilder bufferBuilder;
@@ -17,7 +17,7 @@ final class WorldRenderBatch {
    public void updateState() {
       if (this.bufferBuilder != null) {
          try {
-            MeshData builtBuffer = this.bufferBuilder.addVertex();
+            MeshData builtBuffer = this.bufferBuilder.build();
             if (builtBuffer != null) {
                builtBuffer.close();
             }
@@ -30,10 +30,10 @@ final class WorldRenderBatch {
 
    public void updateState2() {
       if (this.bufferBuilder != null) {
-         MeshData builtBuffer = this.bufferBuilder.addVertex();
+         MeshData builtBuffer = this.bufferBuilder.build();
          this.bufferBuilder = null;
          if (builtBuffer != null) {
-            this.renderLayer.lambda$new$0(builtBuffer);
+            this.renderLayer.draw(builtBuffer);
          }
       }
    }

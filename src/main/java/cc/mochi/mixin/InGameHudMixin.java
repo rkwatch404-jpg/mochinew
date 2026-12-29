@@ -12,15 +12,15 @@ import cc.mochi.event.impl.render.Render2DEvent;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.opengl.GlStateManager;
-import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.client.DeltaTracker;
-import net.minecraft.client.renderer.fog.FogRenderer.FogMode;
+import net.minecraft.Inventory;
+import net.minecraft.ItemStack;
+import net.minecraft.Minecraft;
+import net.minecraft.Gui;
+import net.minecraft.GuiGraphics;
+import net.minecraft.Screen;
+import net.minecraft.GameRenderer;
+import net.minecraft.DeltaTracker;
+import net.minecraft.FogRenderer.FogMode;
 import org.slf4j.Logger;
 import org.slf4j.helpers.NOPLogger;
 import org.spongepowered.asm.mixin.Mixin;
@@ -66,7 +66,7 @@ public class InGameHudMixin {
             try {
                GameRenderer gameRenderer = minecraftClient.gameRenderer;
                GameRendererAccessor gameRenderer2 = (GameRendererAccessor)gameRenderer;
-               gameRenderer2.getGuiRenderer().lambda$prepareText$2(gameRenderer2.getFogRenderer().updateBuffer(FogMode.NONE));
+               gameRenderer2.getGuiRenderer().render(gameRenderer2.getFogRenderer().getBuffer(FogMode.NONE));
             } catch (Throwable failure) {
                if (!flushFailureLogged) {
                   flushFailureLogged = true;

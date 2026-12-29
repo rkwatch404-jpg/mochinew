@@ -1,11 +1,11 @@
 package cc.mochi;
 
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.MultiPlayerGameMode;
-import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.InteractionHand;
+import net.minecraft.Item;
+import net.minecraft.Items;
+import net.minecraft.Minecraft;
+import net.minecraft.MultiPlayerGameMode;
+import net.minecraft.LocalPlayer;
 
 public class MinecraftClientAccess11 {
    public static LocalPlayer getPlayer(Minecraft minecraftClient) {

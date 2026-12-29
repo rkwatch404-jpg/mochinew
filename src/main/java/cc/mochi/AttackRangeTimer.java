@@ -1,6 +1,6 @@
 package cc.mochi;
 
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.LivingEntity;
 
 public final class AttackRangeTimer {
    private long checkLimit;

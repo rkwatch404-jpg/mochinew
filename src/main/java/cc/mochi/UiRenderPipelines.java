@@ -20,9 +20,9 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import com.mojang.blaze3d.shaders.UniformType;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import net.minecraft.resources.Identifier;
+import net.minecraft.UniformType;
+import net.minecraft.DefaultVertexFormat;
+import net.minecraft.Identifier;
 
 final class UiRenderPipelines {
    static final VertexFormatElement SHAPE_ELEMENT = registerVertexElement();
@@ -74,9 +74,9 @@ final class UiRenderPipelines {
 
    private static Builder fullscreenPipelineBuilder(String pipelinePath, String fragmentShaderPath) {
       return RenderPipeline.builder(new Snippet[0])
-         .withLocation(Identifier.lambda$read$0("mochi", pipelinePath))
-         .withVertexShader(Identifier.lambda$read$0("mochi", "bloom/fullscreen"))
-         .withFragmentShader(Identifier.lambda$read$0("mochi", fragmentShaderPath))
+         .withLocation(Identifier.fromNamespaceAndPath("mochi", pipelinePath))
+         .withVertexShader(Identifier.fromNamespaceAndPath("mochi", "bloom/fullscreen"))
+         .withFragmentShader(Identifier.fromNamespaceAndPath("mochi", fragmentShaderPath))
          .withDepthWrite(false)
          .withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST)
          .withCull(false)
@@ -84,11 +84,11 @@ final class UiRenderPipelines {
    }
 
    private static String loadShaderSource(Identifier shaderId, ShaderType shaderType) {
-      if (!"mochi".equals(shaderId.validPathChar())) {
+      if (!"mochi".equals(shaderId.getNamespace())) {
          return null;
       }
 
-      String string = "assets/mochi/shaders/" + shaderId.lambda$read$0() + (shaderType == ShaderType.VERTEX ? ".vsh" : ".fsh");
+      String string = "assets/mochi/shaders/" + shaderId.getPath() + (shaderType == ShaderType.VERTEX ? ".vsh" : ".fsh");
       return SHADER_SOURCE_CACHE.computeIfAbsent(string, resourcePath -> readResourceUtf8(resourcePath));
    }
 
@@ -158,9 +158,9 @@ final class UiRenderPipelines {
 
    private static RenderPipeline createUiPipeline(String pipelinePath, boolean emissive) {
       Builder builder = RenderPipeline.builder(new Snippet[0])
-         .withLocation(Identifier.lambda$read$0("mochi", pipelinePath))
-         .withVertexShader(Identifier.lambda$read$0("mochi", "ui/ui"))
-         .withFragmentShader(Identifier.lambda$read$0("mochi", "ui/ui"))
+         .withLocation(Identifier.fromNamespaceAndPath("mochi", pipelinePath))
+         .withVertexShader(Identifier.fromNamespaceAndPath("mochi", "ui/ui"))
+         .withFragmentShader(Identifier.fromNamespaceAndPath("mochi", "ui/ui"))
          .withUniform("MochiUi", UniformType.UNIFORM_BUFFER)
          .withSampler("Sampler0")
          .withBlend(BlendFunction.TRANSLUCENT_PREMULTIPLIED_ALPHA)

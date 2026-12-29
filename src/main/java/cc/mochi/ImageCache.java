@@ -17,11 +17,11 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
-import net.minecraft.client.renderer.texture.AbstractTexture;
-import com.mojang.blaze3d.textures.GpuSampler;
-import net.minecraft.resources.Identifier;
-import net.minecraft.client.Minecraft;
-import com.mojang.blaze3d.platform.NativeImage.Format;
+import net.minecraft.AbstractTexture;
+import net.minecraft.GpuSampler;
+import net.minecraft.Identifier;
+import net.minecraft.Minecraft;
+import net.minecraft.NativeImage.Format;
 import org.lwjgl.stb.STBImage;
 import org.lwjgl.system.MemoryStack;
 import org.lwjgl.system.MemoryUtil;
@@ -216,7 +216,7 @@ final class ImageCache {
    TextureHandle computeTextureHandleForIdentifier(Identifier identifier) {
       Minecraft minecraftClient = Minecraft.getInstance();
       if (minecraftClient != null && identifier != null) {
-         AbstractTexture texture = minecraftClient.getTextureManager().lambda$new$0(identifier);
+         AbstractTexture texture = minecraftClient.getTextureManager().getTexture(identifier);
          if (texture == null) {
             return null;
          }

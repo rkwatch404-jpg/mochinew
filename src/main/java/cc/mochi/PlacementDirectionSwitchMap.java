@@ -1,7 +1,7 @@
 package cc.mochi;
 
-import net.minecraft.core.Direction;
-import net.minecraft.core.Direction.Axis;
+import net.minecraft.Direction;
+import net.minecraft.Direction.Axis;
 
 public class PlacementDirectionSwitchMap {
    static final int[] DIRECTION_CASES = new int[Direction.values().length];

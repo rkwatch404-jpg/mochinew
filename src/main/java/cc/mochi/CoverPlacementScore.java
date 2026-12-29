@@ -1,9 +1,9 @@
 package cc.mochi;
 
 import java.util.List;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.phys.AABB;
+import net.minecraft.ItemStack;
+import net.minecraft.BlockPos;
+import net.minecraft.AABB;
 
 public record CoverPlacementScore(BlockPos cell, ItemStack stack, List<AABB> collision, double after, double score, double distance) {
    public static double getAfter(CoverPlacementScore coverPlacementScore) {

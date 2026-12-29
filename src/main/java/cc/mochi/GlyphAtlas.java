@@ -4,7 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
-import com.mojang.blaze3d.platform.NativeImage.Format;
+import net.minecraft.NativeImage.Format;
 
 final class GlyphAtlas {
    private final List<GlyphAtlasPage> glyphAtlasPageList = new ArrayList<>();

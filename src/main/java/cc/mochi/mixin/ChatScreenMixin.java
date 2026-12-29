@@ -2,7 +2,7 @@ package cc.mochi.mixin;
 
 import cc.mochi.MochiClient;
 import cc.mochi.event.impl.chat.ChatEvent;
-import net.minecraft.client.gui.screens.ChatScreen;
+import net.minecraft.ChatScreen;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;

@@ -1,8 +1,8 @@
 package cc.mochi.mixin;
 
-import net.minecraft.world.phys.HitResult;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.MouseHandler;
+import net.minecraft.HitResult;
+import net.minecraft.Minecraft;
+import net.minecraft.MouseHandler;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.gen.Invoker;

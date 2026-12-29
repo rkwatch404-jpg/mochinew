@@ -1,7 +1,7 @@
 package cc.mochi.utils.platform;
 
 import cc.mochi.MochiClient;
-import net.minecraft.client.Minecraft;
+import net.minecraft.Minecraft;
 import org.lwjgl.glfw.GLFW;
 
 public final class ClipboardUtil {

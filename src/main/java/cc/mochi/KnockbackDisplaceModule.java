@@ -7,18 +7,18 @@ import cc.mochi.event.impl.world.WorldChangeEvent;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Supplier;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.HitResult;
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.util.Mth;
-import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.MobEffects;
+import net.minecraft.Entity;
+import net.minecraft.Player;
+import net.minecraft.ItemStack;
+import net.minecraft.Enchantments;
+import net.minecraft.AABB;
+import net.minecraft.HitResult;
+import net.minecraft.Vec3;
+import net.minecraft.Mth;
+import net.minecraft.EntityHitResult;
+import net.minecraft.Attributes;
+import net.minecraft.LocalPlayer;
 
 public final class KnockbackDisplaceModule extends Module implements AttackInputBlocker, AttackTargetBlocker {
    private float floatState;
@@ -99,7 +99,7 @@ public final class KnockbackDisplaceModule extends Module implements AttackInput
    }
 
    private boolean checkCondition() {
-      if (mc.player.internalSetAbsorptionAmount(this.playerEntity) && getKnockbackCandidate(this) != null && getWorldHazardView(this) != null) {
+      if (mc.player.hasLineOfSight(this.playerEntity) && getKnockbackCandidate(this) != null && getWorldHazardView(this) != null) {
          return getBooleanState6(this)
                || BlockInteractUtils.computeHitResult(this.computeFloat(), this.floatState3, this.doubleState) instanceof EntityHitResult var2
                   && var2.getEntity() == getPlayerEntity(this)
@@ -143,7 +143,7 @@ public final class KnockbackDisplaceModule extends Module implements AttackInput
 
    private boolean checkCondition2() {
       ItemStack mainHandStack = MinecraftClientAccess40.getPlayer(mc).getMainHandItem();
-      return mainHandStack.lambda$static$2(MinecraftClientAccess40.getSWORDS()) || mainHandStack.lambda$static$2(MinecraftClientAccess40.getAXES());
+      return mainHandStack.is(MinecraftClientAccess40.getSWORDS()) || mainHandStack.is(MinecraftClientAccess40.getAXES());
    }
 
    private boolean checkCondition3() {
@@ -185,7 +185,7 @@ public final class KnockbackDisplaceModule extends Module implements AttackInput
       if (playerEntity2 != null && this.booleanState2) {
          ThreadLocalRandom.current().nextInt(8);
          this.booleanState6 = getSpearReachSetting(this).isOn()
-            && playerEntity2.getBoundingBox().hasNaN(MinecraftClientAccess40.getPlayer(mc).getEyePosition()) > 9.0;
+            && playerEntity2.getBoundingBox().distanceToSqr(MinecraftClientAccess40.getPlayer(mc).getEyePosition()) > 9.0;
          double doubleState2;
          if (getBooleanState6(this)) {
             ThreadLocalRandom.current().nextInt(3);
@@ -406,8 +406,8 @@ public final class KnockbackDisplaceModule extends Module implements AttackInput
             && !getPlayerEntity(this).isInWater()
             && !this.playerEntity.isInLava()
             && !getPlayerEntity(this).onClimbable()
-            && !this.playerEntity.lambda$readAdditionalSaveData$5(MinecraftClientAccess40.getLEVITATION())) {
-            if (!this.playerEntity.lambda$readAdditionalSaveData$5(MobEffects.SLOW_FALLING)) {
+            && !this.playerEntity.hasEffect(MinecraftClientAccess40.getLEVITATION())) {
+            if (!this.playerEntity.hasEffect(MobEffects.SLOW_FALLING)) {
                if (this.playerEntity.hurtTime <= 0
                   && MinecraftClientAccess40.getPlayer(mc).isAlive()
                   && (!this.weaponOnlySetting.isOn() || this.checkCondition2())) {
@@ -418,7 +418,7 @@ public final class KnockbackDisplaceModule extends Module implements AttackInput
                         return null;
                      }
 
-                     itemStack = mc.player.getInventory().lambda$hasAnyOf$0(intValue);
+                     itemStack = mc.player.getInventory().getItem(intValue);
                   }
 
                   int intValue2;
@@ -439,16 +439,16 @@ public final class KnockbackDisplaceModule extends Module implements AttackInput
                   int byteValue2 = byteValue;
                   int intValue4 = !getBooleanState6(this) && (mc.player.isSprinting() || byteValue2 != 0) ? 1 : 0;
                   if (!booleanValue) {
-                     float attackCooldownProgress = mc.player.permissions(0.5F);
+                     float attackCooldownProgress = mc.player.getAttackStrengthScale(0.5F);
                      if (attackCooldownProgress <= 0.9F) {
                         intValue4 = 0;
                      }
                   }
 
                   double doubleValue = KnockbackSimulator.computeDouble(
-                     intValue2, mc.player.lambda$activeLocationDependentEnchantments$14(MinecraftClientAccess40.getATTACK_KNOCKBACK()), intValue4 != 0, this.booleanState6
+                     intValue2, mc.player.getAttributeValue(MinecraftClientAccess40.getATTACK_KNOCKBACK()), intValue4 != 0, this.booleanState6
                   );
-                  if (!getPlayerEntity(this).getAbilities().mayfly && !getPlayerEntity(this).lambda$readAdditionalSaveData$5(MinecraftClientAccess40.getSLOW_FALLING())) {
+                  if (!getPlayerEntity(this).getAbilities().mayfly && !getPlayerEntity(this).hasEffect(MinecraftClientAccess40.getSLOW_FALLING())) {
                      byteValue = 1;
                   } else {
                      byteValue = 0;
@@ -461,7 +461,7 @@ public final class KnockbackDisplaceModule extends Module implements AttackInput
                      vec3d,
                      MinecraftClientAccess40.getPlayer(mc).position(),
                      getPlayerEntity(this).onGround(),
-                     this.playerEntity.lambda$activeLocationDependentEnchantments$14(Attributes.KNOCKBACK_RESISTANCE),
+                     this.playerEntity.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE),
                      doubleValue,
                      getPlayerEntity(this).getGravity(),
                      this.playerEntity.getMaxFallDistance(),
@@ -503,10 +503,10 @@ public final class KnockbackDisplaceModule extends Module implements AttackInput
             this.floatState4 = this.computeFloat() + this.floatState2;
          }
 
-         float floatValue = Mth.lengthSquared(getFloatState4(this) - getFloatState7(this));
+         float floatValue = Mth.wrapDegrees(getFloatState4(this) - getFloatState7(this));
          int intValue;
          if (!Float.isNaN(getFloatState5(this))
-            && Math.abs(Mth.lengthSquared(getFloatState5(this) - this.floatState7)) <= 3.0F
+            && Math.abs(Mth.wrapDegrees(getFloatState5(this) - this.floatState7)) <= 3.0F
             && Math.abs(floatValue) <= 20.0F) {
             intValue = 1;
          } else {
@@ -663,7 +663,7 @@ public final class KnockbackDisplaceModule extends Module implements AttackInput
             this.hazardPreferences = hazardPreferences2;
             double doubleValue = knockbackSimulationInput2.getBonus() + 0.2;
             double doubleValue2 = doubleValue * (1.0 - knockbackSimulationInput2.getResistance2());
-            double doubleValue3 = 3.0 + doubleValue2 * 5.0 + knockbackSimulationInput2.getVelocity().projectedOn() * 4.0;
+            double doubleValue3 = 3.0 + doubleValue2 * 5.0 + knockbackSimulationInput2.getVelocity().horizontalDistance() * 4.0;
             this.worldHazardView = new WorldHazardView(mc.level, this.playerEntity, hazardPreferences2, doubleValue3);
             this.knockbackCandidate = KnockbackSimulator.computeKnockbackCandidateForKnockbackSimulationInput(
                knockbackSimulationInput2,
@@ -675,7 +675,7 @@ public final class KnockbackDisplaceModule extends Module implements AttackInput
             }
 
             setFloatState4(this, RotationMath.computeFloat(getKnockbackCandidate(this).getYaw(), this.floatState7));
-            setFloatState2(this, Mth.lengthSquared(this.floatState4 - this.computeFloat()));
+            setFloatState2(this, Mth.wrapDegrees(this.floatState4 - this.computeFloat()));
             return true;
          }
       }
@@ -687,7 +687,7 @@ public final class KnockbackDisplaceModule extends Module implements AttackInput
       ItemStack mainHandStack = mc.player.getMainHandItem();
       if (this.equals3()) {
          if (!mc.player.isSprinting() && EnchantmentUtils.computeIntForItemStack(mainHandStack, Enchantments.KNOCKBACK) <= 0) {
-            double attributeValue = MinecraftClientAccess40.getPlayer(mc).lambda$activeLocationDependentEnchantments$14(Attributes.ATTACK_KNOCKBACK);
+            double attributeValue = MinecraftClientAccess40.getPlayer(mc).getAttributeValue(Attributes.ATTACK_KNOCKBACK);
             if (!(attributeValue > 0.0)) {
                return false;
             }
@@ -771,14 +771,14 @@ public final class KnockbackDisplaceModule extends Module implements AttackInput
 
    private boolean checkCondition8() {
       LocalPlayer player = mc.player;
-      int foodLevel = player.getFoodData().setFoodLevel();
+      int foodLevel = player.getFoodData().getFoodLevel();
       if (foodLevel > 6 || MinecraftClientAccess40.getAllowFlying(player.getAbilities())) {
          if (!player.isUsingItem()) {
             if (!player.isShiftKeyDown()
                && !player.isFallFlying()
                && !player.isPassenger()
                && !player.isInWater()
-               && !player.lambda$readAdditionalSaveData$5(MobEffects.BLINDNESS)
+               && !player.hasEffect(MobEffects.BLINDNESS)
                && MovementInputOverride.checkCondition4(this)) {
                return true;
             }
@@ -933,7 +933,7 @@ public final class KnockbackDisplaceModule extends Module implements AttackInput
       } else {
          eyePos = MinecraftClientAccess40.getPlayer(mc).getEyePosition();
          Vec3 vec3d = RotationMath.computeVec3d(objectValue, mc.player.getXRot());
-         eyePos = eyePos.reverse(vec3d.z(10.0));
+         eyePos = eyePos.add(vec3d.scale(10.0));
       }
 
       return eyePos;
@@ -1030,7 +1030,7 @@ public final class KnockbackDisplaceModule extends Module implements AttackInput
                this.floatState4 = this.computeFloat() + getFloatState2(this);
             }
 
-            int intValue = this.computeInt(Math.abs(Mth.lengthSquared(getFloatState4(this) - this.floatState7)));
+            int intValue = this.computeInt(Math.abs(Mth.wrapDegrees(getFloatState4(this) - this.floatState7)));
             if (HeldItemOverride.computeIntForClientPlayerEntity2(MinecraftClientAccess40.getPlayer(mc), 20) > intValue) {
                this.updateState6();
             } else {
@@ -1045,7 +1045,7 @@ public final class KnockbackDisplaceModule extends Module implements AttackInput
                setFloatState4(this, this.computeFloat() + this.floatState2);
             }
 
-            int intValue4 = this.computeInt(Math.abs(Mth.lengthSquared(getFloatState4(this) - this.floatState7)));
+            int intValue4 = this.computeInt(Math.abs(Mth.wrapDegrees(getFloatState4(this) - this.floatState7)));
             if (intValue2 != 0 || intValue3 <= intValue4) {
                this.updateState5();
             }
@@ -1075,7 +1075,7 @@ public final class KnockbackDisplaceModule extends Module implements AttackInput
    private boolean testPlayerEntity2(Player playerEntity2) {
       AABB boundingBox = playerEntity2.getBoundingBox();
       byte byteValue;
-      if (boundingBox.hasNaN(mc.player.getEyePosition()) <= getDoubleState(this) * getDoubleState(this)) {
+      if (boundingBox.distanceToSqr(mc.player.getEyePosition()) <= getDoubleState(this) * getDoubleState(this)) {
          byteValue = 1;
       } else {
          byteValue = 0;
@@ -1261,7 +1261,7 @@ public final class KnockbackDisplaceModule extends Module implements AttackInput
             if (getPlayerEntity(this).isAlive()) {
                if (!this.playerEntity.isRemoved()) {
                   if (this.equals3() == (this.knockbackCandidate != null)
-                     && mc.level.lambda$getEntities$0(getPlayerEntity(this).getId()) == getPlayerEntity(this)
+                     && mc.level.getEntity(getPlayerEntity(this).getId()) == getPlayerEntity(this)
                      && !FriendManager.testPlayerEntity(this.playerEntity)
                      && this.testPlayerEntity2(getPlayerEntity(this))) {
                      ThreadLocalRandom.current().nextInt(14);
@@ -1304,7 +1304,7 @@ public final class KnockbackDisplaceModule extends Module implements AttackInput
 
    private int computeInt2() {
       for (int intValue = 0; intValue < 20; intValue++) {
-         float attackCooldownProgress = mc.player.permissions(0.5F + intValue);
+         float attackCooldownProgress = mc.player.getAttackStrengthScale(0.5F + intValue);
          if (attackCooldownProgress >= 1.0F) {
             return intValue;
          }

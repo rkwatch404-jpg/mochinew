@@ -1,9 +1,9 @@
 package cc.mochi;
 
 import java.util.List;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.BlockPos;
+import net.minecraft.AABB;
+import net.minecraft.Vec3;
 
 public record CartInterceptPlan(
    BlockPos rail, List<Vec3> path, int intercept, int placeOffset, AABB serverBox, AABB placeBox, Vec3 eye, AABB exposedBox

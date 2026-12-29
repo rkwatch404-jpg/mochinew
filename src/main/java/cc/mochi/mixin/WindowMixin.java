@@ -1,6 +1,6 @@
 package cc.mochi.mixin;
 
-import com.mojang.blaze3d.platform.Window;
+import net.minecraft.Window;
 import org.lwjgl.glfw.GLFW;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

@@ -1,8 +1,8 @@
 package cc.mochi;
 
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.core.Holder.Reference;
+import net.minecraft.SoundEvent;
+import net.minecraft.SoundEvents;
+import net.minecraft.Holder.Reference;
 
 public class SoundEventsAccess {
    public static Reference<SoundEvent> getBLOCK_NOTE_BLOCK_PLING() {

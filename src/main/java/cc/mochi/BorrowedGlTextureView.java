@@ -1,7 +1,7 @@
 package cc.mochi;
 
-import com.mojang.blaze3d.opengl.GlTexture;
-import com.mojang.blaze3d.opengl.GlTextureView;
+import net.minecraft.GlTexture;
+import net.minecraft.GlTextureView;
 
 final class BorrowedGlTextureView extends GlTextureView {
    public BorrowedGlTextureView(GlTexture glTexture) {

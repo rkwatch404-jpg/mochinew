@@ -1,7 +1,7 @@
 package cc.mochi;
 
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.Vec3;
+import net.minecraft.BlockHitResult;
 
 public record BlockAim(Vec3 point, float yaw, float pitch, BlockHitResult hit) {
    public static float getPitch(BlockAim blockAim) {

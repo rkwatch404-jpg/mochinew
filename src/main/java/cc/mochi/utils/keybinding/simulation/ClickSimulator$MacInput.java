@@ -3,8 +3,8 @@ package cc.mochi.utils.keybinding.simulation;
 import com.sun.jna.Pointer;
 import java.util.HashMap;
 import java.util.Map;
-import com.mojang.blaze3d.platform.InputConstants.Key;
-import com.mojang.blaze3d.platform.InputConstants.Type;
+import net.minecraft.InputConstants.Key;
+import net.minecraft.InputConstants.Type;
 
 final class ClickSimulator$MacInput implements ClickSimulator$NativeInput {
    private static final int EVENT_RIGHT_DOWN = 3;
@@ -75,7 +75,7 @@ final class ClickSimulator$MacInput implements ClickSimulator$NativeInput {
    }
 
    private static Short macCode(Key key) {
-      return key.lambda$new$0() != Type.KEYSYM ? null : MAC_MAP.get(key.getValue());
+      return key.getType() != Type.KEYSYM ? null : MAC_MAP.get(key.getValue());
    }
 
    private static void postKey(short shortValue, boolean booleanValue) {

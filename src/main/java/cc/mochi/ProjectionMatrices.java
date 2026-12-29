@@ -1,7 +1,7 @@
 package cc.mochi;
 
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.client.Minecraft;
+import net.minecraft.Vec3;
+import net.minecraft.Minecraft;
 import org.joml.Matrix4f;
 import org.joml.Vector4f;
 

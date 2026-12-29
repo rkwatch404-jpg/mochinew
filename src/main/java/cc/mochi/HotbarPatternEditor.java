@@ -1,7 +1,7 @@
 package cc.mochi;
 
 import java.awt.Color;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.ItemStack;
 
 public final class HotbarPatternEditor {
    private static final Color color = new Color(255, 168, 72);
@@ -103,7 +103,7 @@ public final class HotbarPatternEditor {
          uiContext.getUiRenderContext().fillRoundedRect(x, y, floatValue5, floatValue5, radius, UiContext.multiplyAlpha(color3, floatValue4));
          uiContext.getUiRenderContext().strokeRoundedRect(x, y, floatValue5, floatValue5, radius, 1.0F, UiContext.multiplyAlpha(hairline2, floatValue4));
          ItemStack itemStack = itemStackArray != null && intValue < itemStackArray.length ? itemStackArray[intValue] : ItemStack.EMPTY;
-         if (booleanValue && floatValue4 > 0.95F && itemStack != null && !itemStack.lambda$validateStrict$8()) {
+         if (booleanValue && floatValue4 > 0.95F && itemStack != null && !itemStack.isEmpty()) {
             uiContext.getUiRenderContext().drawItemStack(itemStack, x + floatValue10, y + floatValue10, floatValue5 - floatValue10 * 2.0F);
          } else {
             uiContext.drawCenteredText(

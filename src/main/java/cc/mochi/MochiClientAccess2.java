@@ -1,7 +1,7 @@
 package cc.mochi;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.Minecraft;
+import net.minecraft.LocalPlayer;
 
 public class MochiClientAccess2 {
    public static LocalPlayer getPlayer(Minecraft minecraftClient) {

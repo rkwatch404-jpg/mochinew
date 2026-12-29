@@ -1,8 +1,8 @@
 package cc.mochi;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.BlockPos;
+import net.minecraft.Direction;
+import net.minecraft.Vec3;
 
 public record ScaffoldPlacement(BlockPos cell, BlockPos support, Direction face, Vec3 point, float yaw, float pitch, boolean ready) {
    public float getPitch2() {

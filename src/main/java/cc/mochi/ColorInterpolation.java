@@ -1,7 +1,7 @@
 package cc.mochi;
 
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.util.Mth;
+import net.minecraft.Mth;
 
 public final class ColorInterpolation {
    public static int computeInt(int intValue) {
@@ -51,7 +51,7 @@ public final class ColorInterpolation {
    }
 
    public static int computeInt5(float floatValue, float floatValue2, float floatValue3, float floatValue4, double doubleValue, float floatValue5) {
-      double doubleValue2 = Math.abs(Mth.lengthSquared(floatValue3 - floatValue));
+      double doubleValue2 = Math.abs(Mth.wrapDegrees(floatValue3 - floatValue));
       double doubleValue3 = Math.abs(floatValue4 - floatValue2);
       return Math.max(
          computeInt2(doubleValue2, computeDouble(doubleValue, 1.0, floatValue5), floatValue5),

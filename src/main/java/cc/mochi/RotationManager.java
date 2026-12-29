@@ -2,11 +2,11 @@ package cc.mochi;
 
 import java.util.Random;
 import java.util.function.Supplier;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.client.Minecraft;
-import net.minecraft.util.Mth;
-import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.Entity;
+import net.minecraft.Vec3;
+import net.minecraft.Minecraft;
+import net.minecraft.Mth;
+import net.minecraft.LocalPlayer;
 
 public class RotationManager {
    private static final Minecraft minecraftClient = Minecraft.getInstance();
@@ -89,7 +89,7 @@ public class RotationManager {
       if (timestampMillis2 > 0L) {
          double doubleValue2 = timestampMillis22 - timestampMillis2;
          doubleValue = doubleValue2 / 16.666666666666668;
-         doubleValue = Mth.lambda$static$0(doubleValue, 0.05, 3.0);
+         doubleValue = Mth.clamp(doubleValue, 0.05, 3.0);
       }
 
       timestampMillis2 = timestampMillis22;
@@ -104,7 +104,7 @@ public class RotationManager {
          float lastPitch = clientPlayerEntity3.xRotO;
          clientPlayerEntity3.setYRot(yaw3);
          clientPlayerEntity3.setXRot(pitch2);
-         clientPlayerEntity3.lambda$load$2(doubleValue, doubleValue2);
+         clientPlayerEntity3.turn(doubleValue, doubleValue2);
          yaw3 = clientPlayerEntity3.getYRot();
          pitch2 = clientPlayerEntity3.getXRot();
          clientPlayerEntity3.setYRot(yaw);
@@ -112,7 +112,7 @@ public class RotationManager {
          clientPlayerEntity3.yRotO = lastYaw;
          clientPlayerEntity3.xRotO = lastPitch;
       } else {
-         clientPlayerEntity3.lambda$load$2(doubleValue, doubleValue2);
+         clientPlayerEntity3.turn(doubleValue, doubleValue2);
       }
    }
 
@@ -282,7 +282,7 @@ public class RotationManager {
 
    public static Vec3 computeVec3d(Object objectValue) {
       return booleanState && object == objectValue && minecraftClient.player != null
-         ? minecraftClient.player.getEyePosition().reverse(RotationMath.computeVec3d(yaw2, pitch3).z(100.0))
+         ? minecraftClient.player.getEyePosition().add(RotationMath.computeVec3d(yaw2, pitch3).scale(100.0))
          : null;
    }
 
@@ -292,7 +292,7 @@ public class RotationManager {
 
    private static float computeFloat4() {
       double doubleValue = (double)(System.currentTimeMillis() - timestampMillis) / longState3;
-      double doubleValue2 = Mth.lambda$static$0(doubleValue, 0.0, 1.0);
+      double doubleValue2 = Mth.clamp(doubleValue, 0.0, 1.0);
       double doubleValue3 = doubleValue2 * doubleValue2 * doubleValue2 * (doubleValue2 * (doubleValue2 * 6.0 - 15.0) + 10.0);
       return (float)(1.0 - doubleValue3);
    }
@@ -323,10 +323,10 @@ public class RotationManager {
       if (player != null && entity == player && !player.isPassenger() && player == clientPlayerEntity2 && currentTick223 == ActionSchedulers.getCurrentTick22()
          )
        {
-         float floatValue2 = Mth.lambda$static$0(floatValue, 0.0F, 1.0F);
+         float floatValue2 = Mth.clamp(floatValue, 0.0F, 1.0F);
          floatArray2[0] = computeFloat3(floatState2, floatState13, floatState8, floatState6, floatValue2) + (player.getYRot() - floatState13);
          floatArray2[1] = booleanState6
-            ? player.setDeltaMovement(floatValue)
+            ? player.getXRot(floatValue)
             : RotationMath.clamp(computeFloat3(floatState12, floatState15, floatState10, floatState9, floatValue2) + (player.getXRot() - floatState15));
          return floatArray2;
       } else {
@@ -364,7 +364,7 @@ public class RotationManager {
    }
 
    private static int computeInt(float floatValue) {
-      int intValue = Mth.lambda$static$0((int)(0.35F / floatValue), 1, 2);
+      int intValue = Mth.clamp((int)(0.35F / floatValue), 1, 2);
       int intValue2 = random.nextBoolean() ? 1 : -1;
       if (intState >= intValue) {
          intValue2 = -1;
@@ -372,7 +372,7 @@ public class RotationManager {
          intValue2 = 1;
       }
 
-      return Mth.lambda$static$0(intState + intValue2, -intValue, intValue);
+      return Mth.clamp(intState + intValue2, -intValue, intValue);
    }
 
    private static void updateState6(float floatValue, float floatValue2) {
@@ -491,7 +491,7 @@ public class RotationManager {
                booleanState4 = true;
             }
 
-            float floatValue3 = Mth.lengthSquared(minecraftClient.player.getYRot() - yaw4);
+            float floatValue3 = Mth.wrapDegrees(minecraftClient.player.getYRot() - yaw4);
             float floatValue4 = minecraftClient.player.getXRot() - pitch4;
             yaw2 += floatValue3;
             if (!booleanState6) {
@@ -511,7 +511,7 @@ public class RotationManager {
 
             if (!booleanState7 || !(Math.abs(RotationMath.wrapDegrees(yaw2, yaw3)) < 0.5F) || !booleanState6 && !(Math.abs(pitch2 - pitch3) < 0.5F)) {
                Vec3 eyePos = minecraftClient.player.getEyePosition();
-               float floatValue5 = RotationMath.computeFloat2((Double)minecraftClient.options.lambda$new$50().lambda$createBoolean$1());
+               float floatValue5 = RotationMath.computeFloat2((Double)minecraftClient.options.sensitivity().get());
                if (booleanValue && !booleanState7) {
                   floatState14 = yaw2;
                   floatState7 = pitch3;

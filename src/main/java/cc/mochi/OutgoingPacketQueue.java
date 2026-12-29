@@ -5,10 +5,10 @@ import java.util.ArrayDeque;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.network.Connection;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.ClientPacketListener;
+import net.minecraft.Connection;
+import net.minecraft.Packet;
+import net.minecraft.Minecraft;
+import net.minecraft.ClientPacketListener;
 
 public final class OutgoingPacketQueue {
    private static final int MAX_QUEUED_PACKETS = 4096;
@@ -164,12 +164,12 @@ public final class OutgoingPacketQueue {
                OutgoingPacket queued;
                while ((queued = this.queuedPackets.pollFirst()) != null) {
                   try {
-                     connection.lambda$static$2(packet(queued), queued.listener(), false);
+                     connection.send(packet(queued), queued.listener(), false);
                   } catch (RuntimeException var7) {
                   }
                }
 
-               connection.lambda$static$2();
+               connection.flushChannel();
                return;
             }
          } finally {

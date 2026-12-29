@@ -3,8 +3,8 @@ package cc.mochi;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Color;
 import java.nio.ByteBuffer;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.Minecraft;
+import net.minecraft.LocalPlayer;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL14;
 import org.lwjgl.opengl.GL20;
@@ -24,7 +24,7 @@ public final class CamouflageRenderer {
    private static float computeFloat() {
       Minecraft minecraftClient = Minecraft.getInstance();
       return minecraftClient != null && minecraftClient.options != null
-         ? (float)Math.toRadians(((Integer)minecraftClient.options.fov().lambda$createBoolean$1()).intValue())
+         ? (float)Math.toRadians(((Integer)minecraftClient.options.fov().get()).intValue())
          : (float)Math.toRadians(70.0);
    }
 

@@ -7,8 +7,8 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BooleanSupplier;
 import java.util.function.DoubleSupplier;
-import net.minecraft.resources.Identifier;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.Identifier;
+import net.minecraft.GuiGraphics;
 import org.slf4j.Logger;
 import org.slf4j.helpers.NOPLogger;
 

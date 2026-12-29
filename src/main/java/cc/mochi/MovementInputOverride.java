@@ -2,10 +2,10 @@ package cc.mochi;
 
 import cc.mochi.mixin.InputAccessor;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.world.entity.player.Input;
-import net.minecraft.world.phys.Vec2;
-import net.minecraft.util.Mth;
-import net.minecraft.client.player.ClientInput;
+import net.minecraft.Input;
+import net.minecraft.Vec2;
+import net.minecraft.Mth;
+import net.minecraft.ClientInput;
 
 public final class MovementInputOverride {
    private static Boolean booleanValue;
@@ -172,7 +172,7 @@ public final class MovementInputOverride {
                byteValue3 = 0;
             }
 
-            movementInput = new Vec2(computeInt(intValue3 != 0, byteValue4 != 0), computeInt(byteValue2 != 0, byteValue3 != 0)).lambda$static$1();
+            movementInput = new Vec2(computeInt(intValue3 != 0, byteValue4 != 0), computeInt(byteValue2 != 0, byteValue3 != 0)).normalized();
          }
 
          label145:
@@ -216,7 +216,7 @@ public final class MovementInputOverride {
 
             byteValue4 = byteValue;
             float floatValue2 = intArray[1];
-            movementInput = new Vec2(floatValue2, intArray[0]).lambda$static$1();
+            movementInput = new Vec2(floatValue2, intArray[0]).normalized();
          }
 
          setFloatState(floatState3);
@@ -237,7 +237,7 @@ public final class MovementInputOverride {
    }
 
    public static int[] computeIntArray(float floatValue, int intValue, int intValue2, float floatValue2) {
-      double doubleValue = Math.atan2(intValue2, intValue) + Math.toRadians(Mth.lengthSquared(floatValue2 - floatValue));
+      double doubleValue = Math.atan2(intValue2, intValue) + Math.toRadians(Mth.wrapDegrees(floatValue2 - floatValue));
       int intValue3 = intValue;
       int intValue4 = intValue2;
       double maxValue = Double.MAX_VALUE;

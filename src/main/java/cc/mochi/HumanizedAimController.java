@@ -1,8 +1,8 @@
 package cc.mochi;
 
 import java.util.Random;
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.util.Mth;
+import net.minecraft.Vec3;
+import net.minecraft.Mth;
 
 public final class HumanizedAimController {
    private final double[] doubleArray;
@@ -342,18 +342,18 @@ public final class HumanizedAimController {
 
    private void updateState6(double doubleValue) {
       double doubleValue2 = 0.012 + 0.02 * this.doubleState8;
-      this.doubleState = Mth.lambda$static$0(this.doubleState + this.random.nextGaussian() * doubleValue2 * Math.sqrt(doubleValue), 0.9, 1.1);
+      this.doubleState = Mth.clamp(this.doubleState + this.random.nextGaussian() * doubleValue2 * Math.sqrt(doubleValue), 0.9, 1.1);
    }
 
    private static double computeDouble3(double doubleValue) {
-      doubleValue = Mth.lambda$static$0(doubleValue, 0.0, 1.0);
+      doubleValue = Mth.clamp(doubleValue, 0.0, 1.0);
       return doubleValue * doubleValue * (3.0 - 2.0 * doubleValue);
    }
 
    private double computeDouble4(double doubleValue, double doubleValue2, double doubleValue3, boolean booleanValue, float floatValue) {
       double doubleValue4 = this.doubleState9 * 0.05 * (booleanValue ? 1.0 : 0.9);
       double doubleValue5 = RotationMath.computeDouble(doubleValue2, doubleValue3, booleanValue);
-      double doubleValue6 = Mth.lambda$static$0(doubleValue5, -doubleValue4, doubleValue4);
+      double doubleValue6 = Mth.clamp(doubleValue5, -doubleValue4, doubleValue4);
       if (floatValue > 0.0F) {
          long longValue = (long)Math.floor(doubleValue4 / floatValue);
          long longValue2 = Math.max(-longValue, Math.min(longValue, Math.round(doubleValue6 / floatValue)));
@@ -457,7 +457,7 @@ public final class HumanizedAimController {
    }
 
    public float[] computeFloatArray(float floatValue, float floatValue2, float floatValue3, float floatValue4, double doubleValue, double doubleValue2) {
-      double doubleValue3 = Mth.lambda$static$0(doubleValue2, 8.333333333333334E-4, 0.05);
+      double doubleValue3 = Mth.clamp(doubleValue2, 8.333333333333334E-4, 0.05);
       int intValue = Math.max(1, Math.min(120, (int)Math.round(doubleValue / doubleValue3)));
       return new float[]{
          (float)this.computeDouble5(

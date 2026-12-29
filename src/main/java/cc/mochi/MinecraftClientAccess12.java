@@ -1,9 +1,9 @@
 package cc.mochi;
 
-import net.minecraft.client.KeyMapping;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.Options;
-import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.KeyMapping;
+import net.minecraft.Minecraft;
+import net.minecraft.Options;
+import net.minecraft.LocalPlayer;
 
 public class MinecraftClientAccess12 {
    public static Options getOptions(Minecraft minecraftClient) {

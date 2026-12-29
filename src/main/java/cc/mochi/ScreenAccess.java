@@ -1,6 +1,6 @@
 package cc.mochi;
 
-import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.Screen;
 
 public class ScreenAccess {
    public static int getWidth(Screen screen) {

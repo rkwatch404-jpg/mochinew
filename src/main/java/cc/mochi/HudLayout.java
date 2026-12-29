@@ -1,7 +1,7 @@
 package cc.mochi;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.util.Mth;
+import net.minecraft.Minecraft;
+import net.minecraft.Mth;
 import org.lwjgl.glfw.GLFW;
 
 public class HudLayout {
@@ -39,8 +39,8 @@ public class HudLayout {
                pointerY = this.hudPointerProvider.getPointerY();
             } else {
                pressed = GLFW.glfwGetMouseButton(minecraftClient.getWindow().handle(), 0) == 1;
-               pointerX = (float)(minecraftClient.mouseHandler.lambda$fillMousePositionDetails$0() * UiViewport.getWidth() / minecraftClient.getWindow().getScreenWidth());
-               pointerY = (float)(minecraftClient.mouseHandler.lambda$setup$2() * UiViewport.getHeight() / minecraftClient.getWindow().getScreenHeight());
+               pointerX = (float)(minecraftClient.mouseHandler.xpos() * UiViewport.getWidth() / minecraftClient.getWindow().getScreenWidth());
+               pointerY = (float)(minecraftClient.mouseHandler.ypos() * UiViewport.getHeight() / minecraftClient.getWindow().getScreenHeight());
             }
 
             if (pressed) {
@@ -182,8 +182,8 @@ public class HudLayout {
       float floatValue2 = Math.max(1.0F, UiViewport.getHeight());
       float floatValue3 = Math.max(0.0F, floatValue - this.width);
       float floatValue4 = Math.max(0.0F, floatValue2 - this.height);
-      float x2 = Mth.lambda$static$0(this.x, 0.0F, floatValue3);
-      float y2 = Mth.lambda$static$0(this.y, 0.0F, floatValue4);
+      float x2 = Mth.clamp(this.x, 0.0F, floatValue3);
+      float y2 = Mth.clamp(this.y, 0.0F, floatValue4);
       if (x2 != this.x || y2 != this.y) {
          this.x = x2;
          this.y = y2;

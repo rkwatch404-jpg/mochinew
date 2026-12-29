@@ -10,17 +10,17 @@ import cc.mochi.event.impl.render.RenderHandPostEvent;
 import cc.mochi.event.impl.render.RenderWorldPostEvent;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import net.minecraft.client.gui.render.GuiRenderer;
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.Camera;
-import net.minecraft.client.gui.screens.Screen;
-import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.client.renderer.fog.FogRenderer;
-import net.minecraft.client.DeltaTracker;
-import net.minecraft.client.renderer.fog.FogRenderer.FogMode;
+import net.minecraft.GuiRenderer;
+import net.minecraft.Vec3;
+import net.minecraft.Minecraft;
+import net.minecraft.GuiGraphics;
+import net.minecraft.Camera;
+import net.minecraft.Screen;
+import net.minecraft.PoseStack;
+import net.minecraft.GameRenderer;
+import net.minecraft.FogRenderer;
+import net.minecraft.DeltaTracker;
+import net.minecraft.FogRenderer.FogMode;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.spongepowered.asm.mixin.Final;
@@ -62,8 +62,8 @@ public class GameRendererMixin {
       Minecraft minecraftClient = Minecraft.getInstance();
       Camera camera = minecraftClient.gameRenderer.getMainCamera();
       float tickProgress = tickCounter.getGameTimeDeltaPartialTick(false);
-      float floatValue = this.lambda$preloadUiShader$0(camera, tickProgress, true);
-      ProjectionMatrices.matrix4f2.set(minecraftClient.gameRenderer.lambda$tryTakeScreenshotIfNeeded$5(floatValue));
+      float floatValue = this.getFov(camera, tickProgress, true);
+      ProjectionMatrices.matrix4f2.set(minecraftClient.gameRenderer.getProjectionMatrix(floatValue));
       Vec3 cameraPos = camera.position();
       Quaternionf quaternionf = camera.rotation().conjugate(new Quaternionf());
       Matrix4f matrix4f = new Matrix4f().rotation(quaternionf);
@@ -72,7 +72,7 @@ public class GameRendererMixin {
    }
 
    private void callback$mochi$renderScreenForStream$1() {
-      this.guiRenderer.lambda$prepareText$2(this.fogRenderer.updateBuffer(FogMode.NONE));
+      this.guiRenderer.render(this.fogRenderer.getBuffer(FogMode.NONE));
    }
 
    @WrapOperation(
@@ -99,7 +99,7 @@ public class GameRendererMixin {
       int framebufferWidth = minecraftClient.getWindow().getWidth();
       int framebufferHeight = minecraftClient.getWindow().getHeight();
       if (framebufferWidth > 0 && framebufferHeight > 0) {
-         float floatValue = this.lambda$preloadUiShader$0(minecraftClient.gameRenderer.getMainCamera(), tickProgress, false);
+         float floatValue = this.getFov(minecraftClient.gameRenderer.getMainCamera(), tickProgress, false);
          Matrix4f matrix4f = new Matrix4f().perspective(floatValue * (float) (Math.PI / 180.0), (float)framebufferWidth / framebufferHeight, 0.05F, 100.0F);
          ItemMeshRenderer.updateStateForMatrix4fc(positionMatrix, matrix4f);
       }
@@ -123,7 +123,7 @@ public class GameRendererMixin {
    }
 
    @Shadow
-   private float lambda$preloadUiShader$0(Camera camera, float tickDelta, boolean changingFov) {
+   private float getFov(Camera camera, float tickDelta, boolean changingFov) {
       throw new AssertionError("shadowed");
    }
 

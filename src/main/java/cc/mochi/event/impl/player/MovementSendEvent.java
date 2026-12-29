@@ -1,7 +1,7 @@
 package cc.mochi.event.impl.player;
 
 import cc.mochi.event.types.Event;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.Vec3;
 
 public final class MovementSendEvent {
    private MovementSendEvent() {

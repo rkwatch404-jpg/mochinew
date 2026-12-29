@@ -6,7 +6,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.client.Minecraft;
+import net.minecraft.Minecraft;
 
 public final class KeybindsScreen extends UiScreen {
    private final TextInputModel textInputModel = new TextInputModel(32);
@@ -104,7 +104,7 @@ public final class KeybindsScreen extends UiScreen {
 
       Minecraft minecraftClient = Minecraft.getInstance();
       if (minecraftClient != null) {
-         minecraftClient.lambda$new$2(new ClickGuiScreen());
+         minecraftClient.setScreen(new ClickGuiScreen());
       }
    }
 
@@ -794,7 +794,7 @@ public final class KeybindsScreen extends UiScreen {
    }
 
    public static void setScreen() {
-      Minecraft.getInstance().lambda$new$2(new KeybindsScreen());
+      Minecraft.getInstance().setScreen(new KeybindsScreen());
    }
 
    public void onClose() {

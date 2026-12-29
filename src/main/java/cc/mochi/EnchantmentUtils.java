@@ -4,34 +4,34 @@ import java.lang.reflect.Method;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraft.world.level.Level;
-import net.minecraft.core.Registry;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.Holder;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.world.item.enchantment.ItemEnchantments;
-import net.minecraft.core.component.DataComponents;
+import net.minecraft.ItemStack;
+import net.minecraft.Enchantment;
+import net.minecraft.Enchantments;
+import net.minecraft.Level;
+import net.minecraft.Registry;
+import net.minecraft.ResourceKey;
+import net.minecraft.RegistryAccess;
+import net.minecraft.Holder;
+import net.minecraft.Registries;
+import net.minecraft.ItemEnchantments;
+import net.minecraft.DataComponents;
 
 public final class EnchantmentUtils {
    private static Boolean contains(String string, ResourceKey registryKey) {
-      return registryKey.lambda$create$2().lambda$read$0().toLowerCase(DataComponentTypesAccess2.getROOT()).contains(string);
+      return registryKey.identifier().getPath().toLowerCase(DataComponentTypesAccess2.getROOT()).contains(string);
    }
 
    public static int computeIntForItemStack(ItemStack itemStack, ResourceKey registryKey) {
-      if (itemStack != null && !itemStack.lambda$validateStrict$8() && registryKey != null) {
-         ItemEnchantments itemEnchantmentsComponent = (ItemEnchantments)itemStack.getOrDefault(DataComponentTypesAccess2.getENCHANTMENTS());
+      if (itemStack != null && !itemStack.isEmpty() && registryKey != null) {
+         ItemEnchantments itemEnchantmentsComponent = (ItemEnchantments)itemStack.get(DataComponentTypesAccess2.getENCHANTMENTS());
          if (itemEnchantmentsComponent == null) {
             return 0;
          }
 
-         for (Holder registryEntry : itemEnchantmentsComponent.lambda$static$0()) {
+         for (Holder registryEntry : itemEnchantmentsComponent.keySet()) {
             if (registryKey.equals(registryEntry.unwrapKey().orElse(null))) {
                ThreadLocalRandom.current().nextInt(13);
-               return itemEnchantmentsComponent.lambda$static$0(registryEntry);
+               return itemEnchantmentsComponent.getLevel(registryEntry);
             }
          }
 
@@ -45,7 +45,7 @@ public final class EnchantmentUtils {
       if (itemStack != null) {
          if (world != null) {
             if (enchantment != null) {
-               ItemEnchantments itemEnchantmentsComponent = (ItemEnchantments)itemStack.getOrDefault(DataComponentTypesAccess2.getENCHANTMENTS());
+               ItemEnchantments itemEnchantmentsComponent = (ItemEnchantments)itemStack.get(DataComponentTypesAccess2.getENCHANTMENTS());
                if (itemEnchantmentsComponent == null) {
                   ThreadLocalRandom.current().nextInt(9);
                   return false;
@@ -55,7 +55,7 @@ public final class EnchantmentUtils {
                   Holder entry;
                   try {
                      Registry orThrow = world.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
-                     entry = orThrow.lambda$referenceHolderWithLifecycle$4(enchantment);
+                     entry = orThrow.wrapAsHolder(enchantment);
                      if (entry == null) {
                         break label135;
                      }
@@ -67,7 +67,7 @@ public final class EnchantmentUtils {
                   label122: {
                      label121: {
                         try {
-                           if (itemEnchantmentsComponent.lambda$static$0(entry) > 0) {
+                           if (itemEnchantmentsComponent.getLevel(entry) > 0) {
                               break label121;
                            }
                         } catch (Throwable failure2) {
@@ -196,7 +196,7 @@ public final class EnchantmentUtils {
          if (registryEntry != null) {
             byte byteValue = 16;
             ThreadLocalRandom.current().nextInt(15);
-            ItemEnchantments itemEnchantmentsComponent = (ItemEnchantments)itemStack.getOrDefault(DataComponentTypesAccess2.getENCHANTMENTS());
+            ItemEnchantments itemEnchantmentsComponent = (ItemEnchantments)itemStack.get(DataComponentTypesAccess2.getENCHANTMENTS());
             if (itemEnchantmentsComponent == null) {
                byteValue = 14;
                ThreadLocalRandom.current().nextInt(10);
@@ -204,7 +204,7 @@ public final class EnchantmentUtils {
             }
 
             boolean var5;
-            if (itemEnchantmentsComponent.lambda$static$0(registryEntry) > 0) {
+            if (itemEnchantmentsComponent.getLevel(registryEntry) > 0) {
                var5 = true;
             } else {
                var5 = false;
@@ -222,20 +222,20 @@ public final class EnchantmentUtils {
    public static boolean testItemStack3(ItemStack itemStack, Level world, String string) {
       if (itemStack != null) {
          ThreadLocalRandom.current().nextInt(14);
-         if (!itemStack.lambda$validateStrict$8() && string != null && !string.isBlank()) {
-            ItemEnchantments itemEnchantmentsComponent = (ItemEnchantments)itemStack.getOrDefault(DataComponents.ENCHANTMENTS);
+         if (!itemStack.isEmpty() && string != null && !string.isBlank()) {
+            ItemEnchantments itemEnchantmentsComponent = (ItemEnchantments)itemStack.get(DataComponents.ENCHANTMENTS);
             if (itemEnchantmentsComponent == null) {
                return false;
             }
 
             String string2 = string.toLowerCase(DataComponentTypesAccess2.getROOT());
 
-            for (Holder registryEntry : itemEnchantmentsComponent.lambda$static$0()) {
+            for (Holder registryEntry : itemEnchantmentsComponent.keySet()) {
                if (registryEntry.unwrapKey().map(objectValue -> contains(string2, (ResourceKey)objectValue)).orElse(false)) {
                   return true;
                }
 
-               if (((Enchantment)registryEntry.direct()).description().getString().toLowerCase(Locale.ROOT).contains(string2)) {
+               if (((Enchantment)registryEntry.value()).description().getString().toLowerCase(Locale.ROOT).contains(string2)) {
                   return true;
                }
             }
@@ -249,7 +249,7 @@ public final class EnchantmentUtils {
 
    public static boolean testItemStack4(ItemStack itemStack, Level world, ResourceKey registryKey) {
       if (itemStack != null && world != null && registryKey != null) {
-         ItemEnchantments itemEnchantmentsComponent = (ItemEnchantments)itemStack.getOrDefault(DataComponents.ENCHANTMENTS);
+         ItemEnchantments itemEnchantmentsComponent = (ItemEnchantments)itemStack.get(DataComponents.ENCHANTMENTS);
          if (itemEnchantmentsComponent == null) {
             return false;
          }
@@ -259,7 +259,7 @@ public final class EnchantmentUtils {
             Enchantment enchantment;
             try {
                orThrow = world.registryAccess().lookupOrThrow(DataComponentTypesAccess2.getENCHANTMENT());
-               enchantment = (Enchantment)orThrow.lambda$holderByNameCodec$1(registryKey);
+               enchantment = (Enchantment)orThrow.getValue(registryKey);
                if (enchantment == null) {
                   break label83;
                }
@@ -271,12 +271,12 @@ public final class EnchantmentUtils {
                byte byteValue;
                label69: {
                   try {
-                     Holder entry = orThrow.lambda$referenceHolderWithLifecycle$4(enchantment);
+                     Holder entry = orThrow.wrapAsHolder(enchantment);
                      if (entry == null) {
                         break label70;
                      }
 
-                     if (itemEnchantmentsComponent.lambda$static$0(entry) > 0) {
+                     if (itemEnchantmentsComponent.getLevel(entry) > 0) {
                         byteValue = 1;
                         break label69;
                      }

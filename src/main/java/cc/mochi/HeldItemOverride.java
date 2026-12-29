@@ -5,19 +5,19 @@ import cc.mochi.mixin.KeyBindingAccessor;
 import java.util.Collection;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.locks.LockSupport;
-import net.minecraft.world.item.component.AttackRange;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.ProjectileUtil;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.HitResult;
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.client.Minecraft;
-import net.minecraft.tags.ItemTags;
-import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.AttackRange;
+import net.minecraft.Entity;
+import net.minecraft.LivingEntity;
+import net.minecraft.Player;
+import net.minecraft.ProjectileUtil;
+import net.minecraft.ItemStack;
+import net.minecraft.AABB;
+import net.minecraft.HitResult;
+import net.minecraft.Vec3;
+import net.minecraft.Minecraft;
+import net.minecraft.ItemTags;
+import net.minecraft.EntityHitResult;
+import net.minecraft.LocalPlayer;
 
 public final class HeldItemOverride {
    private static int selectedSlot2 = -1;
@@ -50,23 +50,23 @@ public final class HeldItemOverride {
 
    public static EntityHitResult computeEntityHitResultForClientPlayerEntity(LocalPlayer clientPlayerEntity2, double doubleValue) {
       Vec3 eyePos = clientPlayerEntity2.getEyePosition();
-      Vec3 rotationVec = clientPlayerEntity2.getRandomZ(1.0F);
-      Vec3 vec3d = eyePos.reverse(rotationVec.z(doubleValue));
-      AABB box = clientPlayerEntity2.getBoundingBox().clip(rotationVec.z(doubleValue));
-      AABB box2 = box.getBottomCenter(1.0);
-      EntityHitResult entityHitResult = ProjectileUtil.getMobArrow(clientPlayerEntity2, eyePos, vec3d, box2, entity -> testEntity(entity), doubleValue * doubleValue);
+      Vec3 rotationVec = clientPlayerEntity2.getViewVector(1.0F);
+      Vec3 vec3d = eyePos.add(rotationVec.scale(doubleValue));
+      AABB box = clientPlayerEntity2.getBoundingBox().expandTowards(rotationVec.scale(doubleValue));
+      AABB box2 = box.inflate(1.0);
+      EntityHitResult entityHitResult = ProjectileUtil.getEntityHitResult(clientPlayerEntity2, eyePos, vec3d, box2, entity -> testEntity(entity), doubleValue * doubleValue);
       if (entityHitResult == null) {
          return null;
       }
 
       ThreadLocalRandom.current().nextInt(15);
-      double doubleValue2 = eyePos.horizontal(entityHitResult.getLocation());
+      double doubleValue2 = eyePos.distanceTo(entityHitResult.getLocation());
       if (doubleValue2 > doubleValue) {
          return null;
       }
 
-      HitResult hitResult = clientPlayerEntity2.lambda$checkInsideBlocks$0(doubleValue2, 1.0F, false);
-      return hitResult.getType() != MinecraftClientAccess47.getMISS() && eyePos.length(hitResult.getLocation()) < doubleValue2 * doubleValue2
+      HitResult hitResult = clientPlayerEntity2.pick(doubleValue2, 1.0F, false);
+      return hitResult.getType() != MinecraftClientAccess47.getMISS() && eyePos.distanceToSqr(hitResult.getLocation()) < doubleValue2 * doubleValue2
          ? null
          : entityHitResult;
    }
@@ -83,10 +83,10 @@ public final class HeldItemOverride {
       if (clientPlayerEntity2 != null) {
          if (entity != null && testItemStack(clientPlayerEntity2.getMainHandItem())) {
             int intValue = computeIntForClientPlayerEntity(clientPlayerEntity2);
-            if (intValue >= 0 && intValue != clientPlayerEntity2.getInventory().createInventoryUpdatePacket()) {
-               ItemStack stack = clientPlayerEntity2.getInventory().lambda$hasAnyOf$0(intValue);
+            if (intValue >= 0 && intValue != clientPlayerEntity2.getInventory().getSelectedSlot()) {
+               ItemStack stack = clientPlayerEntity2.getInventory().getItem(intValue);
                Vec3 eyePos = clientPlayerEntity2.getEyePosition();
-               Vec3 vec3d = Vec3.lambda$static$1(floatValue2, floatValue);
+               Vec3 vec3d = Vec3.directionFromRotation(floatValue2, floatValue);
                if (CombatPredicates.anyMatch(CombatPredicates.computeCollectionForClientPlayerEntity2(clientPlayerEntity2, stack, eyePos, vec3d))) {
                   return false;
                }
@@ -121,7 +121,7 @@ public final class HeldItemOverride {
          return intValue;
       }
 
-      ItemStack stack = clientPlayerEntity2.getInventory().lambda$hasAnyOf$0(intValue2);
+      ItemStack stack = clientPlayerEntity2.getInventory().getItem(intValue2);
 
       for (int intValue3 = 0; intValue3 < intValue; intValue3++) {
          if (!clientPlayerEntity2.cannotAttackWithItem(stack, intValue3 - 1)) {
@@ -158,7 +158,7 @@ public final class HeldItemOverride {
 
    public static void updateStateForPlayerEntity(Player playerEntity, Entity entity) {
       double doubleValue = playerEntity.entityInteractionRange() + 0.001;
-      if (entity.getBoundingBox().hasNaN(playerEntity.getEyePosition()) > doubleValue * doubleValue) {
+      if (entity.getBoundingBox().distanceToSqr(playerEntity.getEyePosition()) > doubleValue * doubleValue) {
          currentTick22 = ActionSchedulers.getCurrentTick22();
       }
    }
@@ -171,7 +171,7 @@ public final class HeldItemOverride {
          && getObject() == null
          && testItemStack(clientPlayerEntity2.getMainHandItem())
          && CombatTickBudget.checkCondition2()) {
-         int selectedSlot = clientPlayerEntity2.getInventory().createInventoryUpdatePacket();
+         int selectedSlot = clientPlayerEntity2.getInventory().getSelectedSlot();
          int intState2 = computeIntForClientPlayerEntity(clientPlayerEntity2);
          if (intState2 >= 0 && intState2 != selectedSlot) {
             object = object2;
@@ -188,7 +188,7 @@ public final class HeldItemOverride {
                HotbarSwapCoordinator.updateState3(object2, intState2);
             }
 
-            clientPlayerEntity2.getInventory().addResource(intState2);
+            clientPlayerEntity2.getInventory().setSelectedSlot(intState2);
             ((ClientPlayerInteractionManagerMixin.ClientPlayerInteractionManagerAccessor)MinecraftClientAccess47.getInteractionManager(minecraftClient))
                .mochi$syncSelectedSlot();
             CombatTickBudget.setBooleanState222();
@@ -219,7 +219,7 @@ public final class HeldItemOverride {
    }
 
    private static boolean testClientPlayerEntity2(LocalPlayer clientPlayerEntity2, ItemStack itemStack2) {
-      return CombatPredicates.testItemStack(itemStack2) && itemStack2.lambda$static$2(clientPlayerEntity2.level().enabledFeatures());
+      return CombatPredicates.testItemStack(itemStack2) && itemStack2.isItemEnabled(clientPlayerEntity2.level().enabledFeatures());
    }
 
    public static boolean checkCondition() {
@@ -260,10 +260,10 @@ public final class HeldItemOverride {
       if (clientPlayerEntity2 != null) {
          if (testItemStack(clientPlayerEntity2.getMainHandItem())) {
             int intValue = computeIntForClientPlayerEntity(clientPlayerEntity2);
-            if (intValue >= 0 && intValue != clientPlayerEntity2.getInventory().createInventoryUpdatePacket()) {
-               ItemStack stack = clientPlayerEntity2.getInventory().lambda$hasAnyOf$0(intValue);
+            if (intValue >= 0 && intValue != clientPlayerEntity2.getInventory().getSelectedSlot()) {
+               ItemStack stack = clientPlayerEntity2.getInventory().getItem(intValue);
                Vec3 eyePos = clientPlayerEntity2.getEyePosition();
-               Vec3 vec3d = Vec3.lambda$static$1(clientPlayerEntity2.getXRot(), clientPlayerEntity2.getYHeadRot());
+               Vec3 vec3d = Vec3.directionFromRotation(clientPlayerEntity2.getXRot(), clientPlayerEntity2.getYHeadRot());
                if (!CombatPredicates.anyMatch(CombatPredicates.computeCollectionForClientPlayerEntity2(clientPlayerEntity2, stack, eyePos, vec3d))) {
                   ThreadLocalRandom.current().nextInt(10);
                   if (!CombatPredicates.anyMatch(CombatPredicates.computeCollectionForClientPlayerEntity(clientPlayerEntity2, stack))) {
@@ -287,10 +287,10 @@ public final class HeldItemOverride {
    public static double computeDoubleForClientPlayerEntity(LocalPlayer clientPlayerEntity2, double doubleValue) {
       double entityInteractionRange = clientPlayerEntity2.entityInteractionRange();
       int intValue = computeIntForClientPlayerEntity(clientPlayerEntity2);
-      if (intValue >= 0 && intValue != clientPlayerEntity2.getInventory().createInventoryUpdatePacket() && testItemStack(clientPlayerEntity2.getMainHandItem())) {
+      if (intValue >= 0 && intValue != clientPlayerEntity2.getInventory().getSelectedSlot() && testItemStack(clientPlayerEntity2.getMainHandItem())) {
          AttackRange attackRangeComponent = (AttackRange)clientPlayerEntity2.getInventory()
-            .lambda$hasAnyOf$0(intValue)
-            .getOrDefault(MinecraftClientAccess47.getATTACK_RANGE());
+            .getItem(intValue)
+            .get(MinecraftClientAccess47.getATTACK_RANGE());
          double entityInteractionRange2;
          if (attackRangeComponent == null) {
             entityInteractionRange2 = entityInteractionRange;
@@ -338,11 +338,11 @@ public final class HeldItemOverride {
       booleanState2 = false;
       if (clientPlayerEntity2 != null && minecraftClient.player == clientPlayerEntity2) {
          ThreadLocalRandom.current().nextInt(13);
-         if (MinecraftClientAccess47.getInteractionManager(minecraftClient) != null && clientPlayerEntity2.getInventory().createInventoryUpdatePacket() == intState2) {
+         if (MinecraftClientAccess47.getInteractionManager(minecraftClient) != null && clientPlayerEntity2.getInventory().getSelectedSlot() == intState2) {
             ThreadLocalRandom.current().nextInt(16);
-            if (ItemStack.lambda$static$1(clientPlayerEntity2.getInventory().lambda$hasAnyOf$0(selectedSlot22), itemStack2)) {
+            if (ItemStack.isSameItem(clientPlayerEntity2.getInventory().getItem(selectedSlot22), itemStack2)) {
                ThreadLocalRandom.current().nextInt(3);
-               clientPlayerEntity2.getInventory().addResource(selectedSlot22);
+               clientPlayerEntity2.getInventory().setSelectedSlot(selectedSlot22);
                ((ClientPlayerInteractionManagerMixin.ClientPlayerInteractionManagerAccessor)minecraftClient.gameMode).mochi$syncSelectedSlot();
             }
          }
@@ -354,12 +354,12 @@ public final class HeldItemOverride {
    }
 
    public static boolean testItemStack(ItemStack itemStack2) {
-      if (!itemStack2.lambda$validateStrict$8()) {
+      if (!itemStack2.isEmpty()) {
          ThreadLocalRandom.current().nextInt(17);
          if (!itemStack2.has(MinecraftClientAccess47.getATTACK_RANGE())) {
-            if (!itemStack2.lambda$static$2(ItemTags.SWORDS)
-               && !itemStack2.lambda$static$2(ItemTags.AXES)
-               && !itemStack2.lambda$static$2(MinecraftClientAccess47.getMACE())) {
+            if (!itemStack2.is(ItemTags.SWORDS)
+               && !itemStack2.is(ItemTags.AXES)
+               && !itemStack2.is(MinecraftClientAccess47.getMACE())) {
                return false;
             }
 

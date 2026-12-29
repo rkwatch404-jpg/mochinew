@@ -1,9 +1,9 @@
 package cc.mochi.mixin;
 
 import cc.mochi.ItemMeshRenderer;
-import net.minecraft.client.renderer.item.ItemStackRenderState;
-import net.minecraft.client.renderer.SubmitNodeCollector;
-import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.ItemStackRenderState;
+import net.minecraft.SubmitNodeCollector;
+import net.minecraft.PoseStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;

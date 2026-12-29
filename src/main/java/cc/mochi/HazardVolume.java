@@ -1,6 +1,6 @@
 package cc.mochi;
 
-import net.minecraft.world.phys.AABB;
+import net.minecraft.AABB;
 
 public record HazardVolume(HazardKind danger, AABB box, double value) {
    public double getValue() {

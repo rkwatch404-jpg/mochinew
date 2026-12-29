@@ -2,22 +2,22 @@ package cc.mochi;
 
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.BiFunction;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.projectile.ProjectileUtil;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.HitResult;
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.ClipContext;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.world.phys.HitResult.Type;
-import net.minecraft.world.level.ClipContext.Fluid;
-import net.minecraft.world.level.ClipContext.Block;
+import net.minecraft.Entity;
+import net.minecraft.ProjectileUtil;
+import net.minecraft.Level;
+import net.minecraft.Blocks;
+import net.minecraft.BlockPos;
+import net.minecraft.AABB;
+import net.minecraft.HitResult;
+import net.minecraft.Vec3;
+import net.minecraft.BlockState;
+import net.minecraft.ClipContext;
+import net.minecraft.BlockHitResult;
+import net.minecraft.EntityHitResult;
+import net.minecraft.LocalPlayer;
+import net.minecraft.HitResult.Type;
+import net.minecraft.ClipContext.Fluid;
+import net.minecraft.ClipContext.Block;
 
 public final class BlockInteractUtils implements MinecraftAccess {
    public static boolean testWorld(Level world, LocalPlayer clientPlayerEntity, BlockHitResult blockHitResult, Vec3 vec3d) {
@@ -40,14 +40,14 @@ public final class BlockInteractUtils implements MinecraftAccess {
       if (blockHitResult != null && MinecraftClientAccess4.getWorld(mc) != null) {
          BlockState blockState = mc.level.getBlockState(blockHitResult.getBlockPos());
          byte byteValue;
-         if (!blockState.canBeReplaced() && !blockState.lambda$static$1(MinecraftClientAccess4.getFIRE()) && !blockState.lambda$static$1(Blocks.SOUL_FIRE)) {
+         if (!blockState.canBeReplaced() && !blockState.is(MinecraftClientAccess4.getFIRE()) && !blockState.is(Blocks.SOUL_FIRE)) {
             byteValue = 0;
          } else {
             byteValue = 1;
          }
 
          byte byteValue2 = byteValue;
-         return byteValue2 != 0 ? blockHitResult.getBlockPos() : blockHitResult.getBlockPos().lambda$static$0(blockHitResult.getDirection());
+         return byteValue2 != 0 ? blockHitResult.getBlockPos() : blockHitResult.getBlockPos().relative(blockHitResult.getDirection());
       } else {
          return null;
       }
@@ -65,24 +65,24 @@ public final class BlockInteractUtils implements MinecraftAccess {
          Vec3 eyePos = MinecraftClientAccess4.getPlayer(mc).getEyePosition();
          Vec3 vec3d = computeVec3d(floatValue2, floatValue);
          double blockInteractionRange = mc.player.blockInteractionRange();
-         Vec3 vec3d2 = eyePos.reverse(vec3d.z(blockInteractionRange));
+         Vec3 vec3d2 = eyePos.add(vec3d.scale(blockInteractionRange));
          BlockHitResult blockHitResult = MinecraftClientAccess4.getWorld(mc)
-            .lambda$isBlockInLine$0(new ClipContext(eyePos, vec3d2, MinecraftClientAccess4.getOUTLINE(), MinecraftClientAccess4.getNONE(), mc.player));
-         Vec3 vec3d3 = eyePos.reverse(vec3d.z(doubleValue));
-         AABB box = new AABB(eyePos, vec3d3).getBottomCenter(1.0);
-         EntityHitResult entityCollision = ProjectileUtil.getMobArrow(
+            .clip(new ClipContext(eyePos, vec3d2, MinecraftClientAccess4.getOUTLINE(), MinecraftClientAccess4.getNONE(), mc.player));
+         Vec3 vec3d3 = eyePos.add(vec3d.scale(doubleValue));
+         AABB box = new AABB(eyePos, vec3d3).inflate(1.0);
+         EntityHitResult entityCollision = ProjectileUtil.getEntityHitResult(
             MinecraftClientAccess4.getWorld(mc), mc.player, eyePos, vec3d3, box, entity -> testEntity(entity), 0.3F
          );
          if (entityCollision != null) {
             double doubleValue2;
             if (blockHitResult != null) {
-               doubleValue2 = eyePos.length(blockHitResult.getLocation());
+               doubleValue2 = eyePos.distanceToSqr(blockHitResult.getLocation());
             } else {
                doubleValue2 = Double.MAX_VALUE;
             }
 
             double doubleValue22 = doubleValue2;
-            double doubleValue4 = eyePos.length(entityCollision.getLocation());
+            double doubleValue4 = eyePos.distanceToSqr(entityCollision.getLocation());
             if (doubleValue4 < doubleValue22) {
                return entityCollision;
             }
@@ -97,7 +97,7 @@ public final class BlockInteractUtils implements MinecraftAccess {
    public static HitResult computeHitResult2() {
       if (mc.player != null && mc.level != null) {
          LocalPlayer player4 = MinecraftClientAccess4.getPlayer(mc);
-         return player4.lambda$updateAutoJump$0(1.0F, mc.player);
+         return player4.raycastHitResult(1.0F, mc.player);
       } else {
          return null;
       }
@@ -110,10 +110,10 @@ public final class BlockInteractUtils implements MinecraftAccess {
          Vec3 vec3d = computeVec3d(floatValue2, floatValue);
          double blockInteractionRange = MinecraftClientAccess4.getPlayer(mc).blockInteractionRange();
          return MinecraftClientAccess4.getWorld(mc)
-            .lambda$isBlockInLine$0(
+            .clip(
                new ClipContext(
                   eyePos,
-                  eyePos.reverse(vec3d.z(blockInteractionRange)),
+                  eyePos.add(vec3d.scale(blockInteractionRange)),
                   MinecraftClientAccess4.getOUTLINE(),
                   MinecraftClientAccess4.getNONE(),
                   MinecraftClientAccess4.getPlayer(mc)
@@ -127,13 +127,13 @@ public final class BlockInteractUtils implements MinecraftAccess {
    public static BlockHitResult computeBlockHitResult2() {
       if (MinecraftClientAccess4.getPlayer(mc) != null && mc.level != null) {
          Vec3 eyePos = MinecraftClientAccess4.getPlayer(mc).getEyePosition();
-         Vec3 rotationVec = mc.player.getRandomZ(1.0F);
+         Vec3 rotationVec = mc.player.getViewVector(1.0F);
          double blockInteractionRange = mc.player.blockInteractionRange();
          return MinecraftClientAccess4.getWorld(mc)
-            .lambda$isBlockInLine$0(
+            .clip(
                new ClipContext(
                   eyePos,
-                  eyePos.reverse(rotationVec.z(blockInteractionRange)),
+                  eyePos.add(rotationVec.scale(blockInteractionRange)),
                   Block.OUTLINE,
                   Fluid.NONE,
                   MinecraftClientAccess4.getPlayer(mc)
@@ -147,9 +147,9 @@ public final class BlockInteractUtils implements MinecraftAccess {
    public static BlockHitResult computeBlockHitResult3() {
       if (mc.player != null && MinecraftClientAccess4.getWorld(mc) != null) {
          Vec3 eyePos = mc.player.getEyePosition();
-         Vec3 vec3d = eyePos.reverse(MinecraftClientAccess4.getPlayer(mc).getRandomZ(1.0F).z(mc.player.blockInteractionRange()));
+         Vec3 vec3d = eyePos.add(MinecraftClientAccess4.getPlayer(mc).getViewVector(1.0F).scale(mc.player.blockInteractionRange()));
          BlockHitResult blockHitResult = mc.level
-            .lambda$isBlockInLine$0(new ClipContext(eyePos, vec3d, MinecraftClientAccess4.getOUTLINE(), MinecraftClientAccess4.getSOURCE_ONLY(), mc.player));
+            .clip(new ClipContext(eyePos, vec3d, MinecraftClientAccess4.getOUTLINE(), MinecraftClientAccess4.getSOURCE_ONLY(), mc.player));
          return blockHitResult.getType() == MinecraftClientAccess4.getBLOCK() && blockHitResult instanceof BlockHitResult ? blockHitResult : null;
       } else {
          return null;
@@ -170,7 +170,7 @@ public final class BlockInteractUtils implements MinecraftAccess {
    }
 
    private static BlockHitResult raycast(Level world, LocalPlayer clientPlayerEntity, Vec3 vec3d, Vec3 vec3d2) {
-      return world.lambda$isBlockInLine$0(new ClipContext(vec3d, vec3d2, Block.OUTLINE, MinecraftClientAccess4.getNONE(), clientPlayerEntity));
+      return world.clip(new ClipContext(vec3d, vec3d2, Block.OUTLINE, MinecraftClientAccess4.getNONE(), clientPlayerEntity));
    }
 
    static boolean testBlockHitResult2(BlockHitResult blockHitResult, Vec3 vec3d, double doubleValue, BiFunction biFunction) {
@@ -181,10 +181,10 @@ public final class BlockInteractUtils implements MinecraftAccess {
          && Double.isFinite(doubleValue)
          && !(doubleValue <= 0.0)
          && biFunction != null) {
-         Vec3 vec3d2 = blockHitResult.getLocation().multiply(vec3d);
+         Vec3 vec3d2 = blockHitResult.getLocation().subtract(vec3d);
          double doubleValue2 = vec3d2.length();
          if (Double.isFinite(doubleValue2) && !(doubleValue2 < 1.0E-7) && !(doubleValue2 > doubleValue)) {
-            Vec3 vec3d3 = blockHitResult.getLocation().reverse(vec3d2.z(1.0E-4 / doubleValue2));
+            Vec3 vec3d3 = blockHitResult.getLocation().add(vec3d2.scale(1.0E-4 / doubleValue2));
             BlockHitResult blockHitResult2 = (BlockHitResult)biFunction.apply(vec3d, vec3d3);
             return blockHitResult2 != null
                && blockHitResult2.getType() == MinecraftClientAccess4.getBLOCK()

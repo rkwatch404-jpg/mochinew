@@ -1,8 +1,8 @@
 package cc.mochi.mixin;
 
-import net.minecraft.client.gui.render.GuiRenderer;
-import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.client.renderer.fog.FogRenderer;
+import net.minecraft.GuiRenderer;
+import net.minecraft.GameRenderer;
+import net.minecraft.FogRenderer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 

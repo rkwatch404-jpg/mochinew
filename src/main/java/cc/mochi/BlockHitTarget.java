@@ -1,8 +1,8 @@
 package cc.mochi;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.BlockPos;
+import net.minecraft.BlockState;
+import net.minecraft.BlockHitResult;
 
 public record BlockHitTarget(BlockHitResult hit, BlockPos cell, BlockState state) {
    public static BlockHitResult getHit(BlockHitTarget blockHitTarget) {

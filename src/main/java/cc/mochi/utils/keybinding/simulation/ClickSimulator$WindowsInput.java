@@ -5,8 +5,8 @@ import com.sun.jna.platform.win32.WinDef.DWORD;
 import com.sun.jna.platform.win32.WinUser.INPUT;
 import java.util.HashMap;
 import java.util.Map;
-import com.mojang.blaze3d.platform.InputConstants.Key;
-import com.mojang.blaze3d.platform.InputConstants.Type;
+import net.minecraft.InputConstants.Key;
+import net.minecraft.InputConstants.Type;
 
 final class ClickSimulator$WindowsInput implements ClickSimulator$NativeInput {
    private final ClickSimulator$WindowsInput$KeyInputState keyDown;
@@ -78,7 +78,7 @@ final class ClickSimulator$WindowsInput implements ClickSimulator$NativeInput {
    }
 
    private static int vk(Key key) {
-      if (key.lambda$new$0() != Type.KEYSYM) {
+      if (key.getType() != Type.KEYSYM) {
          return 0;
       }
 

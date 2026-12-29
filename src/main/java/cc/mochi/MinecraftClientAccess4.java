@@ -1,14 +1,14 @@
 package cc.mochi;
 
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.world.phys.HitResult.Type;
-import net.minecraft.world.level.ClipContext.Fluid;
-import net.minecraft.world.level.ClipContext.Block;
+import net.minecraft.Blocks;
+import net.minecraft.Block;
+import net.minecraft.Vec3;
+import net.minecraft.Minecraft;
+import net.minecraft.ClientLevel;
+import net.minecraft.LocalPlayer;
+import net.minecraft.HitResult.Type;
+import net.minecraft.ClipContext.Fluid;
+import net.minecraft.ClipContext.Block;
 
 public class MinecraftClientAccess4 {
    public static Type getBLOCK() {

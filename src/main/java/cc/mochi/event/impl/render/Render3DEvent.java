@@ -1,8 +1,8 @@
 package cc.mochi.event.impl.render;
 
 import cc.mochi.event.types.Event;
-import net.minecraft.world.phys.Vec3;
-import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.Vec3;
+import net.minecraft.PoseStack;
 
 public class Render3DEvent implements Event {
    private final Vec3 cameraPos;

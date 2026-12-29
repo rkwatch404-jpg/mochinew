@@ -7,8 +7,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.client.Minecraft;
-import net.minecraft.network.protocol.game.ClientboundDamageEventPacket;
+import net.minecraft.Minecraft;
+import net.minecraft.ClientboundDamageEventPacket;
 
 public final class EntityDamageTracker {
    private final Map<Integer, long[]> recentDamageTimes;
@@ -69,7 +69,7 @@ public final class EntityDamageTracker {
          Minecraft minecraftClient = Minecraft.getInstance();
          if (minecraftClient.player != null
             && MinecraftClientAccess26.getWorld(minecraftClient) != null
-            && var2.lambda$new$0() != minecraftClient.player.getId()) {
+            && var2.entityId() != minecraftClient.player.getId()) {
             if (var2.sourceCauseId() != minecraftClient.player.getId()
                && var2.sourceDirectId() != MinecraftClientAccess26.getPlayer(minecraftClient).getId()) {
                ThreadLocalRandom.current().nextInt(17);
@@ -79,8 +79,8 @@ public final class EntityDamageTracker {
                }
 
                long longValue = System.currentTimeMillis();
-               getLastDamageTimes(getINSTANCE()).put(var2.lambda$new$0(), longValue);
-               long[] longArray = INSTANCE.recentDamageTimes.computeIfAbsent(var2.lambda$new$0(), integer -> createDamageHistory(integer));
+               getLastDamageTimes(getINSTANCE()).put(var2.entityId(), longValue);
+               long[] longArray = INSTANCE.recentDamageTimes.computeIfAbsent(var2.entityId(), integer -> createDamageHistory(integer));
                System.arraycopy(longArray, 1, longArray, 0, 3);
                longArray[3] = longValue;
                EntityDamageTracker entityDamageTracker = INSTANCE;

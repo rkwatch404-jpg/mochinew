@@ -2,7 +2,7 @@ package cc.mochi;
 
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.world.phys.AABB;
+import net.minecraft.AABB;
 
 public record PredictedEntityPath(List<AABB> boxes, int landTick, boolean airborne) {
    public int getLandTick() {

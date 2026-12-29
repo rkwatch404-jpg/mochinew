@@ -1,6 +1,6 @@
 package cc.mochi;
 
-import net.minecraft.network.chat.Style;
+import net.minecraft.Style;
 
 public class MessageSeverityAccess {
    public static MessageSeverity getINFO() {

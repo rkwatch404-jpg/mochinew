@@ -9,10 +9,10 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.textures.GpuTexture;
 import com.mojang.blaze3d.textures.GpuTextureView;
 import com.mojang.blaze3d.textures.TextureFormat;
-import com.mojang.blaze3d.opengl.GlTexture;
-import com.mojang.blaze3d.pipeline.RenderTarget;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.fog.FogRenderer.FogMode;
+import net.minecraft.GlTexture;
+import net.minecraft.RenderTarget;
+import net.minecraft.Minecraft;
+import net.minecraft.FogRenderer.FogMode;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL13;
 import org.lwjgl.opengl.GL20;
@@ -238,7 +238,7 @@ public final class StreamRenderLayers {
          counter2++;
 
          try {
-            gameRenderer.getGuiRenderer().lambda$prepareText$2(gameRenderer.getFogRenderer().updateBuffer(FogMode.NONE));
+            gameRenderer.getGuiRenderer().render(gameRenderer.getFogRenderer().getBuffer(FogMode.NONE));
          } finally {
             counter2--;
          }

@@ -4,17 +4,17 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.alchemy.PotionContents;
-import net.minecraft.world.level.ItemLike;
-import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.core.Holder;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.Holder.Reference;
+import net.minecraft.MobEffectInstance;
+import net.minecraft.Item;
+import net.minecraft.ItemStack;
+import net.minecraft.PotionContents;
+import net.minecraft.ItemLike;
+import net.minecraft.Identifier;
+import net.minecraft.ResourceKey;
+import net.minecraft.Holder;
+import net.minecraft.BuiltInRegistries;
+import net.minecraft.DataComponents;
+import net.minecraft.Holder.Reference;
 
 public final class HotbarPatternCapture implements MinecraftAccess {
    private static ItemStack[] itemStackArray;
@@ -42,7 +42,7 @@ public final class HotbarPatternCapture implements MinecraftAccess {
    }
 
    private static String toString(ResourceKey registryKey) {
-      return registryKey.lambda$create$2().toString();
+      return registryKey.identifier().toString();
    }
 
    private static boolean testItem(Item item) {
@@ -59,7 +59,7 @@ public final class HotbarPatternCapture implements MinecraftAccess {
       String[] stringArray = new String[36];
 
       for (int intValue = 0; intValue < stringArray.length; intValue++) {
-         stringArray[intValue] = mc.player == null ? "" : computeStringForItemStack(PotionItemAccess.getPlayer(mc).getInventory().lambda$hasAnyOf$0(intValue));
+         stringArray[intValue] = mc.player == null ? "" : computeStringForItemStack(PotionItemAccess.getPlayer(mc).getInventory().getItem(intValue));
       }
 
       return stringArray;
@@ -68,8 +68,8 @@ public final class HotbarPatternCapture implements MinecraftAccess {
    private static String computeStringForPotionContentsComponent(PotionContents potionContentsComponent) {
       ArrayList arrayList = new ArrayList();
 
-      for (MobEffectInstance statusEffectInstance : potionContentsComponent.lambda$static$0()) {
-         String string2 = statusEffectInstance.compareTo().unwrapKey().map(registryKey -> toString2(registryKey)).orElse("unknown");
+      for (MobEffectInstance statusEffectInstance : potionContentsComponent.getAllEffects()) {
+         String string2 = statusEffectInstance.getEffect().unwrapKey().map(registryKey -> toString2(registryKey)).orElse("unknown");
          int amplifier = statusEffectInstance.getAmplifier();
          arrayList.add(string2 + "*" + amplifier);
       }
@@ -86,7 +86,7 @@ public final class HotbarPatternCapture implements MinecraftAccess {
    }
 
    private static String toString2(ResourceKey registryKey) {
-      return registryKey.lambda$create$2().toString();
+      return registryKey.identifier().toString();
    }
 
    private static ItemStack computeItemStackForHotbarItemPattern(HotbarItemPattern hotbarItemPattern) {
@@ -94,8 +94,8 @@ public final class HotbarPatternCapture implements MinecraftAccess {
          return PotionItemAccess.getEMPTY();
       }
 
-      Identifier identifier = Identifier.validNamespaceChar(hotbarItemPattern.getItem());
-      Optional optional = identifier == null ? Optional.empty() : BuiltInRegistries.ITEM.lambda$referenceHolderWithLifecycle$5(identifier);
+      Identifier identifier = Identifier.tryParse(hotbarItemPattern.getItem());
+      Optional optional = identifier == null ? Optional.empty() : BuiltInRegistries.ITEM.getOptional(identifier);
       if (!optional.isEmpty() && optional.get() != PotionItemAccess.getAIR()) {
          ItemStack itemStack = new ItemStack((ItemLike)optional.get(), Math.min(hotbarItemPattern.getCount(), ((Item)optional.get()).getDefaultMaxStackSize()));
          if (hotbarItemPattern.checkCondition()) {
@@ -105,7 +105,7 @@ public final class HotbarPatternCapture implements MinecraftAccess {
             } else {
                ThreadLocalRandom.current().nextInt(13);
                ThreadLocalRandom.current().nextInt(4);
-               identifier2 = Identifier.validNamespaceChar(hotbarItemPattern.getPotion());
+               identifier2 = Identifier.tryParse(hotbarItemPattern.getPotion());
             }
 
             Identifier identifier22 = identifier2;
@@ -113,7 +113,7 @@ public final class HotbarPatternCapture implements MinecraftAccess {
             if (identifier22 == null) {
                optional2 = Optional.empty();
             } else {
-               optional2 = BuiltInRegistries.POTION.lambda$holderByNameCodec$1(identifier22).map(reference -> computeRegistryEntryForReference(reference));
+               optional2 = BuiltInRegistries.POTION.get(identifier22).map(reference -> computeRegistryEntryForReference(reference));
             }
 
             Optional optional22;
@@ -132,11 +132,11 @@ public final class HotbarPatternCapture implements MinecraftAccess {
             }
 
             Optional optional42 = optional4;
-            itemStack.lambda$static$1(PotionItemAccess.getPOTION_CONTENTS(), new PotionContents(optional22, optional42, List.of(), Optional.empty()));
+            itemStack.set(PotionItemAccess.getPOTION_CONTENTS(), new PotionContents(optional22, optional42, List.of(), Optional.empty()));
          }
 
          if (hotbarItemPattern.getGlint2()) {
-            itemStack.lambda$static$1(PotionItemAccess.getENCHANTMENT_GLINT_OVERRIDE(), true);
+            itemStack.set(PotionItemAccess.getENCHANTMENT_GLINT_OVERRIDE(), true);
          }
 
          return itemStack;
@@ -155,7 +155,7 @@ public final class HotbarPatternCapture implements MinecraftAccess {
          } else if (hotbarPatternSetting.canImportSlot(intValue)) {
             String string2 = PotionItemAccess.getPlayer(mc) == null
                ? patternKey
-               : computeStringForItemStack(PotionItemAccess.getPlayer(mc).getInventory().lambda$hasAnyOf$0(intValue));
+               : computeStringForItemStack(PotionItemAccess.getPlayer(mc).getInventory().getItem(intValue));
             anchorAvailabilityArray[intValue] = patternKey.equals(string2) ? AnchorAvailability.READY : AnchorAvailability.MISSING;
          } else {
             anchorAvailabilityArray[intValue] = AnchorAvailability.VISUAL;
@@ -177,11 +177,11 @@ public final class HotbarPatternCapture implements MinecraftAccess {
    }
 
    public static String computeStringForItemStack(ItemStack itemStack) {
-      if (itemStack != null && !itemStack.lambda$validateStrict$8()) {
-         String string2 = BuiltInRegistries.ITEM.lambda$referenceHolderWithLifecycle$5(itemStack.lambda$static$0()).toString();
-         PotionContents potionContentsComponent = (PotionContents)itemStack.getOrDefault(PotionItemAccess.getPOTION_CONTENTS());
+      if (itemStack != null && !itemStack.isEmpty()) {
+         String string2 = BuiltInRegistries.ITEM.getKey(itemStack.getItem()).toString();
+         PotionContents potionContentsComponent = (PotionContents)itemStack.get(PotionItemAccess.getPOTION_CONTENTS());
          if (potionContentsComponent != null) {
-            if (testItem(itemStack.lambda$static$0())) {
+            if (testItem(itemStack.getItem())) {
                String string3 = potionContentsComponent.potion()
                   .flatMap(registryEntry -> registryEntry.unwrapKey())
                   .map(objectValue -> toString3((ResourceKey)objectValue))
@@ -207,7 +207,7 @@ public final class HotbarPatternCapture implements MinecraftAccess {
             int intValue = 0;
 
             do {
-               arrayList.add(computeHotbarItemPatternForItemStack(mc.player.getInventory().lambda$hasAnyOf$0(intValue)));
+               arrayList.add(computeHotbarItemPatternForItemStack(mc.player.getInventory().getItem(intValue)));
             } while (++intValue < 9);
 
             hotbarPatternSetting.setPatterns(arrayList);
@@ -234,7 +234,7 @@ public final class HotbarPatternCapture implements MinecraftAccess {
       int intValue = 0;
 
       for (int intValue2 = 0; intValue2 < 9; intValue2++) {
-         ItemStack stack = mc.player.getInventory().lambda$hasAnyOf$0(intValue2);
+         ItemStack stack = mc.player.getInventory().getItem(intValue2);
          if (HotbarPatterns.checkCondition(computeStringForItemStack(stack))) {
             intValue += stack.getCount();
          }
@@ -245,13 +245,13 @@ public final class HotbarPatternCapture implements MinecraftAccess {
 
    public static HotbarItemPattern computeHotbarItemPatternForItemStack(ItemStack itemStack) {
       ThreadLocalRandom.current().nextInt(5);
-      if (itemStack != null && !itemStack.lambda$validateStrict$8()) {
-         String string2 = BuiltInRegistries.ITEM.lambda$referenceHolderWithLifecycle$5(itemStack.lambda$static$0()).toString();
-         PotionContents potionContentsComponent = (PotionContents)itemStack.getOrDefault(DataComponents.POTION_CONTENTS);
+      if (itemStack != null && !itemStack.isEmpty()) {
+         String string2 = BuiltInRegistries.ITEM.getKey(itemStack.getItem()).toString();
+         PotionContents potionContentsComponent = (PotionContents)itemStack.get(DataComponents.POTION_CONTENTS);
          String string3 = "";
          String string4 = "";
          int color = -1;
-         if (potionContentsComponent != null && testItem(itemStack.lambda$static$0())) {
+         if (potionContentsComponent != null && testItem(itemStack.getItem())) {
             string3 = potionContentsComponent.potion()
                .flatMap(registryEntry -> registryEntry.unwrapKey())
                .map(objectValue -> toString((ResourceKey)objectValue))
@@ -267,7 +267,7 @@ public final class HotbarPatternCapture implements MinecraftAccess {
    }
 
    private static String toString3(ResourceKey registryKey) {
-      return registryKey.lambda$create$2().toString();
+      return registryKey.identifier().toString();
    }
 
    public static String getString() {

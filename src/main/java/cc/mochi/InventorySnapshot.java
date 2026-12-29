@@ -5,8 +5,8 @@ import cc.mochi.event.impl.player.TickEvent;
 import cc.mochi.event.impl.world.WorldChangeEvent;
 import cc.mochi.mixin.ClientPlayerInteractionManagerMixin;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.ClientLevel;
+import net.minecraft.LocalPlayer;
 
 public final class InventorySnapshot {
    private final LocalPlayer clientPlayerEntity;

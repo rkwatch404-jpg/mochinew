@@ -1,12 +1,12 @@
 package cc.mochi.mixin;
 
 import cc.mochi.ItemMeshRenderer;
-import net.minecraft.client.renderer.entity.state.EntityRenderState;
-import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.state.CameraRenderState;
-import net.minecraft.world.entity.Entity;
-import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
+import net.minecraft.EntityRenderState;
+import net.minecraft.SubmitNodeCollector;
+import net.minecraft.CameraRenderState;
+import net.minecraft.Entity;
+import net.minecraft.PoseStack;
+import net.minecraft.EntityRenderDispatcher;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;

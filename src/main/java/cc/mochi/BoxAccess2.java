@@ -1,9 +1,9 @@
 package cc.mochi;
 
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.core.Direction.Axis;
-import net.minecraft.core.Direction.AxisDirection;
+import net.minecraft.AABB;
+import net.minecraft.Vec3;
+import net.minecraft.Direction.Axis;
+import net.minecraft.Direction.AxisDirection;
 
 public class BoxAccess2 {
    public static Axis getX6() {
