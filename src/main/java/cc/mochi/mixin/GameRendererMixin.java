@@ -31,7 +31,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.At.Shift;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(class_757.class)
+@Mixin(value = class_757.class, remap = false)
 public class GameRendererMixin {
    @Shadow
    @Final

@@ -74,6 +74,11 @@ jobs:
               except KeyError:
                   print('mochi.mixins.json: MISSING')
           PY
+          for j in build/libs/*.jar; do
+            case "$j" in *sources*) continue;; esac
+            echo "--- javap constant pool: cc.mochi262.mixin.MinecraftClientMixin ($j)" | tee -a build/diagnostics/jar-fingerprint.txt
+            javap -v -p -cp "$j" cc.mochi262.mixin.MinecraftClientMixin 2>&1 | grep -oE '"?(destroy|stop|run|getItemHeldByArm|continueAttack)"?' | sort | uniq -c | tee -a build/diagnostics/jar-fingerprint.txt || true
+          done
 
       - name: Extract full error list + javap slices
         if: always()

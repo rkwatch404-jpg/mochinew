@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(class_7286.class)
+@Mixin(value = class_7286.class, remap = false)
 public class StatusEffectFogModifierMixin {
    @Inject(method = "shouldApply", at = @At("HEAD"), cancellable = true)
    private void onShouldApply(class_5636 type, class_1297 entity, CallbackInfoReturnable<Boolean> cir) {

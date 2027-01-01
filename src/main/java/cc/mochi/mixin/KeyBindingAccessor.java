@@ -5,7 +5,7 @@ import com.mojang.blaze3d.platform.InputConstants.Key;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-@Mixin(KeyMapping.class)
+@Mixin(value = KeyMapping.class, remap = false)
 public interface KeyBindingAccessor {
    @Accessor("clickCount:I")
    int getTimesPressed();

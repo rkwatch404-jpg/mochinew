@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.At.Shift;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(class_1041.class)
+@Mixin(value = class_1041.class, remap = false)
 public class WindowMixin {
    @Inject(
       method = "<init>",

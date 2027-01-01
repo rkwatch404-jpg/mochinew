@@ -6,7 +6,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
-@Mixin(AbstractContainerScreen.class)
+@Mixin(value = AbstractContainerScreen.class, remap = false)
 public interface HandledScreenAccessor {
    @Invoker("getHoveredSlot")
    Slot invokeGetSlotAt(double var1, double var3);

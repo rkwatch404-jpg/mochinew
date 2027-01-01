@@ -5,7 +5,7 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-@Mixin(RenderType.class)
+@Mixin(value = RenderType.class, remap = false)
 public interface RenderLayerAccessor {
    @Accessor("state:Lnet/minecraft/client/renderer/rendertype/RenderSetup;")
    RenderSetup mochi$getRenderSetup();

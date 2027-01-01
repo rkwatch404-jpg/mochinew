@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(class_898.class)
+@Mixin(value = class_898.class, remap = false)
 public class EntityRenderManagerMixin {
    @Inject(method = "render", at = @At("HEAD"))
    private void mochi$beginOutline(
