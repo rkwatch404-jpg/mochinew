@@ -26,7 +26,7 @@ import org.spongepowered.asm.mixin.injection.At.Shift;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(MultiPlayerGameMode.class)
+@Mixin(value = MultiPlayerGameMode.class, remap = false)
 public class ClientPlayerInteractionManagerMixin {
    @Inject(
       method = "piercingAttack",
@@ -60,7 +60,7 @@ public class ClientPlayerInteractionManagerMixin {
       }
    }
 
-   @Mixin(MultiPlayerGameMode.class)
+   @Mixin(value = MultiPlayerGameMode.class, remap = false)
    public interface ClientPlayerInteractionManagerAccessor {
       @Mutable
       @Accessor("destroyDelay")

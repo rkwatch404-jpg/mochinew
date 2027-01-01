@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.ItemInHandRenderer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(ItemInHandRenderer.class)
+@Mixin(value = ItemInHandRenderer.class, remap = false)
 public class HeldItemRendererMixin {
    @WrapOperation(
       method = "tick",

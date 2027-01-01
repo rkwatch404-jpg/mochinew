@@ -6,7 +6,7 @@ import com.mojang.blaze3d.pipeline.RenderTarget;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-@Mixin(RenderTarget.class)
+@Mixin(value = RenderTarget.class, remap = false)
 public interface FramebufferAccessor {
    @Accessor("colorTexture:Lcom/mojang/blaze3d/textures/GpuTexture;")
    void mochi$setColorAttachment(GpuTexture var1);

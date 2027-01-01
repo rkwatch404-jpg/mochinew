@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(ClientPacketListener.class)
+@Mixin(value = ClientPacketListener.class, remap = false)
 public class ClientPlayNetworkHandlerMixin {
    @Inject(method = "Lnet/minecraft/client/multiplayer/ClientPacketListener;handleEntityEvent(Lnet/minecraft/network/protocol/game/ClientboundEntityEventPacket;)V", at = @At("HEAD"))
    private void mochi$onEntityStatus(ClientboundEntityEventPacket packet, CallbackInfo ci) {

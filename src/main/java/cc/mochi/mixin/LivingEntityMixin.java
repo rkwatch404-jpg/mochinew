@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(class_1309.class)
+@Mixin(value = class_1309.class, remap = false)
 public class LivingEntityMixin {
    @Inject(method = "jump", at = @At("TAIL"))
    public void jumpInject(CallbackInfo ci) {

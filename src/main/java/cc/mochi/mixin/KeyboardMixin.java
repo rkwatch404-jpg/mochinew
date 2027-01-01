@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(KeyboardHandler.class)
+@Mixin(value = KeyboardHandler.class, remap = false)
 public class KeyboardMixin {
    @Unique
    private static final boolean FORCE_GUI = Boolean.getBoolean("mochi.dev.forceGui");

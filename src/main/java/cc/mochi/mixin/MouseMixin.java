@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(class_312.class)
+@Mixin(value = class_312.class, remap = false)
 public class MouseMixin {
    @Shadow
    @Final
