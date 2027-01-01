@@ -1,0 +1,13 @@
+jar: build/libs/mochi-fabric-26.2-1.0.0+mc26.2-build.41.jar
+sha256: 604ab244339153eb28436c06967d93aa6962ec42e6563186f14ec99e0c7c9eb9
+MinecraftClientMixin.class entries: ['cc/mochi262/mixin/MinecraftClientMixin.class']
+bytecode destroy-present: True | stop-present: True
+mixins.json package: ['"package": "cc.mochi262.mixin",']
+--- javap constant pool: cc.mochi262.mixin.MinecraftClientMixin (build/libs/mochi-fabric-26.2-1.0.0+mc26.2-build.41.jar)
+      2 "continueAttack"
+      1 "destroy"
+      1 "run"
+      1 continueAttack
+      1 destroy
+      4 run
+      2 stop
